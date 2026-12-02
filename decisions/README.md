@@ -44,3 +44,4 @@ Squilp's architecture decision records, numbered and never deleted. A superseded
 | 0038 | [Brand direction](0038-brand-direction.md) | Accepted |
 | 0039 | [Platform values](0039-platform-values.md) | Accepted, partly superseded by 0040 |
 | 0040 | [Color tokens](0040-color-tokens.md) | Accepted |
+| 0041 | [Where primitives live](0041-where-primitives-live.md) | Accepted |
