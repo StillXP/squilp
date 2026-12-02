@@ -1,0 +1,81 @@
+{
+  "$description": "Color pairs that must stay readable, checked in every color mode by the token build. Names leave out \"color.\". See decision record 0042.",
+  "targets": {
+    "text": { "light": 4.5, "dark": 4.5, "high-contrast": 7 },
+    "non-text": { "light": 3, "dark": 3, "high-contrast": 3 }
+  },
+  "pairs": [
+    {
+      "kind": "text",
+      "foreground": [
+        "text.default",
+        "text.muted",
+        "text.accent",
+        "text.danger",
+        "text.success",
+        "text.warning",
+        "text.info",
+        "text.live"
+      ],
+      "background": [
+        "background.page",
+        "background.raised",
+        "background.overlay",
+        "background.modal",
+        "background.subtle"
+      ]
+    },
+    { "kind": "text", "foreground": "text.on-accent", "background": ["background.accent", "background.accent.hover", "background.accent.pressed"] },
+    { "kind": "text", "foreground": "text.on-danger", "background": "background.danger" },
+    { "kind": "text", "foreground": "text.on-success", "background": "background.success" },
+    { "kind": "text", "foreground": "text.on-warning", "background": "background.warning" },
+    { "kind": "text", "foreground": "text.on-info", "background": "background.info" },
+    { "kind": "text", "foreground": "text.on-live", "background": "background.live" },
+    { "kind": "text", "foreground": "text.on-accent-subtle", "background": "background.accent-subtle" },
+    { "kind": "text", "foreground": "text.danger", "background": "background.danger-subtle" },
+    { "kind": "text", "foreground": "text.success", "background": "background.success-subtle" },
+    { "kind": "text", "foreground": "text.warning", "background": "background.warning-subtle" },
+    { "kind": "text", "foreground": "text.info", "background": "background.info-subtle" },
+    {
+      "kind": "text",
+      "foreground": "text.default",
+      "background": [
+        "background.accent-subtle",
+        "background.danger-subtle",
+        "background.success-subtle",
+        "background.warning-subtle",
+        "background.info-subtle"
+      ]
+    },
+    {
+      "kind": "non-text",
+      "foreground": [
+        "border.strong",
+        "border.accent",
+        "border.danger",
+        "border.focus",
+        "background.accent",
+        "background.danger",
+        "background.live"
+      ],
+      "background": [
+        "background.page",
+        "background.raised",
+        "background.overlay",
+        "background.modal",
+        "background.subtle"
+      ]
+    }
+  ],
+  "decorative": {
+    "border.default": "Only divides areas and is not needed to find a control, so WCAG 1.4.11 does not ask for 3:1."
+  },
+  "exceptions": [
+    { "mode": "dark", "foreground": "background.danger", "background": "background.overlay", "reason": "A filled control with a readable label does not need 3:1 against its surface (decision record 0040)." },
+    { "mode": "dark", "foreground": "background.danger", "background": "background.modal", "reason": "A filled control with a readable label does not need 3:1 against its surface (decision record 0040)." },
+    { "mode": "dark", "foreground": "background.danger", "background": "background.subtle", "reason": "A filled control with a readable label does not need 3:1 against its surface (decision record 0040)." },
+    { "mode": "dark", "foreground": "background.live", "background": "background.overlay", "reason": "A filled control with a readable label does not need 3:1 against its surface (decision record 0040)." },
+    { "mode": "dark", "foreground": "background.live", "background": "background.modal", "reason": "A filled control with a readable label does not need 3:1 against its surface (decision record 0040)." },
+    { "mode": "dark", "foreground": "background.live", "background": "background.subtle", "reason": "A filled control with a readable label does not need 3:1 against its surface (decision record 0040)." }
+  ]
+}

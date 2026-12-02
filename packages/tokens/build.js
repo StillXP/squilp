@@ -3,6 +3,7 @@ import { basename, join } from 'node:path';
 import { argv } from 'node:process';
 import { fileURLToPath } from 'node:url';
 import StyleDictionary from 'style-dictionary';
+import { checkContrast } from './contrast.js';
 import { checkModes, colorModes } from './modes.js';
 import { checkOverrides } from './overrides.js';
 import { cssConfig, nativeConfig, tailwindConfig } from './style-dictionary.config.js';
@@ -38,7 +39,8 @@ function nativeName({ path }) {
 }
 
 // Shared values are the web values. A platform file holds the values that differ
-// on iOS or Android, and a color mode file holds every semantic color.
+// on iOS or Android, and a color mode file holds every semantic color. The contrast
+// pairs sit beside the source folder.
 export async function buildTokens(src, dist) {
   const at = (...parts) => posix(join(src, ...parts));
   const shared = globSync('**/*.tokens.json', { cwd: src })
@@ -53,7 +55,11 @@ export async function buildTokens(src, dist) {
   );
   const hasModes = Object.keys(modeFiles).length > 0;
   if (hasModes) {
-    checkModes(sharedTokens, Object.fromEntries(Object.entries(modeFiles).map(([mode, file]) => [mode, readJson(file)])));
+    const modes = Object.fromEntries(Object.entries(modeFiles).map(([mode, file]) => [mode, readJson(file)]));
+    checkModes(sharedTokens, modes);
+    const pairs = join(src, '..', 'contrast-pairs.json');
+    if (!existsSync(pairs)) throw new Error('Color modes need contrast-pairs.json beside the source folder');
+    checkContrast(sharedTokens, modes, readJson(pairs));
   }
 
   // Style Dictionary lets source override include. Two sources would be a collision.
