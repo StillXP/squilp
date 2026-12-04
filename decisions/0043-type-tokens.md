@@ -1,6 +1,6 @@
 # 0043: Type tokens
 
-Status: Accepted · Date: 2026-12-04
+Status: Accepted, web variables superseded by 0044 · Date: 2026-12-04
 
 ## Context
 

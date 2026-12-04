@@ -28,17 +28,35 @@ const styles = {
   code: [14, 400, 20, 0],
 };
 
+const tailwindCss = read('dist/tailwind.css');
 const variable = (name) => css.match(new RegExp(`${name}: ([^;]+);`))?.[1];
 const at = (object, path) => path.split('.').reduce((group, key) => group?.[key], object);
+const rem = (px) => `${Number((px / 16).toFixed(4))}rem`;
+
+// The properties a text style's Tailwind class sets, and the value each one ends up with.
+function utility(name) {
+  const block = tailwindCss.match(new RegExp(`@utility text-${name.replace('.', '-')} \\{([^}]+)\\}`))?.[1] ?? '';
+  return Object.fromEntries(
+    [...block.matchAll(/([\w-]+): var\((--[\w-]+)\);/g)].map(([, property, name]) => [property, { name, value: variable(name) }]),
+  );
+}
 
 for (const [name, [size, weight, lineHeight, letterSpacing]] of Object.entries(styles)) {
-  const prefix = `--squilp-text-${name.replace('.', '-')}`;
-
   test(`${name} on the web is ${size}px in rem, on a ${lineHeight}px line`, () => {
-    assert.equal(variable(`${prefix}-font-size`), `${size / 16}rem`);
-    assert.equal(variable(`${prefix}-font-weight`), String(weight));
-    assert.equal(Math.round(size * Number(variable(`${prefix}-line-height`))), lineHeight);
-    assert.equal(variable(`${prefix}-letter-spacing`), `${Number((letterSpacing / 16).toFixed(4))}rem`);
+    const style = utility(name);
+    assert.equal(style['font-size']?.value, rem(size));
+    assert.equal(style['font-weight']?.value, String(weight));
+    assert.equal(style['line-height']?.value, rem(lineHeight));
+    assert.equal(style['letter-spacing']?.value, rem(letterSpacing));
+  });
+
+  test(`${name} on the web is built only from the type scale`, () => {
+    const style = utility(name);
+    assert.deepEqual(Object.keys(style).sort(), ['font-family', 'font-size', 'font-weight', 'letter-spacing', 'line-height']);
+    for (const [property, { name: used }] of Object.entries(style)) {
+      const scale = property === 'font-family' ? '--squilp-text-family-' : `--squilp-${property}-`;
+      assert.ok(used.startsWith(scale), `${property} uses ${used}`);
+    }
   });
 
   test(`${name} on React Native has the same numbers on both platforms`, () => {
@@ -53,39 +71,91 @@ for (const [name, [size, weight, lineHeight, letterSpacing]] of Object.entries(s
   });
 }
 
+test('each text style property in the source points at its own scale', () => {
+  const source = JSON.parse(read('src/text.tokens.json'));
+  const scales = {
+    'font-family': /^\{text\.family\.[\w-]+\}$/,
+    'font-size': /^\{font\.size\.\d+\}$/,
+    'font-weight': /^\{font\.weight\.[\w-]+\}$/,
+    'line-height': /^\{line-height\.\d+\}$/,
+    'letter-spacing': /^\{letter-spacing\.\d+\}$/,
+  };
+  for (const name of Object.keys(styles)) {
+    const style = at(source.text, name);
+    for (const [property, pattern] of Object.entries(scales)) {
+      assert.match(String(style[property]?.$value), pattern, `${name} ${property}`);
+    }
+  }
+});
+
 test('every line height sits on the 4 px grid', () => {
   for (const [name, [, , lineHeight]] of Object.entries(styles)) assert.equal(lineHeight % 4, 0, name);
 });
 
 test('there are no other text styles', () => {
-  const built = [...css.matchAll(/--squilp-text-([\w-]+)-font-size:/g)].map(([, name]) => name);
+  const built = [...tailwindCss.matchAll(/@utility text-([\w-]+) \{/g)].map(([, name]) => name);
   assert.deepEqual(built.sort(), Object.keys(styles).map((name) => name.replace('.', '-')).sort());
 });
 
 test('each platform uses its own fonts', () => {
-  assert.match(variable('--squilp-text-body-md-font-family'), /^Inter, /);
-  assert.match(variable('--squilp-text-code-font-family'), /^'JetBrains Mono', /);
+  assert.equal(utility('body.md')['font-family'].name, '--squilp-text-family-default');
+  assert.equal(utility('code')['font-family'].name, '--squilp-text-family-code');
+  assert.match(variable('--squilp-text-family-default'), /^Inter, /);
+  assert.match(variable('--squilp-text-family-code'), /^'JetBrains Mono', /);
   assert.deepEqual(native.ios.text.family, { default: 'System', code: 'Menlo' });
   assert.deepEqual(native.android.text.family, { default: 'sans-serif', code: 'monospace' });
   assert.equal(native.ios.text.body.md.fontFamily, 'System');
   assert.equal(native.android.text.code.fontFamily, 'monospace');
 });
 
-test('font primitives are not built', () => {
-  for (const output of [css, read('dist/tailwind.css'), read('dist/react-native/tokens.js')]) {
-    assert.doesNotMatch(output, /font-size-\d|font-weight-(regular|bold)|"font"|jetbrains-mono/i);
+// 9 sizes, 4 weights, 8 line heights and 6 letter spacings, instead of a variable
+// for every property of every style (0044).
+test('the web has one variable per type value, and none per style', () => {
+  const scale = [...css.matchAll(/--squilp-(font-size|font-weight|line-height|letter-spacing)-[\w-]+:/g)];
+  assert.equal(scale.length, 27);
+  assert.doesNotMatch(css, /--squilp-text-(display|heading|body|label|caption|overline|code)/);
+});
+
+test('every type value is used by a text style', () => {
+  const used = new Set([...tailwindCss.matchAll(/var\((--squilp-[\w-]+)\)/g)].map(([, name]) => name));
+  for (const [, name] of css.matchAll(/(--squilp-(?:font-size|font-weight|line-height|letter-spacing)-[\w-]+):/g)) {
+    assert.ok(used.has(name), `${name} is not used by any text style`);
   }
+});
+
+test('font families and the type scale reach apps only through the text styles', () => {
+  // Families are per-platform primitives. The scale has no Tailwind namespace, so
+  // there is no text-200 or leading-300 class.
+  for (const output of [css, tailwindCss, read('dist/react-native/tokens.js')]) {
+    assert.doesNotMatch(output, /"font"|--squilp-font-family|jetbrains-mono/i);
+  }
+  assert.doesNotMatch(tailwindCss, /^\s+--(text|font-weight|leading|tracking)-\d/m);
+  assert.doesNotMatch(read('dist/react-native/tokens.js'), /"(fontSize|lineHeight|letterSpacing|fontWeight)": \{/);
 });
 
 const require = createRequire(import.meta.url);
 const tailwind = readFileSync(require.resolve('tailwindcss/index.css'), 'utf8');
 const theme = `${tailwind}\n${read('dist/tailwind.css')}`;
 
-test("Tailwind's text-heading-md sets the whole style", async () => {
+test("Tailwind's text-heading-md sets the whole style from the type scale", async () => {
   const { build } = await compile(theme);
   const output = build(['text-heading-md']);
-  for (const property of ['font-family', 'font-size', 'font-weight', 'line-height', 'letter-spacing']) {
-    assert.ok(output.includes(`${property}: var(--squilp-text-heading-md-${property});`), property);
+  for (const declaration of [
+    'font-family: var(--squilp-text-family-default);',
+    'font-size: var(--squilp-font-size-600);',
+    'font-weight: var(--squilp-font-weight-semibold);',
+    'line-height: var(--squilp-line-height-500);',
+    'letter-spacing: var(--squilp-letter-spacing-400);',
+  ]) {
+    assert.ok(output.includes(declaration), declaration);
+  }
+});
+
+test('the type scale has no Tailwind classes of its own', async () => {
+  const { build } = await compile(theme);
+  const output = build(['text-200', 'leading-300', 'tracking-400', 'font-semibold']);
+  for (const className of ['.text-200', '.leading-300', '.tracking-400', '.font-semibold']) {
+    assert.equal(output.includes(className), false, className);
   }
 });
 
