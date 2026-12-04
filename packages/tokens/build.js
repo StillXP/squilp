@@ -7,6 +7,7 @@ import { checkContrast } from './contrast.js';
 import { checkModes, colorModes } from './modes.js';
 import { checkOverrides } from './overrides.js';
 import { cssConfig, nativeConfig, tailwindConfig } from './style-dictionary.config.js';
+import { styleProperties } from './text.js';
 
 const posix = (path) => path.replaceAll('\\', '/');
 const readJson = (path) => JSON.parse(readFileSync(path, 'utf8'));
@@ -36,6 +37,17 @@ async function format(config, files) {
 function nativeName({ path }) {
   const words = path.slice(1).filter((part) => part !== '$root').flatMap((part) => part.split('-'));
   return words.map((word, index) => (index === 0 ? word : word[0].toUpperCase() + word.slice(1))).join('');
+}
+
+// A text style group becomes one React Native style object: font-size becomes fontSize.
+const camel = (name) => name.replace(/-(\w)/g, (_, letter) => letter.toUpperCase());
+function nativeStyles(group) {
+  if (group === null || typeof group !== 'object') return group;
+  const keys = Object.keys(group);
+  if (keys.length > 0 && keys.every((key) => styleProperties.includes(key))) {
+    return Object.fromEntries(styleProperties.map((key) => [camel(key), group[key]]));
+  }
+  return Object.fromEntries(keys.map((key) => [key, nativeStyles(group[key])]));
 }
 
 // Shared values are the web values. A platform file holds the values that differ
@@ -80,7 +92,7 @@ export async function buildTokens(src, dist) {
     const file = at('platform', `${platform}.tokens.json`);
     const differs = existsSync(file);
     if (differs) checkOverrides(platform, sharedTokens, readJson(file));
-    const tokens = JSON.parse(await format(nativeConfig, differs ? withShared(file) : { source: shared }));
+    const tokens = nativeStyles(JSON.parse(await format(nativeConfig, differs ? withShared(file) : { source: shared })));
     native[platform] = hasModes ? { ...tokens, color: colors } : tokens;
   }
 

@@ -110,5 +110,97 @@
         "$value": 700
       }
     }
+  },
+  "line-height": {
+    "100": {
+      "$value": {
+        "value": 16,
+        "unit": "px"
+      }
+    },
+    "200": {
+      "$value": {
+        "value": 20,
+        "unit": "px"
+      }
+    },
+    "300": {
+      "$value": {
+        "value": 24,
+        "unit": "px"
+      }
+    },
+    "400": {
+      "$value": {
+        "value": 28,
+        "unit": "px"
+      }
+    },
+    "500": {
+      "$value": {
+        "value": 32,
+        "unit": "px"
+      }
+    },
+    "600": {
+      "$value": {
+        "value": 36,
+        "unit": "px"
+      }
+    },
+    "700": {
+      "$value": {
+        "value": 44,
+        "unit": "px"
+      }
+    },
+    "800": {
+      "$value": {
+        "value": 56,
+        "unit": "px"
+      }
+    },
+    "$type": "dimension",
+    "$description": "Line heights on the 4 px grid. Text styles point at them."
+  },
+  "letter-spacing": {
+    "100": {
+      "$value": {
+        "value": -0.96,
+        "unit": "px"
+      }
+    },
+    "200": {
+      "$value": {
+        "value": -0.72,
+        "unit": "px"
+      }
+    },
+    "300": {
+      "$value": {
+        "value": -0.6,
+        "unit": "px"
+      }
+    },
+    "400": {
+      "$value": {
+        "value": 0,
+        "unit": "px"
+      }
+    },
+    "500": {
+      "$value": {
+        "value": 0.24,
+        "unit": "px"
+      }
+    },
+    "600": {
+      "$value": {
+        "value": 0.72,
+        "unit": "px"
+      }
+    },
+    "$type": "dimension",
+    "$description": "Letter spacing. 400 is none."
   }
 }

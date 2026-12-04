@@ -1,3 +1,5 @@
+import { isTextStyle, isTypeScale, styleProperties } from './text.js';
+
 // Tailwind's theme namespaces for each kind of token. One that is not listed
 // stops the build, so a token never disappears from the theme unnoticed.
 const namespaces = {
@@ -8,20 +10,22 @@ const namespaces = {
   'text.family': ['font'],
 };
 
-// Each text style becomes one class, such as text-heading-md, that sets all of it.
-const properties = {
-  fontFamily: 'font-family',
-  fontSize: 'font-size',
-  fontWeight: 'font-weight',
-  lineHeight: 'line-height',
-  letterSpacing: 'letter-spacing',
-};
-const isStyleProperty = (token) => token.path[0] === 'text' && token.path.at(-1) in properties;
+// Each text style becomes one class, such as text-heading-md, that sets all of it
+// from the type scale. The styles have no variables of their own (0044).
+function scaleVariable(token) {
+  const target = typeof token.original.$value === 'string' && token.original.$value.match(/^\{(.+)\}$/);
+  if (!target) throw new Error(`${token.path.join('.')}: a text style property must point at the type scale`);
+  return `var(--squilp-${target[1].replaceAll('.', '-')})`;
+}
 
 function textUtilities(tokens) {
-  const styles = Map.groupBy(tokens.filter(isStyleProperty), (token) => token.path.slice(0, -1).join('-'));
+  const styles = Map.groupBy(tokens.filter(isTextStyle), (token) => token.path.slice(0, -1).join('-'));
   return [...styles].map(([name, parts]) => {
-    const lines = parts.map((token) => `  ${properties[token.path.at(-1)]}: var(--${token.name});`);
+    const lines = styleProperties.map((property) => {
+      const token = parts.find((part) => part.path.at(-1) === property);
+      if (!token) throw new Error(`${name}: the text style has no ${property}`);
+      return `  ${property}: ${scaleVariable(token)};`;
+    });
     return `@utility ${name} {\n${lines.join('\n')}\n}`;
   });
 }
@@ -44,8 +48,11 @@ function themeVariables(token) {
 }
 
 export function tailwindTheme({ dictionary }) {
-  const variables = dictionary.allTokens.filter((token) => !isStyleProperty(token)).flatMap(themeVariables);
-  const hasText = dictionary.allTokens.some(isStyleProperty);
+  // The type scale reaches apps only through the text styles, so it has no namespace.
+  const variables = dictionary.allTokens
+    .filter((token) => !isTextStyle(token) && !isTypeScale(token))
+    .flatMap(themeVariables);
+  const hasText = dictionary.allTokens.some(isTextStyle);
   // Preflight sets the page's font from these.
   const defaults = hasText
     ? [
