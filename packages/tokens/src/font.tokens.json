@@ -1,0 +1,114 @@
+{
+  "font": {
+    "family": {
+      "$type": "fontFamily",
+      "inter": {
+        "$value": [
+          "Inter",
+          "system-ui",
+          "-apple-system",
+          "Segoe UI",
+          "Roboto",
+          "sans-serif"
+        ]
+      },
+      "jetbrains-mono": {
+        "$value": [
+          "JetBrains Mono",
+          "ui-monospace",
+          "Menlo",
+          "Consolas",
+          "monospace"
+        ]
+      },
+      "sf-pro": {
+        "$value": "System",
+        "$description": "The iOS system font on React Native."
+      },
+      "roboto": {
+        "$value": "sans-serif",
+        "$description": "The Android system font on React Native."
+      },
+      "menlo": {
+        "$value": "Menlo",
+        "$description": "The iOS monospace font."
+      },
+      "monospace": {
+        "$value": "monospace",
+        "$description": "The Android monospace font."
+      }
+    },
+    "size": {
+      "100": {
+        "$value": {
+          "value": 12,
+          "unit": "px"
+        }
+      },
+      "200": {
+        "$value": {
+          "value": 14,
+          "unit": "px"
+        }
+      },
+      "300": {
+        "$value": {
+          "value": 16,
+          "unit": "px"
+        }
+      },
+      "400": {
+        "$value": {
+          "value": 18,
+          "unit": "px"
+        }
+      },
+      "500": {
+        "$value": {
+          "value": 20,
+          "unit": "px"
+        }
+      },
+      "600": {
+        "$value": {
+          "value": 24,
+          "unit": "px"
+        }
+      },
+      "700": {
+        "$value": {
+          "value": 30,
+          "unit": "px"
+        }
+      },
+      "800": {
+        "$value": {
+          "value": 36,
+          "unit": "px"
+        }
+      },
+      "900": {
+        "$value": {
+          "value": 48,
+          "unit": "px"
+        }
+      },
+      "$type": "dimension"
+    },
+    "weight": {
+      "$type": "fontWeight",
+      "regular": {
+        "$value": 400
+      },
+      "medium": {
+        "$value": 500
+      },
+      "semibold": {
+        "$value": 600
+      },
+      "bold": {
+        "$value": 700
+      }
+    }
+  }
+}

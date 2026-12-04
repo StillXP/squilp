@@ -1,0 +1,12 @@
+{
+  "text": {
+    "family": {
+      "default": {
+        "$value": "{font.family.sf-pro}"
+      },
+      "code": {
+        "$value": "{font.family.menlo}"
+      }
+    }
+  }
+}

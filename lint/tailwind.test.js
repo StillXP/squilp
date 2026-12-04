@@ -41,7 +41,7 @@ const rejected = {
     '"p-px"',
     '"-m-px"',
   ],
-  'better-tailwindcss/no-unknown-classes': ['"bg-blue-500"', '"p-13"', '"rounded-lg"', '"md:p-1"'],
+  'better-tailwindcss/no-unknown-classes': ['"bg-blue-500"', '"p-13"', '"rounded-lg"', '"md:p-1"', '"text-sm"', '"font-sans"'],
 };
 
 for (const [rule, samples] of Object.entries(rejected)) {
@@ -67,6 +67,7 @@ const allowed = [
   '"group/item"',
   '"group-hover/item:flex"',
   '"rotate-45"',
+  '"text-heading-md font-code"',
 ];
 
 for (const sample of allowed) {
