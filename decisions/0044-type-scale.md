@@ -1,6 +1,6 @@
 # 0044: Text styles are built from a type scale
 
-Status: Accepted · Date: 2026-12-04
+Status: Accepted, who uses the scale superseded by 0045 · Date: 2026-12-04
 
 ## Context
 

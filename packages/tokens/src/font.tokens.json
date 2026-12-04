@@ -43,54 +43,99 @@
         "$value": {
           "value": 12,
           "unit": "px"
+        },
+        "$extensions": {
+          "squilp": {
+            "lineHeight": "{line-height.100}"
+          }
         }
       },
       "200": {
         "$value": {
           "value": 14,
           "unit": "px"
+        },
+        "$extensions": {
+          "squilp": {
+            "lineHeight": "{line-height.200}"
+          }
         }
       },
       "300": {
         "$value": {
           "value": 16,
           "unit": "px"
+        },
+        "$extensions": {
+          "squilp": {
+            "lineHeight": "{line-height.300}"
+          }
         }
       },
       "400": {
         "$value": {
           "value": 18,
           "unit": "px"
+        },
+        "$extensions": {
+          "squilp": {
+            "lineHeight": "{line-height.500}"
+          }
         }
       },
       "500": {
         "$value": {
           "value": 20,
           "unit": "px"
+        },
+        "$extensions": {
+          "squilp": {
+            "lineHeight": "{line-height.400}"
+          }
         }
       },
       "600": {
         "$value": {
           "value": 24,
           "unit": "px"
+        },
+        "$extensions": {
+          "squilp": {
+            "lineHeight": "{line-height.500}"
+          }
         }
       },
       "700": {
         "$value": {
           "value": 30,
           "unit": "px"
+        },
+        "$extensions": {
+          "squilp": {
+            "lineHeight": "{line-height.600}"
+          }
         }
       },
       "800": {
         "$value": {
           "value": 36,
           "unit": "px"
+        },
+        "$extensions": {
+          "squilp": {
+            "lineHeight": "{line-height.700}"
+          }
         }
       },
       "900": {
         "$value": {
           "value": 48,
           "unit": "px"
+        },
+        "$extensions": {
+          "squilp": {
+            "lineHeight": "{line-height.800}"
+          }
         }
       },
       "$type": "dimension"
