@@ -25,8 +25,8 @@ const toRem = ({ value }) => `${Number((value / 16).toFixed(4))}rem`;
 const firstFamily = (value) => (Array.isArray(value) ? value[0] : value);
 
 // Color primitives and font families stay in the source (0041). The type scale is
-// built so the text styles can point at it. The styles become Tailwind classes and
-// React Native objects, not variables of their own.
+// built, for the text styles and for apps that combine it themselves (0045). The
+// styles become Tailwind classes and React Native objects, not variables of their own.
 const isPrimitive = (token) =>
   (token.path[0] === 'color' || (token.path[0] === 'font' && token.path[1] === 'family')) &&
   !hasReference(token.original.$value);
@@ -44,8 +44,7 @@ const base = {
     filters: {
       'squilp/built': isBuilt,
       'squilp/mode': (token) => token.isSource && isBuilt(token),
-      'squilp/tailwind': (token) => isBuilt(token) || isTextStyle(token),
-      'squilp/native': (token) => (isBuilt(token) && !isTypeScale(token)) || isTextStyle(token),
+      'squilp/with-styles': (token) => isBuilt(token) || isTextStyle(token),
     },
     transforms: {
       'squilp/dimension/number': {
@@ -99,7 +98,7 @@ export const tailwindConfig = {
     tailwind: {
       transforms: web,
       prefix: 'squilp',
-      files: [{ destination: 'tailwind.css', format: 'squilp/tailwind/theme', filter: 'squilp/tailwind' }],
+      files: [{ destination: 'tailwind.css', format: 'squilp/tailwind/theme', filter: 'squilp/with-styles' }],
     },
   },
 };
@@ -109,7 +108,7 @@ export const nativeConfig = {
   platforms: {
     reactNative: {
       transforms: ['name/camel', 'squilp/dimension/number', 'squilp/color/hex', 'squilp/font-family/native'],
-      files: [{ destination: 'tokens.json', format: 'json/nested', filter: 'squilp/native' }],
+      files: [{ destination: 'tokens.json', format: 'json/nested', filter: 'squilp/with-styles' }],
     },
   },
 };

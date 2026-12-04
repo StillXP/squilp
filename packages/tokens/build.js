@@ -40,14 +40,15 @@ function nativeName({ path }) {
 }
 
 // A text style group becomes one React Native style object: font-size becomes fontSize.
+// The line-height and letter-spacing scales become lineHeight and letterSpacing.
 const camel = (name) => name.replace(/-(\w)/g, (_, letter) => letter.toUpperCase());
-function nativeStyles(group) {
+function nativeStyles(group, depth = 0) {
   if (group === null || typeof group !== 'object') return group;
   const keys = Object.keys(group);
   if (keys.length > 0 && keys.every((key) => styleProperties.includes(key))) {
     return Object.fromEntries(styleProperties.map((key) => [camel(key), group[key]]));
   }
-  return Object.fromEntries(keys.map((key) => [key, nativeStyles(group[key])]));
+  return Object.fromEntries(keys.map((key) => [depth === 0 ? camel(key) : key, nativeStyles(group[key], depth + 1)]));
 }
 
 // Shared values are the web values. A platform file holds the values that differ

@@ -47,4 +47,5 @@ Squilp's architecture decision records, numbered and never deleted. A superseded
 | 0041 | [Where primitives live](0041-where-primitives-live.md) | Accepted |
 | 0042 | [Contrast checks](0042-contrast-checks.md) | Accepted |
 | 0043 | [Type tokens](0043-type-tokens.md) | Accepted, web variables superseded by 0044 |
-| 0044 | [Text styles are built from a type scale](0044-type-scale.md) | Accepted |
+| 0044 | [Text styles are built from a type scale](0044-type-scale.md) | Accepted, who uses the scale superseded by 0045 |
+| 0045 | [Apps can use the type scale](0045-apps-can-use-the-type-scale.md) | Accepted |

@@ -68,6 +68,7 @@ const allowed = [
   '"group-hover/item:flex"',
   '"rotate-45"',
   '"text-heading-md font-code"',
+  '"text-200 font-semibold leading-300 tracking-400"',
 ];
 
 for (const sample of allowed) {

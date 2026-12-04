@@ -1,4 +1,4 @@
-import { isTextStyle, isTypeScale, styleProperties } from './text.js';
+import { isTextStyle, styleProperties } from './text.js';
 
 // Tailwind's theme namespaces for each kind of token. One that is not listed
 // stops the build, so a token never disappears from the theme unnoticed.
@@ -8,7 +8,22 @@ const namespaces = {
   'color.text': ['text-color'],
   'color.border': ['border-color', 'outline-color'],
   'text.family': ['font'],
+  // The type scale, for apps that combine it themselves (0045): text-200,
+  // font-semibold, leading-300 and tracking-400.
+  'font.size': ['text'],
+  'font.weight': ['font-weight'],
+  'line-height': ['leading'],
+  'letter-spacing': ['tracking'],
 };
+
+// text-200 also sets the size's default line height, so a size alone reads well.
+function defaultLineHeight(token) {
+  // Style Dictionary resolves the reference in place, so read the one in the source.
+  const ref = token.original?.$extensions?.squilp?.lineHeight;
+  const target = typeof ref === 'string' && ref.match(/^\{(line-height\.[\w-]+)\}$/);
+  if (!target) throw new Error(`${token.path.join('.')}: a font size needs a default line height from the line-height scale`);
+  return `  --text-${token.path.at(-1)}--line-height: var(--squilp-${target[1].replace('.', '-')});`;
+}
 
 // Each text style becomes one class, such as text-heading-md, that sets all of it
 // from the type scale. The styles have no variables of their own (0044).
@@ -38,20 +53,18 @@ const darkVariant = `&:where(${darkArea}, ${darkArea} *):not(:where(${otherArea}
 
 function themeVariables(token) {
   const path = token.path.filter((part) => part !== '$root');
-  const kind = ['color', 'text'].includes(path[0]) ? path.slice(0, 2) : path.slice(0, 1);
+  const kind = ['color', 'text', 'font'].includes(path[0]) ? path.slice(0, 2) : path.slice(0, 1);
   const found = namespaces[kind.join('.')];
   if (!found) {
     throw new Error(`${path.join('.')}: "${kind.join('.')}" has no Tailwind namespace`);
   }
   const rest = path.slice(kind.length);
-  return found.map((namespace) => `  --${[namespace, ...rest].join('-')}: var(--${token.name});`);
+  const lines = found.map((namespace) => `  --${[namespace, ...rest].join('-')}: var(--${token.name});`);
+  return kind.join('.') === 'font.size' ? [...lines, defaultLineHeight(token)] : lines;
 }
 
 export function tailwindTheme({ dictionary }) {
-  // The type scale reaches apps only through the text styles, so it has no namespace.
-  const variables = dictionary.allTokens
-    .filter((token) => !isTextStyle(token) && !isTypeScale(token))
-    .flatMap(themeVariables);
+  const variables = dictionary.allTokens.filter((token) => !isTextStyle(token)).flatMap(themeVariables);
   const hasText = dictionary.allTokens.some(isTextStyle);
   // Preflight sets the page's font from these.
   const defaults = hasText

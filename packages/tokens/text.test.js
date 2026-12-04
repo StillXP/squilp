@@ -123,14 +123,33 @@ test('every type value is used by a text style', () => {
   }
 });
 
-test('font families and the type scale reach apps only through the text styles', () => {
-  // Families are per-platform primitives. The scale has no Tailwind namespace, so
-  // there is no text-200 or leading-300 class.
+test('font families reach apps only through text.family', () => {
+  // Families are per-platform primitives (0041); the platform files swap them.
   for (const output of [css, tailwindCss, read('dist/react-native/tokens.js')]) {
-    assert.doesNotMatch(output, /"font"|--squilp-font-family|jetbrains-mono/i);
+    assert.doesNotMatch(output, /"family": \{\s*"inter"|--squilp-font-family|jetbrains-mono/i);
   }
-  assert.doesNotMatch(tailwindCss, /^\s+--(text|font-weight|leading|tracking)-\d/m);
-  assert.doesNotMatch(read('dist/react-native/tokens.js'), /"(fontSize|lineHeight|letterSpacing|fontWeight)": \{/);
+});
+
+// Apps may combine the scale themselves while the system is young (0045).
+test('every font size has a default line height from the scale', () => {
+  const source = JSON.parse(read('src/font.tokens.json'));
+  const sizes = Object.entries(source.font.size).filter(([key]) => !key.startsWith('$'));
+  assert.equal(sizes.length, 9);
+  for (const [step, token] of sizes) {
+    const ref = token.$extensions?.squilp?.lineHeight ?? '';
+    const target = ref.match(/^\{line-height\.(\d+)\}$/)?.[1];
+    assert.ok(target && source['line-height'][target], `font.size.${step} has no default line height`);
+  }
+});
+
+test('React Native apps get the type scale as numbers', () => {
+  for (const platform of ['ios', 'android']) {
+    const theme = native[platform];
+    assert.deepEqual(Object.values(theme.font.size), [12, 14, 16, 18, 20, 24, 30, 36, 48]);
+    assert.deepEqual(theme.font.weight, { regular: 400, medium: 500, semibold: 600, bold: 700 });
+    assert.deepEqual(Object.values(theme.lineHeight), [16, 20, 24, 28, 32, 36, 44, 56]);
+    assert.deepEqual(Object.values(theme.letterSpacing), [-0.96, -0.72, -0.6, 0, 0.24, 0.72]);
+  }
 });
 
 const require = createRequire(import.meta.url);
@@ -151,11 +170,18 @@ test("Tailwind's text-heading-md sets the whole style from the type scale", asyn
   }
 });
 
-test('the type scale has no Tailwind classes of its own', async () => {
+test('Tailwind apps can combine the type scale', async () => {
   const { build } = await compile(theme);
   const output = build(['text-200', 'leading-300', 'tracking-400', 'font-semibold']);
-  for (const className of ['.text-200', '.leading-300', '.tracking-400', '.font-semibold']) {
-    assert.equal(output.includes(className), false, className);
+  // text-200 is 14px on its default 20px line, which leading-300 overrides.
+  for (const declaration of [
+    'font-size: var(--squilp-font-size-200);',
+    'line-height: var(--tw-leading, var(--squilp-line-height-200));',
+    'line-height: var(--squilp-line-height-300);',
+    'letter-spacing: var(--squilp-letter-spacing-400);',
+    'font-weight: var(--squilp-font-weight-semibold);',
+  ]) {
+    assert.ok(output.includes(declaration), declaration);
   }
 });
 
