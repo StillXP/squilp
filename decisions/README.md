@@ -46,3 +46,4 @@ Squilp's architecture decision records, numbered and never deleted. A superseded
 | 0040 | [Color tokens](0040-color-tokens.md) | Accepted |
 | 0041 | [Where primitives live](0041-where-primitives-live.md) | Accepted |
 | 0042 | [Contrast checks](0042-contrast-checks.md) | Accepted |
+| 0043 | [Type tokens](0043-type-tokens.md) | Accepted |

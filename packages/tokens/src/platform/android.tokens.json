@@ -1,0 +1,12 @@
+{
+  "text": {
+    "family": {
+      "default": {
+        "$value": "{font.family.roboto}"
+      },
+      "code": {
+        "$value": "{font.family.monospace}"
+      }
+    }
+  }
+}
