@@ -26,7 +26,7 @@ Squilp's architecture decision records, numbered and never deleted. A superseded
 | 0020 | [Foundations](0020-foundations.md) | Accepted, partly superseded by 0038 |
 | 0021 | [Tooling and project setup](0021-tooling-and-project-setup.md) | Accepted |
 | 0022 | [Support matrix: two tiers with pinned minimums](0022-support-matrix.md) | Accepted, partly superseded by 0026 |
-| 0023 | [Figma runs on a Professional plan](0023-figma-professional-plan.md) | Accepted |
+| 0023 | [Figma runs on a Professional plan](0023-figma-professional-plan.md) | Accepted, token sync superseded by 0046 |
 | 0024 | [Accessibility and device checks without a Mac](0024-accessibility-and-device-checks-without-a-mac.md) | Accepted |
 | 0025 | [Versioning before 1.0](0025-versioning-before-1-0.md) | Accepted |
 | 0026 | [Phase 1 build and CI](0026-phase-1-build-and-ci.md) | Accepted |
@@ -49,3 +49,4 @@ Squilp's architecture decision records, numbered and never deleted. A superseded
 | 0043 | [Type tokens](0043-type-tokens.md) | Accepted, web variables superseded by 0044 |
 | 0044 | [Text styles are built from a type scale](0044-type-scale.md) | Accepted, who uses the scale superseded by 0045 |
 | 0045 | [Apps can use the type scale](0045-apps-can-use-the-type-scale.md) | Accepted |
+| 0046 | [Figma Console MCP syncs the variables](0046-figma-sync.md) | Accepted |

@@ -1,0 +1,5 @@
+{
+  "figmaFile": "4wsTJYc24CGAieOnqkLVCN",
+  "source": { "dir": "../dist/figma", "pattern": "import.json", "canonical": "dtcg" },
+  "conflictResolution": "ask"
+}

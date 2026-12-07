@@ -302,7 +302,7 @@ Drift cannot be removed, only caught quickly. Each kind gets one source of truth
 
 | Kind of drift | Source of truth | How it is caught |
 | --- | --- | --- |
-| Tokens: values differ between Figma and code | Code (the DTCG token repo) | Figma variables generated from the token build; a CI check diffs exported Figma variables against the tokens and fails or opens a pull request |
+| Tokens: values differ between Figma and code | Code (the DTCG token repo) | Figma variables and text styles synced from the token build at release time; a drift check reads the Figma file after each sync and fails on any difference (decision record 0046) |
 | Component API: Figma properties do not match code props | Code, with Figma names matching prop names exactly | Code Connect mappings; a CI check reads the Figma file's component properties and compares them with each component's metadata file |
 | Visual: the built component does not match the design | Figma before release, code after | Visual regression tests (Chromatic on web, within the snapshot budget) catch changes after release; design QA on each pull request links the Figma frame and shows screenshots on every platform |
 | Usage: products detach components or hardcode values | The system's components and tokens | Lint rules against raw values and Tailwind bracket values, and the MCP `check_usage` tool, run on VolleyXP in CI |
@@ -313,7 +313,7 @@ Drift cannot be removed, only caught quickly. Each kind gets one source of truth
 - A component change is done only when Figma and code are updated in the same release.
 - The inventory sheet tracks parity per surface (Figma, web, iOS, Android), so drift is visible at a glance.
 
-**Plan limits.** Squilp uses Figma Professional (decision record 0023). The Variables REST API is limited to Enterprise plans, and library analytics for detach rates need an Organization plan, so token sync runs through the Figma MCP at release time, using one script saved in the repo, and usage drift is caught in code only. Code Connect is limited to one active library and one framework, so it maps React only.
+**Plan limits.** Squilp uses Figma Professional (decision record 0023). The Variables REST API is limited to Enterprise plans, and library analytics for detach rates need an Organization plan, so token sync runs at release time through Figma Console MCP for the variables and the Figma MCP for a script saved in the repo (decision record 0046), and usage drift is caught in code only. Code Connect is limited to one active library and one framework, so it maps React only.
 
 ## Governance
 
@@ -482,7 +482,7 @@ The biggest risk is scope: 44 components on three platforms is a lot for one per
 | Native at launch plus data components stretch scope further | VolleyXP launch slips behind the system | The product layer keeps volleyball work out of core; core waves stay gated |
 | Native platforms lag web | The multi-platform claim weakens | Gate 3 forces all three platforms early; a component reaches Beta only when every target platform is done |
 | Component metadata drifts from code | Agents get wrong answers from the MCP server | Metadata generated from code and validated in CI; agent evals on every release |
-| Figma sync gaps (composite tokens, non-px units) | Figma drifts from code | Code stays the source of truth; a sync script plus a CI check that flags drift |
+| Figma sync gaps (composite tokens, non-px units) | Figma drifts from code | Code stays the source of truth; text styles are built from scale variables, a saved script covers what the import cannot, and a drift check runs after each sync (decision record 0046) |
 | Polishing visuals before the architecture is proven | Effort spent in the wrong order | Visual craft is ranked last on purpose; brand exploration is time-boxed in Foundations |
 
 ## Resolved questions
@@ -495,7 +495,7 @@ All open questions were settled on 24 Nov 2026. New questions go here as they co
 - Decided: Vercel hosts the docs site, the contribution form's function and the hosted MCP endpoint, alongside VolleyXP.
 - Decided: the Squilp repo is public from day one, so the commit history, audit and decision records are visible while I job hunt. It uses the MIT license.
 - Decided: the support matrix has two tiers with pinned minimums (decision record 0022).
-- Decided: Figma runs on a Professional plan, and token sync runs through the Figma MCP with a saved script (decision record 0023).
+- Decided: Figma runs on a Professional plan (decision record 0023), and token sync runs through Figma Console MCP and a saved Figma MCP script (decision record 0046).
 - Decided: there is no Mac to test on, so VoiceOver runs on an iPhone, with one macOS pass before 1.0 (decision record 0024).
 - Decided: until 1.0, breaking changes are minor versions and everything else is a patch (decision record 0025).
 
