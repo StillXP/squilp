@@ -2,7 +2,8 @@
 // unchanged through the official Figma MCP after the variables import (0046).
 // It does what the import cannot:
 // - hides the Primitives collection from publishing and offers primitives in no picker (0041);
-// - creates or updates each text style and binds its five properties to the type scale (0044).
+// - creates or updates each text style and binds its five properties to the type scale (0044);
+// - creates or updates the elevation effect styles and the column grid styles (0049).
 import console from 'node:console';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -10,8 +11,9 @@ import { argv } from 'node:process';
 import { fileURLToPath } from 'node:url';
 
 /* global figma -- the Plugin API global, inside Figma */
-// Runs inside Figma. STYLES is replaced with the text styles from text-styles.json.
-async function inFigma(STYLES) {
+// Runs inside Figma. STYLES, EFFECTS and GRIDS are replaced with text-styles.json,
+// effect-styles.json and grid-styles.json.
+async function inFigma(STYLES, EFFECTS, GRIDS) {
   const collections = await figma.variables.getLocalVariableCollectionsAsync();
   const named = (name) => {
     const found = collections.find((collection) => collection.name === name);
@@ -20,6 +22,7 @@ async function inFigma(STYLES) {
   };
   const primitives = named('Primitives');
   const typography = named('Typography');
+  const dimensions = named('Dimensions');
 
   primitives.hiddenFromPublishing = true;
   let unscoped = 0;
@@ -77,18 +80,94 @@ async function inFigma(STYLES) {
   }
 
   const extra = [...existing.keys()].filter((name) => !STYLES.some((style) => style.name === name));
-  return { primitivesHidden: primitives.hiddenFromPublishing, unscoped, created, updated, notInTokens: extra };
+
+  // Elevation: one drop shadow per effect style (0049). Figma variables cannot hold shadows.
+  const existingEffects = new Map((await figma.getLocalEffectStylesAsync()).map((style) => [style.name, style]));
+  const effectsCreated = [];
+  const effectsUpdated = [];
+  for (const { name, description, shadow } of EFFECTS) {
+    const style = existingEffects.get(name) ?? figma.createEffectStyle();
+    (existingEffects.has(name) ? effectsUpdated : effectsCreated).push(name);
+    style.name = name;
+    style.description = description;
+    style.effects = [
+      {
+        type: 'DROP_SHADOW',
+        color: { r: shadow.r, g: shadow.g, b: shadow.b, a: shadow.a },
+        offset: { x: shadow.x, y: shadow.y },
+        radius: shadow.blur,
+        spread: shadow.spread,
+        visible: true,
+        blendMode: 'NORMAL',
+      },
+    ];
+  }
+  const extraEffects = [...existingEffects.keys()].filter((name) => !EFFECTS.some((effect) => effect.name === name));
+
+  // Column grids: count, gutter and margin bound to Dimensions (0049). The
+  // column counts are offered in no picker, like primitives.
+  const dimension = {};
+  for (const id of dimensions.variableIds) {
+    const variable = await figma.variables.getVariableByIdAsync(id);
+    dimension[variable.name] = variable;
+  }
+  const existingGrids = new Map((await figma.getLocalGridStylesAsync()).map((style) => [style.name, style]));
+  const gridsCreated = [];
+  const gridsUpdated = [];
+  const fieldFor = { columns: 'count', gutter: 'gutterSize', margin: 'offset' };
+  for (const { name, description, bindings } of GRIDS) {
+    const bound = {};
+    for (const [part, variableName] of Object.entries(bindings)) {
+      if (!dimension[variableName]) throw new Error(`${name}: no ${variableName} variable in Dimensions`);
+      bound[part] = dimension[variableName];
+    }
+    if (bound.columns.scopes.length > 0) {
+      bound.columns.scopes = [];
+      unscoped += 1;
+    }
+    let grid = {
+      pattern: 'COLUMNS',
+      alignment: 'STRETCH',
+      count: await resolve(bound.columns),
+      gutterSize: await resolve(bound.gutter),
+      offset: await resolve(bound.margin),
+      visible: true,
+      // Figma's own grid overlay color: a design aid, not a Squilp color.
+      color: { r: 1, g: 0, b: 0, a: 0.1 },
+    };
+    for (const [part, field] of Object.entries(fieldFor)) grid = figma.variables.setBoundVariableForLayoutGrid(grid, field, bound[part]);
+    const style = existingGrids.get(name) ?? figma.createGridStyle();
+    (existingGrids.has(name) ? gridsUpdated : gridsCreated).push(name);
+    style.name = name;
+    style.description = description;
+    style.layoutGrids = [grid];
+  }
+  const extraGrids = [...existingGrids.keys()].filter((name) => !GRIDS.some((grid) => grid.name === name));
+
+  return {
+    primitivesHidden: primitives.hiddenFromPublishing,
+    unscoped,
+    created,
+    updated,
+    notInTokens: extra,
+    effects: { created: effectsCreated, updated: effectsUpdated, notInTokens: extraEffects },
+    grids: { created: gridsCreated, updated: gridsUpdated, notInTokens: extraGrids },
+  };
 }
 
-export function figmaScript(styles) {
-  const body = inFigma.toString().replace(/^async function inFigma\(STYLES\) \{/, '').replace(/\}$/, '');
-  return `// Generated by packages/tokens/figma/script.js. Run unchanged through the official Figma MCP.\nconst STYLES = ${JSON.stringify(styles)};\n${body.trim()}\n`;
+export function figmaScript(styles, effects, grids) {
+  const body = inFigma.toString().replace(/^async function inFigma\(STYLES, EFFECTS, GRIDS\) \{/, '').replace(/\}$/, '');
+  const data = { STYLES: styles, EFFECTS: effects, GRIDS: grids };
+  const consts = Object.entries(data).map(([name, value]) => `const ${name} = ${JSON.stringify(value)};`).join('\n');
+  return `// Generated by packages/tokens/figma/script.js. Run unchanged through the official Figma MCP.\n${consts}\n${body.trim()}\n`;
 }
 
 if (argv[1] === fileURLToPath(import.meta.url)) {
   const out = fileURLToPath(new URL('../dist/figma/', import.meta.url));
   const styles = JSON.parse(readFileSync(join(out, 'text-styles.json'), 'utf8'));
   mkdirSync(out, { recursive: true });
-  writeFileSync(join(out, 'figma-script.js'), figmaScript(styles));
-  console.log(`Wrote dist/figma/figma-script.js for ${styles.length} text styles.`);
+  const effects = JSON.parse(readFileSync(join(out, 'effect-styles.json'), 'utf8'));
+  const grids = JSON.parse(readFileSync(join(out, 'grid-styles.json'), 'utf8'));
+  writeFileSync(join(out, 'figma-script.js'), figmaScript(styles, effects, grids));
+  console.log(`Wrote dist/figma/figma-script.js for ${styles.length} text styles, ${effects.length} effect styles and ${grids.length} grid styles.`);
 }
