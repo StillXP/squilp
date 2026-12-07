@@ -128,7 +128,7 @@ Tokens come in three tiers, and components may only use the top two. This is the
 
 ## Foundations
 
-Ten foundations come first, because every component is built from them. Each gets a docs page, a token set and a Figma variable collection before any component work starts.
+Ten foundations come first, because every component is built from them. Each gets a docs page, a token set and a Figma variable collection before any component work starts. The pages are drafted in `apps/docs/src/content/docs/foundations/`, with an eleventh for data formatting (decision record 0054).
 
 | Foundation | v1 approach | Decision (24 Nov 2026) |
 | --- | --- | --- |
