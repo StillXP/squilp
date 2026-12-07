@@ -20,13 +20,15 @@
     "./metadata.json": "./dist/metadata.json"
   },
   "files": [
-    "dist"
+    "dist",
+    "icons/MATERIAL-SYMBOLS-LICENSE"
   ],
   "scripts": {
-    "build": "tsc && node metadata/build.js",
+    "build": "node icons/build.js && tsc && node metadata/build.js",
     "test": "node --test"
   },
   "devDependencies": {
+    "@material-symbols/svg-400": "0.50.0",
     "ajv": "8.20.0",
     "typescript": "6.0.3"
   }

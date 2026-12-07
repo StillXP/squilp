@@ -14,3 +14,6 @@ coverage/
 
 # The Figma library file key stays out of the public repo (0029, 0050).
 *.local.json
+
+# Built from icons/map.json (0052).
+packages/core/src/icons.generated.ts

@@ -140,7 +140,7 @@ Ten foundations come first, because every component is built from them. Each get
 | Radius | A short scale (none, sm, md, lg, full) set semantically per component family | Decided: soft. Buttons and inputs 8 px, cards 12 px, tags and badges pill-shaped |
 | Elevation | Shadow plus surface tint per level; dark mode leans on tint | Decided: 3 levels. Raised (cards), overlay (menus, popovers, sheets), modal (dialogs) |
 | Motion | Duration and easing tokens; every animation respects reduced-motion settings | Decided: functional only for v1, built on Lock In's three durations and three easings. A signature animation is planned for after 1.0 |
-| Iconography | A semantic icon map: one name per meaning (such as icon.edit) that points to an SVG icon, kept in the token repo and served by the MCP server | Decided: Material Symbols (Apache 2.0) as SVG on every platform, rendered with react-native-svg on mobile. Volleyball icons are drawn as SVGs in the same style (decision 16) |
+| Iconography | A semantic icon map: one name per meaning (such as icon.edit) that points to an SVG icon, kept in the token repo and served by the MCP server | Decided: Material Symbols (Apache 2.0) as SVG on every platform, rendered with react-native-svg on mobile. Volleyball icons are drawn as SVGs in the same style when VolleyXP needs them (decision 16). Rounded at weight 400, 29 icons to start, in `@squilp/core` (decision record 0052) |
 | Layering | Z-index tokens for sticky headers, dropdowns, overlays, modals and toasts, so stacking order is decided once | Decided: carried over from Lock In's z-index set (audit, 24 Nov 2026), with sticky headers below dropdowns (decision record 0047) |
 
 ### Data formatting
