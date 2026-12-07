@@ -7,7 +7,8 @@ import { test } from 'node:test';
 import { compile } from 'tailwindcss';
 
 const pages = new URL('../../apps/docs/src/content/docs/foundations/', import.meta.url);
-const read = (name) => readFileSync(new URL(name, pages), 'utf8');
+// Git may check the pages out with Windows line endings.
+const read = (name) => readFileSync(new URL(name, pages), 'utf8').replace(/\r\n/g, '\n');
 const files = readdirSync(pages).filter((name) => name.endsWith('.md'));
 
 test('each foundation has a page with a title and description', () => {

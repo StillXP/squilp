@@ -352,7 +352,7 @@ What gets easier, what gets harder, what to revisit.
 | New token, component, variant or prop | Minor |
 | Bug fix, visual fix within the existing design intent, docs | Patch |
 
-**Release process.** Every pull request that changes a published package carries a changeset. They collect in a release pull request, and merging it releases every @squilp package to npm with a generated changelog (decision record 0036). Token renames ship with a codemod or an alias for one major version.
+**Release process.** Every pull request that changes a published package carries a changeset. They collect in a release pull request, and merging it stages every public @squilp package on npm with a generated changelog. Nothing goes live until the owner approves it on npm, and tags follow approval (decision records 0036, 0037 and 0055). `RELEASING.md` has the steps. Token renames ship with a codemod or an alias for one major version.
 
 ### Contribution
 

@@ -1,7 +1,6 @@
 {
   "name": "@squilp/tokens",
   "version": "0.0.0",
-  "private": true,
   "license": "MIT",
   "repository": {
     "type": "git",
@@ -18,7 +17,9 @@
     "./tokens.css": "./dist/css/tokens.css"
   },
   "files": [
-    "dist"
+    "dist/css",
+    "dist/react-native",
+    "dist/tailwind.css"
   ],
   "scripts": {
     "build": "node build.js",

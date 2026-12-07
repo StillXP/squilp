@@ -3,6 +3,8 @@ name: Release
 on:
   push:
     branches: [main]
+  # Stages the release again if staging failed (decision record 0055).
+  workflow_dispatch:
 
 permissions: {}
 
@@ -57,3 +59,41 @@ jobs:
           script: pnpm run version
           commit-message: 'chore: release'
           pr-title: 'chore: release'
+
+  publish:
+    name: Stage the release on npm
+    needs: select
+    # Only when the release pull request merges, or when started by hand, so a
+    # release waiting for approval is not staged again on every push (0055).
+    if: >-
+      needs.select.outputs.mode == 'publish' &&
+      (github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, 'changeset-release/main'))
+    runs-on: ubuntu-latest
+    environment: npm
+    permissions:
+      contents: read
+      # Trusted publishing: npm trusts this workflow, so no token is stored (0037).
+      id-token: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - name: Install the pnpm version from package.json
+        run: npm install --global "$(node -p "require('./package.json').packageManager")"
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build
+      - name: Stage every public package whose version is not on npm yet
+        # Nothing goes live until the owner approves it on npm with two-factor.
+        run: pnpm stage publish --recursive --access public --provenance
+      - name: Say what happens next
+        run: |
+          {
+            echo "## Staged on npm"
+            echo
+            echo "1. Approve each package on npmjs.com, or with npm stage list and npm stage approve."
+            echo "2. Then run the Tag release workflow from the Actions tab."
+          } >> "$GITHUB_STEP_SUMMARY"

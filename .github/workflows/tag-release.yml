@@ -1,0 +1,54 @@
+name: Tag release
+
+# Run by hand after approving a staged release on npm. Tags are made only
+# once a release is live, so a tag never points at a rejected release (0037, 0055).
+on:
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  tag:
+    name: Tag and release each approved package
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          # Finding the commit that set each version needs the history.
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - name: Tag each public package that is live on npm
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          for dir in packages/*/; do
+            dir="${dir%/}"
+            name="$(node -p "require('./$dir/package.json').name")"
+            version="$(node -p "require('./$dir/package.json').version")"
+            if [ "$(node -p "Boolean(require('./$dir/package.json').private)")" = "true" ]; then
+              continue
+            fi
+            tag="$name@$version"
+            if [ "$(npm view "$tag" version 2>/dev/null || true)" != "$version" ]; then
+              echo "::error::$tag is not live on npm. Approve it there first."
+              exit 1
+            fi
+            if gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/$tag" >/dev/null 2>&1; then
+              echo "$tag is already tagged."
+              continue
+            fi
+            # The commit that set this version: the release pull request.
+            sha="$(git log -1 --format=%H -S"\"version\": \"$version\"" -- "$dir/package.json")"
+            gh api "repos/$GITHUB_REPOSITORY/git/refs" -f ref="refs/tags/$tag" -f sha="$sha" >/dev/null
+            # The release notes are this version's section of the changelog.
+            awk -v v="## $version" '$0 == v { on = 1; next } /^## / && on { exit } on' "$dir/CHANGELOG.md" > notes.md
+            gh release create "$tag" --verify-tag --title "$tag" --notes-file notes.md
+            echo "Tagged and released $tag at $sha."
+          done
