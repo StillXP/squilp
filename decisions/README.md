@@ -55,3 +55,4 @@ Squilp's architecture decision records, numbered and never deleted. A superseded
 | 0049 | [Dimensions, elevation and grids in Figma](0049-figma-dimensions.md) | Accepted |
 | 0050 | [The library file gets the sync, and its pages use variables](0050-library-sync-and-pages.md) | Accepted |
 | 0051 | [The drift check in CI reads a committed snapshot](0051-drift-snapshot.md) | Accepted |
+| 0052 | [The icon map](0052-icon-map.md) | Accepted |
