@@ -23,10 +23,22 @@ const namespaces = {
   'motion.duration': ['transition-duration'],
   'motion.easing': ['ease'],
   layer: ['z-index'],
+  // sm: to 2xl:. Tailwind writes these into media queries, where a CSS variable
+  // cannot go, so they hold the value itself.
+  breakpoint: ['breakpoint'],
+  // max-w-content.
+  'layout.width': ['container'],
+  // Size classes and the grid are for components. Apps use breakpoints and
+  // Tailwind's grid-cols-*, gap-* and px-* (0048).
+  'size-class': [],
+  'layout.grid': [],
 };
 
+// Namespaces that need the value, not a variable.
+const literal = new Set(['breakpoint']);
+
 // The first one or two words that pick a namespace.
-const twoWordKinds = ['color', 'text', 'font', 'border', 'motion'];
+const twoWordKinds = ['color', 'text', 'font', 'border', 'motion', 'layout'];
 
 // text-200 also sets the size's default line height, so a size alone reads well.
 function defaultLineHeight(token) {
@@ -71,7 +83,8 @@ function themeVariables(token) {
     throw new Error(`${path.join('.')}: "${kind.join('.')}" has no Tailwind namespace`);
   }
   const rest = path.slice(kind.length);
-  const lines = found.map((namespace) => `  --${[namespace, ...rest].join('-')}: var(--${token.name});`);
+  const value = (namespace) => (literal.has(namespace) ? token.$value : `var(--${token.name})`);
+  const lines = found.map((namespace) => `  --${[namespace, ...rest].join('-')}: ${value(namespace)};`);
   return kind.join('.') === 'font.size' ? [...lines, defaultLineHeight(token)] : lines;
 }
 

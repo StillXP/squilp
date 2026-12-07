@@ -1,0 +1,97 @@
+{
+  "breakpoint": {
+    "$type": "dimension",
+    "$description": "Tailwind's default breakpoints, in rem on the web.",
+    "sm": {
+      "$value": {
+        "value": 640,
+        "unit": "px"
+      }
+    },
+    "md": {
+      "$value": {
+        "value": 768,
+        "unit": "px"
+      }
+    },
+    "lg": {
+      "$value": {
+        "value": 1024,
+        "unit": "px"
+      }
+    },
+    "xl": {
+      "$value": {
+        "value": 1280,
+        "unit": "px"
+      }
+    },
+    "2xl": {
+      "$value": {
+        "value": 1536,
+        "unit": "px"
+      }
+    }
+  },
+  "size-class": {
+    "$type": "dimension",
+    "$description": "Where each size class starts. Compact is everything below medium.",
+    "medium": {
+      "$value": "{breakpoint.sm}"
+    },
+    "expanded": {
+      "$value": "{breakpoint.lg}"
+    }
+  },
+  "layout": {
+    "grid": {
+      "columns": {
+        "$type": "number",
+        "compact": {
+          "$value": 4
+        },
+        "medium": {
+          "$value": 8
+        },
+        "expanded": {
+          "$value": 12
+        }
+      },
+      "gutter": {
+        "$type": "dimension",
+        "compact": {
+          "$value": "{space.4}"
+        },
+        "medium": {
+          "$value": "{space.6}"
+        },
+        "expanded": {
+          "$value": "{space.6}"
+        }
+      },
+      "margin": {
+        "$type": "dimension",
+        "$description": "Space between the grid and the edge of the screen.",
+        "compact": {
+          "$value": "{space.4}"
+        },
+        "medium": {
+          "$value": "{space.6}"
+        },
+        "expanded": {
+          "$value": "{space.8}"
+        }
+      }
+    },
+    "width": {
+      "content": {
+        "$value": {
+          "value": 1280,
+          "unit": "px"
+        },
+        "$type": "dimension",
+        "$description": "The widest page content gets on expanded screens."
+      }
+    }
+  }
+}

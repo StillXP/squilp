@@ -17,10 +17,10 @@ function colorToHex(token) {
   return typeof token.$value === 'string' ? token.$value : token.$value.hex;
 }
 
-// Type, spacing and sizes are rem on the web, so they follow the browser's text
-// size. Radius and border widths stay px.
-const isRem = (token) =>
-  token.$type === 'dimension' && (isTypeScale(token) || ['space', 'size'].includes(token.path[0]));
+// Type, spacing, sizes and layout are rem on the web, so they follow the browser's
+// text size. Radius and border widths stay px.
+const remGroups = ['space', 'size', 'breakpoint', 'size-class', 'layout'];
+const isRem = (token) => token.$type === 'dimension' && (isTypeScale(token) || remGroups.includes(token.path[0]));
 const toRem = ({ value }) => `${Number((value / 16).toFixed(4))}rem`;
 
 // React Native 0.76 and later read a CSS box-shadow string on both platforms.
