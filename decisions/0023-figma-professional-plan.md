@@ -1,6 +1,6 @@
 # 0023: Figma runs on a Professional plan
 
-Status: Accepted · Date: 2026-11-24
+Status: Accepted, token sync superseded by 0046 · Date: 2026-11-24
 
 ## Context
 
