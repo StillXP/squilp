@@ -87,9 +87,27 @@ function updateRows(item, current, figmaBefore) {
 const [setOf, nameOf] = [(path) => path.split('::')[0], (path) => path.split('::').slice(1).join('::')];
 const parentOf = (path) => path.split('.').slice(0, -1).join('.');
 
-export function reviewPage({ diff }, doc, { file = '', generated = new Date().toISOString() } = {}) {
+// Console MCP lists at most 20 creates. Given Figma's variables (the data of a
+// figma_get_variables summary), every import token whose collection or name is
+// not in Figma is a create. The list counts only if it matches the dry run's count.
+function allCreates(byPath, figma, expected) {
+  const collections = new Set(figma.collections.map(({ name }) => name));
+  const names = new Set(figma.variable_names);
+  const creates = [...byPath.values()]
+    .filter(({ set, path }) => !collections.has(set) || !names.has(path.replaceAll('.', '/')))
+    .map(({ set, path, type }) => ({ path: `${set}::${path}`, type }));
+  return creates.length === expected ? creates : undefined;
+}
+
+export function reviewPage({ diff }, doc, { file = '', generated = new Date().toISOString(), figma } = {}) {
   const { byPath, byRef } = variables(doc);
-  const { samples, summary, truncated } = diff;
+  const { summary } = diff;
+  let { samples, truncated } = diff;
+  const listed = truncated?.toCreate && figma ? allCreates(byPath, figma, summary.toCreate) : undefined;
+  if (listed) {
+    samples = { ...samples, toCreate: listed };
+    truncated = { ...truncated, toCreate: false };
+  }
 
   // The tokens' value for a reference, and Figma's current value for it: a
   // target that is itself being updated still has its "before" value in Figma.
@@ -235,14 +253,18 @@ ${body}
 }
 
 if (argv[1] === fileURLToPath(import.meta.url)) {
-  if (!argv[2]) {
-    console.error('Usage: node figma/review.js <dry-run result.json> [import.json]');
+  const flag = argv.indexOf('--figma');
+  const figmaPath = flag === -1 ? undefined : argv[flag + 1];
+  const args = flag === -1 ? argv.slice(2) : [...argv.slice(2, flag), ...argv.slice(flag + 2)];
+  if (!args[0]) {
+    console.error('Usage: node figma/review.js <dry-run result.json> [import.json] [--figma <figma_get_variables summary.json>]');
     exit(2);
   }
   const here = fileURLToPath(new URL('.', import.meta.url));
-  const doc = JSON.parse(readFileSync(argv[3] ?? join(here, '..', 'dist', 'figma', 'import.json'), 'utf8'));
+  const doc = JSON.parse(readFileSync(args[1] ?? join(here, '..', 'dist', 'figma', 'import.json'), 'utf8'));
   const { figmaFile } = JSON.parse(readFileSync(join(here, 'tokens.config.json'), 'utf8'));
   const out = join(here, '..', 'dist', 'figma', 'review.html');
-  writeFileSync(out, reviewPage(JSON.parse(readFileSync(argv[2], 'utf8')), doc, { file: figmaFile }));
+  const figma = figmaPath ? JSON.parse(readFileSync(figmaPath, 'utf8')).data : undefined;
+  writeFileSync(out, reviewPage(JSON.parse(readFileSync(args[0], 'utf8')), doc, { file: figmaFile, figma }));
   console.log('Wrote dist/figma/review.html.');
 }

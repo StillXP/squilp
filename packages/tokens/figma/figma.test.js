@@ -6,7 +6,7 @@ import { figmaImport } from './import.js';
 import { reviewPage } from './review.js';
 import { figmaScript } from './script.js';
 
-const { doc, styles } = figmaImport(fileURLToPath(new URL('../src', import.meta.url)));
+const { doc, styles, effects, grids } = figmaImport(fileURLToPath(new URL('../src', import.meta.url)));
 const EXT = 'figma-console-mcp';
 
 function leaves(node, path = [], out = []) {
@@ -15,12 +15,62 @@ function leaves(node, path = [], out = []) {
   return out;
 }
 
-test('the import has the three collections, with their modes', () => {
-  assert.deepEqual(Object.keys(doc), ['Primitives', 'Color', 'Typography']);
+test('the import has the four collections, with their modes', () => {
+  assert.deepEqual(Object.keys(doc), ['Primitives', 'Color', 'Typography', 'Dimensions']);
   const modes = (set) => new Set(leaves(doc[set]).map(({ token }) => [token.$extensions[EXT].primaryMode, ...Object.keys(token.$extensions[EXT].modes ?? {})].join()));
   assert.deepEqual([...modes('Primitives')], ['Value']);
   assert.deepEqual([...modes('Color')], ['Light,Dark,High contrast']);
   assert.deepEqual([...modes('Typography')], ['Value']);
+  assert.deepEqual([...modes('Dimensions')], ['Value']);
+});
+
+test('Dimensions holds spacing, sizes, radius names, border widths and layout, in their own pickers', () => {
+  const scopes = Object.fromEntries(leaves(doc.Dimensions).map(({ path, token }) => [path.join('/'), token.$extensions[EXT].scopes]));
+  assert.equal(Object.keys(scopes).length, 55);
+  assert.deepEqual(scopes['space/4'], ['GAP']);
+  assert.deepEqual(scopes['space/inset/md'], ['GAP']);
+  assert.deepEqual(scopes['size/control/md'], ['WIDTH_HEIGHT']);
+  assert.deepEqual(scopes['radius/control'], ['CORNER_RADIUS']);
+  assert.deepEqual(scopes['border/width/thick'], ['STROKE_FLOAT']);
+  assert.deepEqual(scopes['breakpoint/lg'], ['WIDTH_HEIGHT']);
+  assert.deepEqual(scopes['layout/grid/margin/expanded'], ['GAP']);
+  assert.ok(!Object.keys(scopes).some((name) => /^(motion|layer|elevation)\//.test(name)));
+  // Column counts get no scopes from the import: the Figma script clears them.
+  assert.equal(scopes['layout/grid/columns/expanded'], undefined);
+  assert.equal(doc.Dimensions.layout.grid.columns.expanded.$value, 12);
+});
+
+test('a phone screen can bind its own minimum target', () => {
+  const target = doc.Dimensions.size.target;
+  assert.deepEqual(
+    Object.fromEntries(['web', 'ios', 'android'].map((platform) => [platform, target[platform].$value.value])),
+    { web: 24, ios: 44, android: 48 },
+  );
+  assert.equal(target.min.$value, '{dimensions.size.target.web}');
+});
+
+test('the radius scale is a primitive, and the radius names point at it', () => {
+  assert.deepEqual(Object.keys(doc.Primitives.radius).filter((key) => !key.startsWith('$')), ['none', 'sm', 'md', 'lg', 'xl', 'full']);
+  assert.equal(doc.Dimensions.radius.control.$value, '{primitives.radius.md}');
+});
+
+test('each size class gets a column grid style bound to its grid variables', () => {
+  const dimensions = new Set(leaves(doc.Dimensions).map(({ path }) => path.join('/')));
+  assert.deepEqual(grids.map(({ name }) => name), ['layout/compact', 'layout/medium', 'layout/expanded']);
+  assert.deepEqual(grids[2].bindings, {
+    columns: 'layout/grid/columns/expanded',
+    gutter: 'layout/grid/gutter/expanded',
+    margin: 'layout/grid/margin/expanded',
+  });
+  for (const { bindings } of grids) for (const variable of Object.values(bindings)) assert.ok(dimensions.has(variable), variable);
+});
+
+test('elevation becomes three drop shadow effect styles', () => {
+  assert.deepEqual(effects, [
+    { name: 'elevation/raised', description: 'Cards.', shadow: { r: 0, g: 0, b: 0, a: 0.08, x: 0, y: 1, blur: 2, spread: 0 } },
+    { name: 'elevation/overlay', description: 'Menus, popovers and sheets.', shadow: { r: 0, g: 0, b: 0, a: 0.16, x: 0, y: 12, blur: 24, spread: -4 } },
+    { name: 'elevation/modal', description: 'Dialogs.', shadow: { r: 0, g: 0, b: 0, a: 0.24, x: 0, y: 24, blur: 48, spread: -8 } },
+  ]);
 });
 
 test('Typography holds the type scale: 29 variables, no text style variables', () => {
@@ -40,7 +90,7 @@ test('every reference names the collection that owns it', () => {
     for (const { path, token } of leaves(doc[set])) {
       const values = [token.$value, ...Object.values(token.$extensions[EXT].modes ?? {})];
       for (const value of values.filter((v) => typeof v === 'string' && v.startsWith('{'))) {
-        assert.match(value, /^\{(primitives|color|typography)\./, `${set} ${path.join('.')}`);
+        assert.match(value, /^\{(primitives|color|typography|dimensions)\./, `${set} ${path.join('.')}`);
       }
     }
   }
@@ -76,8 +126,10 @@ test('the 15 text styles bind all five properties to Typography variables', () =
 });
 
 test('the Figma script carries the styles and hides the primitives', () => {
-  const script = figmaScript(styles);
+  const script = figmaScript(styles, effects, grids);
   assert.ok(script.includes('"name":"heading/md"'));
+  assert.ok(script.includes('"name":"elevation/overlay"'));
+  assert.ok(script.includes('"name":"layout/medium"'));
   assert.ok(script.includes('primitives.hiddenFromPublishing = true'));
   assert.doesNotThrow(() => new Function(`return (async () => {${script}})`));
 });
@@ -132,4 +184,20 @@ test('the review page says when there is nothing to review, and when the dry run
   cut.diff.truncated.toUpdate = true;
   assert.match(reviewPage(cut, doc), /This page is incomplete/);
   assert.doesNotMatch(reviewPage(cut, doc), /Nothing to review/);
+});
+
+test('given the variables in Figma, the review page lists every create the dry run cut', () => {
+  const figmaNames = (sets) => ({
+    collections: sets.map((name) => ({ name })),
+    variable_names: sets.flatMap((set) => leaves(doc[set]).map(({ path }) => path.filter((key) => key !== '@').join('/'))),
+  });
+  const cut = dryRun([], { toCreate: [{ path: 'Dimensions::space.1', type: 'dimension' }] });
+  cut.diff.truncated.toCreate = true;
+  cut.diff.summary.toCreate = leaves(doc.Dimensions).length;
+  const html = reviewPage(cut, doc, { figma: figmaNames(['Primitives', 'Color', 'Typography']) });
+  assert.doesNotMatch(html, /This page is incomplete/);
+  assert.ok(html.includes('layout/width/content'));
+  // A count that does not match the dry run keeps the warning.
+  cut.diff.summary.toCreate += 1;
+  assert.match(reviewPage(cut, doc, { figma: figmaNames(['Primitives', 'Color', 'Typography']) }), /This page is incomplete/);
 });

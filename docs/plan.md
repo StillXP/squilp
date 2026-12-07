@@ -302,7 +302,7 @@ Drift cannot be removed, only caught quickly. Each kind gets one source of truth
 
 | Kind of drift | Source of truth | How it is caught |
 | --- | --- | --- |
-| Tokens: values differ between Figma and code | Code (the DTCG token repo) | Figma variables and text styles synced from the token build at release time; a drift check reads the Figma file after each sync and fails on any difference (decision record 0046) |
+| Tokens: values differ between Figma and code | Code (the DTCG token repo) | Figma variables and styles synced from the token build at release time; a drift check reads the Figma file after each sync and fails on any difference (decision records 0046 and 0049) |
 | Component API: Figma properties do not match code props | Code, with Figma names matching prop names exactly | Code Connect mappings; a CI check reads the Figma file's component properties and compares them with each component's metadata file |
 | Visual: the built component does not match the design | Figma before release, code after | Visual regression tests (Chromatic on web, within the snapshot budget) catch changes after release; design QA on each pull request links the Figma frame and shows screenshots on every platform |
 | Usage: products detach components or hardcode values | The system's components and tokens | Lint rules against raw values and Tailwind bracket values, and the MCP `check_usage` tool, run on VolleyXP in CI |
