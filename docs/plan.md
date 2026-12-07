@@ -156,6 +156,8 @@ Scores, records and times look the same on every screen and platform because the
 | Dates and times | The viewer's locale format; the venue's time zone shown when it differs from the viewer's |
 | Relative time | Only for live or recent events ("started 12 min ago"), with the exact time available to screen readers |
 
+The helpers are built on the `Intl` that JavaScript provides, with no date library. Each returns the text to show and a label for screen readers. A team with no sets lost has a set ratio of MAX, and a finished event is recent for its first 60 minutes (decision record 0053).
+
 ## Component library scope
 
 v1 covers 44 components in seven categories. They are built in four waves, so each wave is shippable on its own. Priority, platforms, variants and status for each one live in the Component inventory sheet (see Supporting materials).
