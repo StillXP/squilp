@@ -58,3 +58,4 @@ Squilp's architecture decision records, numbered and never deleted. A superseded
 | 0052 | [The icon map](0052-icon-map.md) | Accepted |
 | 0053 | [The data formatting helpers](0053-data-formatting.md) | Accepted |
 | 0054 | [The foundation docs pages](0054-foundation-pages.md) | Accepted |
+| 0055 | [Staged releases and the first packages](0055-staged-releases.md) | Accepted |
