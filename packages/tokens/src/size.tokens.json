@@ -1,0 +1,79 @@
+{
+  "size": {
+    "$type": "dimension",
+    "control": {
+      "$description": "Heights of buttons, inputs and other controls.",
+      "sm": {
+        "$value": {
+          "value": 32,
+          "unit": "px"
+        }
+      },
+      "md": {
+        "$value": {
+          "value": 40,
+          "unit": "px"
+        }
+      },
+      "lg": {
+        "$value": {
+          "value": 48,
+          "unit": "px"
+        }
+      }
+    },
+    "icon": {
+      "sm": {
+        "$value": {
+          "value": 16,
+          "unit": "px"
+        }
+      },
+      "md": {
+        "$value": {
+          "value": 20,
+          "unit": "px"
+        }
+      },
+      "lg": {
+        "$value": {
+          "value": 24,
+          "unit": "px"
+        }
+      },
+      "xl": {
+        "$value": {
+          "value": 32,
+          "unit": "px"
+        }
+      }
+    },
+    "target": {
+      "web": {
+        "$value": {
+          "value": 24,
+          "unit": "px"
+        },
+        "$description": "WCAG 2.2 target size (2.5.8)."
+      },
+      "ios": {
+        "$value": {
+          "value": 44,
+          "unit": "px"
+        },
+        "$description": "Apple Human Interface Guidelines."
+      },
+      "android": {
+        "$value": {
+          "value": 48,
+          "unit": "px"
+        },
+        "$description": "Material Design."
+      },
+      "min": {
+        "$value": "{size.target.web}",
+        "$description": "The smallest area a control can be pressed in. The platform files set it on iOS and Android."
+      }
+    }
+  }
+}

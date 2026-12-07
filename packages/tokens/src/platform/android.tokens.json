@@ -8,5 +8,12 @@
         "$value": "{font.family.monospace}"
       }
     }
+  },
+  "size": {
+    "target": {
+      "min": {
+        "$value": "{size.target.android}"
+      }
+    }
   }
 }

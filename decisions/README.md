@@ -50,3 +50,4 @@ Squilp's architecture decision records, numbered and never deleted. A superseded
 | 0044 | [Text styles are built from a type scale](0044-type-scale.md) | Accepted, who uses the scale superseded by 0045 |
 | 0045 | [Apps can use the type scale](0045-apps-can-use-the-type-scale.md) | Accepted |
 | 0046 | [Figma Console MCP syncs the variables](0046-figma-sync.md) | Accepted |
+| 0047 | [Spacing, sizing, radius, elevation, motion and layering tokens](0047-foundation-tokens.md) | Accepted |
