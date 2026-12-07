@@ -5,6 +5,7 @@ import { checkDrift } from './drift.js';
 import { figmaImport } from './import.js';
 import { reviewPage } from './review.js';
 import { figmaScript } from './script.js';
+import { compareSnapshot, expectedSnapshot, makeSnapshot } from './snapshot.js';
 
 const { doc, styles, effects, grids } = figmaImport(fileURLToPath(new URL('../src', import.meta.url)));
 const EXT = 'figma-console-mcp';
@@ -200,4 +201,54 @@ test('given the variables in Figma, the review page lists every create the dry r
   // A count that does not match the dry run keeps the warning.
   cut.diff.summary.toCreate += 1;
   assert.match(reviewPage(cut, doc, { figma: figmaNames(['Primitives', 'Color', 'Typography']) }), /This page is incomplete/);
+});
+
+const src = fileURLToPath(new URL('../src', import.meta.url));
+const copy = (value) => JSON.parse(JSON.stringify(value));
+
+test('a snapshot that matches the sources has no drift, and float rounding is not drift', () => {
+  const expected = expectedSnapshot(src);
+  assert.deepEqual(compareSnapshot(copy(expected), expected), []);
+  const rounded = copy(expected);
+  rounded.variables['Typography/letter-spacing/100'].values.Value = -0.9599999785423279;
+  rounded.styles.effects['elevation/raised'].a = 0.07999999821186066;
+  assert.deepEqual(compareSnapshot(rounded, expected), []);
+});
+
+test('the snapshot check names a changed value, a missing variable, a scope and a style', () => {
+  const expected = expectedSnapshot(src);
+  const stale = copy(expected);
+  stale.variables['Dimensions/space/4'].values.Value = 14;
+  delete stale.variables['Dimensions/layout/width/content'];
+  stale.variables['Color/color/text/muted'].scopes = ['ALL_SCOPES'];
+  stale.styles.grids['layout/compact'].gutter = 'layout/grid/gutter/medium';
+  const problems = compareSnapshot(stale, expected);
+  assert.equal(problems.length, 4, problems.join('\n'));
+  assert.match(problems.join('\n'), /Dimensions\/space\/4 \(Value\) is 14 in Figma, 16 in the tokens/);
+  assert.match(problems.join('\n'), /layout\/width\/content is not in Figma/);
+});
+
+test('a snapshot keeps values, modes and scopes from the export, without IDs or the file key', () => {
+  const exported = {
+    $extensions: { [EXT]: { figmaFileKey: 'KEY', exportedAt: 'now' } },
+    color: {
+      $extensions: { [EXT]: { originalName: 'Color' } },
+      color: {
+        text: {
+          muted: {
+            $type: 'color',
+            $value: '{primitives.color.neutral.600}',
+            $extensions: { [EXT]: { variableId: 'VariableID:1', lastSyncedValue: { Light: { reference: '{primitives.color.neutral.600}' }, Dark: { reference: '{primitives.color.neutral.400}' } }, scopes: ['TEXT_FILL'] } },
+          },
+        },
+      },
+    },
+    primitives: { color: { neutral: { 0: { $type: 'color', $value: '#ffffff', $extensions: { [EXT]: { lastSyncedValue: { Value: { literal: '#ffffff' } } } } } } } },
+  };
+  const snapshot = makeSnapshot(exported, { snapshot: { text: {}, effects: {}, grids: {} } });
+  assert.deepEqual(snapshot.variables, {
+    'Color/color/text/muted': { values: { Dark: '{primitives.color.neutral.400}', Light: '{primitives.color.neutral.600}' }, scopes: ['TEXT_FILL'] },
+    'primitives/color/neutral/0': { values: { Value: '#FFFFFF' } },
+  });
+  assert.doesNotMatch(JSON.stringify(snapshot), /KEY|VariableID/);
 });
