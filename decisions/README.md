@@ -53,3 +53,4 @@ Squilp's architecture decision records, numbered and never deleted. A superseded
 | 0047 | [Spacing, sizing, radius, elevation, motion and layering tokens](0047-foundation-tokens.md) | Accepted |
 | 0048 | [Layout tokens and size classes](0048-layout-tokens.md) | Accepted |
 | 0049 | [Dimensions, elevation and grids in Figma](0049-figma-dimensions.md) | Accepted |
+| 0050 | [The library file gets the sync, and its pages use variables](0050-library-sync-and-pages.md) | Accepted |
