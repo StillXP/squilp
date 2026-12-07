@@ -12,7 +12,7 @@ export const TOLERANCE = 0.001;
 const number = (literal) => (literal !== null && typeof literal === 'object' ? literal.value : literal);
 const sameNumber = (a, b) => typeof number(a) === 'number' && typeof number(b) === 'number' && Math.abs(number(a) - number(b)) < TOLERANCE;
 
-function onlyRounding({ before, after, changes }) {
+export function onlyRounding({ before, after, changes }) {
   if (changes?.scopes || changes?.codeSyntax) return false;
   const modes = new Set([...Object.keys(before ?? {}), ...Object.keys(after ?? {})]);
   return modes.size > 0 && [...modes].every((mode) => sameNumber(before?.[mode]?.literal, after?.[mode]?.literal));

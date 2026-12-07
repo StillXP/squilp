@@ -3,6 +3,7 @@ import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
 import { checkDrift } from './drift.js';
 import { figmaImport } from './import.js';
+import { reviewPage } from './review.js';
 import { figmaScript } from './script.js';
 
 const { doc, styles } = figmaImport(fileURLToPath(new URL('../src', import.meta.url)));
@@ -101,4 +102,34 @@ test('the drift check fails on a real change, a scope change or a missing variab
   const scope = { path: 'Color::color.text.default', before: { scopes: ['ALL_SCOPES'] }, after: { scopes: ['TEXT_FILL'] }, changes: { scopes: true } };
   assert.equal(checkDrift(dryRun([scope])).problems.length, 1);
   assert.deepEqual(checkDrift(dryRun([], { toCreate: [{ path: 'Typography::line-height.900' }] })).problems, ['toCreate: Typography::line-height.900']);
+});
+
+test('the review page shows swatches, deltas, likely renames and the semantic tokens a primitive change reaches', () => {
+  const html = reviewPage(
+    dryRun(
+      [
+        { path: 'Primitives::color.neutral.600', before: { Value: { literal: '#FF635F' } }, after: { Value: { literal: { colorSpace: 'srgb', components: [0.94, 0.29, 0.28], hex: '#f04a48' } } } },
+        update('Typography::font.size.600', 24, 26),
+        update('Typography::letter-spacing.100', -0.9599999785423279, -0.96),
+      ],
+      { toCreate: [{ path: 'Typography::font.weight.semi-bold' }], toDelete: [{ path: 'Typography::font.weight.semibold' }, { path: 'Typography::line-height.800' }] },
+    ),
+    doc,
+    { file: 'draft', generated: 'now' },
+  );
+  assert.match(html, /background:#ff635f/);
+  assert.match(html, /background:#f04a48/);
+  assert.match(html, /Used by <strong>color\/(background|text|border)\//);
+  assert.match(html, /26 px<\/code> <span class="delta">\+2</);
+  assert.match(html, /Probably renamed to <strong>font\/weight\/semi-bold/);
+  assert.match(html, /1 within 0.001 of the source/);
+  assert.doesNotMatch(html, /<h2>Creates/);
+});
+
+test('the review page says when there is nothing to review, and when the dry run is incomplete', () => {
+  assert.match(reviewPage(dryRun([]), doc), /Nothing to review/);
+  const cut = dryRun([]);
+  cut.diff.truncated.toUpdate = true;
+  assert.match(reviewPage(cut, doc), /This page is incomplete/);
+  assert.doesNotMatch(reviewPage(cut, doc), /Nothing to review/);
 });

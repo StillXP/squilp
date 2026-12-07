@@ -16,7 +16,7 @@ The trial imported the Primitives, Color and Typography collections into the dra
 
 ## Decision
 
-- **Variables:** Figma Console MCP, pinned to 2.5.1 and in Local mode, imports `dist/figma/import.json`, which `packages/tokens/figma/import.js` builds from the token sources. Always a dry run first, reviewed by the owner. Merge by default; replace only after the owner approves the deletes.
+- **Variables:** Figma Console MCP, pinned to 2.5.1 and in Local mode, imports `dist/figma/import.json`, which `packages/tokens/figma/import.js` builds from the token sources. Always a dry run first, reviewed by the owner on a page that `packages/tokens/figma/review.js` generates from the result (`dist/figma/review.html`: swatches, before and after values per mode, likely renames). Approval stays in the conversation. Merge by default; replace only after the owner approves the deletes.
 - **The rest:** the official Figma MCP runs `dist/figma/figma-script.js` unchanged. The script is generated from the tokens and hides Primitives from publishing, gives primitives no scopes (0041), and creates or updates the text styles, bound to the type scale (0044).
 - **Scopes:** each variable is offered only in its own picker: background colors for fills, text colors for text, border colors for strokes, and each type variable for its own text property.
 - **Drift check:** a dry run after the sync, checked by `packages/tokens/figma/drift.js`. It passes when nothing differs except float rounding of under 0.001, because Figma stores numbers as 32-bit floats.
