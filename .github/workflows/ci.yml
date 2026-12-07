@@ -36,3 +36,6 @@ jobs:
       - run: pnpm build
       - run: pnpm lint
       - run: pnpm test
+      - name: Check that Figma has the tokens
+        # A notice on pull requests; the release pull request fails (decision 0051).
+        run: node packages/tokens/figma/snapshot.js check ${{ github.head_ref == 'changeset-release/main' && '--strict' || '' }}

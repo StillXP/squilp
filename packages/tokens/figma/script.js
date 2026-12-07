@@ -144,6 +144,25 @@ async function inFigma(STYLES, EFFECTS, GRIDS) {
   }
   const extraGrids = [...existingGrids.keys()].filter((name) => !GRIDS.some((grid) => grid.name === name));
 
+  // What the styles hold now, read back from Figma, for snapshot.json (0051).
+  const nameOf = async (alias) => (alias ? (await figma.variables.getVariableByIdAsync(alias.id)).name : null);
+  const snapshot = { text: {}, effects: {}, grids: {} };
+  for (const style of await figma.getLocalTextStylesAsync()) {
+    const bound = {};
+    for (const [property, field] of Object.entries(fields)) bound[property] = await nameOf(style.boundVariables?.[field]);
+    snapshot.text[style.name] = bound;
+  }
+  for (const style of await figma.getLocalEffectStylesAsync()) {
+    const [effect] = style.effects;
+    snapshot.effects[style.name] = { r: effect.color.r, g: effect.color.g, b: effect.color.b, a: effect.color.a, x: effect.offset.x, y: effect.offset.y, blur: effect.radius, spread: effect.spread };
+  }
+  for (const style of await figma.getLocalGridStylesAsync()) {
+    const bound = {};
+    for (const [part, field] of Object.entries(fieldFor)) bound[part] = await nameOf(style.layoutGrids[0]?.boundVariables?.[field]);
+    snapshot.grids[style.name] = bound;
+  }
+  for (const kind of Object.keys(snapshot)) snapshot[kind] = Object.fromEntries(Object.entries(snapshot[kind]).sort(([a], [b]) => a.localeCompare(b)));
+
   return {
     primitivesHidden: primitives.hiddenFromPublishing,
     unscoped,
@@ -152,6 +171,7 @@ async function inFigma(STYLES, EFFECTS, GRIDS) {
     notInTokens: extra,
     effects: { created: effectsCreated, updated: effectsUpdated, notInTokens: extraEffects },
     grids: { created: gridsCreated, updated: gridsUpdated, notInTokens: extraGrids },
+    snapshot,
   };
 }
 

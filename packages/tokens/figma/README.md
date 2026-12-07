@@ -23,6 +23,11 @@ Use the draft config while changing the sync, and the local config for a release
 5. **Reopen the file in Figma Desktop.** Until it is reopened, the official MCP works from a copy without the import's changes.
 6. **Run the Figma script** through the official Figma MCP (`use_figma`), unchanged. Its result lists the text, effect and grid styles created and updated, and any styles in Figma that are not in the tokens.
 7. **Check for drift:** run the dry run again, save its result as JSON, and run `node figma/drift.js <result.json>`. It passes when nothing differs except float rounding of under 0.001.
+8. **Update the snapshot** (library syncs only, 0051): export the variables with Console MCP `figma_export_tokens` (`format: "dtcg"`, `dtcgDialect: "2025"`, `sizeUnit: "px"`, the local config, `outputPath` outside the repo), save the Figma script's result from step 6 as JSON, and run `node figma/snapshot.js write <export.json> <result.json>`. Commit `figma/snapshot.json` with the token change. It holds no file key or variable IDs.
+
+## The drift check in CI
+
+CI cannot read the library: Figma's variables API needs an Enterprise plan. `node figma/snapshot.js check` compares `snapshot.json`, the library as of its last sync, with the token sources. On a pull request a difference is a notice: the tokens changed and the library has not been synced yet. On the release pull request it fails, so a release waits for the sync. Hand edits in Figma between syncs are caught by the next sync's dry run, not by CI. The export leaves out empty and default scopes alike, so the check compares scopes only where the tokens set them; the Figma script's result shows the primitives and column counts it cleared.
 
 Never use `figma_execute`, and never write variables or styles freehand.
 
