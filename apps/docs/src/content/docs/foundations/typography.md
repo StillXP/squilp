@@ -1,0 +1,45 @@
+---
+title: Typography
+description: Fifteen text styles built from one type scale, in each platform's own fonts.
+---
+
+## Overview
+
+Text uses each platform's own fonts: Inter on the web, SF Pro on iOS and Roboto on Android. Code uses JetBrains Mono on the web and each platform's monospace font on mobile.
+
+Fifteen **text styles** cover everything the components need. Each style sets the font family, size, weight, line height and letter spacing together, from a shared **type scale**. Line heights sit on the 4 px grid.
+
+## Tokens
+
+| Style | For |
+| --- | --- |
+| `text.display` | The largest text, such as a hero score |
+| `text.heading.xl`, `text.heading.lg`, `text.heading.md`, `text.heading.sm`, `text.heading.xs` | Headings, from page titles down to small section titles |
+| `text.body.lg`, `text.body.md`, `text.body.sm` | Running text; `text.body.md` is the default |
+| `text.label.lg`, `text.label.md`, `text.label.sm` | Labels on controls, such as buttons and inputs |
+| `text.caption` | Small supporting text |
+| `text.overline` | A small heading above a title |
+| `text.code` | Code |
+
+Display and the largest heading are bold, the other headings and the overline semibold, labels medium, and everything else regular.
+
+The type scale behind the styles has numbered steps that leave room for new ones in between: `font.size`, `font.weight`, `line-height` and `letter-spacing`. The families are `text.family.default` and `text.family.code`.
+
+## Usage
+
+- Squilp's own components use only the fifteen text styles.
+- Apps may also combine steps of the scale directly while the system is young, such as a size with a weight. Combinations that keep coming up in VolleyXP become text styles later.
+- Match the heading level to the page's structure, not to the size you want; pick the style for its size separately.
+- Scores use the font's tabular figures, so digits line up in columns. Do not switch scores to the code font to get even digits.
+
+## Platforms
+
+- **CSS:** the scale is built as variables, such as `var(--squilp-font-size-300)` and `var(--squilp-line-height-300)`, in rem. The styles have no variables of their own.
+- **Tailwind:** one class per style sets all five properties, such as `text-heading-md` or `text-body-sm`. Apps combining the scale use `text-200` (which brings its own default line height), `font-semibold`, `leading-300` and `tracking-400`. Use `tabular-nums` for scores.
+- **React Native:** one style object per style, such as `theme.ios.text.heading.md`, with the line height in px. Scores use `fontVariant: ['tabular-nums']`.
+- **Figma:** the text styles, named like `heading/md`, with every property bound to the Typography variables. The scale variables can also be bound to any text layer.
+
+## Accessibility
+
+- Web sizes are in rem, so text follows the browser's text size setting. Never set font sizes in px.
+- On iOS and Android, text follows the system text size. Do not turn off font scaling.
