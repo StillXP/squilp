@@ -22,7 +22,7 @@ test('a token becomes a class that uses the Squilp variable', async () => {
   assert.match(await css('p-1'), /\.p-1 \{\s*padding: var\(--squilp-space-1\);/);
 });
 
-for (const className of ['bg-blue-500', 'bg-white', 'p-13', 'rounded-lg', 'shadow-md', 'text-sm', 'font-black', 'md:p-1']) {
+for (const className of ['bg-blue-500', 'bg-white', 'p-13', 'rounded-lg', 'shadow-md', 'text-sm', 'font-black', 'medium:p-1']) {
   test(`Tailwind's default ${className} does not exist`, async () => {
     assert.equal(await css(className), '');
   });

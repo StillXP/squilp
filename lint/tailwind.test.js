@@ -41,7 +41,7 @@ const rejected = {
     '"p-px"',
     '"-m-px"',
   ],
-  'better-tailwindcss/no-unknown-classes': ['"bg-blue-500"', '"p-13"', '"rounded-lg"', '"md:p-1"', '"text-sm"', '"font-sans"'],
+  'better-tailwindcss/no-unknown-classes': ['"bg-blue-500"', '"p-13"', '"rounded-lg"', '"medium:p-1"', '"text-sm"', '"font-sans"'],
 };
 
 for (const [rule, samples] of Object.entries(rejected)) {
@@ -68,6 +68,7 @@ const allowed = [
   '"group-hover/item:flex"',
   '"rotate-45"',
   '"text-heading-md font-code"',
+  '"md:p-1 lg:max-w-content max-md:px-4"',
   '"p-inset-md gap-stack-lg h-control-md rounded-control border-thick shadow-raised duration-fast ease-enter z-modal"',
   '"text-200 font-semibold leading-300 tracking-400"',
 ];
