@@ -1,0 +1,27 @@
+{
+  "layer": {
+    "$type": "number",
+    "$description": "Stacking order, from back to front.",
+    "base": {
+      "$value": 0
+    },
+    "sticky": {
+      "$value": 1000
+    },
+    "dropdown": {
+      "$value": 1100
+    },
+    "overlay": {
+      "$value": 1300
+    },
+    "modal": {
+      "$value": 1400
+    },
+    "toast": {
+      "$value": 1500
+    },
+    "tooltip": {
+      "$value": 1600
+    }
+  }
+}

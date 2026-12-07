@@ -8,5 +8,12 @@
         "$value": "{font.family.menlo}"
       }
     }
+  },
+  "size": {
+    "target": {
+      "min": {
+        "$value": "{size.target.ios}"
+      }
+    }
   }
 }

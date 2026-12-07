@@ -53,7 +53,7 @@ test('a platform value changes that platform only, and tokens that point at it f
   assert.equal(native.android.space.target.min, 48);
   assert.equal(native.android.space.inset.md, 48);
   assert.equal(native.ios.space[6], 24);
-  assert.match(css, /--squilp-space-target-min: 24px;/);
+  assert.match(css, /--squilp-space-target-min: 1.5rem;/);
 });
 
 test('a platform without a file gets the shared values', async () => {

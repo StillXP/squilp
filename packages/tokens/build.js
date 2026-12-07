@@ -5,6 +5,7 @@ import { fileURLToPath } from 'node:url';
 import StyleDictionary from 'style-dictionary';
 import { checkContrast } from './contrast.js';
 import { checkModes, colorModes } from './modes.js';
+import { tokensIn } from './names.js';
 import { checkOverrides } from './overrides.js';
 import { cssConfig, nativeConfig, tailwindConfig } from './style-dictionary.config.js';
 import { styleProperties } from './text.js';
@@ -43,7 +44,7 @@ function nativeName({ path }) {
 // The line-height and letter-spacing scales become lineHeight and letterSpacing.
 const camel = (name) => name.replace(/-(\w)/g, (_, letter) => letter.toUpperCase());
 function nativeStyles(group, depth = 0) {
-  if (group === null || typeof group !== 'object') return group;
+  if (group === null || typeof group !== 'object' || Array.isArray(group)) return group;
   const keys = Object.keys(group);
   if (keys.length > 0 && keys.every((key) => styleProperties.includes(key))) {
     return Object.fromEntries(styleProperties.map((key) => [camel(key), group[key]]));
@@ -84,6 +85,14 @@ export async function buildTokens(src, dist) {
     css.push(await format(cssConfig(mode === colorModes[0] ? `:root,\n${selector}` : selector, 'squilp/mode'), withShared(modeFiles[mode])));
     const { allTokens } = await (await load(nativeConfig, withShared(modeFiles[mode]))).getPlatformTokens('reactNative');
     colors[mode] = Object.fromEntries(allTokens.filter((token) => token.isSource).map((token) => [nativeName(token), token.$value]));
+  }
+
+  // Every duration drops to 0 when the device asks for reduced motion. Tailwind's
+  // duration-* classes read the same variables, so they follow too.
+  const durations = [...tokensIn(sharedTokens)].filter(({ type }) => type === 'duration');
+  if (durations.length > 0) {
+    const lines = durations.map(({ path }) => `    --squilp-${path.join('-')}: 0s;`);
+    css.push(`@media (prefers-reduced-motion: reduce) {\n  :root {\n${lines.join('\n')}\n  }\n}`);
   }
 
   const tailwind = await format(tailwindConfig, hasModes ? withShared(modeFiles[colorModes[0]]) : { source: shared });

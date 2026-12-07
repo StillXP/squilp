@@ -1,0 +1,53 @@
+{
+  "radius": {
+    "$type": "dimension",
+    "none": {
+      "$value": {
+        "value": 0,
+        "unit": "px"
+      }
+    },
+    "sm": {
+      "$value": {
+        "value": 4,
+        "unit": "px"
+      }
+    },
+    "md": {
+      "$value": {
+        "value": 8,
+        "unit": "px"
+      }
+    },
+    "lg": {
+      "$value": {
+        "value": 12,
+        "unit": "px"
+      }
+    },
+    "xl": {
+      "$value": {
+        "value": 16,
+        "unit": "px"
+      }
+    },
+    "full": {
+      "$value": {
+        "value": 9999,
+        "unit": "px"
+      }
+    },
+    "control": {
+      "$value": "{radius.md}",
+      "$description": "Buttons and inputs."
+    },
+    "container": {
+      "$value": "{radius.lg}",
+      "$description": "Cards and other containers."
+    },
+    "pill": {
+      "$value": "{radius.full}",
+      "$description": "Tags and badges."
+    }
+  }
+}

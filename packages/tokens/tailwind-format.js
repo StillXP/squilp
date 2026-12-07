@@ -14,7 +14,19 @@ const namespaces = {
   'font.weight': ['font-weight'],
   'line-height': ['leading'],
   'letter-spacing': ['tracking'],
+  // h-control-md, size-icon-md and min-h-target-min share Tailwind's spacing scale.
+  size: ['spacing'],
+  radius: ['radius'],
+  // border-thin and border-thick. Border colors use other names, such as border-strong.
+  'border.width': ['border-width'],
+  elevation: ['shadow'],
+  'motion.duration': ['transition-duration'],
+  'motion.easing': ['ease'],
+  layer: ['z-index'],
 };
+
+// The first one or two words that pick a namespace.
+const twoWordKinds = ['color', 'text', 'font', 'border', 'motion'];
 
 // text-200 also sets the size's default line height, so a size alone reads well.
 function defaultLineHeight(token) {
@@ -53,7 +65,7 @@ const darkVariant = `&:where(${darkArea}, ${darkArea} *):not(:where(${otherArea}
 
 function themeVariables(token) {
   const path = token.path.filter((part) => part !== '$root');
-  const kind = ['color', 'text', 'font'].includes(path[0]) ? path.slice(0, 2) : path.slice(0, 1);
+  const kind = twoWordKinds.includes(path[0]) ? path.slice(0, 2) : path.slice(0, 1);
   const found = namespaces[kind.join('.')];
   if (!found) {
     throw new Error(`${path.join('.')}: "${kind.join('.')}" has no Tailwind namespace`);

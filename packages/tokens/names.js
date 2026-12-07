@@ -1,5 +1,5 @@
 // The first word a semantic token may start with. Phase 2 adds each category on purpose.
-const categories = ['color', 'space', 'text'];
+const categories = ['color', 'space', 'text', 'size', 'radius', 'border', 'elevation', 'motion', 'layer'];
 
 // Words that say what a color looks like. Semantic names say what it is for.
 const appearance = new Set([
