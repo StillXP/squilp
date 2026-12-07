@@ -9,7 +9,7 @@ Screens are sorted into three **size classes**: compact (phones), medium (small 
 
 Apps building web pages can also use the five **breakpoints**, which match Tailwind's own.
 
-Each size class has a **column grid**: 4 columns on compact, 8 on medium and 12 on expanded. Page content is at most 1280 px wide.
+Each size class has a **column grid** with 4 columns on compact, 8 on medium and 12 on expanded. Page content is at most 1280 px wide.
 
 ## Tokens
 
@@ -26,7 +26,7 @@ Medium starts at the small breakpoint and expanded at the large one.
 
 ## Usage
 
-- Apps use breakpoints. Components use size classes, so they behave the same on web and React Native.
+- Apps use breakpoints. Components use size classes, which work the same way on web and React Native.
 - Build page grids from the grid tokens; gutters and margins come from the spacing scale.
 - Keep page content within `layout.width.content` on wide screens.
 - Layout components keep content clear of notches, rounded corners and home indicators. The device reports these safe areas at runtime, so they are not tokens.

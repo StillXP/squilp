@@ -5,7 +5,7 @@ description: Three levels of elevation, shown by a shadow and a surface color.
 
 ## Overview
 
-Squilp has three levels above the page: raised, overlay and modal. Each level has a shadow and a matching surface color. The shadows are the same in every color mode; in dark mode, where shadows barely show, the surface colors show the levels apart.
+Squilp has three levels above the page: raised, overlay and modal. Each level has a shadow and a matching surface color. The shadows are the same in every color mode. In dark mode, where shadows barely show, the surface colors tell the levels apart.
 
 ## Tokens
 
@@ -18,7 +18,7 @@ Squilp has three levels above the page: raised, overlay and modal. Each level ha
 ## Usage
 
 - Always pair a level's shadow with its surface color, so the level reads in every mode.
-- Keep to three levels. If something needs to sit above a dialog, such as a toast, that is a question of layering, not elevation (see Layering).
+- Keep to three levels. A toast that sits above a dialog uses a higher layer (see Layering).
 
 ## Platforms
 

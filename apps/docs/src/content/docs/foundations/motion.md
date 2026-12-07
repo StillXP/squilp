@@ -5,7 +5,7 @@ description: Durations and easings for functional motion, which stops when the d
 
 ## Overview
 
-Motion in Squilp is functional: it shows where something came from or went, or that something changed. There is no decorative motion in v1. When the device asks for reduced motion, it stops.
+Motion in Squilp shows where something came from or went, or that something changed. v1 has no decorative motion, and all motion stops when the device asks for reduced motion.
 
 ## Tokens
 

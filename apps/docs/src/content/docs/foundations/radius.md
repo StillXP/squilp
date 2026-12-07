@@ -5,7 +5,7 @@ description: Soft corners for controls, containers and pills, and two border wid
 
 ## Overview
 
-Squilp's corners are soft. Three semantic radii cover every component family: controls, containers, and pills for tags and badges. Two border widths sit alongside them.
+Squilp's corners are soft. Three radii cover every component family: controls, containers, and pills for tags and badges. This page also covers the two border widths.
 
 ## Tokens
 
@@ -19,7 +19,7 @@ Squilp's corners are soft. Three semantic radii cover every component family: co
 
 ## Usage
 
-- Pick the radius by what the element is, not by its size.
+- Pick the radius for what the element is. A large button still uses `radius.control`.
 - Border colors come from the color roles, such as `color.border.strong` (see Color).
 
 ## Platforms

@@ -7,9 +7,9 @@ description: Color roles for backgrounds, text and borders, in light, dark and h
 
 Squilp has one accent color, a purple, plus plain neutrals and four status colors: danger, success, warning and info. Live, for matches in progress, has its own names and uses the same red as danger.
 
-Components and apps use **roles**, which name what a color is for, such as the page background or muted text. Each role points at a step in a primitive ramp, and each color mode points it at a different step. Primitives are never used directly, so every role changes correctly with the mode.
+Components and apps use **roles**, which name what a color is for, such as the page background or muted text. Each role points at a step in a primitive ramp, and each color mode points it at a different step. Nothing uses a primitive directly, so every color follows the mode.
 
-There are three modes: `light`, `dark` and `high-contrast`. With no mode set, Squilp is light. An app decides whether to follow the device's setting.
+The three modes are `light`, `dark` and `high-contrast`. With no mode set, Squilp is light. Each app decides whether to follow the device's setting.
 
 ## Tokens
 
@@ -57,9 +57,9 @@ Values for every mode, and the full primitive palette with contrast, will appear
 
 - Pair each `on-` text role with its own background: `color.text.on-accent` on `color.background.accent`, never on another fill.
 - Icons use the text roles, so an icon matches the text beside it.
-- Pick surfaces by elevation: `color.background.raised` for cards, `color.background.overlay` for menus and sheets, `color.background.modal` for dialogs. In dark mode these surfaces are what show the levels apart (see Elevation).
+- Pick surfaces by elevation: `color.background.raised` for cards, `color.background.overlay` for menus and sheets, and `color.background.modal` for dialogs. In dark mode, these colors are how the levels look different (see Elevation).
 - Destructive buttons are outlined in danger beside a main action, and filled where the destructive action is the main one, such as in a confirmation dialog.
-- Need a color that has no role? Propose a new role. Do not reach for a primitive or a raw value.
+- If no role fits, propose a new one. Never use a primitive or a raw value.
 
 ## Platforms
 
@@ -72,4 +72,4 @@ Values for every mode, and the full primitive palette with contrast, will appear
 
 - Text reaches 4.5:1 against the backgrounds it is paired with, and 7:1 in high contrast. Borders and filled controls reach 3:1 against their surface. The token build checks every pair in every mode and stops if one falls short without a recorded exception.
 - `color.border.default` is decorative: it only divides areas, so it does not need 3:1. Never use it as the only outline of a control.
-- Never show meaning with color alone. Live and winning, or an error and a success, also differ in text, an icon or shape, because red and green are hard to tell apart with red-green color blindness.
+- Never show meaning with color alone. Red and green are hard to tell apart with red-green color blindness, so live and winning, or an error and a success, also differ in text, an icon or shape.

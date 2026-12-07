@@ -5,7 +5,7 @@ description: Shared rules and helpers for scores, records, rankings, dates and t
 
 ## Overview
 
-Scores, records and times look the same on every screen and platform because they come from shared helpers in `@squilp/core`, not from each component. Every helper returns two things: the **text** to show, and a **label** for screen readers, which read "25–19" as "25 dash 19" or drop the dash.
+Scores, records and times come from shared helpers in `@squilp/core`, so they look the same on every screen and platform. Each helper returns the **text** to show and a **label** for screen readers, which would otherwise read "25–19" as "25 dash 19" or drop the dash.
 
 ## Rules
 
@@ -13,7 +13,7 @@ Scores, records and times look the same on every screen and platform because the
 | --- | --- | --- | --- |
 | Set scores | Winner's score first, with an en dash | 25–19 | 25 to 19 |
 | Match result | Sets won, then each set from the winner's side | 2–1: 25–19, 22–25, 15–11 | 2 sets to 1: 25 to 19, 22 to 25, 15 to 11 |
-| Records | Wins–losses | 7–2 | 7 wins, 2 losses |
+| Records | Wins, then losses | 7–2 | 7 wins, 2 losses |
 | Set ratio | Sets won divided by sets lost, to two decimals | 2.33 | 2.33 |
 | | No sets lost | MAX | no sets lost |
 | | No sets played | – | no sets played |
@@ -26,7 +26,7 @@ A live event always shows relative time. A finished event shows it for its first
 
 ## Usage
 
-- Never format a score, record, rank, date or time inside a component. Call the helper.
+- Components never format a score, record, rank, date or time themselves; they call the helper.
 - Always show `text` and give `label` to screen readers.
 - Pass the venue's time zone, such as `America/Chicago`, for anything that happens at a place.
 - Scores use tabular figures, so they line up in columns (see Typography).

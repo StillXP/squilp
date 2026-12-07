@@ -5,7 +5,7 @@ description: Control heights, icon sizes and the smallest area a control can be 
 
 ## Overview
 
-Controls come in three heights, icons in four sizes, and every control has a minimum area it can be pressed in. That minimum is set per platform, to WCAG on the web, Apple's guidelines on iOS and Material Design on Android.
+Controls come in three heights and icons in four sizes. Every control also has a minimum area it can be pressed in, which follows WCAG on the web, Apple's guidelines on iOS and Material Design on Android.
 
 ## Tokens
 

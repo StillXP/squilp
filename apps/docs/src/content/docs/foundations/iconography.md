@@ -5,9 +5,9 @@ description: A semantic icon map on Material Symbols, the same SVG icons on ever
 
 ## Overview
 
-Squilp's icons are Material Symbols, in the Rounded style at weight 400, drawn as SVG on every platform. Each icon has a name for what it means, such as `remove`, rather than what it shows, such as a bin. The **icon map** in `@squilp/core` connects the two, so an icon can change without renaming it everywhere.
+Squilp's icons are Material Symbols, in the Rounded style at weight 400, drawn as SVG on every platform. Each icon is named for what it means, such as `remove`, and the **icon map** in `@squilp/core` says which symbol it shows, such as a bin. An icon's picture can change without renaming it everywhere.
 
-Each icon has an outlined version and a filled one. The filled version is for selected states, such as the current tab.
+Every icon comes outlined and filled. The filled version is for selected states, such as the current tab.
 
 ## Icons
 
@@ -28,8 +28,8 @@ Icons take their color from the text roles, such as `color.text.default` or `col
 
 ## Usage
 
-- Pick an icon by meaning. If two places mean the same thing, they use the same name.
-- Need an icon that is not in the map? Add a name for its meaning and the Material Symbols icon it shows to `packages/core/icons/map.json`.
+- Pick an icon by meaning, so two places that mean the same thing use the same name.
+- To add an icon, put a name for its meaning and the Material Symbols icon it shows in `packages/core/icons/map.json`.
 - Volleyball icons, such as a court or a rotation, are drawn in the same style when VolleyXP first needs one.
 
 ## Platforms

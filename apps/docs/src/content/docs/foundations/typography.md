@@ -7,7 +7,7 @@ description: Fifteen text styles built from one type scale, in each platform's o
 
 Text uses each platform's own fonts: Inter on the web, SF Pro on iOS and Roboto on Android. Code uses JetBrains Mono on the web and each platform's monospace font on mobile.
 
-Fifteen **text styles** cover everything the components need. Each style sets the font family, size, weight, line height and letter spacing together, from a shared **type scale**. Line heights sit on the 4 px grid.
+Fifteen **text styles** cover everything the components need. Each style sets the font family, size, weight, line height and letter spacing together, all taken from a shared **type scale**. Line heights sit on the 4 px grid.
 
 ## Tokens
 
@@ -23,13 +23,13 @@ Fifteen **text styles** cover everything the components need. Each style sets th
 
 Display and the largest heading are bold, the other headings and the overline semibold, labels medium, and everything else regular.
 
-The type scale behind the styles has numbered steps that leave room for new ones in between: `font.size`, `font.weight`, `line-height` and `letter-spacing`. The families are `text.family.default` and `text.family.code`.
+The type scale is made of `font.size`, `font.weight`, `line-height` and `letter-spacing`. Its steps are numbered, so a new step can go between two others. The families are `text.family.default` and `text.family.code`.
 
 ## Usage
 
 - Squilp's own components use only the fifteen text styles.
 - Apps may also combine steps of the scale directly while the system is young, such as a size with a weight. Combinations that keep coming up in VolleyXP become text styles later.
-- Match the heading level to the page's structure, not to the size you want; pick the style for its size separately.
+- The heading level follows the page's structure. Choose the text style for its size separately.
 - Scores use the font's tabular figures, so digits line up in columns. Do not switch scores to the code font to get even digits.
 
 ## Platforms

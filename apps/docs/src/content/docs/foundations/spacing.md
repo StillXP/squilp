@@ -18,7 +18,7 @@ Every space in Squilp is a step on a 4 px grid, from 4 to 128 px. Purpose names 
 
 ## Usage
 
-- Reach for a purpose name first: it says why the space is there, and it changes with the system.
+- Use a purpose name where one fits, because it says why the space is there.
 - Use the numbered steps for spaces that have no purpose name, such as a page margin.
 - Spacing is comfortable only for now. A compact density comes with the first component that needs it, such as Data table.
 

@@ -5,7 +5,7 @@ description: Stacking order for sticky headers, dropdowns, overlays, dialogs, to
 
 ## Overview
 
-Layering decides what sits on top of what, once, for the whole system. Each layer is a z-index token, with room between them.
+Layering sets what sits on top of what, once, for the whole system. Each layer is a z-index token, with gaps between the numbers for new layers.
 
 ## Tokens
 
@@ -21,9 +21,9 @@ Layering decides what sits on top of what, once, for the whole system. Each laye
 
 ## Usage
 
-- Use the layer for what the element is, never a raw z-index.
+- Use the layer that matches the element. Never use a raw z-index.
 - Sticky headers sit below dropdowns, so a menu opened near the top of a page is not hidden behind its header.
-- Layering is separate from elevation: elevation is how high something looks, layering is what covers what (see Elevation).
+- Elevation is how high something looks; layering is what covers what (see Elevation).
 
 ## Platforms
 
