@@ -11,3 +11,6 @@ coverage/
 .env
 .env.*
 !.env.example
+
+# The Figma library file key stays out of the public repo (0029, 0050).
+*.local.json

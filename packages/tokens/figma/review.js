@@ -253,16 +253,21 @@ ${body}
 }
 
 if (argv[1] === fileURLToPath(import.meta.url)) {
-  const flag = argv.indexOf('--figma');
-  const figmaPath = flag === -1 ? undefined : argv[flag + 1];
-  const args = flag === -1 ? argv.slice(2) : [...argv.slice(2, flag), ...argv.slice(flag + 2)];
+  // --figma <figma_get_variables summary.json> and --config <tokens config>, then the positional files.
+  const options = {};
+  const args = [];
+  for (let i = 2; i < argv.length; i += 1) {
+    if (['--figma', '--config'].includes(argv[i])) options[argv[i].slice(2)] = argv[(i += 1)];
+    else args.push(argv[i]);
+  }
+  const figmaPath = options.figma;
   if (!args[0]) {
-    console.error('Usage: node figma/review.js <dry-run result.json> [import.json] [--figma <figma_get_variables summary.json>]');
+    console.error('Usage: node figma/review.js <dry-run result.json> [import.json] [--figma <variables.json>] [--config <tokens config>]');
     exit(2);
   }
   const here = fileURLToPath(new URL('.', import.meta.url));
   const doc = JSON.parse(readFileSync(args[1] ?? join(here, '..', 'dist', 'figma', 'import.json'), 'utf8'));
-  const { figmaFile } = JSON.parse(readFileSync(join(here, 'tokens.config.json'), 'utf8'));
+  const { figmaFile } = JSON.parse(readFileSync(options.config ?? join(here, 'tokens.config.json'), 'utf8'));
   const out = join(here, '..', 'dist', 'figma', 'review.html');
   const figma = figmaPath ? JSON.parse(readFileSync(figmaPath, 'utf8')).data : undefined;
   writeFileSync(out, reviewPage(JSON.parse(readFileSync(args[0], 'utf8')), doc, { file: figmaFile, figma }));
