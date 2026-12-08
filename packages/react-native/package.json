@@ -22,9 +22,20 @@
     "dist"
   ],
   "scripts": {
-    "build": "tsc"
+    "build": "tsc",
+    "test": "jest"
   },
   "devDependencies": {
+    "@jest/globals": "30.5.2",
+    "@react-native/jest-preset": "0.88.1",
+    "@testing-library/react-native": "14.1.1",
+    "@types/react": "19.3.3",
+    "expo": "58.1.1",
+    "jest": "30.5.2",
+    "jest-expo": "58.0.16",
+    "react": "19.3.0",
+    "react-native": "0.88.1",
+    "test-renderer": "1.3.3",
     "typescript": "6.0.3"
   }
 }

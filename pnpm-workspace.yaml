@@ -5,3 +5,6 @@ allowBuilds:
   # Its install script only checks the binary, which pnpm installs from
   # the platform package anyway, so it stays off (0060).
   esbuild: false
+  # Jest's file watcher. Its install script only builds from source when the
+  # platform package with the prebuilt binary is missing, so it stays off (0061).
+  '@parcel/watcher': false
