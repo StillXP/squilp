@@ -1,3 +1,7 @@
 packages:
   - packages/*
   - apps/*
+allowBuilds:
+  # Its install script only checks the binary, which pnpm installs from
+  # the platform package anyway, so it stays off (0060).
+  esbuild: false

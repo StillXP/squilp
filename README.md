@@ -19,7 +19,7 @@ Squilp is a deliberate v2 of Lock In, my first design system, which grew without
 | `packages/react-native` | iOS and Android components |
 | `packages/mcp-server` | Read-only MCP server for AI agents |
 | `apps/docs` | Documentation site (Astro Starlight) |
-| `apps/storybook` | Web Storybook with Chromatic visual tests |
+| `apps/storybook` | Web Storybook with axe checks and Chromatic visual tests |
 | `apps/scorekeeper` | Expo scorekeeper app, the first native product |
 
 ## Principles
