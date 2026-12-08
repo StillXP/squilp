@@ -5,7 +5,7 @@ import ts from 'typescript-eslint';
 import { tailwindRules } from './lint/tailwind.js';
 
 export default defineConfig([
-  globalIgnores(['**/dist/', '**/build/', '**/.turbo/', '**/.expo/', '**/storybook-static/', '**/coverage/']),
+  globalIgnores(['**/dist/', '**/build/', '**/.turbo/', '**/.expo/', '**/.astro/', '**/storybook-static/', '**/coverage/']),
   js.configs.recommended,
   ts.configs.recommended,
   {

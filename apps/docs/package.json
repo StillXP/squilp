@@ -1,0 +1,21 @@
+{
+  "name": "@squilp/docs",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "@squilp/tokens": "workspace:*"
+  },
+  "devDependencies": {
+    "@astrojs/starlight": "0.43.2",
+    "astro": "7.4.14"
+  }
+}

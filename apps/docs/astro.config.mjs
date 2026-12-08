@@ -1,0 +1,28 @@
+// The Squilp docs site (decision records 0054 and 0057).
+import starlight from '@astrojs/starlight';
+import { defineConfig } from 'astro/config';
+
+const foundations = ['color', 'typography', 'layout', 'spacing', 'sizing', 'radius', 'elevation', 'motion', 'iconography', 'layering', 'data-formatting'];
+
+export default defineConfig({
+  integrations: [
+    starlight({
+      title: 'Squilp',
+      description: 'A design system for web, iOS and Android.',
+      social: [{ icon: 'github', label: 'GitHub', href: 'https://github.com/StillXP/squilp' }],
+      editLink: { baseUrl: 'https://github.com/StillXP/squilp/edit/main/apps/docs/' },
+      // Starlight's colors and fonts come from Squilp's tokens.
+      customCss: ['@squilp/tokens/tokens.css', './src/styles/theme.css'],
+      components: { ThemeProvider: './src/components/ThemeProvider.astro' },
+      sidebar: [
+        { label: 'Getting started', items: [{ autogenerate: { directory: 'getting-started' } }] },
+        {
+          label: 'Foundations',
+          // The order in the plan. The page frontmatter cannot set it (0054).
+          items: foundations.map((name) => `foundations/${name}`),
+        },
+        { label: 'Components', items: [{ autogenerate: { directory: 'components' } }] },
+      ],
+    }),
+  ],
+});

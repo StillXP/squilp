@@ -1,0 +1,17 @@
+---
+// Starlight's own theme script, plus Squilp's color mode: the tokens follow
+// data-color-mode, so it mirrors Starlight's light or dark choice (0057).
+import Default from '@astrojs/starlight/components/ThemeProvider.astro';
+---
+
+<Default />
+<script is:inline>
+  (() => {
+    const root = document.documentElement;
+    const sync = () => {
+      root.dataset.colorMode = root.dataset.theme === 'light' ? 'light' : 'dark';
+    };
+    sync();
+    new MutationObserver(sync).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
+  })();
+</script>
