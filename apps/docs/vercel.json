@@ -4,5 +4,5 @@
   "installCommand": "npm install --global \"$(node -p \"require('../../package.json').packageManager\")\" && pnpm install --frozen-lockfile",
   "buildCommand": "cd ../.. && pnpm turbo run build --filter @squilp/docs",
   "outputDirectory": "dist",
-  "ignoreCommand": "git diff --quiet HEAD^ HEAD -- . ../../packages/tokens ../../package.json ../../pnpm-lock.yaml ../../turbo.json"
+  "ignoreCommand": "[ -n \"$VERCEL_GIT_PREVIOUS_SHA\" ] && git diff --quiet \"$VERCEL_GIT_PREVIOUS_SHA\" HEAD -- . ../../packages/tokens ../../package.json ../../pnpm-lock.yaml ../../turbo.json"
 }

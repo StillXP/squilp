@@ -18,7 +18,7 @@ Status: Accepted · Date: 2026-12-08
 - **Deploys:** Vercel's Git integration. Main goes to production and every pull request gets a preview, linked on the pull request. No Vercel token is kept in GitHub.
 - **Address:** `squilp.vercel.app`, which is also Astro's `site`. A domain can come later without code changes beyond `site`.
 - **Previews:** public. The repository and the docs are public, so reviewers need no Vercel account.
-- **Settings:** `apps/docs/vercel.json` holds the install, build and output settings. Install uses the pnpm version in the root `package.json`, as CI does. The build runs through Turborepo, so the tokens build first. A commit that changes nothing the site uses (`apps/docs`, `packages/tokens`, the root package and lock files, `turbo.json`) skips the build. The dashboard holds only the root directory, `apps/docs`, and the preview protection setting.
+- **Settings:** `apps/docs/vercel.json` holds the install, build and output settings. Install uses the pnpm version in the root `package.json`, as CI does. The build runs through Turborepo, so the tokens build first. A push that changes nothing the site uses (`apps/docs`, `packages/tokens`, the root package and lock files, `turbo.json`) since the last deploy skips the build. With no earlier deploy to compare with, it builds. The dashboard holds only the root directory, `apps/docs`, and the preview protection setting.
 
 ## Consequences
 
