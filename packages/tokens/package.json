@@ -12,7 +12,10 @@
     "node": ">=24"
   },
   "exports": {
-    "./react-native": "./dist/react-native/tokens.js",
+    "./react-native": {
+      "types": "./dist/react-native/tokens.d.ts",
+      "default": "./dist/react-native/tokens.js"
+    },
     "./tailwind.css": "./dist/tailwind.css",
     "./tokens.css": "./dist/css/tokens.css"
   },

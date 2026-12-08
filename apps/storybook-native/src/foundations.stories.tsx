@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-native';
 import { Text, View, useColorScheme } from 'react-native';
-import { textStyle, theme, type ColorMode } from './theme';
+import { theme, type ColorMode } from './theme';
 
 // A smoke story that proves the native harness: tokens, color modes and the
 // on-device UI. It mirrors Foundations/Smoke on the web (0060, 0061).
@@ -17,7 +17,7 @@ function Foundations({ colorMode }: { colorMode?: ColorMode }) {
 
   return (
     <View style={{ gap: theme.space.stack.lg }}>
-      <Text role="heading" style={[textStyle(theme.text.heading.lg), { color: color.textDefault }]}>
+      <Text role="heading" style={[theme.text.heading.lg, { color: color.textDefault }]}>
         Squilp foundations
       </Text>
       <View
@@ -30,8 +30,8 @@ function Foundations({ colorMode }: { colorMode?: ColorMode }) {
           gap: theme.space.stack.sm,
         }}
       >
-        <Text style={[textStyle(theme.text.body.md), { color: color.textDefault }]}>Body text on a raised surface.</Text>
-        <Text style={[textStyle(theme.text.body.md), { color: color.textMuted }]}>Muted text for secondary details.</Text>
+        <Text style={[theme.text.body.md, { color: color.textDefault }]}>Body text on a raised surface.</Text>
+        <Text style={[theme.text.body.md, { color: color.textMuted }]}>Muted text for secondary details.</Text>
       </View>
       <View role="list" aria-label="Color roles" style={{ flexDirection: 'row', flexWrap: 'wrap', gap: theme.space.inline.sm }}>
         {roles.map((role) => (
@@ -45,7 +45,7 @@ function Foundations({ colorMode }: { colorMode?: ColorMode }) {
               paddingVertical: theme.space.stack.xs,
             }}
           >
-            <Text style={[textStyle(theme.text.body.md), { color: role.text }]}>{role.label}</Text>
+            <Text style={[theme.text.body.md, { color: role.text }]}>{role.label}</Text>
           </View>
         ))}
       </View>
