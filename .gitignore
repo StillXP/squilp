@@ -20,3 +20,6 @@ packages/core/src/icons.generated.ts
 
 # Astro writes generated types here.
 .astro/
+
+# Written by the Expo CLI when it starts.
+expo-env.d.ts

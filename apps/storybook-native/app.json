@@ -1,0 +1,9 @@
+{
+  "expo": {
+    "name": "Squilp Storybook",
+    "slug": "squilp-storybook",
+    "version": "0.0.0",
+    "orientation": "default",
+    "userInterfaceStyle": "automatic"
+  }
+}

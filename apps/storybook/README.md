@@ -1,6 +1,6 @@
 # Storybook
 
-Web stories with axe checks and Chromatic visual tests, within the snapshot budget (decision records 0019 and 0060). React Native components stay out (0018).
+Web stories with axe checks and Chromatic visual tests, within the snapshot budget (decision records 0019 and 0060). React Native components stay out (0018); their stories are in `apps/storybook-native` (0061).
 
 ```sh
 pnpm --filter @squilp/storybook dev    # http://localhost:6006
