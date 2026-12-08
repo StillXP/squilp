@@ -1,6 +1,6 @@
 # Docs site
 
-Astro Starlight site: foundations, components, patterns, decisions, the contribution forms and the AI guide. Hosted on Vercel.
+Astro Starlight site: foundations, components, patterns, decisions, the contribution forms and the AI guide. Live at https://squilp.vercel.app, deployed by Vercel from main, with a preview for every pull request (decision record 0058). `vercel.json` holds the build settings.
 
 ```sh
 pnpm --filter @squilp/docs dev    # http://localhost:4321
