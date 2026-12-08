@@ -3,5 +3,11 @@
   "buildScriptName": "build",
   "storybookBaseDir": "apps/storybook",
   "onlyChanged": true,
-  "externals": ["packages/tokens/src/**"]
+  "externals": [
+    "packages/tokens/src/**",
+    "packages/tokens/build.js",
+    "packages/tokens/style-dictionary.config.js",
+    "packages/tokens/text.js",
+    "packages/tokens/modes.js"
+  ]
 }

@@ -82,7 +82,7 @@ Tokens live as DTCG JSON in a git repo and are built for every platform with Sty
 **Chromatic snapshot budget.** Chromatic's free plan includes 5,000 snapshots a month, and testing pauses when they run out, which is what happened on Lock In. Squilp stays inside it with five rules:
 
 - TurboSnap on, so unchanged stories are copied from the baseline instead of re-captured.
-- Run on pull requests and merges to main only, and only when component or token files change.
+- Run on pull requests and merges to main only, and only when a file that changes what Storybook draws changes, plus one full run on main each week (decision record 0064).
 - No Chromatic accessibility tests; axe already runs free in the Storybook test runner.
 - One "all variants" story per component is snapshotted; the rest set `disableSnapshot`.
 - Light and dark modes only on the variants story, not on every story.

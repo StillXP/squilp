@@ -67,3 +67,4 @@ Squilp's architecture decision records, numbered and never deleted. A superseded
 | 0061 | [The native test harness](0061-native-test-harness.md) | Accepted |
 | 0062 | [Type declarations for the React Native theme](0062-react-native-token-types.md) | Accepted |
 | 0063 | [The MCP server skeleton](0063-mcp-server-skeleton.md) | Accepted |
+| 0064 | [Chromatic runs only when what Storybook draws changes](0064-chromatic-triggers.md) | Accepted |
