@@ -1,0 +1,93 @@
+---
+// Starlight's theme menu, with Squilp's high-contrast mode added (0059). Auto
+// follows the device, and picks high contrast when it asks for more contrast.
+import { Icon } from '@astrojs/starlight/components';
+import Select from '@astrojs/starlight/components/Select.astro';
+
+const { t } = Astro.locals;
+---
+
+<squilp-theme-select>
+  <Select
+    label={t('themeSelect.accessibleLabel')}
+    options={[
+      { label: t('themeSelect.dark'), selected: false, value: 'dark' },
+      { label: t('themeSelect.light'), selected: false, value: 'light' },
+      { label: 'High contrast', selected: false, value: 'high-contrast' },
+      { label: t('themeSelect.auto'), selected: true, value: 'auto' },
+    ]}
+    width="10em"
+  >
+    <Fragment slot="icon">
+      <Icon name="moon" class="theme-icon-dark" />
+      <Icon name="sun" class="theme-icon-light" />
+      {/* Material Symbols "contrast", rounded, weight 400 (0017). */}
+      <svg class="theme-icon-high-contrast" aria-hidden="true" width="1em" height="1em" viewBox="0 -960 960 960" fill="currentColor">
+        <path
+          d="M324-111.5Q251-143 197-197t-85.5-127Q80-397 80-480t31.5-156Q143-709 197-763t127-85.5Q397-880 480-880t156 31.5Q709-817 763-763t85.5 127Q880-563 880-480t-31.5 156Q817-251 763-197t-127 85.5Q563-80 480-80t-156-31.5ZM500-140q137-10 228.5-106T820-480q0-138-91.5-234T500-820v680Z"
+        ></path>
+      </svg>
+      <Icon name="laptop" class="theme-icon-auto" />
+    </Fragment>
+  </Select>
+</squilp-theme-select>
+
+{/* Shows the stored choice before the page draws. */}
+<script
+  is:inline
+  set:html={`(() => {
+    const choice = typeof localStorage !== 'undefined' && localStorage.getItem('starlight-theme');
+    if (choice) document.querySelectorAll('squilp-theme-select select').forEach((s) => { s.value = choice; });
+  })();`}
+/>
+
+<style>
+  squilp-theme-select:has([value='dark']:not(:checked)) :global(.theme-icon-dark),
+  squilp-theme-select:has([value='light']:not(:checked)) :global(.theme-icon-light),
+  squilp-theme-select:has([value='high-contrast']:not(:checked)) :global(.theme-icon-high-contrast),
+  squilp-theme-select:has([value='auto']:not(:checked)) :global(.theme-icon-auto) {
+    display: none;
+  }
+</style>
+
+<script>
+  type Choice = 'auto' | 'light' | 'dark' | 'high-contrast';
+
+  declare global {
+    interface Window {
+      squilpTheme: { apply(choice: Choice): void };
+    }
+  }
+
+  // Starlight's key, so a choice made before this menu existed still counts.
+  const storageKey = 'starlight-theme';
+
+  const parse = (value: unknown): Choice => (value === 'light' || value === 'dark' || value === 'high-contrast' ? value : 'auto');
+  const load = (): Choice => parse(localStorage.getItem(storageKey));
+
+  function choose(choice: Choice): void {
+    document.querySelectorAll<HTMLSelectElement>('squilp-theme-select select').forEach((select) => {
+      select.value = choice;
+    });
+    window.squilpTheme.apply(choice);
+    localStorage.setItem(storageKey, choice === 'auto' ? '' : choice);
+  }
+
+  // Auto follows changes to the device's settings.
+  for (const query of ['(prefers-color-scheme: light)', '(prefers-contrast: more)']) {
+    matchMedia(query).addEventListener('change', () => {
+      if (load() === 'auto') choose('auto');
+    });
+  }
+
+  class SquilpThemeSelect extends HTMLElement {
+    constructor() {
+      super();
+      choose(load());
+      this.querySelector('select')?.addEventListener('change', (event) => {
+        if (event.currentTarget instanceof HTMLSelectElement) choose(parse(event.currentTarget.value));
+      });
+    }
+  }
+  customElements.define('squilp-theme-select', SquilpThemeSelect);
+</script>

@@ -1,17 +1,27 @@
 ---
-// Starlight's own theme script, plus Squilp's color mode: the tokens follow
-// data-color-mode, so it mirrors Starlight's light or dark choice (0057).
-import Default from '@astrojs/starlight/components/ThemeProvider.astro';
+// Sets Starlight's data-theme and Squilp's data-color-mode before the page
+// draws, so there is no flash (0057, 0059). ThemeSelect.astro calls apply().
 ---
 
-<Default />
 <script is:inline>
   (() => {
     const root = document.documentElement;
-    const sync = () => {
-      root.dataset.colorMode = root.dataset.theme === 'light' ? 'light' : 'dark';
+    const media = (query) => window.matchMedia(query).matches;
+    // A choice is auto (stored as nothing), light, dark or high-contrast.
+    const apply = (choice) => {
+      const mode =
+        choice === 'light' || choice === 'dark' || choice === 'high-contrast'
+          ? choice
+          : media('(prefers-contrast: more)')
+            ? 'high-contrast'
+            : media('(prefers-color-scheme: light)')
+              ? 'light'
+              : 'dark';
+      root.dataset.colorMode = mode;
+      // Squilp's high contrast is light-based, so Starlight draws its light theme.
+      root.dataset.theme = mode === 'dark' ? 'dark' : 'light';
     };
-    sync();
-    new MutationObserver(sync).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
+    window.squilpTheme = { apply };
+    apply(typeof localStorage !== 'undefined' && localStorage.getItem('starlight-theme'));
   })();
 </script>

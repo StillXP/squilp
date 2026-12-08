@@ -62,3 +62,4 @@ Squilp's architecture decision records, numbered and never deleted. A superseded
 | 0056 | [Foundations locked and Gate 2](0056-foundations-locked.md) | Accepted |
 | 0057 | [The docs site skeleton](0057-docs-site-skeleton.md) | Accepted |
 | 0058 | [The docs site on Vercel](0058-docs-on-vercel.md) | Accepted |
+| 0059 | [Fonts and high contrast on the docs site](0059-docs-fonts-and-high-contrast.md) | Accepted |
