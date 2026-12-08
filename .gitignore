@@ -17,3 +17,6 @@ coverage/
 
 # Built from icons/map.json (0052).
 packages/core/src/icons.generated.ts
+
+# Astro writes generated types here.
+.astro/

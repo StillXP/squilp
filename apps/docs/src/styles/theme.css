@@ -1,0 +1,61 @@
+/*
+ * Starlight's variables, pointed at Squilp's semantic tokens (0057). The tokens
+ * change with data-color-mode, so one set of rules serves light and dark.
+ * Starlight keeps its styles in a cascade layer, so these win.
+ */
+:root,
+:root[data-theme='light'],
+::backdrop {
+  --sl-font: var(--squilp-text-family-default);
+  --sl-font-mono: var(--squilp-text-family-code);
+
+  /* Starlight's gray scale runs from strongest text (white) to the page (black). */
+  --sl-color-white: var(--squilp-color-text-default);
+  --sl-color-gray-1: var(--squilp-color-text-default);
+  --sl-color-gray-2: var(--squilp-color-text-default);
+  --sl-color-gray-3: var(--squilp-color-text-muted);
+  --sl-color-gray-4: var(--squilp-color-text-muted);
+  --sl-color-gray-5: var(--squilp-color-border-default);
+  --sl-color-gray-6: var(--squilp-color-background-subtle);
+  --sl-color-gray-7: var(--squilp-color-background-subtle);
+  --sl-color-black: var(--squilp-color-background-page);
+
+  --sl-color-accent-low: var(--squilp-color-background-accent-subtle);
+  --sl-color-accent: var(--squilp-color-background-accent);
+  --sl-color-accent-high: var(--squilp-color-text-accent);
+
+  --sl-color-text: var(--squilp-color-text-default);
+  --sl-color-text-accent: var(--squilp-color-text-accent);
+  --sl-color-text-invert: var(--squilp-color-text-on-accent);
+  --sl-color-bg: var(--squilp-color-background-page);
+  --sl-color-bg-nav: var(--squilp-color-background-page);
+  --sl-color-bg-sidebar: var(--squilp-color-background-page);
+  --sl-color-bg-inline-code: var(--squilp-color-background-subtle);
+  --sl-color-bg-accent: var(--squilp-color-background-accent);
+  --sl-color-hairline-light: var(--squilp-color-border-default);
+  --sl-color-hairline: var(--squilp-color-border-default);
+  --sl-color-hairline-shade: var(--squilp-color-border-default);
+
+  /* Asides: note, tip, caution and danger. */
+  --sl-color-blue-low: var(--squilp-color-background-info-subtle);
+  --sl-color-blue: var(--squilp-color-border-default);
+  --sl-color-blue-high: var(--squilp-color-text-info);
+  --sl-color-purple-low: var(--squilp-color-background-accent-subtle);
+  --sl-color-purple: var(--squilp-color-border-accent);
+  --sl-color-purple-high: var(--squilp-color-text-on-accent-subtle);
+  --sl-color-green-low: var(--squilp-color-background-success-subtle);
+  --sl-color-green: var(--squilp-color-border-default);
+  --sl-color-green-high: var(--squilp-color-text-success);
+  --sl-color-orange-low: var(--squilp-color-background-warning-subtle);
+  --sl-color-orange: var(--squilp-color-border-default);
+  --sl-color-orange-high: var(--squilp-color-text-warning);
+  --sl-color-red-low: var(--squilp-color-background-danger-subtle);
+  --sl-color-red: var(--squilp-color-border-danger);
+  --sl-color-red-high: var(--squilp-color-text-danger);
+}
+
+/* The current page in the sidebar: a contrast-checked pair (0042). */
+.sidebar-content a[aria-current='page'] {
+  color: var(--squilp-color-text-on-accent);
+  background-color: var(--squilp-color-background-accent);
+}
