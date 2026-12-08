@@ -1,5 +1,11 @@
 # @squilp/tokens
 
+## 0.1.2
+
+### Patch Changes
+
+- bfbcaa7: The tokens build also writes `@squilp/tokens/tokens.json`: every token an app or component may use, with its CSS variable, Tailwind classes, value per color mode and alias chain. The MCP server reads it.
+
 ## 0.1.1
 
 ### Patch Changes
