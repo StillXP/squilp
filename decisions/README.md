@@ -68,3 +68,5 @@ Squilp's architecture decision records, numbered and never deleted. A superseded
 | 0062 | [Type declarations for the React Native theme](0062-react-native-token-types.md) | Accepted |
 | 0063 | [The MCP server skeleton](0063-mcp-server-skeleton.md) | Accepted |
 | 0064 | [Chromatic runs only when what Storybook draws changes](0064-chromatic-triggers.md) | Accepted |
+| 0065 | [The React build](0065-react-build.md) | Accepted |
+| 0066 | [The raw-value check for CSS Modules](0066-css-modules-raw-value-check.md) | Accepted |

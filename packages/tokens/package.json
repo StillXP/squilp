@@ -18,13 +18,15 @@
     },
     "./tailwind.css": "./dist/tailwind.css",
     "./tokens.css": "./dist/css/tokens.css",
-    "./tokens.json": "./dist/tokens.json"
+    "./tokens.json": "./dist/tokens.json",
+    "./text-styles.module.css": "./dist/text-styles.module.css"
   },
   "files": [
     "dist/css",
     "dist/react-native",
     "dist/tailwind.css",
-    "dist/tokens.json"
+    "dist/tokens.json",
+    "dist/text-styles.module.css"
   ],
   "scripts": {
     "build": "node build.js",

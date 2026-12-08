@@ -40,6 +40,11 @@ const rejected = {
     '"hover:bg-current/50"',
     '"p-px"',
     '"-m-px"',
+    // Line heights off the scale, and raw easing (0066)
+    '"leading-none"',
+    '"leading-6"',
+    '"md:leading-4"',
+    '"ease-linear"',
   ],
   'better-tailwindcss/no-unknown-classes': ['"bg-blue-500"', '"p-13"', '"rounded-lg"', '"medium:p-1"', '"text-sm"', '"font-sans"'],
 };
