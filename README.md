@@ -4,7 +4,7 @@ A design system for web and mobile, built on purpose. One token source drives Re
 
 Squilp is a deliberate v2 of Lock In, my first design system, which grew without a plan. Every choice in Squilp is written down in [`decisions/`](decisions/), and nothing moved over from Lock In without passing an [audit](docs/plan.md#lock-in-audit-rubric).
 
-**Status:** setup (phase 1) is done; foundations (phase 2) are next. Not yet published.
+**Status:** the foundations are locked (phase 2), and wave 1 of the components and the Bracket are in progress (phase 3). `@squilp/tokens` and `@squilp/core` 0.1.0 are on npm. The docs are at [squilp.vercel.app](https://squilp.vercel.app).
 
 ## What's here
 

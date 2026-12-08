@@ -14,8 +14,11 @@ export default defineConfig({
       social: [{ icon: 'github', label: 'GitHub', href: 'https://github.com/StillXP/squilp' }],
       editLink: { baseUrl: 'https://github.com/StillXP/squilp/edit/main/apps/docs/' },
       // Starlight's colors and fonts come from Squilp's tokens.
-      customCss: ['@squilp/tokens/tokens.css', './src/styles/theme.css'],
-      components: { ThemeProvider: './src/components/ThemeProvider.astro' },
+      customCss: ['@squilp/tokens/tokens.css', './src/styles/fonts.css', './src/styles/theme.css'],
+      components: {
+        ThemeProvider: './src/components/ThemeProvider.astro',
+        ThemeSelect: './src/components/ThemeSelect.astro',
+      },
       sidebar: [
         { label: 'Getting started', items: [{ autogenerate: { directory: 'getting-started' } }] },
         {
