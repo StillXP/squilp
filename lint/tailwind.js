@@ -57,6 +57,16 @@ const restrict = [
     pattern: String.raw`(?:^|:)!?-?[a-z-]+-px!?$`,
     message: 'One-pixel classes bypass Squilp tokens. Use a Squilp class.',
   },
+  // Line heights come from the line-height scale, whose steps have three digits,
+  // such as leading-300. Shorter numbers are spacing steps (0066).
+  {
+    pattern: String.raw`(?:^|:)!?leading-(?:none|[0-9]{1,2}(?:\.[0-9]+)?)!?$`,
+    message: 'Use a Squilp line height, such as leading-300, or a text style.',
+  },
+  {
+    pattern: String.raw`(?:^|:)!?ease-(?:linear|initial)!?$`,
+    message: 'Use a Squilp easing, such as ease-standard.',
+  },
 ];
 
 // For code that uses Tailwind classes. Components use CSS Modules instead (0013).
