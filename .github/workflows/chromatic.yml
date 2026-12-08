@@ -1,0 +1,54 @@
+name: Chromatic
+
+# Visual tests within the snapshot budget (decision records 0019 and 0060):
+# pull requests and merges to main only, and only when component or token files change.
+on:
+  pull_request:
+    paths: &paths
+      - packages/tokens/**
+      - packages/core/**
+      - packages/react/**
+      - apps/storybook/**
+      - pnpm-lock.yaml
+      - .github/workflows/chromatic.yml
+  push:
+    branches: [main]
+    paths: *paths
+
+permissions:
+  contents: read
+
+jobs:
+  chromatic:
+    name: Visual tests
+    runs-on: ubuntu-latest
+    env:
+      CHROMATIC_PROJECT_TOKEN: ${{ secrets.CHROMATIC_PROJECT_TOKEN }}
+    steps:
+      - name: Skip without a project token
+        # Pull requests from forks, and the repo before the secret is set.
+        if: env.CHROMATIC_PROJECT_TOKEN == ''
+        run: echo "::notice::CHROMATIC_PROJECT_TOKEN is not set, so Chromatic did not run."
+      - uses: actions/checkout@v7
+        if: env.CHROMATIC_PROJECT_TOKEN != ''
+        with:
+          # TurboSnap compares with the baseline commit.
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        if: env.CHROMATIC_PROJECT_TOKEN != ''
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - name: Install the pnpm version from package.json
+        if: env.CHROMATIC_PROJECT_TOKEN != ''
+        run: npm install --global "$(node -p "require('./package.json').packageManager")"
+      - if: env.CHROMATIC_PROJECT_TOKEN != ''
+        run: pnpm install --frozen-lockfile
+      - name: Build the packages Storybook uses
+        if: env.CHROMATIC_PROJECT_TOKEN != ''
+        run: pnpm turbo run build --filter=@squilp/storybook^...
+      - name: Build Storybook and publish to Chromatic
+        if: env.CHROMATIC_PROJECT_TOKEN != ''
+        working-directory: apps/storybook
+        run: pnpm exec chromatic

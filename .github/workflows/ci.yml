@@ -35,6 +35,9 @@ jobs:
         run: pnpm changeset status --since=origin/main
       - run: pnpm build
       - run: pnpm lint
+      - name: Install Chromium for the story tests
+        # Stories run as Vitest browser tests with axe (decision 0060).
+        run: pnpm --filter @squilp/storybook exec playwright install --with-deps chromium
       - run: pnpm test
       - name: Check that Figma has the tokens
         # A notice on pull requests; the release pull request fails (decision 0051).

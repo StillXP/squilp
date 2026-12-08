@@ -1,0 +1,90 @@
+/* Text styles are spelled out from the type scale, as apps may (0044, 0045). */
+
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--squilp-space-stack-lg);
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--squilp-space-inline-md);
+}
+
+.surface {
+  display: flex;
+  flex-direction: column;
+  gap: var(--squilp-space-stack-sm);
+  padding: var(--squilp-space-inset-md);
+  border: var(--squilp-border-width-thin) solid var(--squilp-color-border-default);
+  border-radius: var(--squilp-radius-container);
+  background: var(--squilp-color-background-raised);
+  box-shadow: var(--squilp-elevation-raised);
+}
+
+.chip {
+  /* text.label.md */
+  padding: var(--squilp-space-inset-sm);
+  border-radius: var(--squilp-radius-control);
+  font-size: var(--squilp-font-size-200);
+  font-weight: var(--squilp-font-weight-medium);
+  line-height: var(--squilp-line-height-200);
+  letter-spacing: var(--squilp-letter-spacing-400);
+}
+
+.accent {
+  background: var(--squilp-color-background-accent);
+  color: var(--squilp-color-text-on-accent);
+}
+
+.success {
+  background: var(--squilp-color-background-success);
+  color: var(--squilp-color-text-on-success);
+}
+
+.warning {
+  background: var(--squilp-color-background-warning);
+  color: var(--squilp-color-text-on-warning);
+}
+
+.danger {
+  background: var(--squilp-color-background-danger);
+  color: var(--squilp-color-text-on-danger);
+}
+
+.info {
+  background: var(--squilp-color-background-info);
+  color: var(--squilp-color-text-on-info);
+}
+
+.heading {
+  /* text.heading.lg */
+  margin: 0;
+  font-size: var(--squilp-font-size-700);
+  font-weight: var(--squilp-font-weight-semibold);
+  line-height: var(--squilp-line-height-600);
+  letter-spacing: var(--squilp-letter-spacing-300);
+}
+
+.body {
+  /* text.body.md */
+  margin: 0;
+  font-size: var(--squilp-font-size-300);
+  font-weight: var(--squilp-font-weight-regular);
+  line-height: var(--squilp-line-height-300);
+  letter-spacing: var(--squilp-letter-spacing-400);
+}
+
+.muted {
+  color: var(--squilp-color-text-muted);
+}
+
+.code {
+  /* text.code */
+  font-family: var(--squilp-text-family-code);
+  font-size: var(--squilp-font-size-200);
+  font-weight: var(--squilp-font-weight-regular);
+  line-height: var(--squilp-line-height-200);
+  letter-spacing: var(--squilp-letter-spacing-400);
+}
