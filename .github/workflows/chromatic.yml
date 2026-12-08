@@ -1,19 +1,30 @@
 name: Chromatic
 
-# Visual tests within the snapshot budget (decision records 0019 and 0060):
-# pull requests and merges to main only, and only when component or token files change.
+# Visual tests within the snapshot budget (decision records 0019, 0060 and 0064):
+# pull requests and merges to main that change what Storybook draws, plus a weekly
+# full run on main for what the paths miss, such as a dependency bump.
 on:
   pull_request:
+    # Release pull requests only change versions and changelogs.
+    branches-ignore: [changeset-release/**]
     paths: &paths
-      - packages/tokens/**
-      - packages/core/**
-      - packages/react/**
+      # The token sources and the parts of the build that write tokens.css, the
+      # only token output Storybook loads. Keep in step with chromatic.config.json.
+      - packages/tokens/src/**
+      - packages/tokens/build.js
+      - packages/tokens/style-dictionary.config.js
+      - packages/tokens/text.js
+      - packages/tokens/modes.js
+      - packages/react/src/**
       - apps/storybook/**
-      - pnpm-lock.yaml
+      - '!apps/storybook/README.md'
       - .github/workflows/chromatic.yml
   push:
     branches: [main]
     paths: *paths
+  schedule:
+    # Mondays at 06:00 UTC.
+    - cron: '0 6 * * 1'
 
 permissions:
   contents: read
@@ -49,6 +60,12 @@ jobs:
         if: env.CHROMATIC_PROJECT_TOKEN != ''
         run: pnpm turbo run build --filter=@squilp/storybook^...
       - name: Build Storybook and publish to Chromatic
-        if: env.CHROMATIC_PROJECT_TOKEN != ''
+        if: env.CHROMATIC_PROJECT_TOKEN != '' && github.event_name != 'schedule'
         working-directory: apps/storybook
         run: pnpm exec chromatic
+      - name: Snapshot every story on main
+        # TurboSnap off, and a rebuild of a commit Chromatic has seen, so the
+        # weekly run compares every story with its baseline.
+        if: env.CHROMATIC_PROJECT_TOKEN != '' && github.event_name == 'schedule'
+        working-directory: apps/storybook
+        run: pnpm exec chromatic --config-file chromatic.weekly.json --force-rebuild
