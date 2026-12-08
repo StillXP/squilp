@@ -61,3 +61,4 @@ Squilp's architecture decision records, numbered and never deleted. A superseded
 | 0055 | [Staged releases and the first packages](0055-staged-releases.md) | Accepted |
 | 0056 | [Foundations locked and Gate 2](0056-foundations-locked.md) | Accepted |
 | 0057 | [The docs site skeleton](0057-docs-site-skeleton.md) | Accepted |
+| 0058 | [The docs site on Vercel](0058-docs-on-vercel.md) | Accepted |

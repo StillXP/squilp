@@ -5,6 +5,8 @@ import { defineConfig } from 'astro/config';
 const foundations = ['color', 'typography', 'layout', 'spacing', 'sizing', 'radius', 'elevation', 'motion', 'iconography', 'layering', 'data-formatting'];
 
 export default defineConfig({
+  // Vercel's own address until there is a domain (0058).
+  site: 'https://squilp.vercel.app',
   integrations: [
     starlight({
       title: 'Squilp',
