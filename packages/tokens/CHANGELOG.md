@@ -1,5 +1,11 @@
 # @squilp/tokens
 
+## 0.1.1
+
+### Patch Changes
+
+- f8d1e66: The React Native theme has type declarations. Each value keeps its literal type, so text styles fit React Native's style types with no cast.
+
 ## 0.1.0
 
 ### Minor Changes
