@@ -51,7 +51,7 @@ const unbuiltGroups = [['color'], ['font', 'family'], ['size', 'target'], ['radi
 const isPrimitive = (token) =>
   unbuiltGroups.some((group) => group.every((part, index) => token.path[index] === part)) &&
   !hasReference(token.original.$value);
-const isBuilt = (token) => !isPrimitive(token) && !isTextStyle(token);
+export const isBuilt = (token) => !isPrimitive(token) && !isTextStyle(token);
 
 const base = {
   preprocessors: ['squilp/names'],

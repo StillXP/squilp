@@ -17,12 +17,14 @@
       "default": "./dist/react-native/tokens.js"
     },
     "./tailwind.css": "./dist/tailwind.css",
-    "./tokens.css": "./dist/css/tokens.css"
+    "./tokens.css": "./dist/css/tokens.css",
+    "./tokens.json": "./dist/tokens.json"
   },
   "files": [
     "dist/css",
     "dist/react-native",
-    "dist/tailwind.css"
+    "dist/tailwind.css",
+    "dist/tokens.json"
   ],
   "scripts": {
     "build": "node build.js",

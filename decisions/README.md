@@ -66,3 +66,4 @@ Squilp's architecture decision records, numbered and never deleted. A superseded
 | 0060 | [The web test harness](0060-web-test-harness.md) | Accepted |
 | 0061 | [The native test harness](0061-native-test-harness.md) | Accepted |
 | 0062 | [Type declarations for the React Native theme](0062-react-native-token-types.md) | Accepted |
+| 0063 | [The MCP server skeleton](0063-mcp-server-skeleton.md) | Accepted |
