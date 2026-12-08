@@ -59,3 +59,4 @@ Squilp's architecture decision records, numbered and never deleted. A superseded
 | 0053 | [The data formatting helpers](0053-data-formatting.md) | Accepted |
 | 0054 | [The foundation docs pages](0054-foundation-pages.md) | Accepted |
 | 0055 | [Staged releases and the first packages](0055-staged-releases.md) | Accepted |
+| 0056 | [Foundations locked and Gate 2](0056-foundations-locked.md) | Accepted |

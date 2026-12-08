@@ -130,6 +130,8 @@ Tokens come in three tiers, and components may only use the top two. This is the
 
 Ten foundations come first, because every component is built from them. Each gets a docs page, a token set and a Figma variable collection before any component work starts. The pages are drafted in `apps/docs/src/content/docs/foundations/`, with an eleventh for data formatting (decision record 0054).
 
+The foundations are locked from Gate 2: renaming, removing or changing the value of an existing token, or renaming or removing an icon name, needs a decision record. Adding tokens or icons does not (decision record 0056).
+
 | Foundation | v1 approach | Decision (24 Nov 2026) |
 | --- | --- | --- |
 | Color | Primitive ramps built in OKLCH for even lightness steps; semantic roles for background, text, border, icon and status | Decided: purple brand hue and plain neutrals for now (decision record 0038), with ramps, roles and modes in 0040; one accent color, plus neutrals and four status colors |
@@ -419,13 +421,13 @@ A part that fails a single check is usually Rework; a part that conflicts with a
 
 ## Roadmap
 
-Six phases take Squilp to 1.0, starting with an audit of Lock In, and a phase starts only when the gate before it passes. Tasks for each phase live in the Roadmap tab of the inventory sheet (see Supporting materials). A phase's tasks are finished before the next phase starts, with the exceptions for phase 1 in decision record 0028.
+Six phases take Squilp to 1.0, starting with an audit of Lock In, and a phase starts only when the gate before it passes. Tasks for each phase live in the Roadmap tab of the inventory sheet (see Supporting materials). A phase's tasks are finished before the next phase starts, with the exceptions for phase 1 in decision records 0028 and 0056.
 
 Phases, each closed by a gate:
 
 0. **Audit Lock In.** Gate: audit published; Squilp repo created.
 1. **Set up.** Gate: a test token builds to CSS and React Native in CI.
-2. **Foundations.** Gate: foundations locked; contrast checks pass in every mode.
+2. **Foundations.** Gate: foundations locked; contrast checks pass in every mode. Passed on 7 Dec 2026 (decision record 0056).
 3. **Wave 1 and the Bracket.** Gate: one token change restyles Button everywhere (portfolio milestone).
 4. **Waves 2 to 4, the product layer and the scorekeeper app.** Gate: all 44 core components and the product layer at Beta.
 5. **Launch Squilp 1.0.**
