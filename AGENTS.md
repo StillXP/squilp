@@ -31,7 +31,8 @@ Lock In, the system Squilp replaces, became messy because tools and patterns wer
 - Deleting or renaming files you did not create in this session.
 - Changing anything in `decisions/` other than adding a new record or marking one superseded.
 - Changing the token names or the component API conventions.
+- Renaming, removing or changing the value of an existing foundation token, or renaming or removing an icon name. The foundations are locked (0056), so these also need a decision record. Adding tokens or icons does not.
 
 ## Current phase
 
-Phase 2: foundations. See the roadmap in `docs/plan.md`. Decisions made in phase 1 are 0022 to 0037.
+Phase 3: wave 1 and the Bracket. See the roadmap in `docs/plan.md`. Decisions made in phase 1 are 0022 to 0037, and in phase 2 0038 to 0056.

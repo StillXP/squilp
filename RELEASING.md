@@ -5,7 +5,7 @@ Squilp releases are staged on npm by CI and go live only when the owner approves
 ## Every release
 
 1. Pull requests that change a published package carry a changeset. GitHub Actions collects them in a pull request called "chore: release".
-2. Approve that pull request's checks (GitHub's bot opens it, so they wait for a click) and merge it. The Release workflow stages every public package whose version is not on npm yet.
+2. Approve that pull request's checks (GitHub's bot opens it, so they wait for a click) and merge it with a merge commit, not a squash: the Release workflow stages only when the merge commit names `changeset-release/main`. The Release workflow stages every public package whose version is not on npm yet.
 3. Approve each staged package on npmjs.com, or with `npm stage list` and `npm stage approve <id>`.
 4. Run the Tag release workflow from the Actions tab. It tags each live version and makes its GitHub release.
 
@@ -24,9 +24,10 @@ Do these in order. Steps 4 to 6 must finish within 2 days, or the trusted publis
 5. On each package's settings page on npmjs.com, add a trusted publisher:
    - Publisher: GitHub Actions
    - Organization or user: `StillXP`
-   - Repository: `squilp`
+   - Repository: `squilp`, all lowercase. npm matches the name exactly, so `Squilp` fails with a 404 from the token exchange.
    - Workflow filename: `release.yml`
    - Environment: `npm`
+   - If the page offers it, allow staged publishing.
 6. Merge the "chore: release" pull request for 0.1.0, then follow steps 3 and 4 of Every release.
 
 A package that stops being private later needs steps 4 and 5 before its first release.
