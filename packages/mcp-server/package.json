@@ -18,13 +18,24 @@
       "default": "./dist/index.js"
     }
   },
+  "bin": {
+    "squilp-mcp": "./dist/bin.js"
+  },
   "files": [
     "dist"
   ],
   "scripts": {
-    "build": "tsc"
+    "build": "tsc",
+    "test": "node --test"
   },
   "devDependencies": {
+    "@types/node": "24.19.4",
     "typescript": "6.0.3"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.32.2",
+    "@squilp/core": "workspace:*",
+    "@squilp/tokens": "workspace:*",
+    "zod": "4.6.7"
   }
 }

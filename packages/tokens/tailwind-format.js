@@ -75,17 +75,58 @@ const darkArea = "[data-color-mode='dark']";
 const otherArea = `${darkArea} [data-color-mode]:not(${darkArea})`;
 const darkVariant = `&:where(${darkArea}, ${darkArea} *):not(:where(${otherArea}, ${otherArea} *))`;
 
-function themeVariables(token) {
+// The namespaces a token goes in, and the rest of its name after them.
+function themeNames(token) {
   const path = token.path.filter((part) => part !== '$root');
   const kind = twoWordKinds.includes(path[0]) ? path.slice(0, 2) : path.slice(0, 1);
   const found = namespaces[kind.join('.')];
   if (!found) {
     throw new Error(`${path.join('.')}: "${kind.join('.')}" has no Tailwind namespace`);
   }
-  const rest = path.slice(kind.length);
+  return { kind: kind.join('.'), found, rest: path.slice(kind.length) };
+}
+
+function themeVariables(token) {
+  const { kind, found, rest } = themeNames(token);
   const value = (namespace) => (literal.has(namespace) ? token.$value : `var(--${token.name})`);
   const lines = found.map((namespace) => `  --${[namespace, ...rest].join('-')}: ${value(namespace)};`);
-  return kind.join('.') === 'font.size' ? [...lines, defaultLineHeight(token)] : lines;
+  return kind === 'font.size' ? [...lines, defaultLineHeight(token)] : lines;
+}
+
+// The utilities that read each namespace, listed for the MCP server (0063). The
+// spacing scale feeds many more, such as px-, min-h- and inset-; these are the usual ones.
+const utilities = {
+  spacing: ['p', 'm', 'gap', 'w', 'h', 'size'],
+  'background-color': ['bg'],
+  'text-color': ['text'],
+  'border-color': ['border'],
+  'outline-color': ['outline'],
+  font: ['font'],
+  text: ['text'],
+  'font-weight': ['font'],
+  leading: ['leading'],
+  tracking: ['tracking'],
+  radius: ['rounded'],
+  'border-width': ['border'],
+  shadow: ['shadow'],
+  'transition-duration': ['duration'],
+  ease: ['ease'],
+  'z-index': ['z'],
+  container: ['max-w'],
+};
+
+// The Tailwind classes that use a token, such as bg-accent-hover. A breakpoint is
+// a variant, such as md:. A text style is one class of its own, such as text-heading-md.
+export function tailwindClasses(token) {
+  if (isTextStyle(token)) return [token.path.slice(0, -1).join('-')];
+  const { found, rest } = themeNames(token);
+  return found.flatMap((namespace) => {
+    const name = rest.join('-');
+    if (namespace === 'breakpoint') return [`${name}:`];
+    const prefixes = utilities[namespace];
+    if (!prefixes) throw new Error(`${token.path.join('.')}: the "${namespace}" namespace has no utilities listed`);
+    return prefixes.map((prefix) => `${prefix}-${name}`);
+  });
 }
 
 export function tailwindTheme({ dictionary }) {
