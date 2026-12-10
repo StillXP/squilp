@@ -1,0 +1,252 @@
+{
+  "$schema": "../component.schema.json",
+  "name": "Button",
+  "code": "Button",
+  "category": "Actions",
+  "summary": "Triggers an action in the current view, such as saving or submitting.",
+  "status": "alpha",
+  "platforms": {
+    "web": {
+      "supported": true
+    },
+    "ios": {
+      "supported": true
+    },
+    "android": {
+      "supported": true
+    }
+  },
+  "usage": {
+    "when": [
+      "For an action in the current view: save, submit, add, confirm.",
+      "Primary for the one main action of a view, secondary beside it, tertiary for low-emphasis actions in toolbars, cards and tables.",
+      "Danger for an action that cannot be undone, usually confirmed in a Dialog first."
+    ],
+    "whenNot": [
+      {
+        "situation": "Going to another page or URL.",
+        "instead": "Link"
+      },
+      {
+        "situation": "An action shown as an icon alone.",
+        "instead": "Icon button"
+      },
+      {
+        "situation": "Turning a submit button off to show form errors.",
+        "instead": "Field errors, with the button left on"
+      }
+    ]
+  },
+  "tokens": [
+    "color.background.accent",
+    "color.background.accent.hover",
+    "color.background.accent.pressed",
+    "color.background.accent-subtle",
+    "color.background.accent-subtle.pressed",
+    "color.background.subtle.hover",
+    "color.background.subtle.pressed",
+    "color.background.danger",
+    "color.background.danger.hover",
+    "color.background.danger.pressed",
+    "color.background.disabled",
+    "color.text.default",
+    "color.text.accent",
+    "color.text.on-accent",
+    "color.text.on-accent-subtle",
+    "color.text.on-danger",
+    "color.text.disabled",
+    "color.border.strong",
+    "color.border.disabled",
+    "color.border.focus",
+    "size.control.sm",
+    "size.control.md",
+    "size.control.lg",
+    "size.target.min",
+    "size.icon.sm",
+    "size.icon.md",
+    "size.icon.lg",
+    "space.inset.sm",
+    "space.inset.md",
+    "space.inset.lg",
+    "space.inline.sm",
+    "radius.control",
+    "radius.pill",
+    "border.width.thin",
+    "border.width.thick",
+    "text.label.md",
+    "text.label.lg",
+    "motion.duration.fast",
+    "motion.duration.slow",
+    "motion.easing.standard"
+  ],
+  "accessibility": {
+    "role": "A button, named by its text.",
+    "keyboard": [
+      {
+        "keys": "Tab and Shift+Tab",
+        "action": "Move focus to and from the button. A disabled button is skipped; a loading one is not."
+      },
+      {
+        "keys": "Enter or Space",
+        "action": "Press the button. Nothing happens while it is loading."
+      }
+    ],
+    "announced": [
+      "Its text, then \"button\".",
+      "While loading, its text and \"Loading\", and that it is busy where the screen reader says so.",
+      "When disabled, that it is dimmed or unavailable."
+    ],
+    "tests": []
+  },
+  "api": {
+    "props": [
+      {
+        "name": "children",
+        "type": "string",
+        "required": true,
+        "description": "The visible text, which is also the button's name. Start with a verb: \"Save score\", not \"OK\"."
+      },
+      {
+        "name": "variant",
+        "type": "string",
+        "values": [
+          "primary",
+          "secondary",
+          "tertiary",
+          "danger"
+        ],
+        "default": "primary",
+        "required": false,
+        "description": "The emphasis. Use one primary per view, and danger for actions that cannot be undone."
+      },
+      {
+        "name": "size",
+        "type": "string",
+        "values": [
+          "sm",
+          "md",
+          "lg"
+        ],
+        "default": "md",
+        "required": false,
+        "description": "The height, from the size.control tokens. Touch targets reach size.target.min whatever the size."
+      },
+      {
+        "name": "iconStart",
+        "type": "string",
+        "values": [
+          "add",
+          "back",
+          "close",
+          "confirm",
+          "date",
+          "download",
+          "edit",
+          "error",
+          "expand",
+          "favorite",
+          "filter",
+          "hide",
+          "info",
+          "menu",
+          "more",
+          "next",
+          "notifications",
+          "person",
+          "previous",
+          "remove",
+          "search",
+          "settings",
+          "share",
+          "show",
+          "sort",
+          "success",
+          "team",
+          "time",
+          "warning"
+        ],
+        "required": false,
+        "description": "An icon before the text."
+      },
+      {
+        "name": "iconEnd",
+        "type": "string",
+        "values": [
+          "add",
+          "back",
+          "close",
+          "confirm",
+          "date",
+          "download",
+          "edit",
+          "error",
+          "expand",
+          "favorite",
+          "filter",
+          "hide",
+          "info",
+          "menu",
+          "more",
+          "next",
+          "notifications",
+          "person",
+          "previous",
+          "remove",
+          "search",
+          "settings",
+          "share",
+          "show",
+          "sort",
+          "success",
+          "team",
+          "time",
+          "warning"
+        ],
+        "required": false,
+        "description": "An icon after the text, such as next for a step forward."
+      },
+      {
+        "name": "loading",
+        "type": "boolean",
+        "default": false,
+        "required": false,
+        "description": "Shows a spinner in place of iconStart and ignores presses. The button stays focusable and tells screen readers it is loading."
+      },
+      {
+        "name": "disabled",
+        "type": "boolean",
+        "default": false,
+        "required": false,
+        "description": "Turns the button off. Prefer saying why an action is not available."
+      },
+      {
+        "name": "fullWidth",
+        "type": "boolean",
+        "default": false,
+        "required": false,
+        "description": "Fills the width of its container, as on phone forms."
+      },
+      {
+        "name": "onPress",
+        "type": "() => void",
+        "required": false,
+        "description": "Called when the button is pressed, by pointer, touch, keyboard or assistive tech."
+      },
+      {
+        "name": "type",
+        "type": "string",
+        "values": [
+          "button",
+          "submit",
+          "reset"
+        ],
+        "default": "button",
+        "required": false,
+        "description": "What the button does in a form.",
+        "platformOnly": [
+          "web"
+        ]
+      }
+    ]
+  }
+}
