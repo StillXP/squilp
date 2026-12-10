@@ -25,7 +25,8 @@
   "scripts": {
     "build": "node icons/build.js && tsc && node metadata/build.js",
     "test": "node --test",
-    "props": "node metadata/props.js"
+    "props": "node metadata/props.js",
+    "figma": "node figma/components.js"
   },
   "devDependencies": {
     "@material-symbols/svg-400": "0.50.0",
