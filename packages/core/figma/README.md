@@ -47,3 +47,19 @@ A script holds its data, the docs text and icon paths, as `PAGE`, with checksums
 - A slot cannot use grid auto layout, which is one reason Grid has no component.
 - Heading's level and Text's `as` are not in Figma: they change nothing you can see.
 - Color is the text or glyph layer's fill variable, not a property.
+## Code Connect
+
+`code-connect.js` writes Code Connect templates to `figma/dist/code-connect/`, from the same metadata and value lists, so Dev Mode and the Figma MCP show the React code for an instance (0074). Text, Heading, Icon and Stack each have one, and so does every `Icons/<name>` set, which tells the Icon template its name and `filled`. Grid has no Figma component, so it has none.
+
+1. Once, put a Figma personal access token with the Code Connect write and file content read scopes in the repository's `.env` file, which git ignores, as `FIGMA_ACCESS_TOKEN=…`. The library key comes from `packages/tokens/figma/tokens.config.local.json`: the templates name a placeholder, and the `figma.config.json` written beside them replaces it.
+2. Run `pnpm --filter @squilp/core figma:connect` after the page scripts. It writes the templates and publishes them with the Code Connect CLI.
+3. Check one instance in Dev Mode, or read a frame's mappings with the Figma MCP's `get_code_connect_map`.
+
+`library-nodes.json` holds the node IDs of the component sets in the library. The page scripts update sets in place, so they stay the same; a new component adds its set's ID there. The test fails if a template has no ID or an ID has no template.
+
+Limits:
+
+- Figma Professional allows one active Code Connect library and one framework: the Squilp library, and React (0023). A plan admin sets them in Figma's Code Connect settings.
+- The official Figma MCP's `add_code_connect_map` refuses Professional plans, so publishing goes through the CLI.
+- Heading's level is not in Figma. The template uses the level whose default size matches, and adds `size` only for display.
+- Stack's align, justify and wrap are not properties, so the snippet leaves them out. An instance nested two slots deep shows Figma's generated markup instead of its snippet.

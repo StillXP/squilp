@@ -758,7 +758,7 @@ export function checksum(text) {
 // inFigma's code for one kind of page: the lines between "// #kinds" markers
 // that list other kinds are left out, and so are the markers.
 export function codeFor(kind) {
-  const lines = inFigma.toString().replace(/^async function inFigma\(PAGE\)/, 'async function run(PAGE)').split('\n');
+  const lines = inFigma.toString().replace(/^async function inFigma\(PAGE\)/, 'async function run(PAGE)').split(/\r?\n/);
   const kept = [];
   let keep = true;
   for (const line of lines) {

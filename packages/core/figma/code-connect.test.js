@@ -1,0 +1,66 @@
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { test } from 'node:test';
+import { config, templates } from './code-connect.js';
+import { figmaProps, loadInputs } from './components.js';
+
+const inputs = await loadInputs();
+const files = templates(inputs);
+const nodes = JSON.parse(readFileSync(new URL('./library-nodes.json', import.meta.url), 'utf8'));
+
+// Runs a template as Dev Mode would, against an instance with these property
+// values. figma.code joins the pieces, which is enough to read the snippet.
+function render(file, values, swap) {
+  const body = files[file].replace("import figma from 'figma'", '').replace('export default', 'return');
+  const code = (strings, ...parts) => strings.reduce((text, string, index) => text + string + (index < parts.length ? (parts[index] ?? '') : ''), '');
+  const instance = {
+    getEnum: (name, mapping) => {
+      assert.ok(Object.hasOwn(mapping, values[name]), `${file}: ${name}=${values[name]} is not in the mapping`);
+      return mapping[values[name]];
+    },
+    getString: (name) => values[name],
+    getSlot: (name) => values[name],
+    getInstanceSwap: () => swap,
+  };
+  return new Function('figma', body)({ code, selectedInstance: instance });
+}
+
+test('every component in the library has a template, and every node ID is used', () => {
+  const used = Object.values(files).map((text) => text.match(/node-id=(\d+-\d+)/)[1].replace('-', ':'));
+  assert.deepEqual(used.sort(), Object.entries(nodes).filter(([key]) => !key.startsWith('$')).map(([, id]) => id).sort());
+  for (const icon of inputs.icons) assert.ok(files[`Icons-${icon.name}.figma.js`], icon.name);
+  assert.equal(files['Grid.figma.js'], undefined, 'Grid has no Figma component (0072)');
+});
+
+test('every Figma property in the Props tables is read by its template', () => {
+  for (const [name, rows] of Object.entries(figmaProps)) {
+    if (name === 'Grid') continue;
+    for (const row of Object.values(rows).filter((entry) => entry.property)) {
+      assert.match(files[`${name}.figma.js`], new RegExp(`\\('${row.property}'`), `${name} ${row.property}`);
+    }
+  }
+});
+
+test('no template holds the library key: the url names a placeholder', () => {
+  for (const [file, text] of Object.entries(files)) assert.match(text, /^\/\/ url=https:\/\/www\.figma\.com\/design\/SQUILP_LIBRARY\//, file);
+  assert.deepEqual(config('key').codeConnect.documentUrlSubstitutions, { SQUILP_LIBRARY: 'key' });
+});
+
+test('Text and Heading leave out what code takes by default', () => {
+  assert.equal(render('Text.figma.js', { variant: 'body-md', children: 'Hi' }).example, '<Text>Hi</Text>');
+  assert.equal(render('Text.figma.js', { variant: 'label-sm', children: 'Hi' }).example, '<Text variant="label-sm">Hi</Text>');
+  assert.equal(render('Heading.figma.js', { size: 'md', children: 'Pool A' }).example, '<Heading level={3}>Pool A</Heading>');
+  assert.equal(render('Heading.figma.js', { size: 'xs', children: 'Pool A' }).example, '<Heading level={5}>Pool A</Heading>');
+  assert.equal(render('Heading.figma.js', { size: 'display', children: 'Pool A' }).example, '<Heading level={1} size="display">Pool A</Heading>');
+});
+
+test('Icon reads the name and filled from the swapped glyph', () => {
+  const glyph = (filled) => ({ type: 'INSTANCE', executeTemplate: () => render('Icons-edit.figma.js', { filled: String(filled) }) });
+  assert.equal(render('Icon.figma.js', { size: 'md' }, glyph(false)).example, '<Icon name="edit" />');
+  assert.equal(render('Icon.figma.js', { size: 'lg' }, glyph(true)).example, '<Icon name="edit" size="lg" filled />');
+});
+
+test('Stack drops Figma’s gap none, and the default direction', () => {
+  assert.equal(render('Stack.figma.js', { direction: 'vertical', gap: 'none', children: 'x' }).example, '<Stack>\n  x\n</Stack>');
+  assert.equal(render('Stack.figma.js', { direction: 'horizontal', gap: 'lg', children: 'x' }).example, '<Stack direction="horizontal" gap="lg">\n  x\n</Stack>');
+});

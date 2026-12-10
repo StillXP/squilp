@@ -77,3 +77,4 @@ Squilp's architecture decision records, numbered and never deleted. A superseded
 | 0071 | [Components import the text styles module](0071-text-styles-imported-once.md) | Accepted |
 | 0072 | [Figma components are generated from code](0072-figma-components-from-code.md) | Accepted |
 | 0073 | [Component pages use Lock In's page format](0073-component-pages-in-lock-in-format.md) | Accepted |
+| 0074 | [Code Connect templates are generated from the metadata](0074-code-connect-from-metadata.md) | Accepted |

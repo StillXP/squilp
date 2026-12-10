@@ -1,0 +1,150 @@
+// Writes figma/dist/code-connect/, the Code Connect templates that map the
+// Figma library's components to the React components (decision record 0074),
+// from the same metadata and value lists as the page scripts. Publish them with
+// `pnpm --filter @squilp/core figma:connect`, which runs the Code Connect CLI
+// with the token in the repository's .env file.
+//
+// Grid has no Figma component (0072), so it has no template. Each Icons/<name>
+// set gets a small template that the Icon template reads through the name swap.
+import console from 'node:console';
+import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { argv } from 'node:process';
+import { fileURLToPath } from 'node:url';
+import { loadInputs } from './components.js';
+
+const REPO = 'https://github.com/StillXP/squilp/blob/main/packages/react/src/components/';
+const IMPORT = (name) => `import { ${name} } from '@squilp/react'`;
+
+const nodes = JSON.parse(readFileSync(new URL('./library-nodes.json', import.meta.url), 'utf8'));
+const identity = (values) => Object.fromEntries(values.map((value) => [String(value), value]));
+
+// One template: the url, source and component comments, then a parserless body.
+function template({ node, component, source, body }) {
+  if (!nodes[node]) throw new Error(`No node ID for ${node} in figma/library-nodes.json`);
+  return [
+    `// url=https://www.figma.com/design/SQUILP_LIBRARY/Squilp?node-id=${nodes[node].replace(':', '-')}`,
+    `// source=${source}`,
+    `// component=${component}`,
+    "import figma from 'figma'",
+    'const instance = figma.selectedInstance',
+    '',
+    body.trim(),
+    '',
+  ].join('\n');
+}
+
+const prop = (metadata, component, name) => metadata[component].api.props.find((entry) => entry.name === name);
+
+export function templates({ metadata, icons, lists }) {
+  const files = {};
+  const add = (file, node, component, body) => {
+    files[file] = template({ node, component, source: `${REPO}${component}/${component}.tsx`, body });
+  };
+
+  const textVariant = prop(metadata, 'Text', 'variant');
+  add('Text.figma.js', 'Text', 'Text', `
+const variant = instance.getEnum('variant', ${JSON.stringify(identity(textVariant.values))})
+const children = instance.getString('children')
+
+export default {
+  example: figma.code\`<Text\${variant === '${textVariant.default}' ? '' : \` variant="\${variant}"\`}>\${children}</Text>\`,
+  imports: [${JSON.stringify(IMPORT('Text'))}],
+  id: 'text',
+  metadata: { nestable: true },
+}`);
+
+  // Figma has no level, which sets the page outline. The template picks the
+  // level whose default size is the one chosen, and adds size only for display.
+  const levelForSize = {};
+  for (const [level, size] of Object.entries(lists.headingSizeForLevel)) levelForSize[size] ??= Number(level);
+  add('Heading.figma.js', 'Heading', 'Heading', `
+const size = instance.getEnum('size', ${JSON.stringify(identity(lists.headingSizes))})
+const children = instance.getString('children')
+const levels = ${JSON.stringify(levelForSize)}
+const level = levels[size] ?? 1
+
+export default {
+  example: figma.code\`<Heading level={\${level}}\${levels[size] ? '' : \` size="\${size}"\`}>\${children}</Heading>\`,
+  imports: [${JSON.stringify(IMPORT('Heading'))}],
+  id: 'heading',
+  metadata: { nestable: true },
+}`);
+
+  // Each glyph set says its own name and filled value, for the Icon template.
+  for (const icon of icons) {
+    add(`Icons-${icon.name}.figma.js`, `Icons/${icon.name}`, 'Icon', `
+const filled = instance.getEnum('filled', { true: true, false: false })
+
+export default {
+  example: figma.code\`<Icon name="${icon.name}"\${filled ? ' filled' : ''} />\`,
+  imports: [${JSON.stringify(IMPORT('Icon'))}],
+  id: 'icons-${icon.name}',
+  metadata: { nestable: true, props: { name: '${icon.name}', filled } },
+}`);
+  }
+
+  const iconSize = prop(metadata, 'Icon', 'size');
+  add('Icon.figma.js', 'Icon', 'Icon', `
+const size = instance.getEnum('size', ${JSON.stringify(identity(iconSize.values))})
+const glyph = instance.getInstanceSwap('name')
+let name
+let filled
+if (glyph && glyph.type === 'INSTANCE') {
+  const props = glyph.executeTemplate().metadata.props
+  name = props.name
+  filled = props.filled
+}
+
+export default {
+  example: figma.code\`<Icon name="\${name}"\${size === '${iconSize.default}' ? '' : \` size="\${size}"\`}\${filled ? ' filled' : ''} />\`,
+  imports: [${JSON.stringify(IMPORT('Icon'))}],
+  id: 'icon',
+  metadata: { nestable: true },
+}`);
+
+  // align, justify and wrap are the slot's auto layout, not properties (0072),
+  // so the template leaves them out. Figma's gap none is code's no gap.
+  const direction = prop(metadata, 'Stack', 'direction');
+  const gaps = [...new Set([...lists.verticalGaps, ...lists.horizontalGaps])];
+  add('Stack.figma.js', 'Stack', 'Stack', `
+const direction = instance.getEnum('direction', ${JSON.stringify(identity(direction.values))})
+const gap = instance.getEnum('gap', ${JSON.stringify({ none: '', ...identity(gaps) })})
+const children = instance.getSlot('children')
+
+export default {
+  example: figma.code\`<Stack\${direction === '${direction.default}' ? '' : \` direction="\${direction}"\`}\${gap ? \` gap="\${gap}"\` : ''}>
+  \${children}
+</Stack>\`,
+  imports: [${JSON.stringify(IMPORT('Stack'))}],
+  id: 'stack',
+  metadata: { nestable: true },
+}`);
+
+  return files;
+}
+
+// The library's file key stays out of the repo (0029): the url comments name a
+// placeholder, which figma.config.json, written here, replaces.
+export function config(fileKey) {
+  return {
+    codeConnect: {
+      include: ['*.figma.js'],
+      label: 'React',
+      documentUrlSubstitutions: { SQUILP_LIBRARY: fileKey },
+    },
+  };
+}
+
+if (argv[1] === fileURLToPath(import.meta.url)) {
+  const local = new URL('../../tokens/figma/tokens.config.local.json', import.meta.url);
+  if (!existsSync(local)) throw new Error('No packages/tokens/figma/tokens.config.local.json: it holds the library file key (0050)');
+  const { figmaFile } = JSON.parse(readFileSync(local, 'utf8'));
+  const out = fileURLToPath(new URL('./dist/code-connect/', import.meta.url));
+  rmSync(out, { recursive: true, force: true });
+  mkdirSync(out, { recursive: true });
+  const files = templates(await loadInputs());
+  for (const [file, text] of Object.entries(files)) writeFileSync(join(out, file), text);
+  writeFileSync(join(out, 'figma.config.json'), `${JSON.stringify(config(figmaFile), null, 2)}\n`);
+  console.log(`Wrote ${Object.keys(files).length} templates to figma/dist/code-connect/.`);
+}

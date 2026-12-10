@@ -26,9 +26,11 @@
     "build": "node icons/build.js && tsc && node metadata/build.js",
     "test": "node --test",
     "props": "node metadata/props.js",
-    "figma": "node figma/components.js"
+    "figma": "node figma/components.js",
+    "figma:connect": "node figma/code-connect.js && node --env-file-if-exists=../../.env node_modules/@figma/code-connect/bin/figma connect publish --dir figma/dist/code-connect --skip-update-check --exit-on-unreadable-files"
   },
   "devDependencies": {
+    "@figma/code-connect": "2.2.0",
     "@material-symbols/svg-400": "0.50.0",
     "@squilp/tokens": "workspace:*",
     "ajv": "8.20.0",
