@@ -1,5 +1,11 @@
 # @squilp/core
 
+## 0.1.6
+
+### Patch Changes
+
+- eebb8b2: Move Text, Heading, Icon, Stack and Grid to Beta, with their screen reader, keyboard and text scaling test records on web, iOS and Android.
+
 ## 0.1.5
 
 ### Patch Changes
