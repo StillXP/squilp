@@ -12,6 +12,7 @@
     "chromatic": "chromatic"
   },
   "dependencies": {
+    "@squilp/react": "workspace:*",
     "@squilp/tokens": "workspace:*"
   },
   "devDependencies": {

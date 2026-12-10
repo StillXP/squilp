@@ -1,0 +1,89 @@
+{
+  "$schema": "../component.schema.json",
+  "name": "Heading",
+  "code": "Heading",
+  "category": "Primitives",
+  "summary": "A heading with a level for the page outline and a size chosen apart from it.",
+  "status": "alpha",
+  "platforms": {
+    "web": {
+      "supported": true
+    },
+    "ios": {
+      "supported": true
+    },
+    "android": {
+      "supported": true
+    }
+  },
+  "usage": {
+    "when": [
+      "The title of a page, a section or a card."
+    ],
+    "whenNot": [
+      {
+        "situation": "Large text that does not start a section, such as a score.",
+        "instead": "Text, or Heading only where it starts a section"
+      },
+      {
+        "situation": "A small label above a title.",
+        "instead": "Text with variant overline"
+      }
+    ]
+  },
+  "tokens": [
+    "text.display",
+    "text.heading.xl",
+    "text.heading.lg",
+    "text.heading.md",
+    "text.heading.sm",
+    "text.heading.xs",
+    "color.text.default"
+  ],
+  "accessibility": {
+    "role": "h1 to h6 on the web, from level. A header on iOS and Android, which have no heading levels.",
+    "keyboard": [],
+    "announced": [
+      "The text, then \"heading\". On the web, screen readers also say the level."
+    ],
+    "tests": []
+  },
+  "api": {
+    "props": [
+      {
+        "name": "children",
+        "type": "ReactNode",
+        "required": true,
+        "description": "The heading text."
+      },
+      {
+        "name": "level",
+        "type": "number",
+        "values": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "required": true,
+        "description": "Where the heading sits in the page's outline: h1 to h6 on the web, a header on iOS and Android."
+      },
+      {
+        "name": "size",
+        "type": "string",
+        "values": [
+          "display",
+          "xl",
+          "lg",
+          "md",
+          "sm",
+          "xs"
+        ],
+        "required": false,
+        "description": "The text style, chosen apart from the level. Without it, level 1 is xl, 2 lg, 3 md, 4 sm, and 5 and 6 xs."
+      }
+    ]
+  }
+}

@@ -1,0 +1,70 @@
+---
+title: Text
+description: Body, label, caption, overline and code text, in one of the text styles and a text color role.
+---
+
+## Overview
+
+Text sets running text, labels, captions and code in one of Squilp's text styles and a text color role. Status: Alpha on web, iOS and Android.
+
+```tsx
+import { Text } from '@squilp/react'; // or '@squilp/react-native'
+
+<Text>Northside Spikers won the final in three sets.</Text>
+<Text variant="caption" color="muted">Updated 2 minutes ago</Text>
+```
+
+## When to use
+
+- Use Text for anything that is not a heading: paragraphs, labels, captions, overlines and code.
+- Nest a Text to change part of a sentence, with `as="span"` on the web.
+- Use [Heading](/components/heading/) for titles, and Link or Button for text that does something.
+
+## Anatomy
+
+One text element. On the web it is a `p`, or a `span` with `as="span"`. On iOS and Android it is a native text view.
+
+## Variants and states
+
+- **variant:** `body-lg`, `body-md` (default), `body-sm`, `label-lg`, `label-md`, `label-sm`, `caption`, `overline` and `code`, the text styles of the same names.
+- **color:** `default` (default), `muted`, `accent`, `danger`, `success`, `warning`, `info` and `live`, the `color.text` roles. An [Icon](/components/icon/) inside the text takes the same color.
+
+Text has no interactive states. Storybook shows every variant and color in each color mode.
+
+## Platform notes
+
+- **Web:** `as` chooses `p` or `span`. A `p` cannot hold another `p`, so nested Text needs `as="span"`.
+- **iOS and Android:** `as` does not exist. Nested Text is inline by itself. Text follows the system text size, and font scaling is never turned off.
+- Screenshots come with the Beta release.
+
+## Accessibility
+
+- **Role:** plain text. A screen reader reads it as written.
+- **Keyboard:** none; Text is never focusable.
+- **Text scaling:** sizes are in rem on the web and follow Dynamic Type and font scale on mobile. Long words break rather than overflow at 400% zoom.
+- **Contrast:** the color roles are checked against their surfaces in every color mode in CI (see Color).
+- **Test record:** not tested with a screen reader yet. Beta needs a VoiceOver, TalkBack and NVDA pass.
+
+## Tokens
+
+`text.body.lg`, `text.body.md`, `text.body.sm`, `text.label.lg`, `text.label.md`, `text.label.sm`, `text.caption`, `text.overline`, `text.code`, and `color.text.default`, `color.text.muted`, `color.text.accent`, `color.text.danger`, `color.text.success`, `color.text.warning`, `color.text.info` and `color.text.live`.
+
+## API
+
+| Prop | Values | Default | Notes |
+| --- | --- | --- | --- |
+| `children` | ReactNode | Required | The text |
+| `variant` | `body-lg`, `body-md`, `body-sm`, `label-lg`, `label-md`, `label-sm`, `caption`, `overline`, `code` | `body-md` | The text style |
+| `color` | `default`, `muted`, `accent`, `danger`, `success`, `warning`, `info`, `live` | `default` | The color role |
+| `as` | `p`, `span` | `p` | Web only |
+
+## Do and don't
+
+- **Do** pick the variant for what the text is, such as `label-md` for a control's label.
+- **Do** pair a status color with words or an icon, never color alone.
+- **Don't** use Text for a section title; screen reader users navigate by headings.
+- **Don't** switch scores to `code` to line digits up; use the font's tabular figures (see Typography).
+
+## Changelog
+
+- First version, at Alpha.

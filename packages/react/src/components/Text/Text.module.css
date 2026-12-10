@@ -1,0 +1,37 @@
+/* Text sets a text color role. Its text style class comes from the shared module (0068, 0071). */
+.text {
+  margin: 0;
+  overflow-wrap: break-word;
+}
+
+.color-default {
+  color: var(--squilp-color-text-default);
+}
+
+.color-muted {
+  color: var(--squilp-color-text-muted);
+}
+
+.color-accent {
+  color: var(--squilp-color-text-accent);
+}
+
+.color-danger {
+  color: var(--squilp-color-text-danger);
+}
+
+.color-success {
+  color: var(--squilp-color-text-success);
+}
+
+.color-warning {
+  color: var(--squilp-color-text-warning);
+}
+
+.color-info {
+  color: var(--squilp-color-text-info);
+}
+
+.color-live {
+  color: var(--squilp-color-text-live);
+}

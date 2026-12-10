@@ -24,4 +24,4 @@ The first `test` needs Chromium: `pnpm --filter @squilp/storybook exec playwrigh
   ```
 
   CI runs Chromatic with TurboSnap when tokens, core, react or Storybook change. It needs the `CHROMATIC_PROJECT_TOKEN` secret.
-- **Stories:** only `src/` loads for now, with the `Foundations/Smoke` story. Where component stories live is decided with the first component.
+- **Stories:** component stories sit beside their components, as `packages/react/src/components/<Name>/<Name>.stories.tsx`, and import the source, not the built package (0067). Their play functions are the web unit tests. `variantsSnapshot` in `packages/react/src/components/snapshot.ts` holds the Chromatic setting above. This app's own `src/` keeps the `Foundations/Smoke` story.

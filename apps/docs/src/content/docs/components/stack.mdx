@@ -1,0 +1,71 @@
+---
+title: Stack
+description: Lays children out in a column or a row, with a gap from the space tokens.
+---
+
+## Overview
+
+Stack lays children out in one direction with a gap between them, so components need no margins. Status: Alpha on web, iOS and Android.
+
+```tsx
+import { Stack, Text } from '@squilp/react'; // or '@squilp/react-native'
+
+<Stack gap="md">
+  <Text>Northside Spikers</Text>
+  <Text>Harbor Blockers</Text>
+</Stack>
+```
+
+## When to use
+
+- Space between components in one direction: a form's fields, a card's content, a row of buttons.
+- Use [Grid](/components/grid/) for rows and columns at once.
+
+## Anatomy
+
+One flex container: a `div` on the web, a view on iOS and Android.
+
+## Variants and states
+
+- **direction:** `vertical` (default) or `horizontal`.
+- **gap:** `xs` to `xl` when vertical, from `space.stack`; `xs` to `lg` when horizontal, from `space.inline`, which has no `xl`. No gap without one.
+- **align:** `start`, `center`, `end` or `stretch` (default), across the direction.
+- **justify:** `start` (default), `center`, `end` or `between`, along the direction.
+- **wrap:** lets children run onto a new line.
+
+## Platform notes
+
+- The same flex layout on every platform: CSS flexbox on the web, Yoga on iOS and Android.
+- Screenshots come with the Beta release.
+
+## Accessibility
+
+- **Role:** none. Stack adds nothing to the accessibility tree.
+- **Reading order:** follows the order of the children, which never changes visually, so focus and reading order match what is seen.
+- **Test record:** not tested with a screen reader yet. Beta needs a VoiceOver, TalkBack and NVDA pass.
+
+## Tokens
+
+`space.stack.xs`, `space.stack.sm`, `space.stack.md`, `space.stack.lg`, `space.stack.xl`, `space.inline.xs`, `space.inline.sm`, `space.inline.md` and `space.inline.lg`.
+
+## API
+
+| Prop | Values | Default | Notes |
+| --- | --- | --- | --- |
+| `children` | ReactNode | Required | In reading order |
+| `direction` | `vertical`, `horizontal` | `vertical` | |
+| `gap` | `xs`, `sm`, `md`, `lg`, `xl` | None | `xl` only when vertical |
+| `align` | `start`, `center`, `end`, `stretch` | `stretch` | |
+| `justify` | `start`, `center`, `end`, `between` | `start` | |
+| `wrap` | boolean | `false` | |
+
+## Do and don't
+
+- **Do** nest Stacks for layouts in both directions, such as rows inside a column.
+- **Do** let `wrap` keep a row of tags readable on a phone.
+- **Don't** reorder children with layout; reading order must match what is seen.
+- **Don't** wrap components in extra elements just for margins; that is what `gap` is for.
+
+## Changelog
+
+- First version, at Alpha.

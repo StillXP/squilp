@@ -1,0 +1,121 @@
+{
+  "$schema": "../component.schema.json",
+  "name": "Text",
+  "code": "Text",
+  "category": "Primitives",
+  "summary": "Body, label, caption, overline and code text, in one of the text styles and a text color role.",
+  "status": "alpha",
+  "platforms": {
+    "web": {
+      "supported": true
+    },
+    "ios": {
+      "supported": true
+    },
+    "android": {
+      "supported": true
+    }
+  },
+  "usage": {
+    "when": [
+      "Running text, labels, captions and code that is not a heading.",
+      "Part of a sentence in another color or style, as a nested Text."
+    ],
+    "whenNot": [
+      {
+        "situation": "A title for a page or a section.",
+        "instead": "Heading"
+      },
+      {
+        "situation": "Text that does something when pressed.",
+        "instead": "Link or Button"
+      }
+    ]
+  },
+  "tokens": [
+    "text.body.lg",
+    "text.body.md",
+    "text.body.sm",
+    "text.label.lg",
+    "text.label.md",
+    "text.label.sm",
+    "text.caption",
+    "text.overline",
+    "text.code",
+    "color.text.default",
+    "color.text.muted",
+    "color.text.accent",
+    "color.text.danger",
+    "color.text.success",
+    "color.text.warning",
+    "color.text.info",
+    "color.text.live"
+  ],
+  "accessibility": {
+    "role": "Plain text: a paragraph or a span on the web, static text on iOS and Android.",
+    "keyboard": [],
+    "announced": [
+      "The text, as written."
+    ],
+    "tests": []
+  },
+  "api": {
+    "props": [
+      {
+        "name": "children",
+        "type": "ReactNode",
+        "required": true,
+        "description": "The text. To change part of it, nest another Text, with `as=\"span\"` on the web."
+      },
+      {
+        "name": "variant",
+        "type": "string",
+        "values": [
+          "body-lg",
+          "body-md",
+          "body-sm",
+          "label-lg",
+          "label-md",
+          "label-sm",
+          "caption",
+          "overline",
+          "code"
+        ],
+        "default": "body-md",
+        "required": false,
+        "description": "The text style."
+      },
+      {
+        "name": "color",
+        "type": "string",
+        "values": [
+          "default",
+          "muted",
+          "accent",
+          "danger",
+          "success",
+          "warning",
+          "info",
+          "live"
+        ],
+        "default": "default",
+        "required": false,
+        "description": "The color role. An Icon inside the text takes the same color."
+      },
+      {
+        "name": "as",
+        "type": "string",
+        "values": [
+          "p",
+          "span"
+        ],
+        "default": "p",
+        "required": false,
+        "description": "The element: a paragraph, or a span inside other text.",
+        "platformOnly": [
+          "web"
+        ]
+      }
+    ]
+  }
+}

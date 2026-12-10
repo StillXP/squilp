@@ -1,0 +1,6 @@
+/* Its text style class comes from the shared module (0068, 0071). */
+.heading {
+  margin: 0;
+  color: var(--squilp-color-text-default);
+  overflow-wrap: break-word;
+}

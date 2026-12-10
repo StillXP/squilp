@@ -1,0 +1,71 @@
+---
+title: Icon
+description: An icon from the semantic icon map, decorative unless it has a label.
+---
+
+## Overview
+
+Icon draws an icon from the [icon map](/foundations/iconography/), by meaning. It is decorative unless it has a `label`. It replaces Lock In's Icon, keeping its label behavior and sizes and drawing Material Symbols instead. Status: Alpha on web, iOS and Android.
+
+```tsx
+import { Icon } from '@squilp/react'; // or '@squilp/react-native'
+
+<Icon name="favorite" />
+<Icon name="error" color="danger" label="Error" />
+```
+
+## When to use
+
+- Beside text, to help it be recognized. Leave the label out: the text already says it.
+- Alone, where the icon carries meaning, such as a status in a table cell. Give it a label.
+- For an icon that does something when pressed, use Icon button.
+
+## Anatomy
+
+An SVG of one path on Material's 960-unit view box. On iOS and Android the SVG sits in a view that carries the accessibility props.
+
+## Variants and states
+
+- **name:** one of the 29 names in the icon map.
+- **size:** `sm`, `md` (default), `lg` and `xl`: 16, 20, 24 and 32 px.
+- **color:** `current` (default), which takes the color of the text around the icon, or a `color.text` role: `default`, `muted`, `accent`, `danger`, `success`, `warning`, `info` or `live`.
+- **filled:** the filled version, for selected states such as the current tab.
+
+## Platform notes
+
+- **Web:** the icon fills with `currentColor`, so it follows the text around it and Windows High Contrast's forced colors.
+- **iOS and Android:** React Native passes no text color down, so Text and Heading tell Icon theirs and `current` means the same as on the web. Lock In's raw `tint` prop is gone. Needs `react-native-svg` in the app, which Expo includes.
+- Screenshots come with the Beta release.
+
+## Accessibility
+
+- **Role:** hidden from assistive tech without a label; an image with that name with one.
+- **Announced:** nothing without a label; the label, then "image", with one.
+- **Keyboard:** none; icons are never focusable. Wrap one in a control to make it interactive.
+- **Contrast:** an icon that carries meaning needs 3:1 against its surface; the color roles are checked in CI (see Color).
+- **Test record:** not tested with a screen reader yet. Beta needs a VoiceOver, TalkBack and NVDA pass.
+
+## Tokens
+
+`size.icon.sm`, `size.icon.md`, `size.icon.lg`, `size.icon.xl`, and the `color.text` roles `default`, `muted`, `accent`, `danger`, `success`, `warning`, `info` and `live`.
+
+## API
+
+| Prop | Values | Default | Notes |
+| --- | --- | --- | --- |
+| `name` | A name from the icon map | Required | The icon, by meaning |
+| `size` | `sm`, `md`, `lg`, `xl` | `md` | From `size.icon` |
+| `color` | `current`, `default`, `muted`, `accent`, `danger`, `success`, `warning`, `info`, `live` | `current` | |
+| `filled` | boolean | `false` | Selected states |
+| `label` | string | None | Names an icon that stands alone |
+
+## Do and don't
+
+- **Do** pair a status icon with a status color and words.
+- **Do** label an icon that is the only thing saying what it means.
+- **Don't** label an icon that sits beside text saying the same, or screen readers say it twice.
+- **Don't** make an Icon pressable; use Icon button.
+
+## Changelog
+
+- First version, at Alpha.

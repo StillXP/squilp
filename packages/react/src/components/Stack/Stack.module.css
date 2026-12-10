@@ -1,0 +1,85 @@
+/* Vertical gaps come from space.stack, horizontal ones from space.inline (0068). */
+.stack {
+  display: flex;
+  min-inline-size: 0;
+}
+
+.vertical {
+  flex-direction: column;
+}
+
+.horizontal {
+  flex-direction: row;
+}
+
+.wrap {
+  flex-wrap: wrap;
+}
+
+.vertical-gap-xs {
+  gap: var(--squilp-space-stack-xs);
+}
+
+.vertical-gap-sm {
+  gap: var(--squilp-space-stack-sm);
+}
+
+.vertical-gap-md {
+  gap: var(--squilp-space-stack-md);
+}
+
+.vertical-gap-lg {
+  gap: var(--squilp-space-stack-lg);
+}
+
+.vertical-gap-xl {
+  gap: var(--squilp-space-stack-xl);
+}
+
+.horizontal-gap-xs {
+  gap: var(--squilp-space-inline-xs);
+}
+
+.horizontal-gap-sm {
+  gap: var(--squilp-space-inline-sm);
+}
+
+.horizontal-gap-md {
+  gap: var(--squilp-space-inline-md);
+}
+
+.horizontal-gap-lg {
+  gap: var(--squilp-space-inline-lg);
+}
+
+.align-start {
+  align-items: flex-start;
+}
+
+.align-center {
+  align-items: center;
+}
+
+.align-end {
+  align-items: flex-end;
+}
+
+.align-stretch {
+  align-items: stretch;
+}
+
+.justify-start {
+  justify-content: flex-start;
+}
+
+.justify-center {
+  justify-content: center;
+}
+
+.justify-end {
+  justify-content: flex-end;
+}
+
+.justify-between {
+  justify-content: space-between;
+}

@@ -13,7 +13,7 @@ Build the workspace first (`pnpm build`), because the stories read the built tok
 - **Expo Go:** the app uses only modules that Expo Go has, so it runs on the iPhone with no Apple Developer account (0024).
 - **Controls and actions** are built into the on-device UI. Open the panel from the bottom bar.
 - **Color modes:** stories follow the device's light or dark setting. A story can fix one with `parameters: { colorMode: 'high-contrast' }`.
-- **Stories:** only `src/` loads for now, with the `Foundations/Smoke` story. Where component stories live is decided with the first component, as on the web.
+- **Stories:** component stories sit beside their components, as `packages/react-native/src/components/<Name>/<Name>.stories.tsx`, and import the source, as on the web (0067). Metro retries a relative `.js` import without the extension, because the sources use `.js` for tsc. The preview wraps every story in `SquilpProvider` with the story's color mode (0070). This app's own `src/` keeps the `Foundations/Smoke` story.
 - **`.rnstorybook/storybook.requires.ts`** is generated when Metro starts. Commit it when it changes, so the typecheck sees the new stories.
 - **Tests** don't run here. React Native Testing Library runs in `packages/react-native` with `pnpm test`.
 
