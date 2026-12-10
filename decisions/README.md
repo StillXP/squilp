@@ -75,3 +75,4 @@ Squilp's architecture decision records, numbered and never deleted. A superseded
 | 0069 | [Grid follows its own width](0069-grid-sizes-by-its-own-width.md) | Accepted |
 | 0070 | [How React Native components get the color mode](0070-native-color-modes.md) | Accepted |
 | 0071 | [Components import the text styles module](0071-text-styles-imported-once.md) | Accepted |
+| 0072 | [Figma components are generated from code](0072-figma-components-from-code.md) | Accepted |

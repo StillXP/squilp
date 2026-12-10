@@ -27,7 +27,7 @@
       },
       {
         "situation": "Space inside a component, such as padding.",
-        "instead": "The component's own spacing"
+        "instead": "the component's own spacing"
       }
     ]
   },
