@@ -97,7 +97,7 @@ test('a script whose data changed stops, naming the part', async () => {
   const changed = script.replace(path, path.replace('69.96', '69.960'));
   assert.notEqual(changed, script);
   await assert.rejects(runScript(changed), /changed after it was generated \(icon search\)/);
-  const docs = pageScript(byName.Text).replace('· ALPHA"', '· BETA"');
+  const docs = pageScript(byName.Text).replace(byName.Text.docs.summary, `${byName.Text.docs.summary} `);
   await assert.rejects(runScript(docs), /\(docs\)/);
 });
 

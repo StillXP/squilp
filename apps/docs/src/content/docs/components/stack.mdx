@@ -5,7 +5,7 @@ description: Lays children out in a column or a row, with a gap from the space t
 
 ## Overview
 
-Stack lays children out in one direction with a gap between them, so components need no margins. Status: Alpha on web, iOS and Android.
+Stack lays children out in one direction with a gap between them, so components need no margins. Status: Beta on web, iOS and Android.
 
 ```tsx
 import { Stack, Text } from '@squilp/react'; // or '@squilp/react-native'
@@ -42,7 +42,7 @@ One flex container: a `div` on the web, a view on iOS and Android.
 
 - **Role:** none. Stack adds nothing to the accessibility tree.
 - **Reading order:** follows the order of the children, which never changes visually, so focus and reading order match what is seen.
-- **Test record:** not tested with a screen reader yet. Beta needs a VoiceOver, TalkBack and NVDA pass.
+- **Test record:** tested on 2026-12-10 by StillXP with VoiceOver and Safari on iOS and NVDA with Chrome on the web, VoiceOver on iOS, and TalkBack and Accessibility Scanner on Android, including a rented iPhone on iOS 18 with Safari 17.5. macOS VoiceOver is not tested yet (0024).
 
 ## Tokens
 
@@ -68,4 +68,5 @@ One flex container: a `div` on the web, a view on iOS and Android.
 
 ## Changelog
 
+- At Beta, after screen reader, keyboard and text scaling tests on web, iOS and Android.
 - First version, at Alpha.

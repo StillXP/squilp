@@ -5,11 +5,11 @@ description: The components Squilp ships, and their status on each platform.
 
 | Component | Status | Platforms |
 | --- | --- | --- |
-| [Text](/components/text/) | Alpha | Web, iOS, Android |
-| [Heading](/components/heading/) | Alpha | Web, iOS, Android |
-| [Icon](/components/icon/) | Alpha | Web, iOS, Android |
-| [Stack](/components/stack/) | Alpha | Web, iOS, Android |
-| [Grid](/components/grid/) | Alpha | Web, iOS, Android |
+| [Text](/components/text/) | Beta | Web, iOS, Android |
+| [Heading](/components/heading/) | Beta | Web, iOS, Android |
+| [Icon](/components/icon/) | Beta | Web, iOS, Android |
+| [Stack](/components/stack/) | Beta | Web, iOS, Android |
+| [Grid](/components/grid/) | Beta | Web, iOS, Android |
 
 The rest of the first wave follows: the actions (Button, Icon button, Button group and Link), Card and Popover.
 

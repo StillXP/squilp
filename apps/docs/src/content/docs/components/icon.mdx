@@ -5,7 +5,7 @@ description: An icon from the semantic icon map, decorative unless it has a labe
 
 ## Overview
 
-Icon draws an icon from the [icon map](/foundations/iconography/), by meaning. It is decorative unless it has a `label`. It replaces Lock In's Icon, keeping its label behavior and sizes and drawing Material Symbols instead. Status: Alpha on web, iOS and Android.
+Icon draws an icon from the [icon map](/foundations/iconography/), by meaning. It is decorative unless it has a `label`. It replaces Lock In's Icon, keeping its label behavior and sizes and drawing Material Symbols instead. Status: Beta on web, iOS and Android.
 
 ```tsx
 import { Icon } from '@squilp/react'; // or '@squilp/react-native'
@@ -43,7 +43,7 @@ An SVG of one path on Material's 960-unit view box. On iOS and Android the SVG s
 - **Announced:** nothing without a label; the label, then "image", with one.
 - **Keyboard:** none; icons are never focusable. Wrap one in a control to make it interactive.
 - **Contrast:** an icon that carries meaning needs 3:1 against its surface; the color roles are checked in CI (see Color).
-- **Test record:** not tested with a screen reader yet. Beta needs a VoiceOver, TalkBack and NVDA pass.
+- **Test record:** tested on 2026-12-10 by StillXP with VoiceOver and Safari on iOS and NVDA with Chrome on the web, VoiceOver on iOS, and TalkBack and Accessibility Scanner on Android, including a rented iPhone on iOS 18 with Safari 17.5. macOS VoiceOver is not tested yet (0024).
 
 ## Tokens
 
@@ -68,4 +68,5 @@ An SVG of one path on Material's 960-unit view box. On iOS and Android the SVG s
 
 ## Changelog
 
+- At Beta, after screen reader, keyboard and text scaling tests on web, iOS and Android.
 - First version, at Alpha.

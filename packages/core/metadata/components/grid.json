@@ -4,7 +4,7 @@
   "code": "Grid",
   "category": "Primitives",
   "summary": "Lays children out in columns that follow the size class of the grid's own width.",
-  "status": "alpha",
+  "status": "beta",
   "platforms": {
     "web": {
       "supported": true
@@ -53,7 +53,28 @@
     "role": "None. Reading order follows the order of the children, row by row.",
     "keyboard": [],
     "announced": [],
-    "tests": []
+    "tests": [
+      {
+        "date": "2026-12-10",
+        "platform": "web",
+        "technology": "VoiceOver with Safari on iOS, and NVDA with Chrome on Windows",
+        "tester": "StillXP",
+        "notes": "Includes a rented iPhone on iOS 18 with Safari 17.5 (0024). macOS VoiceOver is not tested yet."
+      },
+      {
+        "date": "2026-12-10",
+        "platform": "ios",
+        "technology": "VoiceOver",
+        "tester": "StillXP",
+        "notes": "Includes a rented iPhone on iOS 18 (0024)."
+      },
+      {
+        "date": "2026-12-10",
+        "platform": "android",
+        "technology": "TalkBack and Accessibility Scanner",
+        "tester": "StillXP"
+      }
+    ]
   },
   "api": {
     "props": [
