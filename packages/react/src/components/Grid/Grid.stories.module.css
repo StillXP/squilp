@@ -1,0 +1,16 @@
+/* Story-only helpers, so the cells and a narrow container show. */
+.stories {
+  display: grid;
+  gap: var(--squilp-space-stack-md);
+}
+
+.cell {
+  padding: var(--squilp-space-inset-sm);
+  border: var(--squilp-border-width-thin) solid var(--squilp-color-border-default);
+  border-radius: var(--squilp-radius-container);
+  background: var(--squilp-color-background-raised);
+}
+
+.narrow {
+  max-inline-size: 50%;
+}

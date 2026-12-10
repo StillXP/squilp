@@ -1,0 +1,66 @@
+/*
+ * Icons fill with currentColor, so they take the color of the text around them,
+ * and Windows High Contrast's forced colors, with no rule of their own (0068).
+ */
+.icon {
+  display: inline-block;
+  flex-shrink: 0;
+  vertical-align: middle;
+  fill: currentColor;
+}
+
+.size-sm {
+  inline-size: var(--squilp-size-icon-sm);
+  block-size: var(--squilp-size-icon-sm);
+}
+
+.size-md {
+  inline-size: var(--squilp-size-icon-md);
+  block-size: var(--squilp-size-icon-md);
+}
+
+.size-lg {
+  inline-size: var(--squilp-size-icon-lg);
+  block-size: var(--squilp-size-icon-lg);
+}
+
+.size-xl {
+  inline-size: var(--squilp-size-icon-xl);
+  block-size: var(--squilp-size-icon-xl);
+}
+
+.color-current {
+  color: inherit;
+}
+
+.color-default {
+  color: var(--squilp-color-text-default);
+}
+
+.color-muted {
+  color: var(--squilp-color-text-muted);
+}
+
+.color-accent {
+  color: var(--squilp-color-text-accent);
+}
+
+.color-danger {
+  color: var(--squilp-color-text-danger);
+}
+
+.color-success {
+  color: var(--squilp-color-text-success);
+}
+
+.color-warning {
+  color: var(--squilp-color-text-warning);
+}
+
+.color-info {
+  color: var(--squilp-color-text-info);
+}
+
+.color-live {
+  color: var(--squilp-color-text-live);
+}

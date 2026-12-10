@@ -1,8 +1,9 @@
 import type { StorybookConfig } from '@storybook/react-native';
 
-// Controls and actions are built in. Only src/ loads for now, as on the web (0060, 0061).
+// Controls and actions are built in (0061). Component stories sit beside their
+// components in @squilp/react-native, as on the web (0067).
 const main: StorybookConfig = {
-  stories: ['../src/**/*.stories.?(ts|tsx)'],
+  stories: ['../src/**/*.stories.?(ts|tsx)', '../../../packages/react-native/src/**/*.stories.?(ts|tsx)'],
 };
 
 export default main;

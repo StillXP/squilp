@@ -1,6 +1,6 @@
 # 0066: The raw-value check for CSS Modules
 
-Status: Accepted · Date: 2026-12-08
+Status: Accepted, text styles in components superseded by 0071 · Date: 2026-12-08
 
 ## Context
 

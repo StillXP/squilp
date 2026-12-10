@@ -1,0 +1,143 @@
+{
+  "$schema": "../component.schema.json",
+  "name": "Icon",
+  "code": "Icon",
+  "category": "Primitives",
+  "summary": "An icon from the semantic icon map, decorative unless it has a label.",
+  "status": "alpha",
+  "platforms": {
+    "web": {
+      "supported": true
+    },
+    "ios": {
+      "supported": true
+    },
+    "android": {
+      "supported": true
+    }
+  },
+  "usage": {
+    "when": [
+      "Beside text, to help it be recognized.",
+      "Alone, with a label, where it carries meaning, such as a status in a table cell."
+    ],
+    "whenNot": [
+      {
+        "situation": "An icon that does something when pressed.",
+        "instead": "Icon button"
+      },
+      {
+        "situation": "A label that repeats text beside the icon, which screen readers would say twice.",
+        "instead": "Icon with no label"
+      }
+    ]
+  },
+  "tokens": [
+    "size.icon.sm",
+    "size.icon.md",
+    "size.icon.lg",
+    "size.icon.xl",
+    "color.text.default",
+    "color.text.muted",
+    "color.text.accent",
+    "color.text.danger",
+    "color.text.success",
+    "color.text.warning",
+    "color.text.info",
+    "color.text.live"
+  ],
+  "accessibility": {
+    "role": "Hidden from assistive tech without a label. With one, an image with that name.",
+    "keyboard": [],
+    "announced": [
+      "Nothing, without a label.",
+      "The label, then \"image\", with one."
+    ],
+    "tests": []
+  },
+  "api": {
+    "props": [
+      {
+        "name": "name",
+        "type": "string",
+        "values": [
+          "add",
+          "back",
+          "close",
+          "confirm",
+          "date",
+          "download",
+          "edit",
+          "error",
+          "expand",
+          "favorite",
+          "filter",
+          "hide",
+          "info",
+          "menu",
+          "more",
+          "next",
+          "notifications",
+          "person",
+          "previous",
+          "remove",
+          "search",
+          "settings",
+          "share",
+          "show",
+          "sort",
+          "success",
+          "team",
+          "time",
+          "warning"
+        ],
+        "required": true,
+        "description": "The icon, by meaning, from the icon map."
+      },
+      {
+        "name": "size",
+        "type": "string",
+        "values": [
+          "sm",
+          "md",
+          "lg",
+          "xl"
+        ],
+        "default": "md",
+        "required": false,
+        "description": "The size, from the size.icon tokens."
+      },
+      {
+        "name": "color",
+        "type": "string",
+        "values": [
+          "current",
+          "default",
+          "muted",
+          "accent",
+          "danger",
+          "success",
+          "warning",
+          "info",
+          "live"
+        ],
+        "default": "current",
+        "required": false,
+        "description": "The color role. current takes the color of the text around the icon."
+      },
+      {
+        "name": "filled",
+        "type": "boolean",
+        "default": false,
+        "required": false,
+        "description": "Draws the filled version, for selected states such as the current tab."
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "required": false,
+        "description": "Names an icon that means something on its own. Without it, the icon is decorative and hidden from assistive tech."
+      }
+    ]
+  }
+}

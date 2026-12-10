@@ -24,10 +24,12 @@
   ],
   "scripts": {
     "build": "node icons/build.js && tsc && node metadata/build.js",
-    "test": "node --test"
+    "test": "node --test",
+    "props": "node metadata/props.js"
   },
   "devDependencies": {
     "@material-symbols/svg-400": "0.50.0",
+    "@squilp/tokens": "workspace:*",
     "ajv": "8.20.0",
     "typescript": "6.0.3"
   }

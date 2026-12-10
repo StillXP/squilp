@@ -1,0 +1,69 @@
+---
+title: Grid
+description: Lays children out in columns that follow the size class of the grid's own width.
+---
+
+## Overview
+
+Grid lays children out in columns, one child per cell. The columns follow the size class of the grid's own width, not the window's, so a grid inside a card or the bracket fits its space. Status: Alpha on web, iOS and Android.
+
+```tsx
+import { Grid } from '@squilp/react'; // or '@squilp/react-native'
+
+<Grid columns={{ compact: 1, medium: 2, expanded: 3 }}>
+  <MatchCard />
+  <MatchCard />
+  <MatchCard />
+</Grid>
+```
+
+## When to use
+
+- Cards, tiles or fields in columns that change with the space available.
+- Use [Stack](/components/stack/) for one row or one column, and Data table for rows of data under column headers.
+
+## Anatomy
+
+A container that measures its own width, holding a grid with one cell per child.
+
+## Variants and states
+
+- **columns:** 1 to 12, as one number or one for each size class: compact under 640 px, medium from 640 px and expanded from 1024 px. Without it, the layout grid's 4, 8 and 12 columns.
+- **gap:** `xs` to `lg`, from `space.stack` between rows and `space.inline` between columns. Without it, the layout grid's gutter for the size class: 16, 24 and 24 px.
+
+## Platform notes
+
+- **Web:** a CSS container query on a wrapper sizes the grid by its own width.
+- **iOS and Android:** the grid measures itself when it is laid out. Until then it uses the window's width, so a narrow grid may draw once with too many columns.
+- The size class widths are the same on every platform, from `sizeClassFor` in `@squilp/core`.
+- Screenshots come with the Beta release.
+
+## Accessibility
+
+- **Role:** none. Grid adds nothing to the accessibility tree.
+- **Reading order:** row by row, in the order of the children.
+- **Reflow:** at 400% zoom a web grid is narrow, so it drops to its compact columns.
+- **Test record:** not tested with a screen reader yet. Beta needs a VoiceOver, TalkBack and NVDA pass.
+
+## Tokens
+
+`layout.grid.columns.compact`, `layout.grid.columns.medium`, `layout.grid.columns.expanded`, `layout.grid.gutter.compact`, `layout.grid.gutter.medium`, `layout.grid.gutter.expanded`, `size-class.medium`, `size-class.expanded`, `space.stack.xs` to `space.stack.lg` and `space.inline.xs` to `space.inline.lg`.
+
+## API
+
+| Prop | Values | Default | Notes |
+| --- | --- | --- | --- |
+| `children` | ReactNode | Required | One cell per child |
+| `columns` | 1 to 12, or one per size class | The layout grid | |
+| `gap` | `xs`, `sm`, `md`, `lg` | The layout grid's gutter | |
+
+## Do and don't
+
+- **Do** give compact one or two columns, so cells stay readable on a phone.
+- **Do** put a Grid inside a card or panel; it sizes by the space it has.
+- **Don't** use Grid for tabular data; screen readers need a table's headers.
+- **Don't** add the page margin with a Grid; the page layout owns it.
+
+## Changelog
+
+- First version, at Alpha.

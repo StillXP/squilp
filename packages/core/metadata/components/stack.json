@@ -1,0 +1,118 @@
+{
+  "$schema": "../component.schema.json",
+  "name": "Stack",
+  "code": "Stack",
+  "category": "Primitives",
+  "summary": "Lays children out in a column or a row, with a gap from the space tokens.",
+  "status": "alpha",
+  "platforms": {
+    "web": {
+      "supported": true
+    },
+    "ios": {
+      "supported": true
+    },
+    "android": {
+      "supported": true
+    }
+  },
+  "usage": {
+    "when": [
+      "Space between components in one direction, such as a form's fields or a row of buttons."
+    ],
+    "whenNot": [
+      {
+        "situation": "Children in rows and columns at once.",
+        "instead": "Grid"
+      },
+      {
+        "situation": "Space inside a component, such as padding.",
+        "instead": "The component's own spacing"
+      }
+    ]
+  },
+  "tokens": [
+    "space.stack.xs",
+    "space.stack.sm",
+    "space.stack.md",
+    "space.stack.lg",
+    "space.stack.xl",
+    "space.inline.xs",
+    "space.inline.sm",
+    "space.inline.md",
+    "space.inline.lg"
+  ],
+  "accessibility": {
+    "role": "None. Reading order follows the order of the children.",
+    "keyboard": [],
+    "announced": [],
+    "tests": []
+  },
+  "api": {
+    "props": [
+      {
+        "name": "children",
+        "type": "ReactNode",
+        "required": true,
+        "description": "What the stack lays out, in reading order."
+      },
+      {
+        "name": "align",
+        "type": "string",
+        "values": [
+          "start",
+          "center",
+          "end",
+          "stretch"
+        ],
+        "default": "stretch",
+        "required": false,
+        "description": "How children line up across the stack's direction."
+      },
+      {
+        "name": "justify",
+        "type": "string",
+        "values": [
+          "start",
+          "center",
+          "end",
+          "between"
+        ],
+        "default": "start",
+        "required": false,
+        "description": "How children spread along the stack's direction. between puts the space between them."
+      },
+      {
+        "name": "wrap",
+        "type": "boolean",
+        "default": false,
+        "required": false,
+        "description": "Lets children run onto a new line when they do not fit."
+      },
+      {
+        "name": "direction",
+        "type": "string",
+        "values": [
+          "vertical",
+          "horizontal"
+        ],
+        "default": "vertical",
+        "required": false,
+        "description": "The direction children run in."
+      },
+      {
+        "name": "gap",
+        "type": "string",
+        "values": [
+          "xs",
+          "sm",
+          "md",
+          "lg",
+          "xl"
+        ],
+        "required": false,
+        "description": "The space between children: space.stack when vertical, space.inline (xs to lg) when horizontal. None without it."
+      }
+    ]
+  }
+}

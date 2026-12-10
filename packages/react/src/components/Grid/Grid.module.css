@@ -1,0 +1,52 @@
+/*
+ * The container query widths equal the size-class tokens, medium 40rem and
+ * expanded 64rem, which a query cannot read as variables (0066, 0069).
+ */
+.container {
+  container-type: inline-size;
+}
+
+.grid {
+  --columns: var(--grid-columns-compact, var(--squilp-layout-grid-columns-compact));
+  --gutter: var(--squilp-layout-grid-gutter-compact);
+
+  display: grid;
+  grid-template-columns: repeat(var(--columns), minmax(0, 1fr));
+  gap: var(--gutter);
+}
+
+@container (min-width: 40rem) {
+  .grid {
+    --columns: var(--grid-columns-medium, var(--squilp-layout-grid-columns-medium));
+    --gutter: var(--squilp-layout-grid-gutter-medium);
+  }
+}
+
+@container (min-width: 64rem) {
+  .grid {
+    --columns: var(--grid-columns-expanded, var(--squilp-layout-grid-columns-expanded));
+    --gutter: var(--squilp-layout-grid-gutter-expanded);
+  }
+}
+
+/* Later in the file than .grid, so a chosen gap wins over the gutter. */
+
+.gap-xs {
+  row-gap: var(--squilp-space-stack-xs);
+  column-gap: var(--squilp-space-inline-xs);
+}
+
+.gap-sm {
+  row-gap: var(--squilp-space-stack-sm);
+  column-gap: var(--squilp-space-inline-sm);
+}
+
+.gap-md {
+  row-gap: var(--squilp-space-stack-md);
+  column-gap: var(--squilp-space-inline-md);
+}
+
+.gap-lg {
+  row-gap: var(--squilp-space-stack-lg);
+  column-gap: var(--squilp-space-inline-lg);
+}

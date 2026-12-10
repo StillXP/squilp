@@ -69,4 +69,9 @@ Squilp's architecture decision records, numbered and never deleted. A superseded
 | 0063 | [The MCP server skeleton](0063-mcp-server-skeleton.md) | Accepted |
 | 0064 | [Chromatic runs only when what Storybook draws changes](0064-chromatic-triggers.md) | Accepted |
 | 0065 | [The React build](0065-react-build.md) | Accepted |
-| 0066 | [The raw-value check for CSS Modules](0066-css-modules-raw-value-check.md) | Accepted |
+| 0066 | [The raw-value check for CSS Modules](0066-css-modules-raw-value-check.md) | Accepted, text styles in components superseded by 0071 |
+| 0067 | [Where components, stories and shared props live, and how they are tested](0067-component-layout-and-tests.md) | Accepted |
+| 0068 | [The primitives' API](0068-primitives-api.md) | Accepted |
+| 0069 | [Grid follows its own width](0069-grid-sizes-by-its-own-width.md) | Accepted |
+| 0070 | [How React Native components get the color mode](0070-native-color-modes.md) | Accepted |
+| 0071 | [Components import the text styles module](0071-text-styles-imported-once.md) | Accepted |

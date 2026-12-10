@@ -1,0 +1,68 @@
+---
+title: Heading
+description: A heading with a level for the page outline and a size chosen apart from it.
+---
+
+## Overview
+
+Heading titles a page, a section or a card. Its `level` sets where it sits in the page's outline, and its `size` sets how it looks, so the two can differ. Status: Alpha on web, iOS and Android.
+
+```tsx
+import { Heading } from '@squilp/react'; // or '@squilp/react-native'
+
+<Heading level={1}>Spring league bracket</Heading>
+<Heading level={2} size="sm">Round 2</Heading>
+```
+
+## When to use
+
+- Use Heading wherever a section starts, so screen reader users can jump between sections.
+- Use [Text](/components/text/) with `variant="overline"` for a small label above a title.
+- Large text that starts no section, such as a score, is not a heading.
+
+## Anatomy
+
+One heading element: `h1` to `h6` on the web, a native text view with the header role on iOS and Android.
+
+## Variants and states
+
+- **level:** 1 to 6, required.
+- **size:** `display`, `xl`, `lg`, `md`, `sm` and `xs`. Without it, level 1 is `xl`, 2 `lg`, 3 `md`, 4 `sm`, and 5 and 6 `xs`. `display` is never a default; choose it for the largest text, such as a hero title.
+
+Heading always uses `color.text.default`. It has no interactive states.
+
+## Platform notes
+
+- **Web:** `level` gives the element, `h1` to `h6`.
+- **iOS and Android:** there are no heading levels, so screen readers announce a header and `level` only sets the default size.
+- Screenshots come with the Beta release.
+
+## Accessibility
+
+- **Role:** heading. Keep levels in order down the page, without skipping.
+- **Announced:** the text, then "heading"; on the web screen readers also say the level.
+- **Keyboard:** none; headings are not focusable. Screen readers move between them with their own heading commands.
+- **Test record:** not tested with a screen reader yet. Beta needs a VoiceOver, TalkBack and NVDA pass.
+
+## Tokens
+
+`text.display`, `text.heading.xl`, `text.heading.lg`, `text.heading.md`, `text.heading.sm`, `text.heading.xs` and `color.text.default`.
+
+## API
+
+| Prop | Values | Default | Notes |
+| --- | --- | --- | --- |
+| `children` | ReactNode | Required | The heading text |
+| `level` | 1 to 6 | Required | The outline level |
+| `size` | `display`, `xl`, `lg`, `md`, `sm`, `xs` | From `level` | The text style |
+
+## Do and don't
+
+- **Do** choose the level from the page's structure and the size from the design.
+- **Do** give every page one level 1 heading.
+- **Don't** skip levels to get a smaller heading; use `size` instead.
+- **Don't** make text a heading only to make it bold.
+
+## Changelog
+
+- First version, at Alpha.

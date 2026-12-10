@@ -55,5 +55,12 @@ Components have no `className` or `style` prop. Space between components comes f
 
 | Component | Code | Its own props and values | Platform-only |
 | --- | --- | --- | --- |
+| Text | `Text` | `variant`: `body-lg`, `body-md` (default), `body-sm`, `label-lg`, `label-md`, `label-sm`, `caption`, `overline`, `code`. `color`: `default` (default), `muted`, `accent`, `danger`, `success`, `warning`, `info`, `live` | `as`: `p` (default) or `span`, web |
+| Heading | `Heading` | `level`: 1 to 6, required. `size`: `display`, `xl`, `lg`, `md`, `sm`, `xs`, by default from `level` | None |
+| Icon | `Icon` | `name`: from the icon map, required. `size`: `sm`, `md` (default), `lg`, `xl`. `color`: `current` (default) or a Text color. `filled`. `label`: names the icon; without it, decorative | None |
+| Stack | `Stack` | `direction`: `vertical` (default), `horizontal`. `gap`: `xs` to `xl` vertical, `xs` to `lg` horizontal. `align`: `start`, `center`, `end`, `stretch` (default). `justify`: `start` (default), `center`, `end`, `between`. `wrap` | None |
+| Grid | `Grid` | `columns`: 1 to 12, or one per size class; by default the layout grid. `gap`: `xs` to `lg`; by default the layout grid's gutter | None |
 
-No component has started yet.
+The props each component shares are one type in `packages/core/src/components/` (0067). The reasons for these five are in 0068 and 0069.
+
+On React Native, `SquilpProvider` sets the color mode (0070). It has no web counterpart, because `data-color-mode` does the same job there.

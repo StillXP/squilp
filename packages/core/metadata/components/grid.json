@@ -1,0 +1,86 @@
+{
+  "$schema": "../component.schema.json",
+  "name": "Grid",
+  "code": "Grid",
+  "category": "Primitives",
+  "summary": "Lays children out in columns that follow the size class of the grid's own width.",
+  "status": "alpha",
+  "platforms": {
+    "web": {
+      "supported": true
+    },
+    "ios": {
+      "supported": true
+    },
+    "android": {
+      "supported": true
+    }
+  },
+  "usage": {
+    "when": [
+      "Cards, tiles or fields in columns that change with the space available."
+    ],
+    "whenNot": [
+      {
+        "situation": "Children in one row or one column.",
+        "instead": "Stack"
+      },
+      {
+        "situation": "Rows of data with column headers.",
+        "instead": "Data table"
+      }
+    ]
+  },
+  "tokens": [
+    "layout.grid.columns.compact",
+    "layout.grid.columns.medium",
+    "layout.grid.columns.expanded",
+    "layout.grid.gutter.compact",
+    "layout.grid.gutter.medium",
+    "layout.grid.gutter.expanded",
+    "size-class.medium",
+    "size-class.expanded",
+    "space.stack.xs",
+    "space.stack.sm",
+    "space.stack.md",
+    "space.stack.lg",
+    "space.inline.xs",
+    "space.inline.sm",
+    "space.inline.md",
+    "space.inline.lg"
+  ],
+  "accessibility": {
+    "role": "None. Reading order follows the order of the children, row by row.",
+    "keyboard": [],
+    "announced": [],
+    "tests": []
+  },
+  "api": {
+    "props": [
+      {
+        "name": "children",
+        "type": "ReactNode",
+        "required": true,
+        "description": "The cells, one per child, in reading order."
+      },
+      {
+        "name": "columns",
+        "type": "number | { compact: number; medium: number; expanded: number; }",
+        "required": false,
+        "description": "The number of columns, 1 to 12: one number, or one for each size class of the grid's own width. Without it, the layout grid's 4, 8 and 12."
+      },
+      {
+        "name": "gap",
+        "type": "string",
+        "values": [
+          "xs",
+          "sm",
+          "md",
+          "lg"
+        ],
+        "required": false,
+        "description": "The space between cells. Without it, the layout grid's gutter for the grid's size class."
+      }
+    ]
+  }
+}

@@ -35,7 +35,7 @@ The type scale is made of `font.size`, `font.weight`, `line-height` and `letter-
 ## Platforms
 
 - **CSS:** the scale is built as variables, such as `var(--squilp-font-size-300)` and `var(--squilp-line-height-300)`, in rem. The styles have no variables of their own.
-- **CSS Modules:** components set a style with `composes: heading-md from '@squilp/tokens/text-styles.module.css'`. A lint rule stops them setting font properties or scale variables themselves.
+- **CSS Modules:** components import `@squilp/tokens/text-styles.module.css` and add a style's class, such as `textStyles['heading-md']`, so the styles land in the stylesheet once. A lint rule stops their CSS Modules setting font properties or scale variables themselves.
 - **Tailwind:** one class per style sets all five properties, such as `text-heading-md` or `text-body-sm`. Apps combining the scale use `text-200` (which brings its own default line height), `font-semibold`, `leading-300` and `tracking-400`. Use `tabular-nums` for scores.
 - **React Native:** one style object per style, such as `theme.ios.text.heading.md`, with the line height in px. Scores use `fontVariant: ['tabular-nums']`.
 - **Figma:** the text styles, named like `heading/md`, with every property bound to the Typography variables. The scale variables can also be bound to any text layer.
