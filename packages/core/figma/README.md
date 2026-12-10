@@ -1,6 +1,6 @@
 # Figma components
 
-Builds the component pages of the Figma library from `@squilp/core` (decision record 0072). Code is the source of truth: never edit these components or their Docs, Props and Prototype frames by hand. A script rebuilds them on its next run.
+Builds the component pages of the Figma library from `@squilp/core` (decision records 0072 and 0073). Code is the source of truth: never edit these components or their Docs, Props and Prototype frames by hand. A script rebuilds them on its next run.
 
 Today it builds the primitives: Grid, Text, Heading, Icon and Stack.
 
@@ -12,20 +12,23 @@ Today it builds the primitives: Grid, Text, Heading, Icon and Stack.
 
 ## Steps
 
-1. **Build** the package and the scripts: `pnpm turbo run build --filter=@squilp/core`, then `pnpm --filter @squilp/core figma`. This writes `figma/dist/<Page>.js`, one script per page.
-2. **Run the scripts** through the official Figma MCP, unchanged, in this order: Grid, Text, Heading, Icon, Stack. Stack's samples use Text, Heading and Icon, so their pages come first. Try a change on the draft file before the library.
-3. **Check the result.** Each script returns the components and frames it created, updated and removed, and the component's properties. Take a screenshot of the component set and the Prototype frame.
+1. **Build** the package and the scripts: `pnpm turbo run build --filter=@squilp/core`, then `pnpm --filter @squilp/core figma`. This writes one script per page to `figma/dist/`, and two for Icon: `Icons.js` builds the icon sets, `Icon.js` the component.
+2. **Run the scripts** through the official Figma MCP, unchanged, in this order: Grid, Text, Heading, Icons, Icon, Stack. Icon swaps between the sets Icons builds, and Stack's samples use Text, Heading and Icon, so they come first. Try a change on the draft file before the library.
+3. **Check the result.** Each script returns the components and frames it created, updated and removed, and the component's properties. Take a screenshot of the component set, the Props frame and the Prototype frame.
 
 ## What each page holds
 
-Every page has a Docs frame, the component, a Props frame and a Prototype frame, left to right (0029). Docs and Props come from the metadata, and Props puts each code prop next to its Figma property and says where they differ (`figmaProps` in `components.js`).
+Every page follows Lock In's format, on Squilp variables and text styles (0029, 0073): Docs at the top left, the component under it, the Prototype under that, and Props to the right.
+
+- **Docs:** the summary, "When to use", "When not to use" and "Accessibility" cards from the metadata, and the import lines for the platforms the component supports.
+- **Props:** a "Where Figma and code differ" summary, then a table of each code prop with its Figma property, both types and defaults, a status (Aligned, Differs, Code only or Figma only) and notes. Rows that differ are tinted yellow, and rows on one side only blue. The code type comes from the metadata and the Figma type from the component set. The status and notes come from `figmaProps` in `components.js`.
 
 | Page | Component | Properties |
 |---|---|---|
 | Grid | None, Figma cannot follow a frame's own width. A Layout frame explains how to build one from a frame and the `layout/…` grid styles. | |
 | Text | Text, 9 variants | `variant`, `children` (text) |
 | Heading | Heading, 6 variants | `size`, `children` (text) |
-| Icon | Icon, 4 variants, plus one `Icons/<name>` set per icon in an Icons section | `size`, `name` (instance swap), and `filled` on the nested icon |
+| Icon | Icon, 4 variants, plus one `Icons/<name>` set per icon in an Icons section, built by `Icons.js` | `size`, `name` (instance swap), and `filled` on the nested icon |
 | Stack | Stack, 11 variants | `direction`, `gap`, `children` (slot) |
 
 ## Updating
@@ -38,10 +41,9 @@ A script holds its data, the docs text and icon paths, as `PAGE`, with checksums
 
 ## Known limits
 
-- The Figma MCP takes scripts up to 50,000 characters. Icon's is about 48,000, because of the paths; the test fails above the limit. A few more icons will need the Icon page split into two scripts.
+- The Figma MCP takes scripts up to 50,000 characters, and the test fails above the limit. Each script holds only the code its page uses (the `// #kinds` blocks in `inFigma`), so the scripts are 18,000 to 31,000 characters. `Icons.js` is the longest, because of the paths.
 - The agent sends each script as text, so a long script can arrive with a typo. The data check catches it, and the run is repeated.
 - Stack's align, justify and wrap are the slot's auto layout settings, not properties, to keep the set at 11 variants. They reset when an instance's direction or gap changes.
 - A slot cannot use grid auto layout, which is one reason Grid has no component.
 - Heading's level and Text's `as` are not in Figma: they change nothing you can see.
 - Color is the text or glyph layer's fill variable, not a property.
-- The Icon page's update path has been tested only on Text, Heading and Stack. Icon's first run was clean; check its result on the next run.

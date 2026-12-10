@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { checksum, figmaProps, loadInputs, pageScript, pages } from './components.js';
+import { checksum, codeType, figmaProps, loadInputs, pageScript, pages } from './components.js';
 
 const inputs = await loadInputs();
 const all = pages(inputs);
@@ -20,11 +20,41 @@ test('every code prop has a Figma row, and every Figma row a code prop', () => {
   }
 });
 
-test('the pages come in an order that lets Stack use Text, Heading and Icon', () => {
+test('every Figma row has a status the Props table knows, and a source for its Figma type', () => {
+  for (const rows of Object.values(figmaProps)) {
+    for (const [prop, row] of Object.entries(rows)) {
+      assert.ok(['Aligned', 'Differs', 'Code only'].includes(row.status), prop);
+      assert.ok(row.property || row.figmaType, `${prop}: a property or a figmaType`);
+      assert.ok(row.notes, `${prop}: notes`);
+    }
+  }
+});
+
+test('the scripts come in an order that lets Icon use Icons, and Stack use Text, Heading and Icon', () => {
   assert.deepEqual(
     all.map((page) => page.name),
-    ['Grid', 'Text', 'Heading', 'Icon', 'Stack'],
+    ['Grid', 'Text', 'Heading', 'Icons', 'Icon', 'Stack'],
   );
+  assert.equal(byName.Icons.page, 'Icon');
+});
+
+test('the code type shows short value lists, and the default or that the prop is required', () => {
+  const prop = (name, propName) => inputs.metadata[name].api.props.find((p) => p.name === propName);
+  assert.equal(codeType(prop('Stack', 'direction')), "'vertical' | 'horizontal' · 'vertical'");
+  assert.equal(codeType(prop('Icon', 'name')), 'string, one of 29 · required');
+  assert.equal(codeType(prop('Icon', 'filled')), 'boolean · false');
+  assert.equal(codeType(prop('Heading', 'level')), '1 | 2 | 3 | 4 | 5 | 6 · required');
+});
+
+test('a script holds only the code its kind uses, and parses', () => {
+  const AsyncFunction = Object.getPrototypeOf(async function () {}).constructor;
+  for (const page of all) {
+    const script = pageScript(page);
+    assert.doesNotMatch(script, /\/\/ #(kinds|end)/, page.name);
+    assert.doesNotThrow(() => new AsyncFunction('figma', script), page.name);
+  }
+  assert.doesNotMatch(pageScript(byName.Icons), /Props \//);
+  assert.doesNotMatch(pageScript(byName.Text), /createNodeFromSvg/);
 });
 
 test('Text and Heading have a variant per value, the default first', () => {
@@ -45,10 +75,11 @@ test('Stack has 11 variants, with a gap variable for each direction', () => {
   }
 });
 
-test('Icon has every icon in the map, and sizes with md first', () => {
-  assert.equal(byName.Icon.icons.length, inputs.icons.length);
+test('Icons has every icon in the map, and Icon sizes with md first', () => {
+  assert.equal(byName.Icons.icons.length, inputs.icons.length);
+  assert.deepEqual(byName.Icon.glyphs, byName.Icons.icons.map((entry) => entry.name));
   assert.equal(byName.Icon.sizes[0], 'md');
-  assert.ok(byName.Icon.icons.some((entry) => entry.filled), 'some icon has a filled shape of its own');
+  assert.ok(byName.Icons.icons.find((entry) => entry.name === byName.Icon.shown).filled, 'the sizes row shows an icon with a filled shape of its own');
 });
 
 test('each script stays under the 50,000 characters the Figma MCP takes', () => {
@@ -61,12 +92,12 @@ test('a script whose data is unchanged passes its data check', async () => {
 });
 
 test('a script whose data changed stops, naming the part', async () => {
-  const script = pageScript(byName.Icon);
-  const path = byName.Icon.icons.find((entry) => entry.name === 'search').path;
+  const script = pageScript(byName.Icons);
+  const path = byName.Icons.icons.find((entry) => entry.name === 'search').path;
   const changed = script.replace(path, path.replace('69.96', '69.960'));
   assert.notEqual(changed, script);
   await assert.rejects(runScript(changed), /changed after it was generated \(icon search\)/);
-  const docs = pageScript(byName.Text).replace('"Alpha.', '"Beta.');
+  const docs = pageScript(byName.Text).replace('· ALPHA"', '· BETA"');
   await assert.rejects(runScript(docs), /\(docs\)/);
 });
 
