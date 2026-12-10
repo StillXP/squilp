@@ -60,7 +60,8 @@ Components have no `className` or `style` prop. Space between components comes f
 | Icon | `Icon` | `name`: from the icon map, required. `size`: `sm`, `md` (default), `lg`, `xl`. `color`: `current` (default) or a Text color. `filled`. `label`: names the icon; without it, decorative | None |
 | Stack | `Stack` | `direction`: `vertical` (default), `horizontal`. `gap`: `xs` to `xl` vertical, `xs` to `lg` horizontal. `align`: `start`, `center`, `end`, `stretch` (default). `justify`: `start` (default), `center`, `end`, `between`. `wrap` | None |
 | Grid | `Grid` | `columns`: 1 to 12, or one per size class; by default the layout grid. `gap`: `xs` to `lg`; by default the layout grid's gutter | None |
+| Button | `Button` | `children`: the text, required. `variant`: `primary` (default), `secondary`, `tertiary`, `danger`. `size`: `sm`, `md` (default), `lg`. `iconStart`, `iconEnd`: from the icon map. `loading`. `fullWidth` | `type`: `button` (default), `submit`, `reset`, web |
 
-The props each component shares are one type in `packages/core/src/components/` (0067). The reasons for these five are in 0068 and 0069.
+The props each component shares are one type in `packages/core/src/components/` (0067). The reasons for the primitives are in 0068 and 0069, and for Button in 0076, which keeps `fullWidth` as an exception to the rule of no layout props.
 
 On React Native, `SquilpProvider` sets the color mode (0070). It has no web counterpart, because `data-color-mode` does the same job there.
