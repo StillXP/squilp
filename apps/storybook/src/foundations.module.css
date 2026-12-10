@@ -6,10 +6,14 @@
   gap: var(--squilp-space-stack-lg);
 }
 
+/* A list of chips, so it has no bullets or indent. */
 .row {
   display: flex;
   flex-wrap: wrap;
   gap: var(--squilp-space-inline-md);
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
 .surface {
