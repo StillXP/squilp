@@ -121,6 +121,27 @@ export default {
   metadata: { nestable: true },
 }`);
 
+  // state is Figma's alone (0029), so the template leaves it out. An icon shows
+  // only when its showIcon toggle is on; its name comes from the swapped glyph.
+  const variant = prop(metadata, 'Button', 'variant');
+  const size = prop(metadata, 'Button', 'size');
+  add('Button.figma.js', 'Button', 'Button', `
+const variant = instance.getEnum('variant', ${JSON.stringify(identity(variant.values))})
+const size = instance.getEnum('size', ${JSON.stringify(identity(size.values))})
+const disabled = instance.getEnum('disabled', { true: true, false: false })
+const loading = instance.getEnum('loading', { true: true, false: false })
+const children = instance.getString('children')
+const iconName = (glyph) => (glyph && glyph.type === 'INSTANCE' ? glyph.executeTemplate().metadata.props.name : undefined)
+const iconStart = instance.getBoolean('showIconStart') ? iconName(instance.getInstanceSwap('iconStart')) : undefined
+const iconEnd = instance.getBoolean('showIconEnd') ? iconName(instance.getInstanceSwap('iconEnd')) : undefined
+
+export default {
+  example: figma.code\`<Button\${variant === '${variant.default}' ? '' : \` variant="\${variant}"\`}\${size === '${size.default}' ? '' : \` size="\${size}"\`}\${iconStart ? \` iconStart="\${iconStart}"\` : ''}\${iconEnd ? \` iconEnd="\${iconEnd}"\` : ''}\${loading ? ' loading' : ''}\${disabled ? ' disabled' : ''}>\${children}</Button>\`,
+  imports: [${JSON.stringify(IMPORT('Button'))}],
+  id: 'button',
+  metadata: { nestable: true },
+}`);
+
   return files;
 }
 

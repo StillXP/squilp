@@ -4,8 +4,8 @@
 // page from the component metadata, the icon map and the value lists in
 // @squilp/core, and binds every value to the variables and text styles the
 // token sync made. Run them in this order: Grid, Text, Heading, Icons, Icon,
-// Stack. Icons builds the glyph sets Icon swaps between, and Stack's sample
-// content uses Text, Heading and Icon.
+// Stack, Button. Icons builds the glyph sets Icon and Button swap between, and
+// Stack's sample content uses Text, Heading and Icon.
 import console from 'node:console';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -52,7 +52,49 @@ export const figmaProps = {
     columns: { figma: '(layout grid style)', figmaType: 'Layout grid style', status: 'Differs', notes: 'No component: Figma cannot follow a frame’s own width. Use layout/compact, layout/medium or layout/expanded, or a custom grid for a count of your own.' },
     gap: { figma: '(auto layout gap)', figmaType: 'Row and column gap', status: 'Differs', notes: 'Bind the row gap to space/stack/<gap> and the column gap to space/inline/<gap>. Without a gap, use the layout grid’s gutter variable.' },
   },
+  Button: {
+    children: { figma: 'children', property: 'children', status: 'Aligned', notes: 'Same name. The visible text, which is also the name.' },
+    variant: { figma: 'variant', property: 'variant', status: 'Aligned', notes: 'Same names, values and default.' },
+    size: { figma: 'size', property: 'size', status: 'Aligned', notes: 'Same names, values and default.' },
+    iconStart: { figma: 'iconStart', property: 'iconStart', status: 'Differs', notes: 'Code takes an icon name; Figma swaps in an Icons/<name> component, shown when the Figma-only showIconStart is on.' },
+    iconEnd: { figma: 'iconEnd', property: 'iconEnd', status: 'Differs', notes: 'As iconStart, shown when showIconEnd is on.' },
+    loading: { figma: 'loading', property: 'loading', status: 'Differs', notes: 'Drawn only with state=default. The spinner replaces iconStart and iconEnd is hidden, as in code.' },
+    disabled: { figma: 'disabled', property: 'disabled', status: 'Differs', notes: 'Drawn only with state=default (0031). state, Figma only, draws hover, pressed and focus, which code gets from the pointer and keyboard.' },
+    fullWidth: { figma: '(fill container)', figmaType: 'Horizontal sizing of the instance', status: 'Differs', notes: 'Not a property: set the instance’s width to Fill container.' },
+    onPress: { figma: '(none)', figmaType: 'Not modelled', status: 'Code only', notes: 'Behavior. Prototypes wire hover and press through state.' },
+    type: { figma: '(none)', figmaType: 'Not modelled', status: 'Code only', notes: 'Web only: what the button does in a form changes nothing you can see.' },
+  },
 };
+
+// Button's colors per variant, as variable names: the same roles as the CSS
+// Module (0076). null is no fill or no border.
+const buttonLooks = {
+  primary: { background: 'accent', hover: 'accent/hover', pressed: 'accent/pressed', text: 'on-accent', textActive: 'on-accent', border: null },
+  secondary: { background: null, hover: 'subtle/hover', pressed: 'subtle/pressed', text: 'default', textActive: 'default', border: 'strong' },
+  tertiary: { background: null, hover: 'accent-subtle', pressed: 'accent-subtle/pressed', text: 'accent', textActive: 'on-accent-subtle', border: null },
+  danger: { background: 'danger', hover: 'danger/hover', pressed: 'danger/pressed', text: 'on-danger', textActive: 'on-danger', border: null },
+};
+
+// Every Button variant: each state, then disabled and loading, drawn only with
+// state=default (0031). The default comes first.
+function buttonVariants(variants, sizes) {
+  const order = (values, first) => [first, ...values.filter((value) => value !== first)];
+  const list = [];
+  for (const variant of order(variants.values, variants.default)) {
+    const look = buttonLooks[variant];
+    for (const size of order(sizes.values, sizes.default)) {
+      // Names, text styles and icon sizes are worked out in Figma, to keep the script short.
+      const entry = (state, disabled, loading, background, text, border) => ({ variant, size, state, disabled, loading, background, text, border });
+      list.push(entry('default', false, false, look.background, look.text, look.border));
+      list.push(entry('hover', false, false, look.hover, look.textActive, look.border));
+      list.push(entry('pressed', false, false, look.pressed, look.textActive, look.border));
+      list.push(entry('focus', false, false, look.background, look.text, look.border));
+      list.push(entry('default', true, false, variant === 'tertiary' ? null : 'disabled', 'disabled', look.border && 'disabled'));
+      list.push(entry('default', false, true, look.background, look.text, look.border));
+    }
+  }
+  return list;
+}
 
 const textStyleFor = (variant) => variant.replace('-', '/');
 const headingStyleFor = (size) => (size === 'display' ? 'display' : `heading/${size}`);
@@ -137,6 +179,15 @@ export function pages({ metadata, icons, lists, version }) {
         ...['none', ...lists.horizontalGaps].map((gap) => ({ direction: 'horizontal', gap, variable: gap === 'none' ? null : `space/inline/${gap}` })),
       ],
     },
+    {
+      ...base('Button'),
+      kind: 'button',
+      variants: buttonVariants(prop('Button', 'variant'), prop('Button', 'size')),
+      glyphs: icons.map((icon) => icon.name),
+      iconStart: 'add',
+      iconEnd: 'next',
+      sample: 'Button',
+    },
   ];
 }
 
@@ -162,7 +213,19 @@ async function inFigma(PAGE) {
     return textStyles[name];
   };
   for (const style of Object.values(textStyles)) await figma.loadFontAsync(style.fontName);
-  const paint = (name) => figma.variables.setBoundVariableForPaint({ type: 'SOLID', color: { r: 0, g: 0, b: 0 } }, 'color', variable(name));
+  // A color variable's value in its collection's default mode, aliases followed.
+  // Paints and effects start from it: Figma keeps a rebound node's old color otherwise.
+  const byId = Object.fromEntries(Object.values(variables).map((entry) => [entry.id, entry]));
+  const defaultMode = Object.fromEntries((await figma.variables.getLocalVariableCollectionsAsync()).map((collection) => [collection.id, collection.defaultModeId]));
+  const resolved = (entry) => {
+    const value = entry.valuesByMode[defaultMode[entry.variableCollectionId]];
+    return value && value.type === 'VARIABLE_ALIAS' ? resolved(byId[value.id]) : value;
+  };
+  const rgb = (name) => {
+    const { r, g, b } = resolved(variable(name));
+    return { r, g, b };
+  };
+  const paint = (name) => figma.variables.setBoundVariableForPaint({ type: 'SOLID', color: rgb(name) }, 'color', variable(name));
   const bind = (node, fields, name) => {
     for (const field of fields) node.setBoundVariable(field, variable(name));
   };
@@ -275,7 +338,7 @@ async function inFigma(PAGE) {
   }
   // #end
 
-  // #kinds grid,text,heading,icon,stack
+  // #kinds grid,text,heading,icon,stack,button
   // The component pages of other components, for instances (Stack's samples).
   const setOn = async (pageName, setName) => {
     const other = figma.root.children.find((candidate) => candidate.name === pageName);
@@ -478,17 +541,18 @@ async function inFigma(PAGE) {
   };
   // #end
 
-  // #kinds stack
-  // A grid with one row per value of the first property, for sets whose
-  // variants differ in size so much that wrapping mixes the rows.
-  const arrangeRows = (set) => {
+  // #kinds stack,button
+  // A grid with one row per value of the first properties (parts of them), for
+  // sets whose variants differ in size so much that wrapping mixes the rows.
+  const arrangeRows = (set, parts = 1) => {
     set.layoutMode = 'NONE';
-    const rows = [...new Set(set.children.map((child) => child.name.split(',')[0]))];
+    const rowOf = (child) => child.name.split(',').slice(0, parts).join(',');
+    const rows = [...new Set(set.children.map(rowOf))];
     const cellWidth = Math.max(...set.children.map((child) => child.width)) + 24;
     const cellHeight = Math.max(...set.children.map((child) => child.height)) + 24;
-    const columns = Math.max(...rows.map((row) => set.children.filter((child) => child.name.split(',')[0] === row).length));
+    const columns = Math.max(...rows.map((row) => set.children.filter((child) => rowOf(child) === row).length));
     for (const [rowIndex, row] of rows.entries()) {
-      set.children.filter((child) => child.name.split(',')[0] === row).forEach((child, index) => {
+      set.children.filter((child) => rowOf(child) === row).forEach((child, index) => {
         child.x = 24 + index * cellWidth;
         child.y = 24 + rowIndex * cellHeight;
       });
@@ -721,7 +785,213 @@ async function inFigma(PAGE) {
   }
   // #end
 
-  // #kinds grid,text,heading,icon,stack
+  // #kinds button
+  // Button: variant, size, state, disabled and loading as variants, with the
+  // text, and an icon swap and a show toggle at each end (0077).
+  if (PAGE.kind === 'button') {
+    column1.push(await docs());
+    const iconPage = figma.root.children.find((candidate) => candidate.name === 'Icon');
+    if (!iconPage) throw new Error('No Icon page: run Icons.js first');
+    await iconPage.loadAsync();
+    const library = iconPage.findOne((node) => node.type === 'SECTION' && node.name === 'Icons');
+    if (!library) throw new Error('No Icons section on the Icon page: run Icons.js first');
+    const glyphs = PAGE.glyphs.map((name) => {
+      const glyph = library.findChild((node) => node.type === 'COMPONENT_SET' && node.name === `Icons/${name}`);
+      if (!glyph) throw new Error(`No Icons/${name} set: run Icons.js first`);
+      return glyph;
+    });
+    const glyphFor = (name) => glyphs[PAGE.glyphs.indexOf(name)].defaultVariant;
+    const buttonName = (entry) => `variant=${entry.variant}, size=${entry.size}, state=${entry.state}, disabled=${entry.disabled}, loading=${entry.loading}`;
+    const labelStyle = (entry) => (entry.size === 'sm' ? 'label/md' : 'label/lg');
+    const fill = (group, role) => role && `color/${group}/${role}`;
+    // The focus ring of the web: an outline as thick as border/width/thick, that
+    // far outside the edge, with the radius growing to match. A rectangle, as
+    // shadows draw nothing around a button without a background.
+    const thick = resolved(variable('border/width/thick'));
+    const focusRing = (component) => {
+      let ring = component.findChild((child) => child.type === 'RECTANGLE' && child.name === 'focus ring');
+      if (!ring) {
+        ring = figma.createRectangle();
+        ring.name = 'focus ring';
+        component.appendChild(ring);
+      }
+      ring.layoutPositioning = 'ABSOLUTE';
+      ring.resize(component.width + 4 * thick, component.height + 4 * thick);
+      ring.x = -2 * thick;
+      ring.y = -2 * thick;
+      ring.constraints = { horizontal: 'STRETCH', vertical: 'STRETCH' };
+      ring.fills = [];
+      ring.strokes = [paint('color/border/focus')];
+      ring.strokeAlign = 'INSIDE';
+      bind(ring, ['strokeWeight'], 'border/width/thick');
+      ring.cornerRadius = resolved(variable('radius/control')) + 2 * thick;
+      return ring;
+    };
+    // An icon as a mask: the swapped Icons/<name> instance gives the shape and a
+    // rectangle in the text color gives the color, so a swap keeps the color (0077).
+    const icon = (component, name, glyph, entry) => {
+      let holder = component.findChild((child) => child.type === 'FRAME' && child.name === name);
+      if (!holder) {
+        holder = figma.createFrame();
+        holder.name = name;
+        component.appendChild(holder);
+      }
+      holder.fills = [];
+      bind(holder, ['width', 'height'], `size/icon/${entry.size}`);
+      // The mask is a frame around the instance: a swap replaces the instance
+      // and would reset a mask set on it.
+      let shape = holder.findChild((child) => child.type === 'FRAME' && child.name === 'shape');
+      if (!shape) {
+        shape = figma.createFrame();
+        shape.name = 'shape';
+        holder.appendChild(shape);
+      }
+      shape.fills = [];
+      shape.clipsContent = false;
+      let glyphNode = shape.findChild((child) => child.type === 'INSTANCE' && child.name === 'icon');
+      if (!glyphNode) {
+        glyphNode = glyphFor(glyph).createInstance();
+        shape.appendChild(glyphNode);
+        glyphNode.name = 'icon';
+      }
+      let tint = holder.findChild((child) => child.type === 'RECTANGLE' && child.name === 'color');
+      if (!tint) {
+        tint = figma.createRectangle();
+        tint.name = 'color';
+        holder.appendChild(tint);
+      }
+      for (const layer of [shape, tint, glyphNode]) {
+        layer.resize(holder.width, holder.height);
+        layer.x = 0;
+        layer.y = 0;
+        layer.constraints = { horizontal: 'SCALE', vertical: 'SCALE' };
+      }
+      for (const extra of shape.children.filter((child) => child !== glyphNode)) extra.remove();
+      shape.isMask = true;
+      tint.fills = [paint(fill('text', entry.text))];
+      for (const extra of holder.children.filter((child) => child !== shape && child !== tint)) extra.remove();
+      holder.insertChild(0, shape);
+      holder.insertChild(1, tint);
+      return holder;
+    };
+    const set = await upsertSet(
+      PAGE.name,
+      PAGE.variants.map((entry) => ({
+        name: buttonName(entry),
+        build: async (component) => {
+          component.layoutMode = 'HORIZONTAL';
+          component.primaryAxisSizingMode = 'AUTO';
+          component.counterAxisSizingMode = 'FIXED';
+          component.primaryAxisAlignItems = 'CENTER';
+          component.counterAxisAlignItems = 'CENTER';
+          bind(component, ['height'], `size/control/${entry.size}`);
+          bind(component, ['paddingLeft', 'paddingRight'], `space/inset/${entry.size}`);
+          component.paddingTop = 0;
+          component.paddingBottom = 0;
+          bind(component, ['itemSpacing'], 'space/inline/sm');
+          corners(component, 'radius/control');
+          component.fills = entry.background ? [paint(fill('background', entry.background))] : [];
+          component.strokes = entry.border ? [paint(fill('border', entry.border))] : [];
+          component.strokeAlign = 'INSIDE';
+          bind(component, ['strokeWeight'], 'border/width/thin');
+          component.effects = [];
+          component.clipsContent = false;
+          const kept = [];
+          if (entry.loading) {
+            let spinner = component.findChild((child) => child.type === 'ELLIPSE' && child.name === 'spinner');
+            if (!spinner) {
+              spinner = figma.createEllipse();
+              spinner.name = 'spinner';
+              component.appendChild(spinner);
+            }
+            bind(spinner, ['width', 'height'], `size/icon/${entry.size}`);
+            // A ring as thick as border/width/thick, three quarters round.
+            spinner.arcData = { startingAngle: 0, endingAngle: Math.PI * 1.5, innerRadius: 1 - (2 * thick) / spinner.width };
+            spinner.fills = [paint(fill('text', entry.text))];
+            kept.push(spinner);
+          } else {
+            kept.push(icon(component, 'iconStart', PAGE.iconStart, entry));
+          }
+          let label = component.findChild((child) => child.type === 'TEXT' && child.name === 'children');
+          if (label) {
+            await label.setTextStyleIdAsync(textStyle(labelStyle(entry)).id);
+            label.fills = [paint(fill('text', entry.text))];
+          } else {
+            label = await text(PAGE.sample, labelStyle(entry), fill('text', entry.text), 'children');
+            component.appendChild(label);
+          }
+          kept.push(label);
+          if (!entry.loading) kept.push(icon(component, 'iconEnd', PAGE.iconEnd, entry));
+          for (const extra of component.children.filter((child) => !kept.includes(child) && child.name !== 'focus ring')) extra.remove();
+          kept.forEach((child, index) => component.insertChild(index, child));
+          const ring = component.findChild((child) => child.name === 'focus ring');
+          if (entry.state === 'focus') focusRing(component);
+          else if (ring) ring.remove();
+        },
+      })),
+      page,
+      `${PAGE.docs.summary} Set the text, turn on showIconStart or showIconEnd and swap the icon. state draws hover, pressed and focus. ${PAGE.docs.link}`,
+    );
+    const ensure = (name, type, defaultValue, options) => {
+      const key = propertyKey(set, name);
+      if (key) {
+        set.editComponentProperty(key, { defaultValue, ...(options ?? {}) });
+        return key;
+      }
+      return set.addComponentProperty(name, type, defaultValue, options);
+    };
+    const preferredValues = glyphs.map((glyph) => ({ type: 'COMPONENT_SET', key: glyph.key }));
+    const childrenKey = ensure('children', 'TEXT', PAGE.sample);
+    const ends = ['Start', 'End'].map((end) => ({
+      layer: `icon${end}`,
+      show: ensure(`showIcon${end}`, 'BOOLEAN', false),
+      swap: ensure(`icon${end}`, 'INSTANCE_SWAP', glyphFor(PAGE[`icon${end}`]).id, { preferredValues }),
+    }));
+    for (const component of set.children) {
+      component.findChild((child) => child.name === 'children').componentPropertyReferences = { characters: childrenKey };
+      for (const end of ends) {
+        const layer = component.findChild((child) => child.name === end.layer);
+        if (!layer) continue;
+        layer.componentPropertyReferences = { visible: end.show };
+        layer.findOne((child) => child.type === 'INSTANCE' && child.name === 'icon').componentPropertyReferences = { mainComponent: end.swap };
+      }
+    }
+    // Prototypes: hover and press move through state, as the pointer does in code.
+    const find = (variant, size, state) => set.children.find((child) => child.name === `variant=${variant}, size=${size}, state=${state}, disabled=false, loading=false`);
+    for (const entry of PAGE.variants.filter((candidate) => candidate.state === 'default' && !candidate.disabled && !candidate.loading)) {
+      const to = (state) => ({ type: 'NODE', destinationId: find(entry.variant, entry.size, state).id, navigation: 'CHANGE_TO', transition: null });
+      await find(entry.variant, entry.size, 'default').setReactionsAsync([{ trigger: { type: 'ON_HOVER' }, actions: [to('hover')] }]);
+      await find(entry.variant, entry.size, 'hover').setReactionsAsync([{ trigger: { type: 'ON_PRESS' }, actions: [to('pressed')] }]);
+    }
+    arrangeRows(set, 2);
+    componentNode = set;
+    column1.push(set);
+    propsFrame = await props(set);
+    column1.push(
+      await prototype(async (area) => {
+        const row = (name, buttons) => {
+          const line = figma.createAutoLayout('HORIZONTAL', { name });
+          line.fills = [];
+          bind(line, ['itemSpacing'], 'space/inline/md');
+          area.appendChild(line);
+          for (const [variant, label, options] of buttons) {
+            const instance = set.children.find((child) => child.name === `variant=${variant}, size=md, state=default, disabled=false, loading=${Boolean(options && options.loading)}`).createInstance();
+            const properties = { [childrenKey]: label };
+            if (options && options.start) Object.assign(properties, { [ends[0].show]: true, [ends[0].swap]: glyphFor(options.start).id });
+            if (options && options.end) Object.assign(properties, { [ends[1].show]: true, [ends[1].swap]: glyphFor(options.end).id });
+            instance.setProperties(properties);
+            line.appendChild(instance);
+          }
+        };
+        row('Form actions', [['secondary', 'Cancel'], ['primary', 'Save score']]);
+        row('With icons', [['tertiary', 'Add team', { start: 'add' }], ['primary', 'Next round', { end: 'next' }]]);
+        row('Loading and danger', [['primary', 'Saving', { loading: true }], ['danger', 'Delete team']]);
+      }),
+    );
+  }
+  // #end
+
+  // #kinds grid,text,heading,icon,stack,button
   let y = 0;
   for (const node of column1) {
     node.x = 0;
@@ -796,7 +1066,7 @@ export function pageScript(page) {
 export async function loadInputs() {
   const dir = new URL('../metadata/components/', import.meta.url);
   const metadata = {};
-  for (const file of ['grid', 'heading', 'icon', 'stack', 'text']) {
+  for (const file of ['button', 'grid', 'heading', 'icon', 'stack', 'text']) {
     const entry = JSON.parse(readFileSync(new URL(`${file}.json`, dir), 'utf8'));
     metadata[entry.name] = entry;
   }

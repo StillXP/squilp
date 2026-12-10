@@ -19,6 +19,7 @@ function render(file, values, swap) {
       return mapping[values[name]];
     },
     getString: (name) => values[name],
+    getBoolean: (name) => values[name],
     getSlot: (name) => values[name],
     getInstanceSwap: () => swap,
   };
@@ -63,4 +64,15 @@ test('Icon reads the name and filled from the swapped glyph', () => {
 test('Stack drops Figma’s gap none, and the default direction', () => {
   assert.equal(render('Stack.figma.js', { direction: 'vertical', gap: 'none', children: 'x' }).example, '<Stack>\n  x\n</Stack>');
   assert.equal(render('Stack.figma.js', { direction: 'horizontal', gap: 'lg', children: 'x' }).example, '<Stack direction="horizontal" gap="lg">\n  x\n</Stack>');
+});
+
+test('Button leaves out its defaults, and reads an icon only when its toggle is on', () => {
+  const base = { variant: 'primary', size: 'md', disabled: 'false', loading: 'false', children: 'Save score', showIconStart: false, showIconEnd: false };
+  const glyph = { type: 'INSTANCE', executeTemplate: () => render('Icons-add.figma.js', { filled: 'false' }) };
+  assert.equal(render('Button.figma.js', base, glyph).example, '<Button>Save score</Button>');
+  assert.equal(
+    render('Button.figma.js', { ...base, variant: 'danger', size: 'sm', showIconStart: true, loading: 'true' }, glyph).example,
+    '<Button variant="danger" size="sm" iconStart="add" loading>Save score</Button>',
+  );
+  assert.equal(render('Button.figma.js', { ...base, disabled: 'true', showIconEnd: true }, glyph).example, '<Button iconEnd="add" disabled>Save score</Button>');
 });

@@ -22,6 +22,17 @@
         "SHAPE_FILL"
       ]
     },
+    "Color/color/background/accent-subtle/pressed": {
+      "values": {
+        "Dark": "{primitives.color.purple.900}",
+        "High contrast": "{primitives.color.purple.200}",
+        "Light": "{primitives.color.purple.200}"
+      },
+      "scopes": [
+        "FRAME_FILL",
+        "SHAPE_FILL"
+      ]
+    },
     "Color/color/background/accent/hover": {
       "values": {
         "Dark": "{primitives.color.purple.300}",
@@ -60,6 +71,39 @@
         "Dark": "{primitives.color.red.950}",
         "High contrast": "{primitives.color.red.100}",
         "Light": "{primitives.color.red.100}"
+      },
+      "scopes": [
+        "FRAME_FILL",
+        "SHAPE_FILL"
+      ]
+    },
+    "Color/color/background/danger/hover": {
+      "values": {
+        "Dark": "{primitives.color.red.800}",
+        "High contrast": "{primitives.color.red.900}",
+        "Light": "{primitives.color.red.800}"
+      },
+      "scopes": [
+        "FRAME_FILL",
+        "SHAPE_FILL"
+      ]
+    },
+    "Color/color/background/danger/pressed": {
+      "values": {
+        "Dark": "{primitives.color.red.900}",
+        "High contrast": "{primitives.color.red.950}",
+        "Light": "{primitives.color.red.900}"
+      },
+      "scopes": [
+        "FRAME_FILL",
+        "SHAPE_FILL"
+      ]
+    },
+    "Color/color/background/disabled": {
+      "values": {
+        "Dark": "{primitives.color.neutral.800}",
+        "High contrast": "{primitives.color.neutral.100}",
+        "Light": "{primitives.color.neutral.100}"
       },
       "scopes": [
         "FRAME_FILL",
@@ -154,6 +198,28 @@
         "SHAPE_FILL"
       ]
     },
+    "Color/color/background/subtle/hover": {
+      "values": {
+        "Dark": "{primitives.color.neutral.700}",
+        "High contrast": "{primitives.color.neutral.200}",
+        "Light": "{primitives.color.neutral.200}"
+      },
+      "scopes": [
+        "FRAME_FILL",
+        "SHAPE_FILL"
+      ]
+    },
+    "Color/color/background/subtle/pressed": {
+      "values": {
+        "Dark": "{primitives.color.neutral.600}",
+        "High contrast": "{primitives.color.neutral.300}",
+        "Light": "{primitives.color.neutral.300}"
+      },
+      "scopes": [
+        "FRAME_FILL",
+        "SHAPE_FILL"
+      ]
+    },
     "Color/color/background/success": {
       "values": {
         "Dark": "{primitives.color.green.400}",
@@ -228,6 +294,16 @@
         "STROKE_COLOR"
       ]
     },
+    "Color/color/border/disabled": {
+      "values": {
+        "Dark": "{primitives.color.neutral.700}",
+        "High contrast": "{primitives.color.neutral.700}",
+        "Light": "{primitives.color.neutral.200}"
+      },
+      "scopes": [
+        "STROKE_COLOR"
+      ]
+    },
     "Color/color/border/focus": {
       "values": {
         "Dark": "{primitives.color.purple.400}",
@@ -273,6 +349,16 @@
         "Dark": "{primitives.color.neutral.50}",
         "High contrast": "{primitives.color.neutral.1000}",
         "Light": "{primitives.color.neutral.950}"
+      },
+      "scopes": [
+        "TEXT_FILL"
+      ]
+    },
+    "Color/color/text/disabled": {
+      "values": {
+        "Dark": "{primitives.color.neutral.500}",
+        "High contrast": "{primitives.color.neutral.700}",
+        "Light": "{primitives.color.neutral.500}"
       },
       "scopes": [
         "TEXT_FILL"

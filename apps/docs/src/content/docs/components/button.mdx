@@ -5,7 +5,7 @@ description: Triggers an action in the current view, such as saving or submittin
 
 ## Overview
 
-Button triggers an action in the current view: save, submit, add, confirm. Its text is its name. It replaces Lock In's Button, keeping its variants, sizes, icons and loading behavior, and moving icon-only buttons to Icon button (0076). Status: Alpha on web, iOS and Android.
+Button triggers an action in the current view: save, submit, add, confirm. Its text is its name. It replaces Lock In's Button, keeping its variants, sizes, icons and loading behavior, and moving icon-only buttons to Icon button (0076). Status: Beta on web, iOS and Android.
 
 ```tsx
 import { Button } from '@squilp/react'; // or '@squilp/react-native'
@@ -44,7 +44,7 @@ A container with an optional start icon, the text and an optional end icon. Whil
 - **Announced:** its text, then "button". While loading, its text and "Loading", and that it is busy where the screen reader says so. When disabled, that it is dimmed or unavailable.
 - **Keyboard:** Tab and Shift+Tab move focus; Enter and Space press it. A disabled button is skipped. A loading one keeps focus but ignores presses.
 - **Contrast:** every variant's text reaches 4.5:1 in light and dark and 7:1 in high contrast, in each state, checked in CI. Disabled text is exempt (WCAG 1.4.3).
-- **Test record:** none yet. Screen reader, keyboard and text scaling tests on web, iOS and Android come before Beta.
+- **Test record:** tested on 2026-12-10 by StillXP with VoiceOver and Safari on iOS and NVDA with Chrome on the web, VoiceOver on iOS, and TalkBack and Accessibility Scanner on Android, including a rented iPhone on iOS 18 with Safari 17.5. macOS VoiceOver is not tested yet (0024).
 
 ## Tokens
 
@@ -76,4 +76,5 @@ A container with an optional start icon, the text and an optional end icon. Whil
 
 ## Changelog
 
+- At Beta, after screen reader, keyboard and text scaling tests on web, iOS and Android, with its Figma component and Code Connect template (0077).
 - First version, at Alpha.
