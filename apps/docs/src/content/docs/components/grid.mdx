@@ -5,7 +5,7 @@ description: Lays children out in columns that follow the size class of the grid
 
 ## Overview
 
-Grid lays children out in columns, one child per cell. The columns follow the size class of the grid's own width, not the window's, so a grid inside a card or the bracket fits its space. Status: Alpha on web, iOS and Android.
+Grid lays children out in columns, one child per cell. The columns follow the size class of the grid's own width, not the window's, so a grid inside a card or the bracket fits its space. Status: Beta on web, iOS and Android.
 
 ```tsx
 import { Grid } from '@squilp/react'; // or '@squilp/react-native'
@@ -43,7 +43,7 @@ A container that measures its own width, holding a grid with one cell per child.
 - **Role:** none. Grid adds nothing to the accessibility tree.
 - **Reading order:** row by row, in the order of the children.
 - **Reflow:** at 400% zoom a web grid is narrow, so it drops to its compact columns.
-- **Test record:** not tested with a screen reader yet. Beta needs a VoiceOver, TalkBack and NVDA pass.
+- **Test record:** tested on 2026-12-10 by StillXP with VoiceOver and Safari on iOS and NVDA with Chrome on the web, VoiceOver on iOS, and TalkBack and Accessibility Scanner on Android, including a rented iPhone on iOS 18 with Safari 17.5. macOS VoiceOver is not tested yet (0024).
 
 ## Tokens
 
@@ -66,4 +66,5 @@ A container that measures its own width, holding a grid with one cell per child.
 
 ## Changelog
 
+- At Beta, after screen reader, keyboard and text scaling tests on web, iOS and Android.
 - First version, at Alpha.

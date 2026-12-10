@@ -5,7 +5,7 @@ description: A heading with a level for the page outline and a size chosen apart
 
 ## Overview
 
-Heading titles a page, a section or a card. Its `level` sets where it sits in the page's outline, and its `size` sets how it looks, so the two can differ. Status: Alpha on web, iOS and Android.
+Heading titles a page, a section or a card. Its `level` sets where it sits in the page's outline, and its `size` sets how it looks, so the two can differ. Status: Beta on web, iOS and Android.
 
 ```tsx
 import { Heading } from '@squilp/react'; // or '@squilp/react-native'
@@ -42,7 +42,7 @@ Heading always uses `color.text.default`. It has no interactive states.
 - **Role:** heading. Keep levels in order down the page, without skipping.
 - **Announced:** the text, then "heading"; on the web screen readers also say the level.
 - **Keyboard:** none; headings are not focusable. Screen readers move between them with their own heading commands.
-- **Test record:** not tested with a screen reader yet. Beta needs a VoiceOver, TalkBack and NVDA pass.
+- **Test record:** tested on 2026-12-10 by StillXP with VoiceOver and Safari on iOS and NVDA with Chrome on the web, VoiceOver on iOS, and TalkBack and Accessibility Scanner on Android, including a rented iPhone on iOS 18 with Safari 17.5. macOS VoiceOver is not tested yet (0024).
 
 ## Tokens
 
@@ -65,4 +65,5 @@ Heading always uses `color.text.default`. It has no interactive states.
 
 ## Changelog
 
+- At Beta, after screen reader, keyboard and text scaling tests on web, iOS and Android.
 - First version, at Alpha.

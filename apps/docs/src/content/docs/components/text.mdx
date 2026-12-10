@@ -5,7 +5,7 @@ description: Body, label, caption, overline and code text, in one of the text st
 
 ## Overview
 
-Text sets running text, labels, captions and code in one of Squilp's text styles and a text color role. Status: Alpha on web, iOS and Android.
+Text sets running text, labels, captions and code in one of Squilp's text styles and a text color role. Status: Beta on web, iOS and Android.
 
 ```tsx
 import { Text } from '@squilp/react'; // or '@squilp/react-native'
@@ -43,7 +43,7 @@ Text has no interactive states. Storybook shows every variant and color in each 
 - **Keyboard:** none; Text is never focusable.
 - **Text scaling:** sizes are in rem on the web and follow Dynamic Type and font scale on mobile. Long words break rather than overflow at 400% zoom.
 - **Contrast:** the color roles are checked against their surfaces in every color mode in CI (see Color).
-- **Test record:** not tested with a screen reader yet. Beta needs a VoiceOver, TalkBack and NVDA pass.
+- **Test record:** tested on 2026-12-10 by StillXP with VoiceOver and Safari on iOS and NVDA with Chrome on the web, VoiceOver on iOS, and TalkBack and Accessibility Scanner on Android, including a rented iPhone on iOS 18 with Safari 17.5. macOS VoiceOver is not tested yet (0024).
 
 ## Tokens
 
@@ -67,4 +67,5 @@ Text has no interactive states. Storybook shows every variant and color in each 
 
 ## Changelog
 
+- At Beta, after screen reader, keyboard and text scaling tests on web, iOS and Android.
 - First version, at Alpha.
