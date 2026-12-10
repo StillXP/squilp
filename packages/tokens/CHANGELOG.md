@@ -1,5 +1,11 @@
 # @squilp/tokens
 
+## 0.1.3
+
+### Patch Changes
+
+- 8a13ad7: The tokens build also writes `@squilp/tokens/text-styles.module.css`, one class per text style, so CSS Modules can set a style with `composes: heading-md from '@squilp/tokens/text-styles.module.css'`.
+
 ## 0.1.2
 
 ### Patch Changes
