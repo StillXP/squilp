@@ -1,5 +1,11 @@
 # @squilp/core
 
+## 0.1.5
+
+### Patch Changes
+
+- 63e73be: Stack's metadata now says "the component's own spacing" in lowercase, so it reads as part of a sentence.
+
 ## 0.1.4
 
 ### Patch Changes
