@@ -15,6 +15,17 @@
         "$value": "{color.neutral.0}"
       },
       "subtle": {
+        "$root": {
+          "$value": "{color.neutral.100}"
+        },
+        "hover": {
+          "$value": "{color.neutral.200}"
+        },
+        "pressed": {
+          "$value": "{color.neutral.300}"
+        }
+      },
+      "disabled": {
         "$value": "{color.neutral.100}"
       },
       "accent": {
@@ -29,10 +40,23 @@
         }
       },
       "accent-subtle": {
-        "$value": "{color.purple.100}"
+        "$root": {
+          "$value": "{color.purple.100}"
+        },
+        "pressed": {
+          "$value": "{color.purple.200}"
+        }
       },
       "danger": {
-        "$value": "{color.red.700}"
+        "$root": {
+          "$value": "{color.red.700}"
+        },
+        "hover": {
+          "$value": "{color.red.800}"
+        },
+        "pressed": {
+          "$value": "{color.red.900}"
+        }
       },
       "danger-subtle": {
         "$value": "{color.red.100}"
@@ -65,6 +89,9 @@
       },
       "muted": {
         "$value": "{color.neutral.600}"
+      },
+      "disabled": {
+        "$value": "{color.neutral.500}"
       },
       "accent": {
         "$value": "{color.purple.700}"
@@ -112,6 +139,9 @@
       },
       "strong": {
         "$value": "{color.neutral.500}"
+      },
+      "disabled": {
+        "$value": "{color.neutral.200}"
       },
       "accent": {
         "$value": "{color.purple.700}"

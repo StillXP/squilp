@@ -1,0 +1,157 @@
+/*
+ * Each variant sets its colors in private variables, and the states swap them.
+ * Every button has a border, transparent unless the variant shows one, so
+ * Windows High Contrast's forced colors draw an outline around it (0076).
+ */
+.button {
+  --button-background: transparent;
+  --button-background-hover: transparent;
+  --button-background-pressed: transparent;
+  --button-text: var(--squilp-color-text-default);
+  --button-text-hover: var(--button-text);
+  --button-border: transparent;
+
+  position: relative;
+  display: inline-flex;
+  inline-size: fit-content;
+  align-items: center;
+  justify-content: center;
+  gap: var(--squilp-space-inline-sm);
+  min-block-size: var(--squilp-size-control-md);
+  padding-inline: var(--squilp-space-inset-md);
+  border: var(--squilp-border-width-thin) solid var(--button-border);
+  border-radius: var(--squilp-radius-control);
+  background-color: var(--button-background);
+  color: var(--button-text);
+  white-space: nowrap;
+  cursor: pointer;
+  user-select: none;
+  transition:
+    background-color var(--squilp-motion-duration-fast) var(--squilp-motion-easing-standard),
+    color var(--squilp-motion-duration-fast) var(--squilp-motion-easing-standard);
+}
+
+.button:hover {
+  background-color: var(--button-background-hover);
+  color: var(--button-text-hover);
+}
+
+.button:active {
+  background-color: var(--button-background-pressed);
+  color: var(--button-text-hover);
+}
+
+.button:focus-visible {
+  outline: var(--squilp-border-width-thick) solid var(--squilp-color-border-focus);
+  outline-offset: var(--squilp-border-width-thick);
+}
+
+.primary {
+  --button-background: var(--squilp-color-background-accent);
+  --button-background-hover: var(--squilp-color-background-accent-hover);
+  --button-background-pressed: var(--squilp-color-background-accent-pressed);
+  --button-text: var(--squilp-color-text-on-accent);
+}
+
+.secondary {
+  --button-background-hover: var(--squilp-color-background-subtle-hover);
+  --button-background-pressed: var(--squilp-color-background-subtle-pressed);
+  --button-text: var(--squilp-color-text-default);
+  --button-border: var(--squilp-color-border-strong);
+}
+
+.tertiary {
+  --button-background-hover: var(--squilp-color-background-accent-subtle);
+  --button-background-pressed: var(--squilp-color-background-accent-subtle-pressed);
+  --button-text: var(--squilp-color-text-accent);
+  --button-text-hover: var(--squilp-color-text-on-accent-subtle);
+}
+
+.danger {
+  --button-background: var(--squilp-color-background-danger);
+  --button-background-hover: var(--squilp-color-background-danger-hover);
+  --button-background-pressed: var(--squilp-color-background-danger-pressed);
+  --button-text: var(--squilp-color-text-on-danger);
+}
+
+.sm {
+  min-block-size: var(--squilp-size-control-sm);
+  padding-inline: var(--squilp-space-inset-sm);
+}
+
+.lg {
+  min-block-size: var(--squilp-size-control-lg);
+  padding-inline: var(--squilp-space-inset-lg);
+}
+
+.fullWidth {
+  display: flex;
+  inline-size: 100%;
+}
+
+.button:disabled {
+  --button-background: var(--squilp-color-background-disabled);
+  --button-background-hover: var(--button-background);
+  --button-background-pressed: var(--button-background);
+  --button-text: var(--squilp-color-text-disabled);
+  --button-text-hover: var(--button-text);
+
+  cursor: not-allowed;
+}
+
+.secondary:disabled {
+  --button-border: var(--squilp-color-border-disabled);
+}
+
+.tertiary:disabled {
+  --button-background: transparent;
+}
+
+/* Loading ignores presses but keeps its colors, so the spinner reads as progress. */
+.loading,
+.loading:hover,
+.loading:active {
+  background-color: var(--button-background);
+  color: var(--button-text);
+  cursor: progress;
+}
+
+.spinner {
+  box-sizing: border-box;
+  flex-shrink: 0;
+  border: var(--squilp-border-width-thick) solid currentColor;
+  border-block-start-color: transparent;
+  border-radius: var(--squilp-radius-pill);
+  animation: spin calc(var(--squilp-motion-duration-slow) * 3) var(--squilp-motion-easing-standard) infinite;
+}
+
+.spinner-sm {
+  inline-size: var(--squilp-size-icon-sm);
+  block-size: var(--squilp-size-icon-sm);
+}
+
+.spinner-md {
+  inline-size: var(--squilp-size-icon-md);
+  block-size: var(--squilp-size-icon-md);
+}
+
+.spinner-lg {
+  inline-size: var(--squilp-size-icon-lg);
+  block-size: var(--squilp-size-icon-lg);
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(1turn);
+  }
+}
+
+/* Read by screen readers, not shown. */
+.hidden {
+  position: absolute;
+  inline-size: var(--squilp-border-width-thin);
+  block-size: var(--squilp-border-width-thin);
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

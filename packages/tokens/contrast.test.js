@@ -22,7 +22,7 @@ test('every listed pair in the real tokens reaches its target or has an exceptio
   const modes = Object.fromEntries(colorModes.map((mode) => [mode, json(`src/color-mode/${mode}.tokens.json`)]));
   const pairs = json('contrast-pairs.json');
   assert.deepEqual(contrastProblems(json('src/color.tokens.json'), modes, pairs), []);
-  assert.equal(contrastResults(json('src/color.tokens.json'), modes, pairs).length, 279);
+  assert.equal(contrastResults(json('src/color.tokens.json'), modes, pairs).length, 294);
 });
 
 const shared = {

@@ -1,3 +1,4 @@
+export { Button, type ButtonProps } from './components/Button/Button.js';
 export { Grid, type GridProps } from './components/Grid/Grid.js';
 export { Heading, type HeadingProps } from './components/Heading/Heading.js';
 export { Icon, type IconProps } from './components/Icon/Icon.js';

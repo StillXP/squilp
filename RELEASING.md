@@ -2,6 +2,15 @@
 
 Squilp releases are staged on npm by CI and go live only when the owner approves them with two-factor (decision records 0036, 0037 and 0055). No npm token is stored anywhere.
 
+## When to release
+
+At each roadmap gate, and between gates only when a consumer needs a fix (decision record 0075). Leave the "chore: release" pull request open until then: changesets keep collecting in it.
+
+Before merging it, bring the Figma library up to date, so the library and the packages share the version:
+
+1. Run the Figma page scripts on the library, in the order in `packages/core/figma/README.md`, then `pnpm --filter @squilp/core figma:connect`.
+2. Publish the library from Figma's Assets panel.
+
 ## Every release
 
 1. Pull requests that change a published package carry a changeset. GitHub Actions collects them in a pull request called "chore: release".

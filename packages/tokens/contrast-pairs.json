@@ -26,12 +26,13 @@
       ]
     },
     { "kind": "text", "foreground": "text.on-accent", "background": ["background.accent", "background.accent.hover", "background.accent.pressed"] },
-    { "kind": "text", "foreground": "text.on-danger", "background": "background.danger" },
+    { "kind": "text", "foreground": "text.on-danger", "background": ["background.danger", "background.danger.hover", "background.danger.pressed"] },
+    { "kind": "text", "foreground": "text.default", "background": ["background.subtle.hover", "background.subtle.pressed"] },
     { "kind": "text", "foreground": "text.on-success", "background": "background.success" },
     { "kind": "text", "foreground": "text.on-warning", "background": "background.warning" },
     { "kind": "text", "foreground": "text.on-info", "background": "background.info" },
     { "kind": "text", "foreground": "text.on-live", "background": "background.live" },
-    { "kind": "text", "foreground": "text.on-accent-subtle", "background": "background.accent-subtle" },
+    { "kind": "text", "foreground": "text.on-accent-subtle", "background": ["background.accent-subtle", "background.accent-subtle.pressed"] },
     { "kind": "text", "foreground": "text.danger", "background": "background.danger-subtle" },
     { "kind": "text", "foreground": "text.success", "background": "background.success-subtle" },
     { "kind": "text", "foreground": "text.warning", "background": "background.warning-subtle" },
@@ -68,7 +69,9 @@
     }
   ],
   "decorative": {
-    "border.default": "Only divides areas and is not needed to find a control, so WCAG 1.4.11 does not ask for 3:1."
+    "border.default": "Only divides areas and is not needed to find a control, so WCAG 1.4.11 does not ask for 3:1.",
+    "text.disabled": "Only labels a disabled control, which WCAG 1.4.3 exempts from contrast.",
+    "border.disabled": "Only outlines a disabled control, which WCAG 1.4.11 exempts from contrast."
   },
   "exceptions": [
     { "mode": "dark", "foreground": "background.danger", "background": "background.overlay", "reason": "A filled control with a readable label does not need 3:1 against its surface (decision record 0040)." },

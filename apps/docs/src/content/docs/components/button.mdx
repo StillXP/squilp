@@ -1,0 +1,79 @@
+---
+title: Button
+description: Triggers an action in the current view, such as saving or submitting.
+---
+
+## Overview
+
+Button triggers an action in the current view: save, submit, add, confirm. Its text is its name. It replaces Lock In's Button, keeping its variants, sizes, icons and loading behavior, and moving icon-only buttons to Icon button (0076). Status: Alpha on web, iOS and Android.
+
+```tsx
+import { Button } from '@squilp/react'; // or '@squilp/react-native'
+
+<Button onPress={save}>Save score</Button>
+<Button variant="secondary" onPress={close}>Cancel</Button>
+<Button iconStart="add" loading={adding} onPress={addTeam}>Add team</Button>
+```
+
+## When to use
+
+- For an action in the current view. To go to another page or URL, use Link.
+- Primary for the one main action of a view, secondary beside it, tertiary for low-emphasis actions in toolbars, cards and tables.
+- Danger for an action that cannot be undone, usually confirmed in a Dialog first.
+- For an action shown as an icon alone, use Icon button.
+
+## Anatomy
+
+A container with an optional start icon, the text and an optional end icon. While loading, a spinner takes the start icon's place and the end icon is hidden.
+
+## Variants and states
+
+- **variant:** `primary` (default) fills with the accent, `secondary` is outlined, `tertiary` is text in the accent color, `danger` fills with the danger color.
+- **size:** `sm`, `md` (default) and `lg`: 32, 40 and 48 px high, from `size.control`.
+- **States:** hover (web only), pressed, focus (web: a 2 px ring in `color.border.focus`), loading and disabled.
+
+## Platform notes
+
+- **Web:** a `<button>`, `type="button"` unless `type` says `submit` or `reset`. The focus ring shows for keyboard focus only. Every variant has a border, transparent unless it shows one, so forced colors outline the button. The spinner stops turning when reduced motion is on.
+- **iOS and Android:** a `Pressable` with the button role. Touch has no hover, so pressed is the only state. `hitSlop` makes the touch target at least `size.target.min`, 44 pt on iOS and 48 dp on Android, at every size. The spinner is the platform's own.
+- Screenshots come with the Beta release.
+
+## Accessibility
+
+- **Role:** a button, named by its text. Icons inside it are decorative.
+- **Announced:** its text, then "button". While loading, its text and "Loading", and that it is busy where the screen reader says so. When disabled, that it is dimmed or unavailable.
+- **Keyboard:** Tab and Shift+Tab move focus; Enter and Space press it. A disabled button is skipped. A loading one keeps focus but ignores presses.
+- **Contrast:** every variant's text reaches 4.5:1 in light and dark and 7:1 in high contrast, in each state, checked in CI. Disabled text is exempt (WCAG 1.4.3).
+- **Test record:** none yet. Screen reader, keyboard and text scaling tests on web, iOS and Android come before Beta.
+
+## Tokens
+
+`color.background.accent` with `hover` and `pressed`, `color.background.accent-subtle` with `pressed`, `color.background.subtle.hover` and `pressed`, `color.background.danger` with `hover` and `pressed`, `color.background.disabled`, the text roles `default`, `accent`, `on-accent`, `on-accent-subtle`, `on-danger` and `disabled`, `color.border.strong`, `disabled` and `focus`, `size.control`, `size.target.min`, `size.icon`, `space.inset`, `space.inline.sm`, `radius.control`, `border.width`, `text.label.md` and `lg`, and `motion.duration.fast` and `slow` with `motion.easing.standard`.
+
+## API
+
+| Prop | Values | Default | Notes |
+| --- | --- | --- | --- |
+| `children` | string | Required | The visible text and the name |
+| `variant` | `primary`, `secondary`, `tertiary`, `danger` | `primary` | |
+| `size` | `sm`, `md`, `lg` | `md` | From `size.control` |
+| `iconStart` | A name from the icon map | None | Before the text |
+| `iconEnd` | A name from the icon map | None | After the text |
+| `loading` | boolean | `false` | Spinner; ignores presses, stays focusable |
+| `disabled` | boolean | `false` | |
+| `fullWidth` | boolean | `false` | Fills its container |
+| `onPress` | function | None | Pointer, touch, keyboard and assistive tech |
+| `type` | `button`, `submit`, `reset` | `button` | Web only |
+
+## Do and don't
+
+- **Do** start the text with a verb and keep it short: "Save score", not "OK".
+- **Do** use one primary button per view, and put it last in a group.
+- **Do** show loading for an action that takes time, instead of turning the button off.
+- **Don't** use a Button to go to another page; use Link.
+- **Don't** turn a submit button off to show form errors; show the errors at the fields.
+- **Don't** put two primary or two danger buttons side by side.
+
+## Changelog
+
+- First version, at Alpha.
