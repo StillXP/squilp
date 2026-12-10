@@ -78,3 +78,4 @@ Squilp's architecture decision records, numbered and never deleted. A superseded
 | 0072 | [Figma components are generated from code](0072-figma-components-from-code.md) | Accepted |
 | 0073 | [Component pages use Lock In's page format](0073-component-pages-in-lock-in-format.md) | Accepted |
 | 0074 | [Code Connect templates are generated from the metadata](0074-code-connect-from-metadata.md) | Accepted |
+| 0075 | [Releases happen at roadmap gates](0075-release-at-gates.md) | Accepted |
