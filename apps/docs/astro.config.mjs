@@ -27,6 +27,8 @@ export default defineConfig({
           items: foundations.map((name) => `foundations/${name}`),
         },
         { label: 'Components', items: [{ autogenerate: { directory: 'components' } }] },
+        // Proposals and submissions become GitHub issues (0011, 0086).
+        { label: 'Contribute', items: ['contribute/propose', 'contribute/submit'] },
         // VolleyXP's product layer, built on Squilp and versioned apart from it (0004, 0084).
         { label: 'VolleyXP', items: [{ autogenerate: { directory: 'volleyxp' } }] },
       ],

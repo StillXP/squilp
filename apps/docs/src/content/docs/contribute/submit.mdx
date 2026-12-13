@@ -1,0 +1,12 @@
+---
+title: Submit a contribution
+description: Once a proposal is accepted and built, confirm it meets every requirement before review.
+---
+
+import ContributeForm from '../../../components/ContributeForm.astro';
+
+Once your proposal is accepted and the pull request is open, send it for review here. The form makes a GitHub issue with the `submission` label that links the proposal and the pull request (0011).
+
+A submission cannot be merged until it meets every requirement in the plan: tokens only, built from existing parts, designed in Figma with variables, every mode, WCAG 2.2 AA with no axe violations, keyboard and screen reader tests on each platform, all three platforms or a reason why not, a docs page from the template, tests, metadata and Code Connect, and a changeset. CI checks what it can, and a reviewer checks the rest.
+
+<ContributeForm form="submission" />

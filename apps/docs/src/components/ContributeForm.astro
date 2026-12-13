@@ -1,0 +1,272 @@
+---
+// The Proposal and Submission forms (decision records 0011 and 0086). They post
+// to the docs site's /api/contribute function, which makes a GitHub issue.
+// Native controls stand in until Squilp's inputs ship in wave 2.
+import { kinds, requirements } from '../../api/_contribute.js';
+
+interface Props {
+  form: 'proposal' | 'submission';
+}
+const { form } = Astro.props;
+const returnPath = form === 'proposal' ? '/contribute/propose/' : '/contribute/submit/';
+
+type Field = { name: string; label: string; hint?: string; kind?: 'text' | 'area' | 'date' | 'select'; required?: boolean };
+const fields: Field[] =
+  form === 'proposal'
+    ? [
+        { name: 'name', label: 'Name', hint: 'What the part would be called, such as Rating.' },
+        { name: 'kind', label: 'Kind', kind: 'select' },
+        { name: 'problem', label: 'The problem', hint: 'What people cannot do today, in a product you are building.', kind: 'area' },
+        { name: 'useCases', label: 'Real use cases', hint: 'Screens or flows that need it, with links where you can.', kind: 'area' },
+        { name: 'existing', label: 'What Squilp has today', hint: 'The components, tokens or patterns you checked, and why they do not do this.', kind: 'area' },
+        { name: 'priorArt', label: 'Prior art (optional)', hint: 'How other design systems do it.', kind: 'area', required: false },
+      ]
+    : [
+        { name: 'proposal', label: 'Proposal issue number', hint: 'The accepted proposal, such as 42.' },
+        { name: 'pullRequest', label: 'Pull request link', hint: 'https://github.com/StillXP/squilp/pull/…' },
+        { name: 'platforms', label: 'Platforms', hint: 'Web, iOS and Android, or the reason one is left out.', kind: 'area' },
+        { name: 'screenReaderDate', label: 'Date of the screen reader test', kind: 'date' },
+        { name: 'notes', label: 'Notes (optional)', kind: 'area', required: false },
+      ];
+---
+
+<div class="contribute" data-form={form} data-return={returnPath}>
+  <p class="status" role="status" data-status>Checking whether you are signed in…</p>
+  <a class="button" href={`/api/login?return=${encodeURIComponent(returnPath)}`} data-sign-in hidden>Sign in with GitHub</a>
+
+  <div class="summary" tabindex="-1" data-summary hidden>
+    <p><strong>The form has problems:</strong></p>
+    <ul data-summary-list></ul>
+  </div>
+
+  <form novalidate data-contribute hidden>
+    {
+      fields.map(({ name, label, hint, kind = 'text', required = true }) => (
+        <div class="field">
+          <label for={`field-${name}`}>{label}</label>
+          {hint && (
+            <p class="hint" id={`hint-${name}`}>
+              {hint}
+            </p>
+          )}
+          <p class="error" id={`error-${name}`} data-error={name} hidden />
+          {kind === 'area' ? (
+            <textarea id={`field-${name}`} name={name} rows="5" required={required} aria-describedby={hint ? `hint-${name} error-${name}` : `error-${name}`} />
+          ) : kind === 'select' ? (
+            <select id={`field-${name}`} name={name} required aria-describedby={`error-${name}`}>
+              {kinds.map((value) => (
+                <option value={value}>{value}</option>
+              ))}
+            </select>
+          ) : (
+            <input id={`field-${name}`} name={name} type={kind} required={required} aria-describedby={hint ? `hint-${name} error-${name}` : `error-${name}`} />
+          )}
+        </div>
+      ))
+    }
+    {
+      form === 'submission' && (
+        <fieldset class="field" aria-describedby="error-requirements">
+          <legend>Requirements met</legend>
+          <p class="error" id="error-requirements" data-error="requirements" hidden />
+          {requirements.map((item, index) => (
+            <div class="check">
+              <input type="checkbox" id={`requirement-${index}`} name="requirements" value={item} />
+              <label for={`requirement-${index}`}>{item}</label>
+            </div>
+          ))}
+        </fieldset>
+      )
+    }
+    <button class="button" type="submit">{form === 'proposal' ? 'Send the proposal' : 'Send the submission'}</button>
+  </form>
+</div>
+
+<script>
+  const root = document.querySelector<HTMLElement>('.contribute');
+  if (root) {
+    const status = root.querySelector<HTMLElement>('[data-status]')!;
+    const signIn = root.querySelector<HTMLElement>('[data-sign-in]')!;
+    const formElement = root.querySelector<HTMLFormElement>('[data-contribute]')!;
+    const summary = root.querySelector<HTMLElement>('[data-summary]')!;
+    const summaryList = root.querySelector<HTMLElement>('[data-summary-list]')!;
+    const kind = root.dataset.form;
+
+    const notSetUp = 'Contributions are not set up yet. Open an issue on GitHub instead.';
+    fetch('/api/me')
+      .then((response) => (response.ok ? response.json() : { setUp: false }))
+      .catch(() => ({ setUp: false }))
+      .then(({ setUp, login }) => {
+        if (!setUp) status.textContent = notSetUp;
+        else if (!login) {
+          status.textContent = 'Sign in with GitHub so the issue has your name on it.';
+          signIn.hidden = false;
+        } else {
+          status.textContent = `Signed in as ${login}.`;
+          formElement.hidden = false;
+        }
+      });
+
+    const showErrors = (errors: Record<string, string>) => {
+      summaryList.replaceChildren();
+      for (const element of root.querySelectorAll<HTMLElement>('[data-error]')) {
+        const message = errors[element.dataset.error!];
+        element.hidden = !message;
+        element.textContent = message ?? '';
+        const control = root.querySelector(`[name="${element.dataset.error}"]`);
+        if (control && element.dataset.error !== 'requirements') {
+          if (message) control.setAttribute('aria-invalid', 'true');
+          else control.removeAttribute('aria-invalid');
+        }
+        if (message) {
+          const item = document.createElement('li');
+          const link = document.createElement('a');
+          link.href = element.dataset.error === 'requirements' ? '#requirement-0' : `#field-${element.dataset.error}`;
+          link.textContent = message;
+          item.append(link);
+          summaryList.append(item);
+        }
+      }
+      summary.hidden = summaryList.childElementCount === 0;
+      if (!summary.hidden) summary.focus();
+    };
+
+    formElement.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const data = new FormData(formElement);
+      const body: Record<string, unknown> = { form: kind };
+      for (const [name, value] of data) body[name] = name === 'requirements' ? data.getAll(name) : value;
+      if (kind === 'submission' && !data.has('requirements')) body.requirements = [];
+      status.textContent = 'Sending…';
+      const response = await fetch('/api/contribute', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) }).catch(() => null);
+      const result = response ? await response.json().catch(() => ({})) : {};
+      if (response?.status === 201) {
+        showErrors({});
+        formElement.hidden = true;
+        status.replaceChildren('Sent. GitHub issue ', Object.assign(document.createElement('a'), { href: result.url, textContent: `#${result.number}` }), ' tracks it from here.');
+      } else if (response?.status === 422) {
+        status.textContent = 'Not sent yet: fix the problems listed.';
+        showErrors(result.errors ?? {});
+      } else {
+        status.textContent = result.error ?? 'Not sent: something went wrong. Try again.';
+      }
+    });
+  }
+</script>
+
+<style>
+  .contribute {
+    display: grid;
+    gap: var(--squilp-space-stack-md);
+    max-inline-size: 40rem;
+  }
+
+  form,
+  .field {
+    display: grid;
+    gap: var(--squilp-space-stack-sm);
+  }
+
+  form {
+    gap: var(--squilp-space-stack-lg);
+  }
+
+  /* Above .button and form, which set their own display. */
+  .contribute [hidden] {
+    display: none;
+  }
+
+  label,
+  legend {
+    font-weight: var(--squilp-font-weight-semibold);
+  }
+
+  .hint {
+    margin: 0;
+    color: var(--squilp-color-text-muted);
+  }
+
+  .error {
+    margin: 0;
+    color: var(--squilp-color-text-danger);
+  }
+
+  input:not([type='checkbox']),
+  textarea,
+  select {
+    min-block-size: var(--squilp-size-control-md);
+    padding-inline: var(--squilp-space-inset-sm);
+    border: var(--squilp-border-width-thin) solid var(--squilp-color-border-strong);
+    border-radius: var(--squilp-radius-control);
+    background: var(--squilp-color-background-raised);
+    color: var(--squilp-color-text-default);
+    font: inherit;
+  }
+
+  textarea {
+    padding-block: var(--squilp-space-inset-sm);
+  }
+
+  [aria-invalid] {
+    border-color: var(--squilp-color-border-danger);
+  }
+
+  input:focus-visible,
+  textarea:focus-visible,
+  select:focus-visible,
+  .button:focus-visible,
+  .summary:focus-visible {
+    outline: var(--squilp-border-width-thick) solid var(--squilp-color-border-focus);
+    outline-offset: var(--squilp-border-width-thick);
+  }
+
+  fieldset {
+    margin: 0;
+    padding: var(--squilp-space-inset-md);
+    border: var(--squilp-border-width-thin) solid var(--squilp-color-border-default);
+    border-radius: var(--squilp-radius-container);
+  }
+
+  .check {
+    display: flex;
+    gap: var(--squilp-space-inline-sm);
+    align-items: center;
+  }
+
+  .check label {
+    font-weight: var(--squilp-font-weight-regular);
+  }
+
+  .check input {
+    inline-size: var(--squilp-space-inline-lg);
+    block-size: var(--squilp-space-inline-lg);
+    accent-color: var(--squilp-color-background-accent);
+  }
+
+  .summary {
+    padding: var(--squilp-space-inset-md);
+    border: var(--squilp-border-width-thick) solid var(--squilp-color-border-danger);
+    border-radius: var(--squilp-radius-container);
+    background: var(--squilp-color-background-raised);
+  }
+
+  .button {
+    justify-self: start;
+    display: inline-flex;
+    align-items: center;
+    min-block-size: var(--squilp-size-control-md);
+    padding-inline: var(--squilp-space-inset-md);
+    border: none;
+    border-radius: var(--squilp-radius-control);
+    background: var(--squilp-color-background-accent);
+    color: var(--squilp-color-text-on-accent);
+    font: inherit;
+    font-weight: var(--squilp-font-weight-semibold);
+    text-decoration: none;
+    cursor: pointer;
+  }
+
+  .button:hover {
+    background: var(--squilp-color-background-accent-hover);
+  }
+</style>
