@@ -2,7 +2,7 @@
 
 Builds the component pages of the Figma library from `@squilp/core` (decision records 0072 and 0073). Code is the source of truth: never edit these components or their Docs, Props and Prototype frames by hand. A script rebuilds them on its next run.
 
-Today it builds the primitives, Grid, Text, Heading, Icon and Stack, and the Actions: Button, Icon button, Button group and Link.
+Today it builds the primitives, Grid, Text, Heading, Icon and Stack, and the Actions: Button, Icon button, Button group and Link, and Card.
 
 ## What it uses
 
@@ -13,7 +13,7 @@ Today it builds the primitives, Grid, Text, Heading, Icon and Stack, and the Act
 ## Steps
 
 1. **Build** the package and the scripts: `pnpm turbo run build --filter=@squilp/core`, then `pnpm --filter @squilp/core figma`. This writes one script per page to `figma/dist/`, and two for Icon: `Icons.js` builds the icon sets, `Icon.js` the component.
-2. **Run the scripts** through the official Figma MCP, unchanged, in this order: Grid, Text, Heading, Icons, Icon, Stack, Button, Icon button, Button group, Link. Icon, Button and Icon button swap between the sets Icons builds, Stack's samples use Text, Heading and Icon, Button group's use Button and Icon button, and Link uses Icons and Text, so they come first. Try a change on the draft file before the library.
+2. **Run the scripts** through the official Figma MCP, unchanged, in this order: Grid, Text, Heading, Icons, Icon, Stack, Button, Icon button, Button group, Card, Link. Icon, Button and Icon button swap between the sets Icons builds, Stack's samples use Text, Heading and Icon, Button group's use Button and Icon button, Card's use Heading and Text, and Link uses Icons and Text, so they come first. Try a change on the draft file before the library.
 3. **Check the result.** Each script returns the components and frames it created, updated and removed, and the component's properties. Take a screenshot of the component set, the Props frame and the Prototype frame.
 
 ## What each page holds
@@ -33,6 +33,7 @@ Every page follows Lock In's format, on Squilp variables and text styles (0029, 
 | Button | Button, 72 variants: `variant` × `size` × `state`, plus `disabled` and `loading` at the default state (0077) | `variant`, `size`, `state`, `disabled`, `loading`, `children` (text), `showIconStart` / `iconStart`, `showIconEnd` / `iconEnd` (instance swap) |
 | Icon button | Icon button, 72 variants, square, with Button's states and colors (0078) | `variant`, `size`, `state`, `disabled`, `loading`, `icon` (instance swap). `label` is code only |
 | Button group | Button group, 2 variants, a wrapping `children` slot with a secondary and a primary Button (0079) | `align`, `children` (slot). `label` is code only |
+| Card | Card, 5 variants: `pressable` and the Figma-only `state`. `media` and `children` are slots, and `showMedia` shows the media slot (0081) | `children`, `media`. `pressable` stands for `href` or `onPress`, which are code only |
 | Link | Link, 18 variants: `variant`, `external` and the Figma-only `state`. The underline is a rectangle bound to the border width variables, and the icon a fixed `Icons/next` or `Icons/external` instance (0080) | `children`, `variant`, `external`. `href` and `onPress` are code only |
 
 ## Updating
@@ -55,7 +56,7 @@ A script holds its data, the docs text and icon paths, as `PAGE`, with checksums
 - Button's icons are masks over a rectangle in the text color, so a swapped icon keeps the button's color (0077).
 ## Code Connect
 
-`code-connect.js` writes Code Connect templates to `figma/dist/code-connect/`, from the same metadata and value lists, so Dev Mode and the Figma MCP show the React code for an instance (0074). Text, Heading, Icon, Stack, Button, Icon button, Button group and Link each have one, and so does every `Icons/<name>` set, which tells the Icon template its name and `filled`. Grid has no Figma component, so it has none.
+`code-connect.js` writes Code Connect templates to `figma/dist/code-connect/`, from the same metadata and value lists, so Dev Mode and the Figma MCP show the React code for an instance (0074). Text, Heading, Icon, Stack, Button, Icon button, Button group, Card and Link each have one, and so does every `Icons/<name>` set, which tells the Icon template its name and `filled`. Grid has no Figma component, so it has none.
 
 1. Once, put a Figma personal access token with the Code Connect write and file content read scopes in the repository's `.env` file, which git ignores, as `FIGMA_ACCESS_TOKEN=…`. The library key comes from `packages/tokens/figma/tokens.config.local.json`: the templates name a placeholder, and the `figma.config.json` written beside them replaces it.
 2. Run `pnpm --filter @squilp/core figma:connect` after the page scripts. It writes the templates and publishes them with the Code Connect CLI.

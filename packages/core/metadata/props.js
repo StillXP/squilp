@@ -30,6 +30,8 @@ function describeType(checker, symbol, lists) {
   const declared = checker.getTypeOfSymbol(symbol);
   if (declared.flags & ts.TypeFlags.TypeParameter) return { type: nodeType };
   const type = checker.getNonNullableType(declared);
+  // An optional node prop, such as Card's media, is the parameter made non-nullable.
+  if (type.flags & ts.TypeFlags.TypeParameter || /^NonNullable<\w+>$/.test(checker.typeToString(type))) return { type: nodeType };
   if (type.flags & ts.TypeFlags.Boolean) return { type: 'boolean' };
   const members = type.isUnion() ? type.types : [type];
   const values = members.map(literalValue);

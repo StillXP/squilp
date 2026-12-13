@@ -1,0 +1,104 @@
+{
+  "$schema": "../component.schema.json",
+  "name": "Card",
+  "code": "Card",
+  "category": "Data display",
+  "summary": "Groups content about one thing on a raised surface, and can take people to it as one target.",
+  "status": "alpha",
+  "platforms": {
+    "web": {
+      "supported": true
+    },
+    "ios": {
+      "supported": true
+    },
+    "android": {
+      "supported": true
+    }
+  },
+  "usage": {
+    "when": [
+      "To group the content about one thing, such as a match, a team or a pool, among others like it.",
+      "With href, when pressing the card goes to that thing's page. The whole card is one link.",
+      "With onPress alone, when pressing the card does something in place. The whole card is one button.",
+      "With media for a photo or other image above the content."
+    ],
+    "whenNot": [
+      {
+        "situation": "Buttons or links inside a card you can press.",
+        "instead": "a static Card with a Button group at the end"
+      },
+      {
+        "situation": "Laying out content with no surface around it.",
+        "instead": "Stack"
+      },
+      {
+        "situation": "Content shown over the page, anchored to a control.",
+        "instead": "Popover"
+      }
+    ]
+  },
+  "tokens": [
+    "color.background.raised",
+    "color.background.subtle.pressed",
+    "color.border.default",
+    "color.border.strong",
+    "color.border.focus",
+    "color.text.default",
+    "border.width.thin",
+    "border.width.thick",
+    "radius.container",
+    "elevation.raised",
+    "space.inset.lg"
+  ],
+  "accessibility": {
+    "role": "None when static. With href, a link; with onPress alone, a button. Either way named by its content, so keep the content short and start it with a heading.",
+    "keyboard": [
+      {
+        "keys": "Tab and Shift+Tab",
+        "action": "Reach a card you can press, as one stop."
+      },
+      {
+        "keys": "Enter",
+        "action": "Follow a link card, or press a button card."
+      },
+      {
+        "keys": "Space",
+        "action": "Press a button card."
+      }
+    ],
+    "announced": [
+      "A static card is not announced itself; its content is read in order.",
+      "A card you can press: its content, then \"link\" or \"button\"."
+    ],
+    "tests": []
+  },
+  "api": {
+    "props": [
+      {
+        "name": "children",
+        "type": "ReactNode",
+        "required": true,
+        "description": "The content, padded by space.inset.lg. In a card you can press, keep it free of other buttons and links: the whole card is one target."
+      },
+      {
+        "name": "media",
+        "type": "ReactNode",
+        "required": false,
+        "description": "An image or other media, shown edge to edge above the content. Give an image its own alternative text, or hide it when the content says the same."
+      },
+      {
+        "name": "href",
+        "type": "string",
+        "required": false,
+        "description": "Makes the whole card a link to this address. Use it when pressing the card goes somewhere, such as a match's page."
+      },
+      {
+        "name": "onPress",
+        "type": "() => void",
+        "required": false,
+        "description": "Called when the card is pressed. With href, it replaces following href, as on Link; without href, the card is a button."
+      }
+    ]
+  }
+}

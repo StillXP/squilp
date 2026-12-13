@@ -176,6 +176,22 @@ export default {
   metadata: { nestable: true },
 }`);
 
+  // Figma's pressable stands for href or onPress (0081): the template writes an
+  // href placeholder for the handoff. media shows only with showMedia on.
+  add('Card.figma.js', 'Card', 'Card', `
+const pressable = instance.getEnum('pressable', { true: true, false: false })
+const media = instance.getBoolean('showMedia') ? instance.getSlot('media') : undefined
+const children = instance.getSlot('children')
+
+export default {
+  example: figma.code\`<Card\${pressable ? ' href="/where-it-goes"' : ''}\${media ? figma.code\` media={<>\${media}</>}\` : ''}>
+  \${children}
+</Card>\`,
+  imports: [${JSON.stringify(IMPORT('Card'))}],
+  id: 'card',
+  metadata: { nestable: true },
+}`);
+
   // href is code's alone (0080): the template leaves a placeholder for the
   // handoff, and state, Figma's alone, is left out.
   const linkVariant = prop(metadata, 'Link', 'variant');
