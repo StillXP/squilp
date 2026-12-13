@@ -4,6 +4,7 @@ export { Grid, type GridProps } from './components/Grid/Grid.js';
 export { Heading, type HeadingProps } from './components/Heading/Heading.js';
 export { Icon, type IconProps } from './components/Icon/Icon.js';
 export { IconButton, type IconButtonProps } from './components/IconButton/IconButton.js';
+export { Link, type LinkProps } from './components/Link/Link.js';
 export { Stack, type StackProps } from './components/Stack/Stack.js';
 export { Text, type TextProps } from './components/Text/Text.js';
 export { SquilpProvider, type ColorMode, type SquilpProviderProps } from './SquilpProvider.js';

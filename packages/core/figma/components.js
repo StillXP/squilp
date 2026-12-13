@@ -69,6 +69,13 @@ export const figmaProps = {
     align: { figma: 'align', property: 'align', status: 'Aligned', notes: 'Same names, values and default.' },
     label: { figma: '(none)', figmaType: 'Not modelled', status: 'Code only', notes: 'Screen reader text, nothing visual. Write it in the handoff when the group has one.' },
   },
+  Link: {
+    children: { figma: 'children', property: 'children', status: 'Aligned', notes: 'Same name. The visible text, which is also the name.' },
+    href: { figma: '(none)', figmaType: 'Not modelled', status: 'Code only', notes: 'Where the link goes. Write it in the handoff.' },
+    variant: { figma: 'variant', property: 'variant', status: 'Aligned', notes: 'Same names, values and default. Code’s inline and subtle take the text style around them; Figma draws body/md.' },
+    external: { figma: 'external', property: 'external', status: 'Aligned', notes: 'Same values and default.' },
+    onPress: { figma: '(none)', figmaType: 'Not modelled', status: 'Code only', notes: 'Behavior. state, Figma only, draws hover and focus, which code gets from the pointer and keyboard.' },
+  },
   IconButton: {
     icon: { figma: 'icon', property: 'icon', status: 'Differs', notes: 'Code takes an icon name; Figma swaps in an Icons/<name> component.' },
     label: { figma: '(none)', figmaType: 'Not modelled', status: 'Code only', notes: 'Required in code: the name screen readers read. Write it in the handoff for every instance.' },
@@ -106,6 +113,29 @@ function buttonVariants(variants, sizes) {
       list.push(entry('focus', false, false, look.background, look.text, look.border));
       list.push(entry('default', true, false, variant === 'tertiary' ? null : 'disabled', 'disabled', look.border && 'disabled'));
       list.push(entry('default', false, true, look.background, look.text, look.border));
+    }
+  }
+  return list;
+}
+
+// Every Link variant: each look, external or not, and the web's states (0080).
+// The default comes first.
+function linkVariants(variants) {
+  const list = [];
+  for (const variant of [variants.default, ...variants.values.filter((value) => value !== variants.default)]) {
+    for (const external of [false, true]) {
+      for (const state of ['default', 'hover', 'focus']) {
+        list.push({
+          variant,
+          external,
+          state,
+          style: variant === 'standalone' ? 'label/md' : 'body/md',
+          text: variant === 'subtle' ? (state === 'hover' ? 'default' : 'muted') : 'accent',
+          underline: variant !== 'standalone' || state === 'hover',
+          thick: state === 'hover',
+          icon: external ? 'external' : variant === 'standalone' ? 'next' : null,
+        });
+      }
     }
   }
   return list;
@@ -224,6 +254,7 @@ export function pages({ metadata, icons, lists, version }) {
       // Wide enough for a few buttons: a slot wraps only at a fixed width.
       width: 400,
     },
+    { ...base('Link'), kind: 'link', variants: linkVariants(prop('Link', 'variant')), sample: 'View the bracket' },
   ];
 }
 
@@ -336,15 +367,18 @@ async function inFigma(PAGE) {
             const svg = figma.createNodeFromSvg(`<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 -960 960 960"><path d="${filled ? (entry.filled ?? entry.path) : entry.path}"/></svg>`);
             const drawn = figma.flatten(svg.children, svg);
             const spot = { x: drawn.x, y: drawn.y };
+            // The SVG gives each region a black fill of its own, which would hide
+            // the glyph's fill: a designer recolors an icon by its glyph's fill.
+            const network = drawn.vectorNetwork;
+            const plain = { ...network, regions: (network.regions || []).map(({ windingRule, loops }) => ({ windingRule, loops })) };
             let glyph = component.findChild((node) => node.type === 'VECTOR' && node.name === 'glyph');
-            if (glyph) {
-              await glyph.setVectorNetworkAsync(drawn.vectorNetwork);
-            } else {
+            if (!glyph) {
               glyph = drawn;
               component.appendChild(glyph);
               glyph.name = 'glyph';
               glyph.fills = [paint('color/text/default')];
             }
+            await glyph.setVectorNetworkAsync(plain);
             glyph.x = spot.x;
             glyph.y = spot.y;
             svg.remove();
@@ -374,7 +408,7 @@ async function inFigma(PAGE) {
   }
   // #end
 
-  // #kinds grid,text,heading,icon,stack,button,iconbutton,buttongroup
+  // #kinds grid,text,heading,icon,stack,button,iconbutton,buttongroup,link
   // The component pages of other components, for instances (Stack's samples).
   const setOn = async (pageName, setName) => {
     const other = figma.root.children.find((candidate) => candidate.name === pageName);
@@ -577,7 +611,7 @@ async function inFigma(PAGE) {
   };
   // #end
 
-  // #kinds stack,button,iconbutton,buttongroup
+  // #kinds stack,button,iconbutton,buttongroup,link
   // A grid with one row per value of the first properties (parts of them), for
   // sets whose variants differ in size so much that wrapping mixes the rows.
   const arrangeRows = (set, parts = 1) => {
@@ -1147,7 +1181,150 @@ async function inFigma(PAGE) {
   }
   // #end
 
-  // #kinds grid,text,heading,icon,stack,button,iconbutton,buttongroup
+  // #kinds link
+  // Link: the text with its underline, and the next or external icon, recolored
+  // on the instance, as Link has no icon to swap (0080).
+  if (PAGE.kind === 'link') {
+    column1.push(await docs());
+    const glyph = async (name) => (await setOn('Icon', `Icons/${name}`)).defaultVariant;
+    const thin = resolved(variable('border/width/thin'));
+    const thick = resolved(variable('border/width/thick'));
+    const linkName = (entry) => `variant=${entry.variant}, external=${entry.external}, state=${entry.state}`;
+    // Texts linked to one property share their styling: an edit to one reaches
+    // every variant, and linking drops a text decoration. So each label is
+    // unlinked while it is styled, linked again below, and underlined by a
+    // rectangle bound to border/width/thin or thick, not by a text decoration.
+    const set = await upsertSet(
+      PAGE.name,
+      PAGE.variants.map((entry) => ({
+        name: linkName(entry),
+        build: async (component) => {
+          component.layoutMode = 'HORIZONTAL';
+          component.primaryAxisSizingMode = 'AUTO';
+          component.counterAxisSizingMode = 'AUTO';
+          component.counterAxisAlignItems = 'CENTER';
+          bind(component, ['itemSpacing'], 'space/inline/xs');
+          component.fills = [];
+          component.clipsContent = false;
+          if (entry.variant === 'standalone') bind(component, ['minHeight'], 'size/target/min');
+          else {
+            component.setBoundVariable('minHeight', null);
+            component.minHeight = null;
+          }
+          let line = component.findChild((node) => node.type === 'FRAME' && node.name === 'text');
+          if (!line) {
+            line = figma.createAutoLayout('VERTICAL', { name: 'text' });
+            component.appendChild(line);
+          }
+          line.fills = [];
+          line.itemSpacing = 0;
+          let label = component.findOne((node) => node.type === 'TEXT' && node.name === 'children');
+          if (!label) label = await text(PAGE.sample, entry.style, `color/text/${entry.text}`, 'children');
+          line.insertChild(0, label);
+          label.componentPropertyReferences = {};
+          await label.setTextStyleIdAsync(textStyle(entry.style).id);
+          label.fills = [paint(`color/text/${entry.text}`)];
+          label.textDecoration = 'NONE';
+          let rule = line.findChild((node) => node.type === 'RECTANGLE' && node.name === 'underline');
+          if (entry.underline) {
+            if (!rule) {
+              rule = figma.createRectangle();
+              rule.name = 'underline';
+              line.appendChild(rule);
+            }
+            rule.layoutSizingHorizontal = 'FILL';
+            bind(rule, ['height'], entry.thick ? 'border/width/thick' : 'border/width/thin');
+            rule.fills = [paint(`color/text/${entry.text}`)];
+          }
+          for (const extra of line.children.filter((node) => node !== label && !(entry.underline && node === rule))) extra.remove();
+          const kept = [line];
+          if (entry.icon) {
+            let mark = component.findChild((node) => node.type === 'INSTANCE' && node.name === 'icon');
+            const main = await glyph(entry.icon);
+            if (!mark) {
+              mark = main.createInstance();
+              component.appendChild(mark);
+              mark.name = 'icon';
+            } else mark.swapComponent(main);
+            bind(mark, ['width', 'height'], 'size/icon/sm');
+            mark.findOne((node) => node.name === 'glyph').fills = [paint(`color/text/${entry.text}`)];
+            kept.push(mark);
+          }
+          let ring = component.findChild((node) => node.type === 'RECTANGLE' && node.name === 'focus ring');
+          if (entry.state === 'focus') {
+            if (!ring) {
+              ring = figma.createRectangle();
+              ring.name = 'focus ring';
+              component.appendChild(ring);
+            }
+            ring.layoutPositioning = 'ABSOLUTE';
+            const out = thin + thick;
+            ring.resize(component.width + 2 * out, component.height + 2 * out);
+            ring.x = -out;
+            ring.y = -out;
+            ring.constraints = { horizontal: 'STRETCH', vertical: 'STRETCH' };
+            ring.fills = [];
+            ring.strokes = [paint('color/border/focus')];
+            ring.strokeAlign = 'INSIDE';
+            bind(ring, ['strokeWeight'], 'border/width/thick');
+            ring.cornerRadius = resolved(variable('radius/control')) + out;
+            kept.push(ring);
+          }
+          for (const extra of component.children.filter((node) => !kept.includes(node))) extra.remove();
+          kept.forEach((node, index) => component.insertChild(index, node));
+        },
+      })),
+      page,
+      `${PAGE.docs.summary} Set the text, and write href in the handoff. state draws hover and focus. ${PAGE.docs.link}`,
+    );
+    const childrenKey = propertyKey(set, 'children') ?? set.addComponentProperty('children', 'TEXT', PAGE.sample);
+    for (const entry of PAGE.variants) {
+      set.children.find((node) => node.name === linkName(entry)).findOne((node) => node.name === 'children').componentPropertyReferences = { characters: childrenKey };
+    }
+    const find = (variant, external, state) => set.children.find((node) => node.name === linkName({ variant, external, state }));
+    for (const entry of PAGE.variants.filter((candidate) => candidate.state === 'default')) {
+      await find(entry.variant, entry.external, 'default').setReactionsAsync([
+        { trigger: { type: 'ON_HOVER' }, actions: [{ type: 'NODE', destinationId: find(entry.variant, entry.external, 'hover').id, navigation: 'CHANGE_TO', transition: null }] },
+      ]);
+    }
+    arrangeRows(set, 2);
+    componentNode = set;
+    column1.push(set);
+    propsFrame = await props(set);
+    const textSet = await setOn('Text', 'Text');
+    const textKey = propertyKey(textSet, 'children');
+    const words = (characters, variant = 'variant=body-md') => {
+      const item = textSet.children.find((node) => node.name === variant).createInstance();
+      item.setProperties({ [textKey]: characters });
+      return item;
+    };
+    const link = (variant, external, label) => {
+      const item = find(variant, external, 'default').createInstance();
+      item.setProperties({ [childrenKey]: label });
+      return item;
+    };
+    column1.push(
+      await prototype(async (area) => {
+        // A sentence: Figma cannot put an instance inside a text, so it is a row of them.
+        for (const [name, parts] of [
+          ['Inline', [words('Pool play ends at noon.'), link('inline', false, 'View the bracket'), words('to see who plays next.')]],
+          ['External', [words('Read the'), link('inline', true, 'USA Volleyball rules'), words('before the first match.')]],
+          ['Standalone', [link('standalone', false, 'View all matches')]],
+          ['Subtle', [words('Scores update every minute.', 'variant=body-sm'), link('subtle', false, 'Privacy')]],
+        ]) {
+          const line = figma.createAutoLayout('HORIZONTAL', { name });
+          line.fills = [];
+          line.counterAxisAlignItems = 'BASELINE';
+          bind(line, ['itemSpacing'], 'space/inline/xs');
+          area.appendChild(line);
+          for (const part of parts) line.appendChild(part);
+        }
+      }),
+    );
+  }
+  // #end
+
+  // #kinds grid,text,heading,icon,stack,button,iconbutton,buttongroup,link
   let y = 0;
   for (const node of column1) {
     node.x = 0;
@@ -1222,7 +1399,7 @@ export function pageScript(page) {
 export async function loadInputs() {
   const dir = new URL('../metadata/components/', import.meta.url);
   const metadata = {};
-  for (const file of ['button', 'button-group', 'grid', 'heading', 'icon', 'icon-button', 'stack', 'text']) {
+  for (const file of ['button', 'button-group', 'grid', 'heading', 'icon', 'icon-button', 'link', 'stack', 'text']) {
     const entry = JSON.parse(readFileSync(new URL(`${file}.json`, dir), 'utf8'));
     metadata[entry.code] = entry;
   }

@@ -1,0 +1,80 @@
+---
+title: Link
+description: Takes people somewhere, inside a sentence or on a line of its own.
+---
+
+## Overview
+
+Link takes people to another page, screen or site. It is never an action: saving, deleting or opening a dialog is Button's job. A link sits inside a sentence, stands on its own line, or stays quiet in a footer, and says so when it leaves the app (0080). Status: Alpha on web, iOS and Android.
+
+```tsx
+import { Link, Text } from '@squilp/react'; // or '@squilp/react-native'
+
+<Text>
+  Pool play ends at noon. <Link href="/bracket" onPress={() => router.push('/bracket')}>View the bracket</Link> to see who plays next.
+</Text>
+
+<Link href="/matches" variant="standalone">View all matches</Link>
+
+<Link href="https://usavolleyball.org" external>USA Volleyball rules</Link>
+```
+
+## When to use
+
+- To go to another page, screen or site. Say where it goes: "View the bracket", not "Click here".
+- **Inline** in a sentence, in a Text. It takes the text's style and stays underlined, so it never relies on color alone.
+- **Standalone** on its own line, such as "View all matches" under a list.
+- **Subtle** for footers and details, such as Privacy or Terms.
+- **External** for anything that leaves the app or site.
+- To do something, use Button.
+
+## Anatomy
+
+The text, in `color.text.accent` (subtle: `color.text.muted`), with an underline. A standalone link uses the `label-md` text style and ends with the `next` icon. An external link ends with the `external` icon.
+
+## Variants and states
+
+- **variant:** `inline` (default), `standalone` or `subtle`.
+- **external:** adds the external icon and opens in a new tab on the web.
+- **Hover (web):** the underline thickens from `border.width.thin` to `border.width.thick`. A standalone link shows its underline; a subtle link turns `color.text.default`.
+- **Focus (web):** a `border.width.thick` outline in `color.border.focus`.
+- **Pressed (iOS and Android):** a `color.background.accent-subtle` background.
+- Links look the same once visited.
+
+## Platform notes
+
+- **Web:** an `a` element. `onPress` replaces following `href` for an app's own router, but a click with a modifier key or the middle button still follows `href`, so opening in a new tab keeps working. External links get `target="_blank"` and `rel="noopener noreferrer"`.
+- **iOS and Android:** inline and subtle links are a Text nested in your Text, so they wrap with the sentence. A standalone link is a row at least `size.target.min` tall. Without `onPress`, `href` opens with the system's handler (`Linking.openURL`).
+- Screenshots come with the Beta release.
+
+## Accessibility
+
+- **Role:** a link, named by its text. The icons are decorative.
+- **Announced:** its text and "link". On the web, an external link adds "(opens in a new tab)"; on iOS and Android it has the hint "Opens in your browser".
+- **Keyboard:** Tab reaches it; Enter follows it.
+- **Test record:** not tested yet.
+
+## Tokens
+
+`color.text.accent`, `color.text.muted`, `color.text.default`, `color.background.accent-subtle`, `color.border.focus`, `border.width.thin`, `border.width.thick`, `radius.control`, `space.inline.xs`, `size.target.min` and `size.icon.sm`.
+
+## API
+
+| Prop | Values | Default | Notes |
+| --- | --- | --- | --- |
+| `children` | string | Required | The visible text and the link's name |
+| `href` | string | Required | Where the link goes |
+| `variant` | `inline`, `standalone`, `subtle` | `inline` | |
+| `external` | boolean | `false` | Leaves the app or site |
+| `onPress` | function | None | Replaces following `href`, for an app's own routing |
+
+## Do and don't
+
+- **Do** write link text that makes sense on its own: screen readers list links out of context.
+- **Do** keep `href` set when you use `onPress`, so the link still opens in a new tab and shows its address.
+- **Don't** use a Link for an action, or a Button to go somewhere.
+- **Don't** mark a link external unless it leaves the app or site.
+
+## Changelog
+
+- First version, at Alpha.

@@ -19,3 +19,4 @@ export { gridColumnsBySizeClass, gridGaps, maxGridColumns, type GridColumns, typ
 export { buttonLoadingText, buttonSizes, buttonTypes, buttonVariants, type ButtonProps, type ButtonSize, type ButtonType, type ButtonVariant } from './button.js';
 export { type IconButtonProps } from './icon-button.js';
 export { buttonGroupAligns, type ButtonGroupAlign, type ButtonGroupProps } from './button-group.js';
+export { linkExternalHint, linkExternalText, linkVariants, type LinkProps, type LinkVariant } from './link.js';

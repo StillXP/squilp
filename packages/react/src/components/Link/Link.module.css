@@ -1,0 +1,60 @@
+/*
+ * Inline and subtle links take the font of the text around them and are always
+ * underlined, so they never rely on color alone (WCAG 1.4.1). Standalone links
+ * stand apart, with a label style and the next arrow, and underline on hover (0080).
+ */
+.link {
+  border-radius: var(--squilp-radius-control);
+  color: var(--squilp-color-text-accent);
+  text-decoration-line: underline;
+  text-decoration-thickness: var(--squilp-border-width-thin);
+  cursor: pointer;
+}
+
+.link:hover {
+  text-decoration-thickness: var(--squilp-border-width-thick);
+}
+
+.link:focus-visible {
+  outline: var(--squilp-border-width-thick) solid var(--squilp-color-border-focus);
+  outline-offset: var(--squilp-border-width-thin);
+}
+
+.subtle {
+  color: var(--squilp-color-text-muted);
+}
+
+.subtle:hover {
+  color: var(--squilp-color-text-default);
+}
+
+.standalone {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--squilp-space-inline-xs);
+  min-block-size: var(--squilp-size-target-min);
+  text-decoration-line: none;
+}
+
+.standalone:hover {
+  text-decoration-line: underline;
+}
+
+.icon {
+  display: inline-flex;
+  margin-inline-start: var(--squilp-space-inline-xs);
+  vertical-align: middle;
+}
+
+.standalone .icon {
+  margin-inline-start: 0;
+}
+
+.hidden {
+  position: absolute;
+  inline-size: var(--squilp-border-width-thin);
+  block-size: var(--squilp-border-width-thin);
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
