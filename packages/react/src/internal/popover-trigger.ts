@@ -1,16 +1,27 @@
+'use client';
+
 import { createContext, useContext, type CSSProperties } from 'react';
 
-// What Popover gives the Button or Icon button it wraps (0083): the native
-// popover's target, its open state and the anchor it is placed against.
+// What Popover gives the trigger it wraps (0083, 0084): the popover's id, its
+// open state, the anchor it is placed against and the press that opens and
+// closes it. Button and Icon button use the native popovertarget; any other
+// trigger, such as a match in a bracket, presses through toggle.
 export interface PopoverTrigger {
-  popoverTarget: string;
-  'aria-expanded': boolean;
-  'aria-haspopup': 'dialog';
-  style: CSSProperties;
+  id: string;
+  expanded: boolean;
+  anchor: CSSProperties;
+  toggle: () => void;
 }
 
 export const PopoverTriggerContext = createContext<PopoverTrigger | null>(null);
 
-export function usePopoverTrigger(): Partial<PopoverTrigger> {
-  return useContext(PopoverTriggerContext) ?? {};
+/** The popover this element opens, when it is a Popover's trigger. */
+export function usePopoverTrigger(): PopoverTrigger | null {
+  return useContext(PopoverTriggerContext);
+}
+
+// The attributes a button element takes to open a popover natively.
+export function popoverButtonProps(trigger: PopoverTrigger | null) {
+  if (!trigger) return {};
+  return { popoverTarget: trigger.id, 'aria-expanded': trigger.expanded, 'aria-haspopup': 'dialog' as const, style: trigger.anchor };
 }

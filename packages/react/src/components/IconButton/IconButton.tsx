@@ -1,6 +1,8 @@
+'use client';
+
 import { buttonLoadingText, type IconButtonProps as SharedIconButtonProps } from '@squilp/core';
 import { cx } from '../../internal/cx.js';
-import { usePopoverTrigger } from '../../internal/popover-trigger.js';
+import { popoverButtonProps, usePopoverTrigger } from '../../internal/popover-trigger.js';
 import buttonStyles from '../Button/Button.module.css';
 import { Icon } from '../Icon/Icon.js';
 import styles from './IconButton.module.css';
@@ -14,7 +16,7 @@ export function IconButton({ icon, label, variant = 'tertiary', size = 'md', loa
   const trigger = usePopoverTrigger();
   return (
     <button
-      {...trigger}
+      {...popoverButtonProps(trigger)}
       type={type}
       className={cx(buttonStyles.button, buttonStyles[variant], styles.square, styles[size], loading && buttonStyles.loading)}
       disabled={disabled}

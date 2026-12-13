@@ -1,3 +1,5 @@
+'use client';
+
 import type { PopoverProps as SharedPopoverProps } from '@squilp/core';
 import { useEffect, useId, useRef, type CSSProperties, type ReactNode } from 'react';
 import { useControllableState } from '../../hooks/useControllableState.js';
@@ -29,7 +31,7 @@ export function Popover({ children, trigger, label, open, defaultOpen = false, o
 
   return (
     <>
-      <PopoverTriggerContext.Provider value={{ popoverTarget: id, 'aria-expanded': isOpen, 'aria-haspopup': 'dialog', style: { anchorName: anchor } as CSSProperties }}>
+      <PopoverTriggerContext.Provider value={{ id, expanded: isOpen, anchor: { anchorName: anchor } as CSSProperties, toggle: () => setOpen(!isOpen) }}>
         {trigger}
       </PopoverTriggerContext.Provider>
       <div

@@ -1,3 +1,5 @@
+'use client';
+
 import type { CardProps as SharedCardProps } from '@squilp/core';
 import type { KeyboardEvent, MouseEvent, ReactNode } from 'react';
 import { cx } from '../../internal/cx.js';

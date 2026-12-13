@@ -1,3 +1,5 @@
+'use client';
+
 import { linkExternalText, type LinkProps as SharedLinkProps } from '@squilp/core';
 import textStyles from '@squilp/tokens/text-styles.module.css';
 import { cx } from '../../internal/cx.js';

@@ -1,0 +1,48 @@
+{
+  "name": "@volleyxp/react",
+  "version": "0.0.0",
+  "private": true,
+  "license": "MIT",
+  "description": "VolleyXP's product layer for the web, built only from Squilp components and semantic tokens (decision records 0004 and 0084).",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/StillXP/squilp.git",
+    "directory": "packages/volleyxp-react"
+  },
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./styles.css": "./dist/styles.css"
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "vite build && tsc"
+  },
+  "sideEffects": [
+    "*.css"
+  ],
+  "dependencies": {
+    "@squilp/react": "workspace:*",
+    "@squilp/tokens": "workspace:*",
+    "@volleyxp/core": "workspace:*"
+  },
+  "devDependencies": {
+    "@storybook/react-vite": "11.0.3",
+    "@types/react": "19.3.3",
+    "react": "19.3.1",
+    "storybook": "11.0.3",
+    "typescript": "6.0.3",
+    "vite": "8.4.1"
+  },
+  "peerDependencies": {
+    "react": "^19.0.0"
+  }
+}
