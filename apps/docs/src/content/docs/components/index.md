@@ -13,7 +13,8 @@ description: The components Squilp ships, and their status on each platform.
 | [Button](/components/button/) | Beta | Web, iOS, Android |
 | [Icon button](/components/icon-button/) | Alpha | Web, iOS, Android |
 | [Button group](/components/button-group/) | Alpha | Web, iOS, Android |
+| [Link](/components/link/) | Alpha | Web, iOS, Android |
 
-The rest of the first wave follows: Link, then Card and Popover.
+The rest of the first wave follows: Card, then Popover.
 
 Every component gets a page here before it reaches Beta. Each page follows the same template: overview, when to use, anatomy, variants and states, platform notes, accessibility, tokens, API, do and don't, and changelog.

@@ -1,0 +1,110 @@
+{
+  "$schema": "../component.schema.json",
+  "name": "Link",
+  "code": "Link",
+  "category": "Actions",
+  "summary": "Takes people somewhere: another page, a screen or a site, inside a sentence or on a line of its own.",
+  "status": "alpha",
+  "platforms": {
+    "web": {
+      "supported": true
+    },
+    "ios": {
+      "supported": true
+    },
+    "android": {
+      "supported": true
+    }
+  },
+  "usage": {
+    "when": [
+      "To go to another page, screen or site. Say where it goes: \"View the bracket\", not \"Click here\".",
+      "Inline in a sentence, in a Text, where it takes the text's style and stays underlined.",
+      "Standalone on its own line, such as \"View all matches\" under a list.",
+      "Subtle for footers and details, such as Privacy or Terms.",
+      "External for anything that leaves the app or site, so people know before they press."
+    ],
+    "whenNot": [
+      {
+        "situation": "Doing something, such as saving, deleting or opening a dialog.",
+        "instead": "Button"
+      },
+      {
+        "situation": "Moving between the app's main sections.",
+        "instead": "Tab bar or Navigation, in wave 3"
+      }
+    ]
+  },
+  "tokens": [
+    "color.text.accent",
+    "color.text.muted",
+    "color.text.default",
+    "color.background.accent-subtle",
+    "color.border.focus",
+    "border.width.thin",
+    "border.width.thick",
+    "radius.control",
+    "space.inline.xs",
+    "size.target.min",
+    "size.icon.sm"
+  ],
+  "accessibility": {
+    "role": "A link, named by its text. The arrow and external icons are decorative.",
+    "keyboard": [
+      {
+        "keys": "Tab and Shift+Tab",
+        "action": "Move to and from the link."
+      },
+      {
+        "keys": "Enter",
+        "action": "Follow the link, or call onPress."
+      }
+    ],
+    "announced": [
+      "Its text and \"link\".",
+      "On the web, an external link adds \"(opens in a new tab)\"; on iOS and Android, the hint \"Opens in your browser\"."
+    ],
+    "tests": []
+  },
+  "api": {
+    "props": [
+      {
+        "name": "children",
+        "type": "string",
+        "required": true,
+        "description": "The visible text, which is also the link's name. Say where it goes: \"View the bracket\", not \"Click here\"."
+      },
+      {
+        "name": "href",
+        "type": "string",
+        "required": true,
+        "description": "Where the link goes. On React Native it opens with the system's handler unless onPress is set."
+      },
+      {
+        "name": "variant",
+        "type": "string",
+        "values": [
+          "inline",
+          "standalone",
+          "subtle"
+        ],
+        "default": "inline",
+        "required": false,
+        "description": "inline sits in a sentence and takes the text style around it. standalone stands on its own line, with a next arrow. subtle is a muted inline link, for footers and details."
+      },
+      {
+        "name": "external",
+        "type": "boolean",
+        "default": false,
+        "required": false,
+        "description": "The link leaves the app or site. It shows the external icon, opens in a new tab on the web and tells screen readers so."
+      },
+      {
+        "name": "onPress",
+        "type": "() => void",
+        "required": false,
+        "description": "Called in place of following href, for an app's own routing. On the web, a click with a modifier key or the middle button still follows href, so a new tab keeps working."
+      }
+    ]
+  }
+}

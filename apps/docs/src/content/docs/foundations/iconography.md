@@ -15,7 +15,7 @@ Every icon comes outlined and filled. The filled version is for selected states,
 | --- | --- |
 | Actions | close, confirm, search, menu, add, edit, remove, more, filter, sort, share, download, settings |
 | Status | info, warning, error, success |
-| Navigation | back, next, previous, expand, show, hide |
+| Navigation | back, next, previous, external, expand, show, hide |
 | Content | date, time, person, team, notifications, favorite |
 
 ## Tokens

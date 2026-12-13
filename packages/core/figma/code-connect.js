@@ -176,6 +176,21 @@ export default {
   metadata: { nestable: true },
 }`);
 
+  // href is code's alone (0080): the template leaves a placeholder for the
+  // handoff, and state, Figma's alone, is left out.
+  const linkVariant = prop(metadata, 'Link', 'variant');
+  add('Link.figma.js', 'Link', 'Link', `
+const variant = instance.getEnum('variant', ${JSON.stringify(identity(linkVariant.values))})
+const external = instance.getEnum('external', { true: true, false: false })
+const children = instance.getString('children')
+
+export default {
+  example: figma.code\`<Link href="/where-it-goes"\${variant === '${linkVariant.default}' ? '' : \` variant="\${variant}"\`}\${external ? ' external' : ''}>\${children}</Link>\`,
+  imports: [${JSON.stringify(IMPORT('Link'))}],
+  id: 'link',
+  metadata: { nestable: true },
+}`);
+
   return files;
 }
 

@@ -20,6 +20,7 @@
     "success": { "symbol": "check_circle", "description": "A success status." },
     "back": { "symbol": "arrow_back", "description": "Goes back to the previous screen." },
     "next": { "symbol": "chevron_right", "description": "Goes to the next item or page, or opens a detail." },
+    "external": { "symbol": "open_in_new", "description": "Opens outside the app, such as a link to another site." },
     "previous": { "symbol": "chevron_left", "description": "Goes to the previous item or page." },
     "expand": { "symbol": "keyboard_arrow_down", "description": "Opens a menu, select or collapsed section." },
     "show": { "symbol": "visibility", "description": "Shows hidden content, such as a password." },
