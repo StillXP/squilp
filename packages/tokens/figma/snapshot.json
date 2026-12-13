@@ -707,6 +707,14 @@
         "WIDTH_HEIGHT"
       ]
     },
+    "Dimensions/size/overlay/sm": {
+      "values": {
+        "Value": 320
+      },
+      "scopes": [
+        "WIDTH_HEIGHT"
+      ]
+    },
     "Dimensions/size/target/android": {
       "values": {
         "Value": 48
