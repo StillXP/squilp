@@ -17,6 +17,8 @@
     "@react-native-community/slider": "5.2.1",
     "@squilp/tokens": "workspace:*",
     "@storybook/react-native": "11.0.1",
+    "@volleyxp/core": "workspace:*",
+    "@volleyxp/react-native": "workspace:*",
     "expo": "58.1.1",
     "react": "19.3.0",
     "react-native": "0.88.1",

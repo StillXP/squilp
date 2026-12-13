@@ -27,6 +27,8 @@ export default defineConfig({
           items: foundations.map((name) => `foundations/${name}`),
         },
         { label: 'Components', items: [{ autogenerate: { directory: 'components' } }] },
+        // VolleyXP's product layer, built on Squilp and versioned apart from it (0004, 0084).
+        { label: 'VolleyXP', items: [{ autogenerate: { directory: 'volleyxp' } }] },
       ],
     }),
   ],
