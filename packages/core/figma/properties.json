@@ -1,0 +1,271 @@
+{
+  "Button": {
+    "children": {
+      "type": "TEXT",
+      "default": "Button"
+    },
+    "disabled": {
+      "type": "VARIANT",
+      "options": [
+        "false",
+        "true"
+      ],
+      "default": "false"
+    },
+    "iconEnd": {
+      "type": "INSTANCE_SWAP"
+    },
+    "iconStart": {
+      "type": "INSTANCE_SWAP"
+    },
+    "loading": {
+      "type": "VARIANT",
+      "options": [
+        "false",
+        "true"
+      ],
+      "default": "false"
+    },
+    "showIconEnd": {
+      "type": "BOOLEAN",
+      "default": false
+    },
+    "showIconStart": {
+      "type": "BOOLEAN",
+      "default": false
+    },
+    "size": {
+      "type": "VARIANT",
+      "options": [
+        "md",
+        "sm",
+        "lg"
+      ],
+      "default": "md"
+    },
+    "state": {
+      "type": "VARIANT",
+      "options": [
+        "default",
+        "hover",
+        "pressed",
+        "focus"
+      ],
+      "default": "default"
+    },
+    "variant": {
+      "type": "VARIANT",
+      "options": [
+        "primary",
+        "secondary",
+        "tertiary",
+        "danger"
+      ],
+      "default": "primary"
+    }
+  },
+  "ButtonGroup": {
+    "align": {
+      "type": "VARIANT",
+      "options": [
+        "start",
+        "end"
+      ],
+      "default": "start"
+    },
+    "children": {
+      "type": "SLOT"
+    }
+  },
+  "Card": {
+    "children": {
+      "type": "SLOT"
+    },
+    "media": {
+      "type": "SLOT"
+    },
+    "pressable": {
+      "type": "VARIANT",
+      "options": [
+        "false",
+        "true"
+      ],
+      "default": "false"
+    },
+    "showMedia": {
+      "type": "BOOLEAN",
+      "default": false
+    },
+    "state": {
+      "type": "VARIANT",
+      "options": [
+        "default",
+        "hover",
+        "pressed",
+        "focus"
+      ],
+      "default": "default"
+    }
+  },
+  "Heading": {
+    "children": {
+      "type": "TEXT",
+      "default": "Heading"
+    },
+    "size": {
+      "type": "VARIANT",
+      "options": [
+        "xl",
+        "display",
+        "lg",
+        "md",
+        "sm",
+        "xs"
+      ],
+      "default": "xl"
+    }
+  },
+  "Icon": {
+    "name": {
+      "type": "INSTANCE_SWAP"
+    },
+    "size": {
+      "type": "VARIANT",
+      "options": [
+        "md",
+        "sm",
+        "lg",
+        "xl"
+      ],
+      "default": "md"
+    }
+  },
+  "IconButton": {
+    "disabled": {
+      "type": "VARIANT",
+      "options": [
+        "false",
+        "true"
+      ],
+      "default": "false"
+    },
+    "icon": {
+      "type": "INSTANCE_SWAP"
+    },
+    "loading": {
+      "type": "VARIANT",
+      "options": [
+        "false",
+        "true"
+      ],
+      "default": "false"
+    },
+    "size": {
+      "type": "VARIANT",
+      "options": [
+        "md",
+        "sm",
+        "lg"
+      ],
+      "default": "md"
+    },
+    "state": {
+      "type": "VARIANT",
+      "options": [
+        "default",
+        "hover",
+        "pressed",
+        "focus"
+      ],
+      "default": "default"
+    },
+    "variant": {
+      "type": "VARIANT",
+      "options": [
+        "tertiary",
+        "primary",
+        "secondary",
+        "danger"
+      ],
+      "default": "tertiary"
+    }
+  },
+  "Link": {
+    "children": {
+      "type": "TEXT",
+      "default": "View the bracket"
+    },
+    "external": {
+      "type": "VARIANT",
+      "options": [
+        "false",
+        "true"
+      ],
+      "default": "false"
+    },
+    "state": {
+      "type": "VARIANT",
+      "options": [
+        "default",
+        "hover",
+        "focus"
+      ],
+      "default": "default"
+    },
+    "variant": {
+      "type": "VARIANT",
+      "options": [
+        "inline",
+        "standalone",
+        "subtle"
+      ],
+      "default": "inline"
+    }
+  },
+  "Stack": {
+    "children": {
+      "type": "SLOT"
+    },
+    "direction": {
+      "type": "VARIANT",
+      "options": [
+        "vertical",
+        "horizontal"
+      ],
+      "default": "vertical"
+    },
+    "gap": {
+      "type": "VARIANT",
+      "options": [
+        "none",
+        "xs",
+        "sm",
+        "md",
+        "lg",
+        "xl"
+      ],
+      "default": "none"
+    }
+  },
+  "Text": {
+    "children": {
+      "type": "TEXT",
+      "default": "Text"
+    },
+    "variant": {
+      "type": "VARIANT",
+      "options": [
+        "body-md",
+        "body-lg",
+        "body-sm",
+        "label-lg",
+        "label-md",
+        "label-sm",
+        "caption",
+        "overline",
+        "code"
+      ],
+      "default": "body-md"
+    }
+  }
+}
