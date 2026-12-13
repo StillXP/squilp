@@ -89,3 +89,4 @@ Squilp's architecture decision records, numbered and never deleted. A superseded
 | 0083 | [Popover](0083-popover.md) | Accepted |
 | 0084 | [VolleyXP's product layer and Bracket](0084-volleyxp-product-layer-and-bracket.md) | Accepted |
 | 0085 | [The Figma property check and the design QA template](0085-figma-property-check.md) | Accepted |
+| 0086 | [The contribution forms' functions](0086-contribution-functions.md) | Accepted |

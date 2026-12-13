@@ -25,6 +25,11 @@ export default defineConfig([
     languageOptions: { globals: { URL: 'readonly' } },
   },
   {
+    // The docs site's Vercel Functions use the web's Request and Response (0086).
+    files: ['apps/docs/api/**/*.js', 'apps/docs/*.test.js'],
+    languageOptions: { globals: { Request: 'readonly', Response: 'readonly', Headers: 'readonly', fetch: 'readonly' } },
+  },
+  {
     // Metro loads its config as CommonJS, so it uses require (0061).
     files: ['**/metro.config.js'],
     languageOptions: {
