@@ -9,6 +9,7 @@
   "ButtonGroup": "86:84",
   "Card": "96:72",
   "Link": "90:96",
+  "Popover": "103:71",
   "Icons/close": "52:31",
   "Icons/confirm": "52:42",
   "Icons/search": "52:53",
