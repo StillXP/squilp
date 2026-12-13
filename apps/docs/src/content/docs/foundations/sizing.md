@@ -14,6 +14,7 @@ Controls come in three heights and icons in four sizes. Every control also has a
 | `size.control.sm`, `size.control.md`, `size.control.lg` | Heights of buttons, inputs and other controls: 32, 40 and 48 px |
 | `size.icon.sm`, `size.icon.md`, `size.icon.lg`, `size.icon.xl` | Icon sizes: 16, 20, 24 and 32 px |
 | `size.target.min` | The smallest area a control can be pressed in: 24 px on the web, 44 on iOS and 48 on Android |
+| `size.overlay.sm` | The widest small overlays, such as popovers, grow: 320 px. They narrow to fit a smaller screen |
 
 ## Usage
 

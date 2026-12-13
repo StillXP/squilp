@@ -1,0 +1,77 @@
+---
+title: Popover
+description: Shows a little more about something, anchored to the button that opens it.
+---
+
+## Overview
+
+Popover shows details, or a few choices, about one thing without leaving the page, anchored to the Button or Icon button that opens it. Focus moves into it when it opens, and Escape or a press outside it closes it (0083). Status: Alpha on web, iOS and Android.
+
+```tsx
+import { Button, Heading, Link, Popover, Stack, Text } from '@squilp/react'; // or '@squilp/react-native'
+
+<Popover label="Match details" trigger={<Button variant="secondary">Details</Button>}>
+  <Stack gap="xs">
+    <Heading level={3}>Pool A, court 2</Heading>
+    <Text color="muted">Saturday, 9:00</Text>
+    <Link href="/matches/42" variant="standalone">View the match</Link>
+  </Stack>
+</Popover>
+```
+
+## When to use
+
+- To show a little more about one thing in place, such as a match's time and court from the bracket.
+- With one Button or Icon button as `trigger`. Popover tells it whether the popover is open and how to open it, so pass the button alone, not wrapped in other components.
+- For a task people must finish or cancel, use Dialog or Sheet (wave 3). For a hint on hover, use Tooltip (wave 3). For a list of actions, use Menu (wave 4).
+
+## Anatomy
+
+A panel in `color.background.overlay` with a `border.width.thin` border in `color.border.default`, `radius.container` corners and the `elevation.overlay` shadow, padded by `space.inset.md`. It sits `space.stack.xs` below its trigger, or above it when there is more room there, and grows up to `size.overlay.sm` wide, narrowing to fit a small screen. It has no arrow.
+
+## Variants and states
+
+- **Uncontrolled:** Popover keeps its own state, starting from `defaultOpen`.
+- **Controlled:** pass `open` and `onOpenChange`, for example to close it from a button inside it.
+- `onOpenChange` is called whatever closed it: the trigger, Escape, the back button or a press outside.
+
+## Platform notes
+
+- **Web:** a native popover, in the top layer above everything else. CSS anchor positioning places it; a browser without anchor positioning centers it on the screen. Its content comes next in the tab order after the trigger, and closing it returns focus to the trigger.
+- **iOS and Android:** a transparent Modal, so screen readers stay inside it. The back button on Android, the escape gesture on iOS and a press outside it close it.
+- Screenshots come with the Beta release.
+
+## Accessibility
+
+- **Role:** a dialog, named by `label`. The trigger is a button that says "collapsed" or "expanded".
+- **Announced:** on opening, the label and "dialog", then the content.
+- **Keyboard:** Enter or Space on the trigger opens and closes it, and opening moves focus into it. Tab moves through its content. Escape closes it.
+- **Test record:** not tested yet.
+
+## Tokens
+
+`color.background.overlay`, `color.border.default`, `color.border.focus`, `color.text.default`, `border.width.thin`, `border.width.thick`, `radius.container`, `elevation.overlay`, `space.inset.md`, `space.stack.xs`, `size.overlay.sm` and `layout.grid.margin.compact`.
+
+## API
+
+| Prop | Values | Default | Notes |
+| --- | --- | --- | --- |
+| `children` | node | Required | The content |
+| `trigger` | node | Required | One Button or Icon button |
+| `label` | string | Required | The popover's name for screen readers |
+| `open` | boolean | None | Controls it, with `onOpenChange` |
+| `defaultOpen` | boolean | `false` | Its first state when uncontrolled |
+| `onOpenChange` | function | None | Called with `true` or `false` |
+
+The open state comes from `useControllableState`, which both packages export for apps and product components: `const [value, setValue] = useControllableState({ value, defaultValue, onChange })`.
+
+## Do and don't
+
+- **Do** name the popover for what it shows, and the trigger for what it opens.
+- **Do** keep it short: a heading, a few lines and a link or a button or two.
+- **Don't** put a form or a long task in it.
+- **Don't** open a popover from another popover.
+
+## Changelog
+
+- First version, at Alpha.

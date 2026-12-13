@@ -1,0 +1,118 @@
+{
+  "$schema": "../component.schema.json",
+  "name": "Popover",
+  "code": "Popover",
+  "category": "Overlays",
+  "summary": "Shows a little more about something, anchored to the button that opens it.",
+  "status": "alpha",
+  "platforms": {
+    "web": {
+      "supported": true
+    },
+    "ios": {
+      "supported": true
+    },
+    "android": {
+      "supported": true
+    }
+  },
+  "usage": {
+    "when": [
+      "To show details or a few choices about one thing without leaving the page, such as a match's time and court from the bracket.",
+      "With a Button or Icon button as its trigger, named for what it shows.",
+      "With a heading and a link or a button or two inside it."
+    ],
+    "whenNot": [
+      {
+        "situation": "A task, a form or anything people must finish or cancel.",
+        "instead": "Dialog or Sheet, in wave 3"
+      },
+      {
+        "situation": "A short hint about a control, shown on hover or focus.",
+        "instead": "Tooltip, in wave 3"
+      },
+      {
+        "situation": "A list of actions or options.",
+        "instead": "Menu, in wave 4"
+      }
+    ]
+  },
+  "tokens": [
+    "color.background.overlay",
+    "color.border.default",
+    "color.border.focus",
+    "color.text.default",
+    "border.width.thin",
+    "border.width.thick",
+    "radius.container",
+    "elevation.overlay",
+    "space.inset.md",
+    "space.stack.xs",
+    "size.overlay.sm",
+    "layout.grid.margin.compact"
+  ],
+  "accessibility": {
+    "role": "A dialog, named by label. Its trigger is a button that says whether it is expanded.",
+    "keyboard": [
+      {
+        "keys": "Enter or Space on the trigger",
+        "action": "Open or close it. Opening moves focus into it."
+      },
+      {
+        "keys": "Tab",
+        "action": "Move through its content, which comes next in the tab order after the trigger."
+      },
+      {
+        "keys": "Escape",
+        "action": "Close it and return focus to the trigger."
+      }
+    ],
+    "announced": [
+      "The trigger: its name, \"button\", and \"collapsed\" or \"expanded\".",
+      "On opening: the popover's label and \"dialog\", then its content.",
+      "On iOS and Android, a press outside it, the back button or the escape gesture closes it."
+    ],
+    "tests": []
+  },
+  "api": {
+    "props": [
+      {
+        "name": "children",
+        "type": "ReactNode",
+        "required": true,
+        "description": "What the popover shows, starting with a Heading when it has one. Buttons and links inside it are fine: focus moves into it when it opens."
+      },
+      {
+        "name": "trigger",
+        "type": "ReactNode",
+        "required": true,
+        "description": "The Button or Icon button that opens and closes it. Popover tells it how."
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "required": true,
+        "description": "The popover's name for screen readers, such as \"Match details\"."
+      },
+      {
+        "name": "open",
+        "type": "boolean",
+        "required": false,
+        "description": "Whether it is open, when the parent controls it. Pair it with onOpenChange."
+      },
+      {
+        "name": "defaultOpen",
+        "type": "boolean",
+        "default": false,
+        "required": false,
+        "description": "Whether it starts open, when Popover keeps its own state."
+      },
+      {
+        "name": "onOpenChange",
+        "type": "(open: boolean) => void",
+        "required": false,
+        "description": "Called when it opens or closes: from the trigger, Escape, the back button or a press outside it."
+      }
+    ]
+  }
+}

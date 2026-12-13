@@ -1,6 +1,7 @@
 import { buttonLoadingText, type ButtonProps as SharedButtonProps } from '@squilp/core';
 import textStyles from '@squilp/tokens/text-styles.module.css';
 import { cx } from '../../internal/cx.js';
+import { usePopoverTrigger } from '../../internal/popover-trigger.js';
 import { Icon } from '../Icon/Icon.js';
 import styles from './Button.module.css';
 
@@ -23,8 +24,11 @@ export function Button({
   type = 'button',
 }: ButtonProps) {
   const iconSize = iconSizes[size];
+  // Popover, when this button opens one, adds its target, state and anchor (0083).
+  const trigger = usePopoverTrigger();
   return (
     <button
+      {...trigger}
       type={type}
       className={cx(
         styles.button,

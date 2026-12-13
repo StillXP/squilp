@@ -1,5 +1,7 @@
 export { Button, type ButtonProps } from './components/Button/Button.js';
 export { Card, type CardProps } from './components/Card/Card.js';
+export { Popover, type PopoverProps } from './components/Popover/Popover.js';
+export { useControllableState, type ControllableStateOptions } from './hooks/useControllableState.js';
 export { Grid, type GridProps } from './components/Grid/Grid.js';
 export { Heading, type HeadingProps } from './components/Heading/Heading.js';
 export { Icon, type IconProps } from './components/Icon/Icon.js';

@@ -1,0 +1,24 @@
+/*
+ * A native popover placed against its trigger with CSS anchor positioning
+ * (0083). Where anchor positioning is not supported, the browser centers it.
+ */
+.popover {
+  position-area: block-end span-inline-end;
+  position-try-fallbacks: flip-block, flip-inline, flip-block flip-inline;
+  box-sizing: border-box;
+  inset: auto;
+  margin: var(--squilp-space-stack-xs) 0;
+  inline-size: max-content;
+  max-inline-size: min(var(--squilp-size-overlay-sm), calc(100vw - 2 * var(--squilp-layout-grid-margin-compact)));
+  padding: var(--squilp-space-inset-md);
+  border: var(--squilp-border-width-thin) solid var(--squilp-color-border-default);
+  border-radius: var(--squilp-radius-container);
+  background-color: var(--squilp-color-background-overlay);
+  box-shadow: var(--squilp-elevation-overlay);
+  color: var(--squilp-color-text-default);
+}
+
+.popover:focus-visible {
+  outline: var(--squilp-border-width-thick) solid var(--squilp-color-border-focus);
+  outline-offset: var(--squilp-border-width-thin);
+}
