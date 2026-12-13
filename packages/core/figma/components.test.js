@@ -30,10 +30,10 @@ test('every Figma row has a status the Props table knows, and a source for its F
   }
 });
 
-test('the scripts come in an order that lets Icon use Icons, and Stack use Text, Heading and Icon', () => {
+test('the scripts come in an order that lets Icon and Button use Icons, and Stack use Text, Heading and Icon', () => {
   assert.deepEqual(
     all.map((page) => page.name),
-    ['Grid', 'Text', 'Heading', 'Icons', 'Icon', 'Stack'],
+    ['Grid', 'Text', 'Heading', 'Icons', 'Icon', 'Stack', 'Button'],
   );
   assert.equal(byName.Icons.page, 'Icon');
 });
@@ -104,4 +104,16 @@ test('a script whose data changed stops, naming the part', async () => {
 test('the checksum is FNV-1a', () => {
   assert.equal(checksum(''), '811c9dc5');
   assert.equal(checksum('a'), 'e40c292c');
+});
+
+test('Button has every state for each variant and size, with disabled and loading only at state=default', () => {
+  const { variants } = byName.Button;
+  assert.equal(variants.length, 4 * 3 * 6);
+  assert.deepEqual(variants[0], { variant: 'primary', size: 'md', state: 'default', disabled: false, loading: false, background: 'accent', text: 'on-accent', border: null });
+  for (const entry of variants.filter((candidate) => candidate.disabled || candidate.loading)) assert.equal(entry.state, 'default');
+  const names = variants.map((entry) => [entry.variant, entry.size, entry.state, entry.disabled, entry.loading].join());
+  assert.equal(new Set(names).size, variants.length);
+  // Tertiary has no fill until hovered, and disabled text is the disabled role everywhere.
+  assert.equal(variants.find((entry) => entry.variant === 'tertiary' && entry.disabled).background, null);
+  assert.ok(variants.filter((entry) => entry.disabled).every((entry) => entry.text === 'disabled'));
 });

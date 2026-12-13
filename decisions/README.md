@@ -80,3 +80,4 @@ Squilp's architecture decision records, numbered and never deleted. A superseded
 | 0074 | [Code Connect templates are generated from the metadata](0074-code-connect-from-metadata.md) | Accepted |
 | 0075 | [Releases happen at roadmap gates](0075-release-at-gates.md) | Accepted |
 | 0076 | [Button's API, state colors and loading spinner](0076-button-api.md) | Accepted |
+| 0077 | [Button's Figma component](0077-button-in-figma.md) | Accepted |
