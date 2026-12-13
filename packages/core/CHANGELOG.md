@@ -1,5 +1,12 @@
 # @squilp/core
 
+## 0.1.7
+
+### Patch Changes
+
+- ccd8dc8: Move Button to Beta, with its screen reader, keyboard and text scaling test records on web, iOS and Android, its Figma component and its Code Connect template.
+- 8b3b2a1: Add Button at Alpha on web, iOS and Android, with state color tokens for hover, pressed and disabled (0076).
+
 ## 0.1.6
 
 ### Patch Changes
