@@ -64,6 +64,11 @@ export const figmaProps = {
     onPress: { figma: '(none)', figmaType: 'Not modelled', status: 'Code only', notes: 'Behavior. Prototypes wire hover and press through state.' },
     type: { figma: '(none)', figmaType: 'Not modelled', status: 'Code only', notes: 'Web only: what the button does in a form changes nothing you can see.' },
   },
+  ButtonGroup: {
+    children: { figma: 'children', property: 'children', status: 'Aligned', notes: 'A slot: put Buttons and Icon buttons in it, primary last.' },
+    align: { figma: 'align', property: 'align', status: 'Aligned', notes: 'Same names, values and default.' },
+    label: { figma: '(none)', figmaType: 'Not modelled', status: 'Code only', notes: 'Screen reader text, nothing visual. Write it in the handoff when the group has one.' },
+  },
   IconButton: {
     icon: { figma: 'icon', property: 'icon', status: 'Differs', notes: 'Code takes an icon name; Figma swaps in an Icons/<name> component.' },
     label: { figma: '(none)', figmaType: 'Not modelled', status: 'Code only', notes: 'Required in code: the name screen readers read. Write it in the handoff for every instance.' },
@@ -209,6 +214,15 @@ export function pages({ metadata, icons, lists, version }) {
       variants: buttonVariants(prop('IconButton', 'variant'), prop('IconButton', 'size')),
       glyphs: icons.map((icon) => icon.name),
       icon: 'edit',
+    },
+    {
+      ...base('ButtonGroup'),
+      name: 'Button group',
+      page: 'Button group',
+      kind: 'buttongroup',
+      aligns: lists.buttonGroupAligns,
+      // Wide enough for a few buttons: a slot wraps only at a fixed width.
+      width: 400,
     },
   ];
 }
@@ -360,7 +374,7 @@ async function inFigma(PAGE) {
   }
   // #end
 
-  // #kinds grid,text,heading,icon,stack,button,iconbutton
+  // #kinds grid,text,heading,icon,stack,button,iconbutton,buttongroup
   // The component pages of other components, for instances (Stack's samples).
   const setOn = async (pageName, setName) => {
     const other = figma.root.children.find((candidate) => candidate.name === pageName);
@@ -563,7 +577,7 @@ async function inFigma(PAGE) {
   };
   // #end
 
-  // #kinds stack,button,iconbutton
+  // #kinds stack,button,iconbutton,buttongroup
   // A grid with one row per value of the first properties (parts of them), for
   // sets whose variants differ in size so much that wrapping mixes the rows.
   const arrangeRows = (set, parts = 1) => {
@@ -1067,7 +1081,73 @@ async function inFigma(PAGE) {
   }
   // #end
 
-  // #kinds grid,text,heading,icon,stack,button,iconbutton
+  // #kinds buttongroup
+  // Button group: a children slot that wraps, at the start or end of its width (0079).
+  if (PAGE.kind === 'buttongroup') {
+    column1.push(await docs());
+    const buttonSet = await setOn('Button', 'Button');
+    const textKey = propertyKey(buttonSet, 'children');
+    const buttonFor = (variant, label) => {
+      const item = buttonSet.children.find((node) => node.name === `variant=${variant}, size=md, state=default, disabled=false, loading=false`).createInstance();
+      item.setProperties({ [textKey]: label });
+      return item;
+    };
+    const set = await upsertSet(
+      PAGE.name,
+      PAGE.aligns.map((align) => ({
+        name: `align=${align}`,
+        build: async (component) => {
+          component.layoutMode = 'VERTICAL';
+          component.primaryAxisSizingMode = 'AUTO';
+          component.counterAxisSizingMode = 'FIXED';
+          component.resize(PAGE.width, component.height);
+          component.fills = [];
+          let slot = component.findChild((node) => node.type === 'SLOT');
+          if (!slot) slot = component.createSlot();
+          for (const extra of component.children.filter((node) => node !== slot)) extra.remove();
+          slot.name = 'children';
+          slot.layoutMode = 'HORIZONTAL';
+          slot.layoutSizingHorizontal = 'FILL';
+          slot.layoutWrap = 'WRAP';
+          slot.counterAxisSizingMode = 'AUTO';
+          slot.primaryAxisAlignItems = align === 'end' ? 'MAX' : 'MIN';
+          slot.counterAxisAlignItems = 'CENTER';
+          slot.fills = [];
+          bind(slot, ['itemSpacing'], 'space/inline/sm');
+          bind(slot, ['counterAxisSpacing'], 'space/stack/sm');
+          clear(slot);
+          slot.appendChild(buttonFor('secondary', 'Cancel'));
+          slot.appendChild(buttonFor('primary', 'Save score'));
+        },
+      })),
+      page,
+      `${PAGE.docs.summary} Put Buttons and Icon buttons in the children slot, primary last, and write the group's label in the handoff when it has one. ${PAGE.docs.link}`,
+    );
+    arrangeRows(set);
+    componentNode = set;
+    column1.push(set);
+    propsFrame = await props(set);
+    const iconButtons = await setOn('Icon button', 'Icon button');
+    const iconKey = propertyKey(iconButtons, 'icon');
+    column1.push(
+      await prototype(async (area) => {
+        const footer = set.children.find((node) => node.name === 'align=end').createInstance();
+        area.appendChild(footer);
+        const tools = set.defaultVariant.createInstance();
+        area.appendChild(tools);
+        const slot = tools.findAllWithCriteria({ types: ['SLOT'] })[0];
+        clear(slot);
+        for (const [variant, glyph] of [['tertiary', 'edit'], ['tertiary', 'share'], ['danger', 'remove']]) {
+          const item = iconButtons.children.find((node) => node.name === `variant=${variant}, size=md, state=default, disabled=false, loading=false`).createInstance();
+          item.setProperties({ [iconKey]: (await setOn('Icon', `Icons/${glyph}`)).defaultVariant.id });
+          slot.appendChild(item);
+        }
+      }),
+    );
+  }
+  // #end
+
+  // #kinds grid,text,heading,icon,stack,button,iconbutton,buttongroup
   let y = 0;
   for (const node of column1) {
     node.x = 0;
@@ -1142,7 +1222,7 @@ export function pageScript(page) {
 export async function loadInputs() {
   const dir = new URL('../metadata/components/', import.meta.url);
   const metadata = {};
-  for (const file of ['button', 'grid', 'heading', 'icon', 'icon-button', 'stack', 'text']) {
+  for (const file of ['button', 'button-group', 'grid', 'heading', 'icon', 'icon-button', 'stack', 'text']) {
     const entry = JSON.parse(readFileSync(new URL(`${file}.json`, dir), 'utf8'));
     metadata[entry.code] = entry;
   }

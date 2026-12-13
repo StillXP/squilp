@@ -5,3 +5,4 @@ export { Icon, type IconProps } from './components/Icon/Icon.js';
 export { IconButton, type IconButtonProps } from './components/IconButton/IconButton.js';
 export { Stack, type StackProps } from './components/Stack/Stack.js';
 export { Text, type TextProps } from './components/Text/Text.js';
+export { ButtonGroup, type ButtonGroupProps } from './components/ButtonGroup/ButtonGroup.js';

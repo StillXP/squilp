@@ -161,6 +161,21 @@ export default {
   metadata: { nestable: true },
 }`);
 
+  // label is code's alone (0079): the template leaves it out.
+  const groupAlign = prop(metadata, 'ButtonGroup', 'align');
+  add('ButtonGroup.figma.js', 'ButtonGroup', 'ButtonGroup', `
+const align = instance.getEnum('align', ${JSON.stringify(identity(groupAlign.values))})
+const children = instance.getSlot('children')
+
+export default {
+  example: figma.code\`<ButtonGroup\${align === '${groupAlign.default}' ? '' : \` align="\${align}"\`}>
+  \${children}
+</ButtonGroup>\`,
+  imports: [${JSON.stringify(IMPORT('ButtonGroup'))}],
+  id: 'button-group',
+  metadata: { nestable: true },
+}`);
+
   return files;
 }
 

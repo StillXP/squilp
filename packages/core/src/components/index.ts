@@ -18,3 +18,4 @@ export {
 export { gridColumnsBySizeClass, gridGaps, maxGridColumns, type GridColumns, type GridColumnsBySizeClass, type GridGap, type GridProps } from './grid.js';
 export { buttonLoadingText, buttonSizes, buttonTypes, buttonVariants, type ButtonProps, type ButtonSize, type ButtonType, type ButtonVariant } from './button.js';
 export { type IconButtonProps } from './icon-button.js';
+export { buttonGroupAligns, type ButtonGroupAlign, type ButtonGroupProps } from './button-group.js';

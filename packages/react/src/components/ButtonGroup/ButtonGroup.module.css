@@ -1,0 +1,16 @@
+/* A row of buttons that wraps, with Button's own spacing between them (0079). */
+.group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--squilp-space-stack-sm) var(--squilp-space-inline-sm);
+  min-inline-size: 0;
+}
+
+.start {
+  justify-content: flex-start;
+}
+
+.end {
+  justify-content: flex-end;
+}

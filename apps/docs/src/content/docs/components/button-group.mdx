@@ -1,0 +1,75 @@
+---
+title: Button group
+description: Lays out related Buttons and Icon buttons in a row that wraps when it runs out of room.
+---
+
+## Overview
+
+Button group holds related Buttons and Icon buttons: the actions at the end of a form or dialog, or a set of actions on one item. It spaces them with Button's own gap, wraps them onto a new line when the row runs out of room, and gives them a group role that a `label` can name (0079). Status: Alpha on web, iOS and Android.
+
+```tsx
+import { Button, ButtonGroup, IconButton } from '@squilp/react'; // or '@squilp/react-native'
+
+<ButtonGroup align="end">
+  <Button variant="secondary" onPress={close}>Cancel</Button>
+  <Button onPress={save}>Save score</Button>
+</ButtonGroup>
+
+<ButtonGroup label="Team actions">
+  <IconButton icon="edit" label="Edit team" onPress={edit} />
+  <IconButton icon="remove" label="Delete team" variant="danger" onPress={confirmDelete} />
+</ButtonGroup>
+```
+
+## When to use
+
+- For the actions at the end of a form, a dialog or a card: Cancel beside Save.
+- For a set of related actions on one item, with a `label` that names the set.
+- Put the primary action last, so it is the last one read and reached.
+- For one button, use Button. To lay out anything else, use Stack.
+
+## Anatomy
+
+A row of buttons with `space.inline.sm` between them, and `space.stack.sm` between lines when it wraps.
+
+## Variants and states
+
+- **align:** `start` (default) or `end`. Use `end` in form and dialog footers.
+- Button group has no states of its own; each button keeps its own.
+
+## Platform notes
+
+- **Web:** a `div` with `role="group"`, and `aria-label` when `label` is set.
+- **iOS and Android:** a `View` with the group role and the label as its accessibility label.
+- To stack buttons on a phone, put them in a vertical Stack and give each `fullWidth`.
+- Screenshots come with the Beta release.
+
+## Accessibility
+
+- **Role:** a group. Named by its label when it has one; the buttons inside keep their own names.
+- **Announced:** its label and "group" on entering it, when it has one.
+- **Keyboard:** Tab and Shift+Tab move between the buttons in reading order. The group takes no focus.
+- **Test record:** not tested yet.
+
+## Tokens
+
+`space.inline.sm` and `space.stack.sm`.
+
+## API
+
+| Prop | Values | Default | Notes |
+| --- | --- | --- | --- |
+| `children` | Buttons and Icon buttons | Required | In reading order, primary last |
+| `align` | `start`, `end` | `start` | |
+| `label` | string | None | Names the group for screen readers |
+
+## Do and don't
+
+- **Do** put the primary action last, and use one primary per group.
+- **Do** name a group of Icon buttons with `label`, such as "Team actions".
+- **Don't** reverse the order on some screens: keep Cancel before Save everywhere.
+- **Don't** use Button group to pick one option; Segmented control is proposed for wave 2.
+
+## Changelog
+
+- First version, at Alpha.
