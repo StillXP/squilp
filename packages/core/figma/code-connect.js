@@ -197,11 +197,12 @@ export default {
   add('Popover.figma.js', 'Popover', 'Popover', `
 const open = instance.getEnum('open', { true: true, false: false })
 const trigger = instance.getSlot('trigger')
-const children = instance.getSlot('children')
+// A closed popover hides its panel, so Figma gives no content: a placeholder stands in.
+const children = open ? instance.getSlot('children') : undefined
 
 export default {
   example: figma.code\`<Popover label="What it is about"\${open ? ' defaultOpen' : ''} trigger={<>\${trigger}</>}>
-  \${children}
+  \${children ?? '{/* The content, shown when it opens */}'}
 </Popover>\`,
   imports: [${JSON.stringify(IMPORT('Popover'))}],
   id: 'popover',
