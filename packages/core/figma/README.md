@@ -70,3 +70,15 @@ Limits:
 - The official Figma MCP's `add_code_connect_map` refuses Professional plans, so publishing goes through the CLI.
 - Heading's level is not in Figma. The template uses the level whose default size matches, and adds `size` only for display.
 - Stack's align, justify and wrap are not properties, so the snippet leaves them out. An instance nested two slots deep shows Figma's generated markup instead of its snippet.
+
+## The property check
+
+CI cannot read the library (0051), so `properties.json` records each component set's properties: their types, variant options and defaults. After the page scripts run, write `dist/Properties.js` with `node figma/properties.js script`, run it unchanged through the official Figma MCP (it changes nothing), save its result and run `node figma/properties.js write <result.json>` (0085).
+
+`node figma/properties.js check`, in CI, compares the snapshot with the metadata and `figmaProps`:
+
+- Every row with a Figma `property` names a property the set has.
+- An Aligned row has the code prop's name, the same variant options and the same default. A row that Differs may add options, such as Stack's `none` gap, but not lack any.
+- Every Figma property has a row, except `state` and `show<Name>`, which shows the `<name>` property (0031).
+
+A difference is a notice on a pull request and fails the release pull request, as the token snapshot check does.
