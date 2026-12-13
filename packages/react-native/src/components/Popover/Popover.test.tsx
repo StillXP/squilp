@@ -6,6 +6,10 @@ import { IconButton } from '../IconButton/IconButton.js';
 import { Text } from '../Text/Text.js';
 import { Popover } from './Popover.js';
 
+// The first test opens a Modal, which takes longer than Jest's 5 seconds on
+// CI's runners, though not locally.
+jest.setTimeout(20_000);
+
 describe('Popover', () => {
   // The dialog is a container, not one accessibility element, so it is found by its label.
   test('opens from its trigger as a named dialog, and the trigger says so', async () => {
