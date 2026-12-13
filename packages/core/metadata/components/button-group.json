@@ -1,0 +1,85 @@
+{
+  "$schema": "../component.schema.json",
+  "name": "Button group",
+  "code": "ButtonGroup",
+  "category": "Actions",
+  "summary": "Lays out related Buttons and Icon buttons in a row that wraps when it runs out of room.",
+  "status": "alpha",
+  "platforms": {
+    "web": {
+      "supported": true
+    },
+    "ios": {
+      "supported": true
+    },
+    "android": {
+      "supported": true
+    }
+  },
+  "usage": {
+    "when": [
+      "For the actions at the end of a form, a dialog or a card: Cancel beside Save.",
+      "For a set of related actions, such as edit, share and delete on a team, with a label that names the set.",
+      "Put the primary action last, so it is the last one read and reached."
+    ],
+    "whenNot": [
+      {
+        "situation": "One button on its own.",
+        "instead": "Button"
+      },
+      {
+        "situation": "Choosing one option from a few, such as a view mode.",
+        "instead": "Segmented control, proposed for wave 2 (0079)"
+      },
+      {
+        "situation": "Laying out anything other than buttons.",
+        "instead": "Stack"
+      }
+    ]
+  },
+  "tokens": [
+    "space.inline.sm",
+    "space.stack.sm"
+  ],
+  "accessibility": {
+    "role": "A group. Named by its label when it has one; the buttons inside keep their own names.",
+    "keyboard": [
+      {
+        "keys": "Tab and Shift+Tab",
+        "action": "Move between the buttons in reading order. The group itself takes no focus."
+      }
+    ],
+    "announced": [
+      "Its label and \"group\" on entering it, when it has a label.",
+      "Each button as Button and Icon button announce it."
+    ],
+    "tests": []
+  },
+  "api": {
+    "props": [
+      {
+        "name": "children",
+        "type": "ReactNode",
+        "required": true,
+        "description": "The Buttons and Icon buttons, in reading order: put the primary action last."
+      },
+      {
+        "name": "align",
+        "type": "string",
+        "values": [
+          "start",
+          "end"
+        ],
+        "default": "start",
+        "required": false,
+        "description": "Where the buttons sit in the group's width. Use end in form and dialog footers."
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "required": false,
+        "description": "Names the group for screen readers, such as \"Score actions\". Leave it out when the buttons speak for themselves."
+      }
+    ]
+  }
+}

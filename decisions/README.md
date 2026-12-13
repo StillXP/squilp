@@ -82,3 +82,4 @@ Squilp's architecture decision records, numbered and never deleted. A superseded
 | 0076 | [Button's API, state colors and loading spinner](0076-button-api.md) | Accepted |
 | 0077 | [Button's Figma component](0077-button-in-figma.md) | Accepted |
 | 0078 | [Icon button](0078-icon-button.md) | Accepted |
+| 0079 | [Button group](0079-button-group.md) | Accepted |
