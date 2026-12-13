@@ -1,0 +1,76 @@
+---
+title: Icon button
+description: Triggers an action shown as an icon alone, such as closing, editing or deleting.
+---
+
+## Overview
+
+Icon button triggers an action shown as an icon alone. Its `label` names it for screen readers, as no text is shown. It replaces Lock In's `iconOnly` Button, with Button's variants, sizes, states and loading behavior (0078). Status: Alpha on web, iOS and Android.
+
+```tsx
+import { IconButton } from '@squilp/react'; // or '@squilp/react-native'
+
+<IconButton icon="close" label="Close" onPress={close} />
+<IconButton icon="remove" label="Delete team" variant="danger" onPress={confirmDelete} />
+<IconButton icon="add" label="Add team" variant="secondary" loading={adding} onPress={addTeam} />
+```
+
+## When to use
+
+- For a familiar action where space is tight: close, edit, delete or more, in toolbars, cards, table rows and app bars.
+- Tertiary (the default) for most icon buttons, secondary to stand out on a busy surface, primary only for the one main action of a view.
+- Danger for an action that cannot be undone, usually confirmed in a Dialog first.
+- For an action people may not recognize from its icon, use Button with text and `iconStart`. To go to another page, use Link.
+
+## Anatomy
+
+A square container with one icon. While loading, a spinner takes the icon's place.
+
+## Variants and states
+
+- **variant:** `primary`, `secondary`, `tertiary` (default) and `danger`, with Button's colors.
+- **size:** `sm`, `md` (default) and `lg`: 32, 40 and 48 px square, from `size.control`, with the `size.icon` of the same name.
+- **States:** hover (web only), pressed, focus (web: Button's 2 px ring in `color.border.focus`), loading and disabled.
+
+## Platform notes
+
+- **Web:** a `<button>`, `type="button"` unless `type` says `submit` or `reset`. The label is visually hidden text inside the button, so browser translation reaches it. The focus ring shows for keyboard focus only, and forced colors outline the button.
+- **iOS and Android:** a `Pressable` with the button role and the label as its accessibility label. `hitSlop` makes the touch target at least `size.target.min`, 44 pt on iOS and 48 dp on Android, in both directions. The spinner is the platform's own.
+- A tooltip showing the label on hover and focus comes with Tooltip in wave 3.
+- Screenshots come with the Beta release.
+
+## Accessibility
+
+- **Role:** a button, named by its label. The icon is decorative.
+- **Announced:** its label, then "button". While loading, its label and "Loading", and that it is busy where the screen reader says so. When disabled, that it is dimmed or unavailable.
+- **Keyboard:** Tab and Shift+Tab move focus; Enter and Space press it. A disabled button is skipped. A loading one keeps focus but ignores presses.
+- **Contrast:** the icon uses Button's text colors, which reach 4.5:1, above the 3:1 non-text contrast an icon needs (WCAG 1.4.11), in every mode, checked in CI.
+- **Test record:** not tested yet.
+
+## Tokens
+
+Button's color tokens, `size.control`, `size.target.min`, `size.icon`, `radius.control`, `border.width`, and `motion.duration.fast` and `slow` with `motion.easing.standard`.
+
+## API
+
+| Prop | Values | Default | Notes |
+| --- | --- | --- | --- |
+| `icon` | A name from the icon map | Required | |
+| `label` | string | Required | The name screen readers read; start with a verb |
+| `variant` | `primary`, `secondary`, `tertiary`, `danger` | `tertiary` | |
+| `size` | `sm`, `md`, `lg` | `md` | From `size.control`; square |
+| `loading` | boolean | `false` | Spinner; ignores presses, stays focusable |
+| `disabled` | boolean | `false` | |
+| `onPress` | function | None | Pointer, touch, keyboard and assistive tech |
+| `type` | `button`, `submit`, `reset` | `button` | Web only |
+
+## Do and don't
+
+- **Do** write the label as the action: "Delete team", not "Trash" or "Delete icon".
+- **Do** use the same icon for the same action everywhere, from the icon map's meanings.
+- **Don't** use an Icon button for an action people may not recognize; add text with Button.
+- **Don't** put a different label on two Icon buttons with the same icon in one view, or the same label on two that do different things.
+
+## Changelog
+
+- First version, at Alpha.

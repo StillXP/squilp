@@ -1,0 +1,21 @@
+/*
+ * Button's looks and states, made square: as wide as it is high (0078). Two
+ * classes, so these win over Button's padding whatever order the CSS loads in.
+ */
+.square.sm {
+  inline-size: var(--squilp-size-control-sm);
+  min-block-size: var(--squilp-size-control-sm);
+  padding-inline: 0;
+}
+
+.square.md {
+  inline-size: var(--squilp-size-control-md);
+  min-block-size: var(--squilp-size-control-md);
+  padding-inline: 0;
+}
+
+.square.lg {
+  inline-size: var(--squilp-size-control-lg);
+  min-block-size: var(--squilp-size-control-lg);
+  padding-inline: 0;
+}

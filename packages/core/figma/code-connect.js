@@ -142,6 +142,25 @@ export default {
   metadata: { nestable: true },
 }`);
 
+  // label is code's alone: the name screen readers read, which Figma cannot
+  // show (0078). The template leaves a placeholder for the handoff to fill in.
+  const iconVariant = prop(metadata, 'IconButton', 'variant');
+  const iconSizeProp = prop(metadata, 'IconButton', 'size');
+  add('IconButton.figma.js', 'IconButton', 'IconButton', `
+const variant = instance.getEnum('variant', ${JSON.stringify(identity(iconVariant.values))})
+const size = instance.getEnum('size', ${JSON.stringify(identity(iconSizeProp.values))})
+const disabled = instance.getEnum('disabled', { true: true, false: false })
+const loading = instance.getEnum('loading', { true: true, false: false })
+const glyph = instance.getInstanceSwap('icon')
+const icon = glyph && glyph.type === 'INSTANCE' ? glyph.executeTemplate().metadata.props.name : undefined
+
+export default {
+  example: figma.code\`<IconButton icon="\${icon}" label="Name the action"\${variant === '${iconVariant.default}' ? '' : \` variant="\${variant}"\`}\${size === '${iconSizeProp.default}' ? '' : \` size="\${size}"\`}\${loading ? ' loading' : ''}\${disabled ? ' disabled' : ''} />\`,
+  imports: [${JSON.stringify(IMPORT('IconButton'))}],
+  id: 'icon-button',
+  metadata: { nestable: true },
+}`);
+
   return files;
 }
 
