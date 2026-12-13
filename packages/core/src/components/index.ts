@@ -21,3 +21,4 @@ export { type IconButtonProps } from './icon-button.js';
 export { buttonGroupAligns, type ButtonGroupAlign, type ButtonGroupProps } from './button-group.js';
 export { linkExternalHint, linkExternalText, linkVariants, type LinkProps, type LinkVariant } from './link.js';
 export { type CardProps } from './card.js';
+export { type PopoverProps } from './popover.js';

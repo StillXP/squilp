@@ -65,7 +65,8 @@ Components have no `className` or `style` prop. Space between components comes f
 | Button group | `ButtonGroup` | `children`: Buttons and Icon buttons, required. `align`: `start` (default), `end`. `label`: names the group | None |
 | Link | `Link` | `children`: string, required. `href`: string, required. `variant`: `inline` (default), `standalone`, `subtle`. `external`: boolean. `onPress`: replaces following `href` | None |
 | Card | `Card` | `children`: node, required. `media`: node. `href`: string, makes the card a link. `onPress`: with `href` replaces following it, alone makes the card a button | None |
+| Popover | `Popover` | `children`: node, required. `trigger`: one Button or Icon button, required. `label`: string, required. `open`, `defaultOpen` (`false`), `onOpenChange` | None |
 
-The props each component shares are one type in `packages/core/src/components/` (0067). The reasons for the primitives are in 0068 and 0069, and for Button in 0076, Icon button in 0078, Button group in 0079 Link in 0080 and Card in 0081. 0076 keeps `fullWidth` as an exception to the rule of no layout props.
+The props each component shares are one type in `packages/core/src/components/` (0067). The reasons for the primitives are in 0068 and 0069, and for Button in 0076, Icon button in 0078, Button group in 0079, Link in 0080, Card in 0081 and Popover in 0083. Open and closed state follows 0082: `open`, `defaultOpen` and `onOpenChange`, through `useControllableState`. 0076 keeps `fullWidth` as an exception to the rule of no layout props.
 
 On React Native, `SquilpProvider` sets the color mode (0070). It has no web counterpart, because `data-color-mode` does the same job there.

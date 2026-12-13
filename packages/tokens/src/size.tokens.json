@@ -74,6 +74,15 @@
         "$value": "{size.target.web}",
         "$description": "The smallest area a control can be pressed in. The platform files set it on iOS and Android."
       }
+    },
+    "overlay": {
+      "$description": "The widest small overlays, such as popovers, grow. They narrow to fit a smaller screen.",
+      "sm": {
+        "$value": {
+          "value": 320,
+          "unit": "px"
+        }
+      }
     }
   }
 }

@@ -85,3 +85,5 @@ Squilp's architecture decision records, numbered and never deleted. A superseded
 | 0079 | [Button group](0079-button-group.md) | Accepted |
 | 0080 | [Link](0080-link.md) | Accepted |
 | 0081 | [Card](0081-card.md) | Accepted |
+| 0082 | [State and size class hooks](0082-state-and-size-class-hooks.md) | Accepted |
+| 0083 | [Popover](0083-popover.md) | Accepted |

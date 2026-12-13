@@ -2,6 +2,7 @@ import { buttonLoadingText, type ButtonProps as SharedButtonProps } from '@squil
 import { ActivityIndicator, Pressable, Text, View } from 'react-native';
 import { buttonColors, slopFor } from '../../internal/button-look.js';
 import { CurrentColorContext, useColors } from '../../internal/color.js';
+import { usePopoverTrigger } from '../../internal/popover-trigger.js';
 import { theme } from '../../internal/theme.js';
 import { Icon } from '../Icon/Icon.js';
 
@@ -16,15 +17,26 @@ const label = { sm: theme.text.label.md, md: theme.text.label.lg, lg: theme.text
 // size.target.min with hitSlop, whatever the size.
 export function Button({ children, variant = 'primary', size = 'md', iconStart, iconEnd, loading = false, disabled = false, fullWidth = false, onPress }: ButtonProps) {
   const colors = useColors();
+  // Popover, when this button opens one, measures it and opens on its press (0083).
+  const trigger = usePopoverTrigger();
   const slop = slopFor(size);
   return (
     <Pressable
+      ref={trigger?.ref}
       role="button"
+      aria-expanded={trigger?.expanded}
       aria-label={loading ? `${children}, ${buttonLoadingText}` : undefined}
       aria-busy={loading}
       aria-disabled={disabled}
       disabled={disabled}
-      onPress={loading ? undefined : onPress}
+      onPress={
+        loading
+          ? undefined
+          : () => {
+              trigger?.toggle();
+              onPress?.();
+            }
+      }
       hitSlop={{ top: slop, bottom: slop }}
       style={({ pressed }) => {
         const { background, border } = buttonColors(variant, { pressed: pressed && !loading, disabled });

@@ -2,6 +2,7 @@ import { buttonLoadingText, type IconButtonProps as SharedIconButtonProps } from
 import { ActivityIndicator, Pressable, View } from 'react-native';
 import { buttonColors, slopFor } from '../../internal/button-look.js';
 import { CurrentColorContext, useColors } from '../../internal/color.js';
+import { usePopoverTrigger } from '../../internal/popover-trigger.js';
 import { theme } from '../../internal/theme.js';
 import { Icon } from '../Icon/Icon.js';
 
@@ -12,16 +13,27 @@ export type IconButtonProps = Omit<SharedIconButtonProps, 'type'>;
 // names it; presses reach size.target.min on every side with hitSlop.
 export function IconButton({ icon, label, variant = 'tertiary', size = 'md', loading = false, disabled = false, onPress }: IconButtonProps) {
   const colors = useColors();
+  // Popover, when this button opens one, measures it and opens on its press (0083).
+  const trigger = usePopoverTrigger();
   const side = theme.size.control[size];
   const slop = slopFor(size);
   return (
     <Pressable
+      ref={trigger?.ref}
       role="button"
+      aria-expanded={trigger?.expanded}
       aria-label={loading ? `${label}, ${buttonLoadingText}` : label}
       aria-busy={loading}
       aria-disabled={disabled}
       disabled={disabled}
-      onPress={loading ? undefined : onPress}
+      onPress={
+        loading
+          ? undefined
+          : () => {
+              trigger?.toggle();
+              onPress?.();
+            }
+      }
       hitSlop={slop}
       style={({ pressed }) => {
         const { background, border } = buttonColors(variant, { pressed: pressed && !loading, disabled });
