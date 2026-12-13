@@ -76,6 +76,12 @@ export const figmaProps = {
     external: { figma: 'external', property: 'external', status: 'Aligned', notes: 'Same values and default.' },
     onPress: { figma: '(none)', figmaType: 'Not modelled', status: 'Code only', notes: 'Behavior. state, Figma only, draws hover and focus, which code gets from the pointer and keyboard.' },
   },
+  Card: {
+    children: { figma: 'children', property: 'children', status: 'Aligned', notes: 'A slot, padded by space/inset/lg: start it with a Heading.' },
+    media: { figma: 'media', property: 'media', status: 'Differs', notes: 'A slot shown when the Figma-only showMedia is on. Put an image in it, edge to edge.' },
+    href: { figma: 'pressable', property: 'pressable', status: 'Differs', notes: 'pressable=true draws a card you can press: in code, a link with href, or a button with onPress alone. Write href in the handoff.' },
+    onPress: { figma: '(none)', figmaType: 'Not modelled', status: 'Code only', notes: 'Behavior. state, Figma only, draws hover, pressed and focus on a pressable card.' },
+  },
   IconButton: {
     icon: { figma: 'icon', property: 'icon', status: 'Differs', notes: 'Code takes an icon name; Figma swaps in an Icons/<name> component.' },
     label: { figma: '(none)', figmaType: 'Not modelled', status: 'Code only', notes: 'Required in code: the name screen readers read. Write it in the handoff for every instance.' },
@@ -254,6 +260,14 @@ export function pages({ metadata, icons, lists, version }) {
       // Wide enough for a few buttons: a slot wraps only at a fixed width.
       width: 400,
     },
+    {
+      ...base('Card'),
+      kind: 'card',
+      variants: [{ pressable: false, state: 'default' }, ...['default', 'hover', 'pressed', 'focus'].map((state) => ({ pressable: true, state }))],
+      // A card's usual width in a list, and a 16:9 image at that width.
+      width: 320,
+      mediaHeight: 180,
+    },
     { ...base('Link'), kind: 'link', variants: linkVariants(prop('Link', 'variant')), sample: 'View the bracket' },
   ];
 }
@@ -408,7 +422,7 @@ async function inFigma(PAGE) {
   }
   // #end
 
-  // #kinds grid,text,heading,icon,stack,button,iconbutton,buttongroup,link
+  // #kinds grid,text,heading,icon,stack,button,iconbutton,buttongroup,link,card
   // The component pages of other components, for instances (Stack's samples).
   const setOn = async (pageName, setName) => {
     const other = figma.root.children.find((candidate) => candidate.name === pageName);
@@ -611,7 +625,7 @@ async function inFigma(PAGE) {
   };
   // #end
 
-  // #kinds stack,button,iconbutton,buttongroup,link
+  // #kinds stack,button,iconbutton,buttongroup,link,card
   // A grid with one row per value of the first properties (parts of them), for
   // sets whose variants differ in size so much that wrapping mixes the rows.
   const arrangeRows = (set, parts = 1) => {
@@ -1324,7 +1338,121 @@ async function inFigma(PAGE) {
   }
   // #end
 
-  // #kinds grid,text,heading,icon,stack,button,iconbutton,buttongroup,link
+  // #kinds card
+  // Card: a raised surface with a media slot, shown by showMedia, and a padded
+  // children slot (0081). It does not clip, so the focus ring shows outside it:
+  // the media placeholder rounds its own top corners instead.
+  if (PAGE.kind === 'card') {
+    column1.push(await docs());
+    const heading = await setOn('Heading', 'Heading');
+    const textSet = await setOn('Text', 'Text');
+    const raised = (await figma.getLocalEffectStylesAsync()).find((style) => style.name === 'elevation/raised');
+    if (!raised) throw new Error('No elevation/raised effect style: run the token sync first');
+    const thick = resolved(variable('border/width/thick'));
+    const cardName = (entry) => `pressable=${entry.pressable}, state=${entry.state}`;
+    const slotIn = (component, name) => {
+      let slot = component.findChild((node) => node.type === 'SLOT' && node.name === name);
+      if (!slot) {
+        slot = component.createSlot();
+        slot.name = name;
+      }
+      slot.layoutMode = 'VERTICAL';
+      slot.layoutSizingHorizontal = 'FILL';
+      slot.counterAxisSizingMode = 'AUTO';
+      slot.fills = [];
+      clear(slot);
+      return slot;
+    };
+    const set = await upsertSet(
+      PAGE.name,
+      PAGE.variants.map((entry) => ({
+        name: cardName(entry),
+        build: async (component) => {
+          component.layoutMode = 'VERTICAL';
+          component.primaryAxisSizingMode = 'AUTO';
+          component.counterAxisSizingMode = 'FIXED';
+          component.resize(PAGE.width, component.height);
+          component.itemSpacing = 0;
+          component.fills = [paint(entry.state === 'pressed' ? 'color/background/subtle/pressed' : 'color/background/raised')];
+          component.strokes = [paint(entry.state === 'hover' ? 'color/border/strong' : 'color/border/default')];
+          component.strokeAlign = 'INSIDE';
+          bind(component, ['strokeWeight'], 'border/width/thin');
+          corners(component, 'radius/container');
+          await component.setEffectStyleIdAsync(raised.id);
+          component.clipsContent = false;
+          const media = slotIn(component, 'media');
+          const image = figma.createRectangle();
+          image.name = 'image';
+          media.appendChild(image);
+          image.layoutSizingHorizontal = 'FILL';
+          image.resize(image.width, PAGE.mediaHeight);
+          image.fills = [paint('color/background/subtle')];
+          bind(image, ['topLeftRadius', 'topRightRadius'], 'radius/container');
+          const content = slotIn(component, 'children');
+          pad(content, 'space/inset/lg');
+          bind(content, ['itemSpacing'], 'space/stack/xs');
+          const title = heading.children.find((node) => node.name === 'size=md').createInstance();
+          title.setProperties({ [propertyKey(heading, 'children')]: 'Pool A, court 2' });
+          content.appendChild(title);
+          const when = textSet.defaultVariant.createInstance();
+          when.setProperties({ [propertyKey(textSet, 'children')]: 'Saturday, 9:00' });
+          when.findOne((node) => node.name === 'children').fills = [paint('color/text/muted')];
+          content.appendChild(when);
+          const kept = [media, content];
+          let ring = component.findChild((node) => node.type === 'RECTANGLE' && node.name === 'focus ring');
+          if (entry.state === 'focus') {
+            if (!ring) {
+              ring = figma.createRectangle();
+              ring.name = 'focus ring';
+              component.appendChild(ring);
+            }
+            ring.layoutPositioning = 'ABSOLUTE';
+            ring.resize(component.width + 4 * thick, component.height + 4 * thick);
+            ring.x = -2 * thick;
+            ring.y = -2 * thick;
+            ring.constraints = { horizontal: 'STRETCH', vertical: 'STRETCH' };
+            ring.fills = [];
+            ring.strokes = [paint('color/border/focus')];
+            ring.strokeAlign = 'INSIDE';
+            bind(ring, ['strokeWeight'], 'border/width/thick');
+            ring.cornerRadius = resolved(variable('radius/container')) + 2 * thick;
+            kept.push(ring);
+          }
+          for (const extra of component.children.filter((node) => !kept.includes(node))) extra.remove();
+          kept.forEach((node, index) => component.insertChild(index, node));
+        },
+      })),
+      page,
+      `${PAGE.docs.summary} Put content in the children slot, starting with a Heading; turn on showMedia for an image. pressable draws a card that is one link or button: write its href in the handoff. ${PAGE.docs.link}`,
+    );
+    const showKey = propertyKey(set, 'showMedia') ?? set.addComponentProperty('showMedia', 'BOOLEAN', false);
+    for (const component of set.children) component.findChild((node) => node.name === 'media').componentPropertyReferences = { visible: showKey };
+    const find = (state) => set.children.find((node) => node.name === cardName({ pressable: true, state }));
+    const to = (state) => ({ type: 'NODE', destinationId: find(state).id, navigation: 'CHANGE_TO', transition: null });
+    await find('default').setReactionsAsync([{ trigger: { type: 'ON_HOVER' }, actions: [to('hover')] }]);
+    await find('hover').setReactionsAsync([{ trigger: { type: 'ON_PRESS' }, actions: [to('pressed')] }]);
+    arrangeRows(set);
+    componentNode = set;
+    column1.push(set);
+    propsFrame = await props(set);
+    column1.push(
+      await prototype(async (area) => {
+        const row = figma.createAutoLayout('HORIZONTAL', { name: 'Cards' });
+        row.fills = [];
+        row.counterAxisAlignItems = 'MIN';
+        bind(row, ['itemSpacing'], 'space/inline/lg');
+        area.appendChild(row);
+        row.appendChild(set.defaultVariant.createInstance());
+        row.appendChild(find('default').createInstance());
+        const withMedia = find('default').createInstance();
+        withMedia.setProperties({ [showKey]: true });
+        row.appendChild(withMedia);
+      }),
+    );
+  }
+  // #end
+
+  // #kinds grid,text,heading,icon,stack,button,iconbutton,buttongroup,link,card
   let y = 0;
   for (const node of column1) {
     node.x = 0;
@@ -1399,7 +1527,7 @@ export function pageScript(page) {
 export async function loadInputs() {
   const dir = new URL('../metadata/components/', import.meta.url);
   const metadata = {};
-  for (const file of ['button', 'button-group', 'grid', 'heading', 'icon', 'icon-button', 'link', 'stack', 'text']) {
+  for (const file of ['button', 'button-group', 'grid', 'heading', 'icon', 'icon-button', 'link', 'card', 'stack', 'text']) {
     const entry = JSON.parse(readFileSync(new URL(`${file}.json`, dir), 'utf8'));
     metadata[entry.code] = entry;
   }

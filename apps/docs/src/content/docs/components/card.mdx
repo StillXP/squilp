@@ -1,0 +1,76 @@
+---
+title: Card
+description: Groups content about one thing on a raised surface, and can take people to it as one target.
+---
+
+## Overview
+
+Card groups the content about one thing, such as a match, a team or a pool, on a raised surface. A card can also be one target: with `href` the whole card is a link, and with `onPress` alone it is a button. It never holds a target inside a target (0081). Status: Alpha on web, iOS and Android.
+
+```tsx
+import { Card, Heading, Stack, Text } from '@squilp/react'; // or '@squilp/react-native'
+
+<Card href="/matches/42" onPress={() => router.push('/matches/42')}>
+  <Stack gap="xs">
+    <Heading level={3}>Pool A, court 2</Heading>
+    <Text color="muted">Saturday, 9:00</Text>
+  </Stack>
+</Card>
+```
+
+## When to use
+
+- To group the content about one thing among others like it, such as a list of matches.
+- **With href**, when pressing the card goes to that thing's page.
+- **With onPress alone**, when pressing it does something in place.
+- **With media** for a photo or other image above the content.
+- To lay content out with no surface around it, use Stack.
+
+## Anatomy
+
+A surface in `color.background.raised` with a `border.width.thin` border in `color.border.default`, `radius.container` corners and the `elevation.raised` shadow. The border keeps the card outlined in dark mode, where a shadow barely shows. Media, when set, runs edge to edge at the top. The content is padded by `space.inset.lg`.
+
+## Variants and states
+
+- **Static** (default): no target.
+- **Link** (`href`) or **button** (`onPress` alone): the whole card is one target.
+- **Hover (web):** the border turns `color.border.strong`.
+- **Pressed:** `color.background.subtle.pressed`.
+- **Focus (web):** a `border.width.thick` outline in `color.border.focus`, outside the card.
+
+## Platform notes
+
+- **Web:** a link card is an `a` element. As on Link, `onPress` replaces following `href`, but a click with a modifier key still follows it. A button card is a `div` with the button role, because a `button` element cannot hold headings.
+- **iOS and Android:** a card you can press is a Pressable with the link or button role. Without `onPress`, `href` opens with the system's handler.
+- Screenshots come with the Beta release.
+
+## Accessibility
+
+- **Role:** none when static; a link or a button when it can be pressed, named by its content. Keep the content short and start it with a heading.
+- **Announced:** a static card's content is read in order. A card you can press reads its content, then "link" or "button".
+- **Keyboard:** Tab reaches a card you can press as one stop. Enter follows or presses it; Space presses a button card.
+- **Test record:** not tested yet.
+
+## Tokens
+
+`color.background.raised`, `color.background.subtle.pressed`, `color.border.default`, `color.border.strong`, `color.border.focus`, `color.text.default`, `border.width.thin`, `border.width.thick`, `radius.container`, `elevation.raised` and `space.inset.lg`.
+
+## API
+
+| Prop | Values | Default | Notes |
+| --- | --- | --- | --- |
+| `children` | node | Required | The content |
+| `media` | node | None | Shown edge to edge above the content |
+| `href` | string | None | Makes the whole card a link |
+| `onPress` | function | None | With `href`, replaces following it; alone, makes the card a button |
+
+## Do and don't
+
+- **Do** start a card's content with a heading, so lists of cards can be scanned by heading.
+- **Do** give media alternative text, or hide it when the content says the same.
+- **Don't** put buttons or links inside a card you can press. Use a static card with a Button group at the end instead.
+- **Don't** nest cards.
+
+## Changelog
+
+- First version, at Alpha.

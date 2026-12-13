@@ -1,0 +1,44 @@
+/*
+ * A raised surface with a border, so it stays outlined in dark mode, where the
+ * shadow barely shows, and in Windows High Contrast (0081).
+ */
+.card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: var(--squilp-border-width-thin) solid var(--squilp-color-border-default);
+  border-radius: var(--squilp-radius-container);
+  background-color: var(--squilp-color-background-raised);
+  box-shadow: var(--squilp-elevation-raised);
+  color: var(--squilp-color-text-default);
+}
+
+.pressable {
+  text-decoration: none;
+  cursor: pointer;
+  transition: border-color var(--squilp-motion-duration-fast) var(--squilp-motion-easing-standard);
+}
+
+.pressable:hover {
+  border-color: var(--squilp-color-border-strong);
+}
+
+.pressable:active {
+  background-color: var(--squilp-color-background-subtle-pressed);
+}
+
+/* The ring sits outside the card, which clips its own content. */
+.pressable:focus-visible {
+  outline: var(--squilp-border-width-thick) solid var(--squilp-color-border-focus);
+  outline-offset: var(--squilp-border-width-thick);
+}
+
+.media > :is(img, video, picture, svg) {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+}
+
+.content {
+  padding: var(--squilp-space-inset-lg);
+}

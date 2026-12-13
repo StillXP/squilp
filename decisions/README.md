@@ -84,3 +84,4 @@ Squilp's architecture decision records, numbered and never deleted. A superseded
 | 0078 | [Icon button](0078-icon-button.md) | Accepted |
 | 0079 | [Button group](0079-button-group.md) | Accepted |
 | 0080 | [Link](0080-link.md) | Accepted |
+| 0081 | [Card](0081-card.md) | Accepted |
