@@ -192,6 +192,22 @@ export default {
   metadata: { nestable: true },
 }`);
 
+  // label is code's alone (0083): the template leaves a placeholder for the
+  // handoff. Figma's open draws it open, which code's open controls.
+  add('Popover.figma.js', 'Popover', 'Popover', `
+const open = instance.getEnum('open', { true: true, false: false })
+const trigger = instance.getSlot('trigger')
+const children = instance.getSlot('children')
+
+export default {
+  example: figma.code\`<Popover label="What it is about"\${open ? ' defaultOpen' : ''} trigger={<>\${trigger}</>}>
+  \${children}
+</Popover>\`,
+  imports: [${JSON.stringify(IMPORT('Popover'))}],
+  id: 'popover',
+  metadata: { nestable: true },
+}`);
+
   // href is code's alone (0080): the template leaves a placeholder for the
   // handoff, and state, Figma's alone, is left out.
   const linkVariant = prop(metadata, 'Link', 'variant');

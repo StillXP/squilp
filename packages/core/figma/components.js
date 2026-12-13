@@ -82,6 +82,14 @@ export const figmaProps = {
     href: { figma: 'pressable', property: 'pressable', status: 'Differs', notes: 'pressable=true draws a card you can press: in code, a link with href, or a button with onPress alone. Write href in the handoff.' },
     onPress: { figma: '(none)', figmaType: 'Not modelled', status: 'Code only', notes: 'Behavior. state, Figma only, draws hover, pressed and focus on a pressable card.' },
   },
+  Popover: {
+    children: { figma: 'children', property: 'children', status: 'Aligned', notes: 'A slot in the panel: put the content in it, starting with a Heading when it has one.' },
+    trigger: { figma: 'trigger', property: 'trigger', status: 'Differs', notes: 'A slot: put one Button or Icon button in it. Code passes the trigger as a prop.' },
+    label: { figma: '(none)', figmaType: 'Not modelled', status: 'Code only', notes: 'The dialog\u2019s name for screen readers. Write it in the handoff.' },
+    open: { figma: 'open', property: 'open', status: 'Differs', notes: 'Figma draws the popover open or closed. In code, open controls it, and leaving it out lets the trigger open and close it.' },
+    defaultOpen: { figma: '(open)', figmaType: 'Use open', status: 'Differs', notes: 'Where an uncontrolled popover starts. Draw it with open.' },
+    onOpenChange: { figma: '(none)', figmaType: 'Not modelled', status: 'Code only', notes: 'Behavior. The prototype opens and closes it on a press.' },
+  },
   IconButton: {
     icon: { figma: 'icon', property: 'icon', status: 'Differs', notes: 'Code takes an icon name; Figma swaps in an Icons/<name> component.' },
     label: { figma: '(none)', figmaType: 'Not modelled', status: 'Code only', notes: 'Required in code: the name screen readers read. Write it in the handoff for every instance.' },
@@ -269,6 +277,14 @@ export function pages({ metadata, icons, lists, version }) {
       mediaHeight: 180,
     },
     { ...base('Link'), kind: 'link', variants: linkVariants(prop('Link', 'variant')), sample: 'View the bracket' },
+    {
+      ...base('Popover'),
+      kind: 'popover',
+      variants: [false, true],
+      trigger: 'Match details',
+      title: 'Quarterfinal - W1',
+      body: 'Winner advances to Semifinal - W5. Loser finishes 5th.',
+    },
   ];
 }
 
@@ -422,7 +438,7 @@ async function inFigma(PAGE) {
   }
   // #end
 
-  // #kinds grid,text,heading,icon,stack,button,iconbutton,buttongroup,link,card
+  // #kinds grid,text,heading,icon,stack,button,iconbutton,buttongroup,link,card,popover
   // The component pages of other components, for instances (Stack's samples).
   const setOn = async (pageName, setName) => {
     const other = figma.root.children.find((candidate) => candidate.name === pageName);
@@ -625,7 +641,7 @@ async function inFigma(PAGE) {
   };
   // #end
 
-  // #kinds stack,button,iconbutton,buttongroup,link,card
+  // #kinds stack,button,iconbutton,buttongroup,link,card,popover
   // A grid with one row per value of the first properties (parts of them), for
   // sets whose variants differ in size so much that wrapping mixes the rows.
   const arrangeRows = (set, parts = 1) => {
@@ -1452,7 +1468,102 @@ async function inFigma(PAGE) {
   }
   // #end
 
-  // #kinds grid,text,heading,icon,stack,button,iconbutton,buttongroup,link,card
+  // #kinds popover
+  // Popover: a trigger slot holding a Button, and under it the children slot,
+  // which is the panel, bound to the overlay tokens (0083). A slot sits directly
+  // in its component, so the panel is the slot itself. open=false hides it, so
+  // both variants keep the same slots.
+  if (PAGE.kind === 'popover') {
+    column1.push(await docs());
+    const button = await setOn('Button', 'Button');
+    const heading = await setOn('Heading', 'Heading');
+    const textSet = await setOn('Text', 'Text');
+    const overlay = (await figma.getLocalEffectStylesAsync()).find((style) => style.name === 'elevation/overlay');
+    if (!overlay) throw new Error('No elevation/overlay effect style: run the token sync first');
+    const slotIn = (parent, name) => {
+      let slot = parent.findChild((node) => node.type === 'SLOT' && node.name === name);
+      if (!slot) {
+        slot = parent.createSlot();
+        slot.name = name;
+      }
+      slot.layoutMode = 'VERTICAL';
+      slot.primaryAxisSizingMode = 'AUTO';
+      slot.counterAxisSizingMode = 'AUTO';
+      slot.fills = [];
+      clear(slot);
+      return slot;
+    };
+    const set = await upsertSet(
+      PAGE.name,
+      PAGE.variants.map((open) => ({
+        name: `open=${open}`,
+        build: async (component) => {
+          component.layoutMode = 'VERTICAL';
+          component.primaryAxisSizingMode = 'AUTO';
+          component.counterAxisSizingMode = 'AUTO';
+          component.counterAxisAlignItems = 'MIN';
+          bind(component, ['itemSpacing'], 'space/stack/xs');
+          component.fills = [];
+          component.clipsContent = false;
+          const trigger = slotIn(component, 'trigger');
+          const press = button.children.find((node) => node.name.startsWith('variant=secondary, size=md, state=default')).createInstance();
+          press.setProperties({ [propertyKey(button, 'children')]: PAGE.trigger });
+          trigger.appendChild(press);
+          const panel = slotIn(component, 'children');
+          panel.counterAxisSizingMode = 'FIXED';
+          bind(panel, ['width'], 'size/overlay/sm');
+          bind(panel, ['itemSpacing'], 'space/stack/xs');
+          pad(panel, 'space/inset/md');
+          panel.fills = [paint('color/background/overlay')];
+          panel.strokes = [paint('color/border/default')];
+          panel.strokeAlign = 'INSIDE';
+          bind(panel, ['strokeWeight'], 'border/width/thin');
+          corners(panel, 'radius/container');
+          await panel.setEffectStyleIdAsync(overlay.id);
+          const title = heading.children.find((node) => node.name === 'size=sm').createInstance();
+          title.setProperties({ [propertyKey(heading, 'children')]: PAGE.title });
+          panel.appendChild(title);
+          const body = textSet.defaultVariant.createInstance();
+          body.setProperties({ [propertyKey(textSet, 'children')]: PAGE.body });
+          panel.appendChild(body);
+          body.layoutSizingHorizontal = 'FILL';
+          // The text wraps at the panel's width.
+          const words = body.findOne((node) => node.type === 'TEXT');
+          words.layoutSizingHorizontal = 'FILL';
+          words.textAutoResize = 'HEIGHT';
+          panel.visible = open;
+          for (const extra of component.children.filter((node) => node !== trigger && node !== panel)) extra.remove();
+          component.insertChild(0, trigger);
+          component.insertChild(1, panel);
+        },
+      })),
+      page,
+      `${PAGE.docs.summary} Put one Button or Icon button in the trigger slot and the content in the children slot. open=true draws it open, under its trigger. ${PAGE.docs.link}`,
+    );
+    const closed = set.children.find((node) => node.name === 'open=false');
+    const opened = set.children.find((node) => node.name === 'open=true');
+    const to = (target) => ({ type: 'NODE', destinationId: target.id, navigation: 'CHANGE_TO', transition: null });
+    await closed.setReactionsAsync([{ trigger: { type: 'ON_CLICK' }, actions: [to(opened)] }]);
+    await opened.setReactionsAsync([{ trigger: { type: 'ON_CLICK' }, actions: [to(closed)] }]);
+    arrangeRows(set);
+    componentNode = set;
+    column1.push(set);
+    propsFrame = await props(set);
+    column1.push(
+      await prototype(async (area) => {
+        const row = figma.createAutoLayout('HORIZONTAL', { name: 'Popovers' });
+        row.fills = [];
+        row.counterAxisAlignItems = 'MIN';
+        bind(row, ['itemSpacing'], 'space/inline/lg');
+        area.appendChild(row);
+        row.appendChild(closed.createInstance());
+        row.appendChild(opened.createInstance());
+      }),
+    );
+  }
+  // #end
+
+  // #kinds grid,text,heading,icon,stack,button,iconbutton,buttongroup,link,card,popover
   let y = 0;
   for (const node of column1) {
     node.x = 0;
@@ -1527,7 +1638,7 @@ export function pageScript(page) {
 export async function loadInputs() {
   const dir = new URL('../metadata/components/', import.meta.url);
   const metadata = {};
-  for (const file of ['button', 'button-group', 'grid', 'heading', 'icon', 'icon-button', 'link', 'card', 'stack', 'text']) {
+  for (const file of ['button', 'button-group', 'grid', 'heading', 'icon', 'icon-button', 'link', 'card', 'popover', 'stack', 'text']) {
     const entry = JSON.parse(readFileSync(new URL(`${file}.json`, dir), 'utf8'));
     metadata[entry.code] = entry;
   }

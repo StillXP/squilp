@@ -222,6 +222,22 @@
       "default": "inline"
     }
   },
+  "Popover": {
+    "children": {
+      "type": "SLOT"
+    },
+    "open": {
+      "type": "VARIANT",
+      "options": [
+        "false",
+        "true"
+      ],
+      "default": "false"
+    },
+    "trigger": {
+      "type": "SLOT"
+    }
+  },
   "Stack": {
     "children": {
       "type": "SLOT"
