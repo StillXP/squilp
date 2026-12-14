@@ -11,6 +11,7 @@ Docs and Figma use the component's readable name. Code uses the same words with 
 | Button | `Button` |
 | Text field | `TextField` |
 | Top app bar | `TopAppBar` |
+| Side navigation | `SideNavigation` | `items`: `{ key, label, icon?, href?, onPress? }[]`, required. `value`: the current place's key. `label` (`Main`) | None |
 
 Props are written the same way everywhere, in Figma too: `variant=primary` in Figma is `variant="primary"` in code.
 
@@ -96,6 +97,6 @@ Components have no `className` or `style` prop. Space between components comes f
 | Text area | `TextArea` | `label`: string, required. `value`, `defaultValue` (`""`), `onValueChange`, `onBlur`. `description`, `error`, `placeholder`. `rows` (3), `maxRows` (8), `maxLength`, `required`, `disabled` | `name`, web |
 | Text field | `TextField` | `label`: string, required. `value`, `defaultValue` (`""`), `onValueChange`, `onBlur`. `description`, `error`. `type`: `text` (default), `email`, `password`, `number`, `tel`, `url`. `size`: as Button. `iconStart`, `prefix`, `suffix`, `placeholder`, `required`, `disabled`, `autoComplete` | `name`, web |
 
-The props each component shares are one type in `packages/core/src/components/` (0067). The reasons for the primitives are in 0068 and 0069, and for Button in 0076, Icon button in 0078, Button group in 0079, Link in 0080, Card in 0081, Popover in 0083, Text field in 0093, Text area in 0094, Select in 0095, Combobox in 0096, Checkbox in 0097, Radio group in 0098, Switch in 0099, Slider in 0100, Search field in 0101, Spinner in 0102, Progress bar in 0103, Badge in 0104, Skeleton in 0105, Alert in 0106, Tooltip in 0107, Toast in 0108, Dialog in 0109, Sheet in 0110, Divider in 0111, Avatar in 0112, Tag in 0113, Empty state in 0114, Accordion in 0115, List in 0116, Tabs in 0117, Menu in 0118, Breadcrumbs in 0119, Pagination in 0120 and Top app bar in 0121. Open and closed state follows 0082: `open`, `defaultOpen` and `onOpenChange`, through `useControllableState`. 0076 keeps `fullWidth` as an exception to the rule of no layout props.
+The props each component shares are one type in `packages/core/src/components/` (0067). The reasons for the primitives are in 0068 and 0069, and for Button in 0076, Icon button in 0078, Button group in 0079, Link in 0080, Card in 0081, Popover in 0083, Text field in 0093, Text area in 0094, Select in 0095, Combobox in 0096, Checkbox in 0097, Radio group in 0098, Switch in 0099, Slider in 0100, Search field in 0101, Spinner in 0102, Progress bar in 0103, Badge in 0104, Skeleton in 0105, Alert in 0106, Tooltip in 0107, Toast in 0108, Dialog in 0109, Sheet in 0110, Divider in 0111, Avatar in 0112, Tag in 0113, Empty state in 0114, Accordion in 0115, List in 0116, Tabs in 0117, Menu in 0118, Breadcrumbs in 0119, Pagination in 0120, Top app bar in 0121 and Side navigation in 0122. Open and closed state follows 0082: `open`, `defaultOpen` and `onOpenChange`, through `useControllableState`. 0076 keeps `fullWidth` as an exception to the rule of no layout props.
 
 On React Native, `SquilpProvider` sets the color mode (0070). It has no web counterpart, because `data-color-mode` does the same job there.

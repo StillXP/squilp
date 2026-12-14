@@ -1,0 +1,59 @@
+/*
+ * Places size.control.md tall at least, with radius.control, in label.md and
+ * color.text.default (0122). Hover is color.background.subtle.hover; the
+ * current place is color.background.accent-subtle with
+ * color.text.on-accent-subtle and a filled icon.
+ */
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--squilp-space-stack-xs);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.place {
+  display: flex;
+  align-items: center;
+  gap: var(--squilp-space-inline-sm);
+  box-sizing: border-box;
+  inline-size: 100%;
+  min-block-size: var(--squilp-size-control-md);
+  margin: 0;
+  padding-block: var(--squilp-space-inset-sm);
+  padding-inline: var(--squilp-space-inset-md);
+  border: 0;
+  border-radius: var(--squilp-radius-control);
+  background: none;
+  color: var(--squilp-color-text-default);
+  text-align: start;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.place:hover {
+  background-color: var(--squilp-color-background-subtle-hover);
+}
+
+.place:focus-visible {
+  outline: var(--squilp-border-width-thick) solid var(--squilp-color-border-focus);
+  outline-offset: calc(-1 * var(--squilp-border-width-thick));
+}
+
+.current,
+.current:hover {
+  background-color: var(--squilp-color-background-accent-subtle);
+  color: var(--squilp-color-text-on-accent-subtle);
+}
+
+.label {
+  flex: 1;
+  min-inline-size: 0;
+}
+
+@media (forced-colors: active) {
+  .current {
+    outline: var(--squilp-border-width-thin) solid Highlight;
+  }
+}

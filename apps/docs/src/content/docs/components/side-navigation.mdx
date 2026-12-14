@@ -1,0 +1,74 @@
+---
+title: Side navigation
+description: The app's main places in a column, with the current one marked.
+---
+
+## Overview
+
+Side navigation lists the app's main places beside the content on wide screens (0122). Status: Alpha on the web, iOS and Android. On a phone, the same places go in Bottom navigation.
+
+```tsx
+import { SideNavigation } from '@squilp/react';
+
+<SideNavigation
+  value="events"
+  items={[
+    { key: 'events', label: 'Events', icon: 'date', href: '/events' },
+    { key: 'teams', label: 'Teams', icon: 'team', href: '/teams' },
+    { key: 'players', label: 'Players', icon: 'person', href: '/players' },
+  ]}
+/>
+```
+
+## When to use
+
+- Beside the content on wide screens, such as the web on a laptop or the app on a tablet.
+- For three to seven main places.
+- On a phone, use Bottom navigation. For views of the same thing on one screen, use Tabs.
+
+## Anatomy
+
+A column of places, each at least `size.control.md` tall with `radius.control`, holding an optional `size.icon.md` icon and a `label.md` label. It fills the width the page gives it.
+
+## Variants and states
+
+- **Current:** `color.background.accent-subtle` with `color.text.on-accent-subtle`, and the icon's filled version.
+- **Hover:** `color.background.subtle.hover`. **Pressed** on iOS and Android: `color.background.subtle.pressed`.
+- **Focus:** a `color.border.focus` ring inside the place.
+- Give every place an icon, or none.
+
+## Platform notes
+
+- **Web:** with `href`, places are links. With `onPress` as well, a plain click calls it so the app's router can move, and a modified click opens the link as usual.
+- **iOS and Android:** places are buttons. `onPress` is called, or the `href` is opened.
+- The router owns which place is current. Pass its key as `value`.
+- Screenshots come with the Beta release.
+
+## Accessibility
+
+- **Role:** on the web, a navigation landmark named by `label` ("Main" by default) holding a list. The current place has `aria-current="page"`. On iOS and Android, buttons, with the current one selected.
+- **Keyboard:** Tab moves through the places. Enter goes to a place; Space does too, on a button.
+- **Announced:** "Main, navigation", the list and its number of items, then each place, the current one as the current page.
+- **Test record:** not tested yet.
+
+## Tokens
+
+`color.background.accent-subtle`, `color.background.subtle.hover`, `color.background.subtle.pressed`, `color.border.focus`, `color.text.default`, `color.text.on-accent-subtle`, `border.width.thick`, `radius.control`, `size.control.md`, `size.icon.md`, `space.inline.sm`, `space.inset.sm`, `space.inset.md`, `space.stack.xs`, and the `label.md` text style.
+
+## API
+
+| Prop | Values | Default | Notes |
+| --- | --- | --- | --- |
+| `items` | `{ key, label, icon?, href?, onPress? }[]` | required | The places, in order |
+| `value` | string | none | The current place's key |
+| `label` | string | `Main` | Names the navigation |
+
+## Do and don't
+
+- **Do** use the same places, in the same order, as Bottom navigation on phones.
+- **Do** name places with short nouns, such as Events.
+- **Don't** put actions such as Sign out among the places.
+
+## Changelog
+
+- First version, at Alpha.

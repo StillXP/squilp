@@ -225,6 +225,40 @@ export default {
   metadata: { nestable: true },
 }`);
 
+  // Each place is an exposed Navigation item, read for its label, icon and
+  // whether it is current; hrefs are written in the handoff (0122).
+  add('SideNavigation.figma.js', 'Side navigation', 'SideNavigation', `
+const icons = instance.getEnum('icons', { true: true, false: false })
+const count = instance.getBoolean('showItem4') ? 4 : 3
+const key = (words) => words.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
+const quote = (words) => words.replace(/'/g, "\\\\'")
+const items = []
+let value = ''
+for (let index = 1; index <= count; index += 1) {
+  const item = instance.findInstance(\`item \${index}\`)
+  if (!item || item.type !== 'INSTANCE') continue
+  const words = String(item.getPropertyValue('label')).trim()
+  if (String(item.getPropertyValue('current')) === 'true') value = key(words)
+  let icon = ''
+  if (icons) {
+    const mark = instance.findInstance('icon', { path: [\`item \${index}\`], traverseInstances: true })
+    const name = mark && mark.type === 'INSTANCE' ? mark.executeTemplate().metadata.props.name : undefined
+    if (name) icon = \`, icon: '\${name}'\`
+  }
+  items.push(\`\\n    { key: '\${key(words)}', label: '\${quote(words)}'\${icon}, href: '/\${key(words)}' },\`)
+}
+
+export default {
+  example: figma.code\`<SideNavigation
+  value="\${value}"
+  items={[\${items.join('')}
+  ]}
+/>\`,
+  imports: [${JSON.stringify(IMPORT('SideNavigation'))}],
+  id: 'side-navigation',
+  metadata: { nestable: false },
+}`);
+
   // The actions are exposed Icon buttons, read for their icons; their labels
   // and the menu's items are written in the handoff (0121).
   add('TopAppBar.figma.js', 'Top app bar', 'TopAppBar', `
