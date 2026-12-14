@@ -1,0 +1,226 @@
+/*
+ * A table in body.md with headers in label.md on color.background.subtle, rows
+ * between border.width.thin color.border.default lines, and cells padded by
+ * space.inset.sm and space.inset.md (0124). Selected rows are
+ * color.background.accent-subtle. Numbers sit at the end in tabular figures.
+ * Below the medium size class, 40rem, which a query cannot read as a variable
+ * (0066), the stack layout turns each row into a card.
+ */
+.dataTable {
+  container-type: inline-size;
+}
+
+.region {
+  max-block-size: 100%;
+  overflow: auto;
+  border: var(--squilp-border-width-thin) solid var(--squilp-color-border-default);
+  border-radius: var(--squilp-radius-container);
+}
+
+.region:focus-visible {
+  outline: var(--squilp-border-width-thick) solid var(--squilp-color-border-focus);
+  outline-offset: var(--squilp-border-width-thin);
+}
+
+.table {
+  inline-size: 100%;
+  border-collapse: collapse;
+  color: var(--squilp-color-text-default);
+}
+
+.caption {
+  padding: var(--squilp-space-inset-sm) var(--squilp-space-inset-md);
+  text-align: start;
+}
+
+.head th {
+  position: sticky;
+  z-index: var(--squilp-layer-sticky);
+  inset-block-start: 0;
+  background-color: var(--squilp-color-background-subtle);
+}
+
+.header,
+.cell {
+  padding: var(--squilp-space-inset-sm) var(--squilp-space-inset-md);
+  border-block-end: var(--squilp-border-width-thin) solid var(--squilp-color-border-default);
+  text-align: start;
+  vertical-align: middle;
+}
+
+.header {
+  color: var(--squilp-color-text-muted);
+  white-space: nowrap;
+}
+
+.row:last-child > * {
+  border-block-end: 0;
+}
+
+.end {
+  font-variant-numeric: tabular-nums;
+  text-align: end;
+}
+
+.select {
+  inline-size: var(--squilp-size-icon-md);
+  padding: var(--squilp-space-inset-sm) var(--squilp-space-inset-md);
+  border-block-end: var(--squilp-border-width-thin) solid var(--squilp-color-border-default);
+}
+
+.chosen {
+  background-color: var(--squilp-color-background-accent-subtle);
+}
+
+.sort {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--squilp-space-inline-xs);
+  min-block-size: var(--squilp-size-target-min);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+
+.sort:hover {
+  color: var(--squilp-color-text-default);
+}
+
+.sort:focus-visible {
+  border-radius: var(--squilp-radius-control);
+  outline: var(--squilp-border-width-thick) solid var(--squilp-color-border-focus);
+  outline-offset: var(--squilp-border-width-thin);
+}
+
+.end .sort {
+  flex-direction: row-reverse;
+}
+
+.arrow {
+  display: inline-flex;
+  color: var(--squilp-color-text-muted);
+}
+
+.active {
+  color: var(--squilp-color-text-accent);
+}
+
+.up {
+  transform: rotate(180deg);
+}
+
+.status {
+  padding: var(--squilp-space-inset-lg) var(--squilp-space-inset-md);
+  text-align: center;
+}
+
+.muted {
+  color: var(--squilp-color-text-muted);
+}
+
+.hidden {
+  position: absolute;
+  inline-size: var(--squilp-border-width-thin);
+  block-size: var(--squilp-border-width-thin);
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@container (width < 40rem) {
+  .stack .region {
+    border: 0;
+  }
+
+  .stack .table,
+  .stack tbody,
+  .stack .row,
+  .stack .cell {
+    display: block;
+  }
+
+  /* The header row becomes the sort buttons above the cards. */
+  .stack thead tr {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--squilp-space-inline-sm);
+    padding-block-end: var(--squilp-space-stack-sm);
+  }
+
+  .stack .head th {
+    position: static;
+    padding: 0;
+    border: 0;
+    background: none;
+  }
+
+  .stack .header:not([aria-sort]) {
+    position: absolute;
+    inline-size: var(--squilp-border-width-thin);
+    block-size: var(--squilp-border-width-thin);
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .stack tbody {
+    display: flex;
+    flex-direction: column;
+    gap: var(--squilp-space-stack-sm);
+  }
+
+  .stack .row {
+    position: relative;
+    padding: var(--squilp-space-inset-md);
+    border: var(--squilp-border-width-thin) solid var(--squilp-color-border-default);
+    border-radius: var(--squilp-radius-container);
+  }
+
+  .stack .cell {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--squilp-space-inline-md);
+    padding: var(--squilp-space-stack-xs) 0;
+    border: 0;
+    text-align: end;
+  }
+
+  .stack .cell::before {
+    content: attr(data-label);
+    color: var(--squilp-color-text-muted);
+    text-align: start;
+  }
+
+  .stack .rowHeader {
+    padding-inline-end: calc(var(--squilp-size-icon-md) + var(--squilp-space-inline-sm));
+    text-align: start;
+  }
+
+  .stack .rowHeader::before {
+    content: none;
+  }
+
+  .stack tbody .select {
+    position: absolute;
+    inset-block-start: var(--squilp-space-inset-md);
+    inset-inline-end: var(--squilp-space-inset-md);
+    padding: 0;
+    border: 0;
+  }
+
+  .stack .status {
+    display: block;
+    border: 0;
+  }
+}
+
+@media (forced-colors: active) {
+  .chosen {
+    outline: var(--squilp-border-width-thick) solid Highlight;
+    outline-offset: calc(-1 * var(--squilp-border-width-thick));
+  }
+}
