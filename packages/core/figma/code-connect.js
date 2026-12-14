@@ -224,6 +224,21 @@ export default {
   metadata: { nestable: true },
 }`);
 
+  // A toast is shown through useToast; the action's label is the exposed Button's (0108).
+  add('Toast.figma.js', 'Toast', 'Toast', `
+const message = instance.getString('message')
+const tone = instance.getEnum('tone', { info: 'info', success: 'success', warning: 'warning', danger: 'danger' })
+const showAction = instance.getBoolean('showAction')
+const action = instance.findInstance('action')
+const label = action && action.type === 'INSTANCE' ? action.getPropertyValue('children') : 'Undo'
+
+export default {
+  example: figma.code\`toast.show({ message: \${JSON.stringify(message)}\${tone === 'info' ? '' : \`, tone: '\${tone}'\`}\${showAction ? \`, action: { label: \${JSON.stringify(label)}, onPress: () => {} }\` : ''} })\`,
+  imports: [${JSON.stringify(IMPORT('useToast'))}],
+  id: 'toast',
+  metadata: { nestable: false },
+}`);
+
   // The trigger is the exposed Icon button, rendered by its own template (0107).
   add('Tooltip.figma.js', 'Tooltip', 'Tooltip', `
 const content = instance.getString('content')

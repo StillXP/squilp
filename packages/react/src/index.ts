@@ -24,5 +24,6 @@ export { Stack, type StackProps } from './components/Stack/Stack.js';
 export { Text, type TextProps } from './components/Text/Text.js';
 export { TextArea, type TextAreaProps } from './components/TextArea/TextArea.js';
 export { TextField, type TextFieldProps } from './components/TextField/TextField.js';
+export { ToastProvider, useToast, type ToastProviderProps } from './components/Toast/Toast.js';
 export { Tooltip, type TooltipProps } from './components/Tooltip/Tooltip.js';
 export { ButtonGroup, type ButtonGroupProps } from './components/ButtonGroup/ButtonGroup.js';

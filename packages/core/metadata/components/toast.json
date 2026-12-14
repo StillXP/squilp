@@ -1,0 +1,108 @@
+{
+  "$schema": "../component.schema.json",
+  "name": "Toast",
+  "code": "Toast",
+  "category": "Feedback",
+  "summary": "A brief message about something that just happened, such as \"Scores sent\", at the bottom of the screen.",
+  "status": "alpha",
+  "platforms": {
+    "web": {
+      "supported": true
+    },
+    "ios": {
+      "supported": true
+    },
+    "android": {
+      "supported": true
+    }
+  },
+  "usage": {
+    "when": [
+      "To confirm an action that finished, such as saving or sending, without interrupting.",
+      "With one action, such as Undo, when people may want to reverse it.",
+      "Through useToast, under one ToastProvider near the root of the app."
+    ],
+    "whenNot": [
+      {
+        "situation": "A message people must read or act on to go on.",
+        "instead": "Alert"
+      },
+      {
+        "situation": "A decision.",
+        "instead": "Dialog"
+      },
+      {
+        "situation": "An error on a field.",
+        "instead": "the field's own error"
+      }
+    ]
+  },
+  "tokens": [
+    "color.background.raised",
+    "color.border.default",
+    "color.text.default",
+    "color.text.info",
+    "color.text.success",
+    "color.text.warning",
+    "color.text.danger",
+    "elevation.overlay",
+    "layer.toast",
+    "border.width.thin",
+    "radius.container",
+    "space.inset.sm",
+    "space.inset.md",
+    "space.inline.sm",
+    "space.stack.sm",
+    "space.stack.lg",
+    "size.overlay.md",
+    "layout.grid.margin.compact",
+    "text.body.md"
+  ],
+  "accessibility": {
+    "role": "On the web, a Notifications region with a polite live region, there from the start; warning and danger toasts take role alert. On iOS and Android, each toast is announced as it arrives.",
+    "keyboard": [
+      {
+        "keys": "Tab",
+        "action": "Reaches the action and the dismiss button; the toast never takes focus itself."
+      },
+      {
+        "keys": "Enter or Space",
+        "action": "Presses the focused one."
+      }
+    ],
+    "announced": [
+      "Its message, when it arrives.",
+      "It stays six seconds, longer while the pointer or focus is on it; with an action, it stays until it is dismissed."
+    ],
+    "tests": []
+  },
+  "api": {
+    "props": [
+      {
+        "name": "message",
+        "type": "string",
+        "required": true,
+        "description": "A sentence, such as \"Scores sent\"."
+      },
+      {
+        "name": "tone",
+        "type": "string",
+        "values": [
+          "info",
+          "success",
+          "warning",
+          "danger"
+        ],
+        "default": "info",
+        "required": false,
+        "description": "The color role and icon, as Alert's."
+      },
+      {
+        "name": "action",
+        "type": "{ label: string; onPress: () => void; }",
+        "required": false,
+        "description": "One action, such as Undo. A toast with an action stays until it is dismissed."
+      }
+    ]
+  }
+}

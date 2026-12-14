@@ -1,0 +1,76 @@
+---
+title: Toast
+description: A brief message about something that just happened, such as "Scores sent", at the bottom of the screen.
+---
+
+## Overview
+
+Toast confirms something that just happened without interrupting (0108). Status: Alpha on web, iOS and Android.
+
+```tsx
+import { Button, ToastProvider, useToast } from '@squilp/react'; // or '@squilp/react-native'
+
+// Once, near the root of the app.
+<ToastProvider>
+  <App />
+</ToastProvider>
+
+// Anywhere below it.
+function SendScores() {
+  const toast = useToast();
+  return <Button onPress={() => toast.show({ message: 'Scores sent', tone: 'success' })}>Send scores</Button>;
+}
+```
+
+## When to use
+
+- To confirm an action that finished, such as saving or sending.
+- With one action, such as Undo, when people may want to reverse it.
+- For a message people must act on, use Alert. For a decision, use Dialog.
+
+## Anatomy
+
+The tone's icon, the message, an optional action and a dismiss button, in a stack at the bottom of the screen.
+
+## Variants and states
+
+- **Tones:** Alert's: `info` (default), `success`, `warning` and `danger`.
+- **Action:** `{ label, onPress }`; pressing it also dismisses the toast.
+- **Timing:** without an action, it hides after six seconds, longer while the pointer or focus is on it. With an action, it stays until dismissed. At most three show at once.
+
+## Platform notes
+
+- **Web:** a Notifications region at the bottom of the viewport, there from the start.
+- **iOS and Android:** a stack at the bottom of the screen, above the app; each message is announced.
+- Screenshots come with the Beta release.
+
+## Accessibility
+
+- **Announced:** each message as it arrives; warning and danger interrupt.
+- **Never takes focus.** Its action and dismiss button are in the tab order; a toast with an action waits for people to reach it.
+- **WCAG 2.2.1:** toasts with an action do not time out.
+- **Test record:** not tested yet.
+
+## Tokens
+
+`color.background.raised`, `color.border.default`, `color.text.default`, `color.text.info`, `color.text.success`, `color.text.warning`, `color.text.danger`, `elevation.overlay`, `layer.toast`, `border.width.thin`, `radius.container`, `space.inset.sm`, `space.inset.md`, `space.inline.sm`, `space.stack.sm`, `space.stack.lg`, `size.overlay.md`, `layout.grid.margin.compact` and `text.body.md`.
+
+## API
+
+`useToast()` returns `show(props)`, which gives an id, and `dismiss(id)`.
+
+| Prop | Values | Default | Notes |
+| --- | --- | --- | --- |
+| `message` | string | required | A sentence |
+| `tone` | `info`, `success`, `warning`, `danger` | `info` | |
+| `action` | `{ label, onPress }` | none | Keeps the toast until dismissed |
+
+## Do and don't
+
+- **Do** keep the message to a sentence.
+- **Do** offer Undo for actions people may regret.
+- **Don't** put anything people must read only in a toast.
+
+## Changelog
+
+- First version, at Alpha.

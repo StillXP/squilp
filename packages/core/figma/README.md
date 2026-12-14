@@ -2,7 +2,7 @@
 
 Builds the component pages of the Figma library from `@squilp/core` (decision records 0072 and 0073). Code is the source of truth: never edit these components or their Docs, Props and Prototype frames by hand. A script rebuilds them on its next run.
 
-Today it builds the primitives, Grid, Text, Heading, Icon and Stack, and the Actions: Button, Icon button, Button group and Link, Card and Popover, and the first of the Inputs, Text field, Text area, Select, Combobox, Checkbox, Radio group, Switch, Slider and Search field, and the first of Feedback, Spinner, Progress bar, Badge, Skeleton, Alert and Tooltip.
+Today it builds the primitives, Grid, Text, Heading, Icon and Stack, and the Actions: Button, Icon button, Button group and Link, Card and Popover, and the first of the Inputs, Text field, Text area, Select, Combobox, Checkbox, Radio group, Switch, Slider and Search field, and the first of Feedback, Spinner, Progress bar, Badge, Skeleton, Alert, Tooltip and Toast.
 
 ## What it uses
 
@@ -13,7 +13,7 @@ Today it builds the primitives, Grid, Text, Heading, Icon and Stack, and the Act
 ## Steps
 
 1. **Build** the package and the scripts: `pnpm turbo run build --filter=@squilp/core`, then `pnpm --filter @squilp/core figma`. This writes one script per page to `figma/dist/`, and two for Icon: `Icons.js` builds the icon sets, `Icon.js` the component.
-2. **Run the scripts** through the official Figma MCP, unchanged, in this order: Grid, Text, Heading, Icons, Icon, Stack, Button, Icon button, Button group, Card, Link, Popover, Text field, Text area, Select, Combobox, Checkbox, Radio group, Switch, Slider, Search field, Spinner, Progress bar, Badge, Skeleton, Alert, Tooltip. Icon, Button and Icon button swap between the sets Icons builds, Stack's samples use Text, Heading and Icon, Button group's use Button and Icon button, Card's use Heading and Text, Link uses Icons and Text, Popover uses Button, Heading and Text, Text field and Search field use Icons and Icon button, and Text area, Select, Combobox, Checkbox and Radio group use Icons, so they come first. Try a change on the draft file before the library.
+2. **Run the scripts** through the official Figma MCP, unchanged, in this order: Grid, Text, Heading, Icons, Icon, Stack, Button, Icon button, Button group, Card, Link, Popover, Text field, Text area, Select, Combobox, Checkbox, Radio group, Switch, Slider, Search field, Spinner, Progress bar, Badge, Skeleton, Alert, Tooltip, Toast. Icon, Button and Icon button swap between the sets Icons builds, Stack's samples use Text, Heading and Icon, Button group's use Button and Icon button, Card's use Heading and Text, Link uses Icons and Text, Popover uses Button, Heading and Text, Text field and Search field use Icons and Icon button, and Text area, Select, Combobox, Checkbox and Radio group use Icons, so they come first. Try a change on the draft file before the library.
 3. **Check the result.** Each script returns the components and frames it created, updated and removed, and the component's properties. Take a screenshot of the component set, the Props frame and the Prototype frame.
 
 ## What each page holds
@@ -51,6 +51,7 @@ Every page follows Lock In's format, on Squilp variables and text styles (0029, 
 | Skeleton | Skeleton, 3 variants: `shape` (`text`, `block`, `circle`). Still bones in `color/background/subtle`; text is three `body/md` lines (0105) | `lines` and `size` are written in the handoff; the pulse is code only |
 | Alert | Alert, 4 variants: `tone`; text `title` and `message`, booleans `showTitle` and `showDismiss`. A raised surface with a thick start edge in the tone's color, its icon, and a quiet close Icon button (0106) | `announce` and `action` are written in the handoff |
 | Tooltip | Tooltip, 2 variants: `side` (`above`, `below`), text `content`, and its trigger, an exposed quiet Icon button (0107) | `side` is Figma's: code places it above, or below when there is no room |
+| Toast | Toast, 4 variants: `tone`; text `message`, boolean `showAction` with an exposed tertiary Button, and a quiet close Icon button (0108) | The action's `onPress` and the timing are code only |
 
 ## Updating
 
