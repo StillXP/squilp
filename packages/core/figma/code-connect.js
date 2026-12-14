@@ -225,6 +225,33 @@ export default {
   metadata: { nestable: true },
 }`);
 
+  // The actions are exposed Icon buttons, read for their icons; their labels
+  // and the menu's items are written in the handoff (0121).
+  add('TopAppBar.figma.js', 'Top app bar', 'TopAppBar', `
+const back = instance.getEnum('back', { true: true, false: false })
+const title = instance.getString('title')
+const actions = []
+for (const [index, shown] of [[1, instance.getBoolean('showAction1')], [2, instance.getBoolean('showAction2')]]) {
+  if (!shown) continue
+  const mark = instance.findInstance('icon', { path: [\`action \${index}\`], traverseInstances: true })
+  const name = mark && mark.type === 'INSTANCE' ? mark.executeTemplate().metadata.props.name : undefined
+  if (name) actions.push(\`\\n    { key: '\${name}', icon: '\${name}', label: 'Name the action', onPress: () => {} },\`)
+}
+const more = instance.getBoolean('showMore')
+
+export default {
+  example: figma.code\`<TopAppBar
+  title=\${JSON.stringify(title)}\${back ? \`
+  onBack={goBack}\` : ''}\${actions.length ? \`
+  actions={[\${actions.join('')}
+  ]}\` : ''}\${more ? \`
+  menu={[{ key: 'name', label: 'Name the action', onPress: () => {} }]}\` : ''}
+/>\`,
+  imports: [${JSON.stringify(IMPORT('TopAppBar'))}],
+  id: 'top-app-bar',
+  metadata: { nestable: false },
+}`);
+
   // Each page is an exposed Page instance: the last one's number is the count
   // and the current one's is the value. href and label are written in the
   // handoff. Web only (0120).

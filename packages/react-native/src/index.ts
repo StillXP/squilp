@@ -25,6 +25,7 @@ export { TextArea, type TextAreaProps } from './components/TextArea/TextArea.js'
 export { TextField, type TextFieldProps } from './components/TextField/TextField.js';
 export { ToastProvider, useToast, type ToastProviderProps } from './components/Toast/Toast.js';
 export { Tooltip, type TooltipProps } from './components/Tooltip/Tooltip.js';
+export { TopAppBar, type TopAppBarProps } from './components/TopAppBar/TopAppBar.js';
 export { ProgressBar, type ProgressBarProps } from './components/ProgressBar/ProgressBar.js';
 export { RadioGroup, type RadioGroupProps } from './components/RadioGroup/RadioGroup.js';
 export { Sheet, type SheetProps } from './components/Sheet/Sheet.js';
