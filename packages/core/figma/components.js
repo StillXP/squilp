@@ -303,6 +303,14 @@ export const figmaProps = {
     label: { figma: '(none)', figmaType: 'Write it in the handoff', status: 'Code only', notes: 'Names the row of tabs for screen readers.' },
     fitted: { figma: 'fitted', property: 'fitted', status: 'Aligned', notes: 'Same name.' },
   },
+  Menu: {
+    trigger: { figma: '(none)', figmaType: 'Draw it beside', status: 'Differs', notes: 'Figma draws the open menu: place it under a Button or Icon button, as in the prototype.' },
+    label: { figma: '(none)', figmaType: 'Write it in the handoff', status: 'Code only', notes: 'Names the menu for screen readers.' },
+    items: { figma: 'item 1 to item 4', figmaType: 'Exposed Menu item instances', status: 'Differs', notes: 'Set each item\u2019s label, icon, danger and disabled; showItem3 and showItem4 show more.' },
+    open: { figma: '(none)', figmaType: 'Not modelled', status: 'Code only', notes: 'Figma draws it open.' },
+    defaultOpen: { figma: '(none)', figmaType: 'Not modelled', status: 'Code only', notes: 'Whether it starts open.' },
+    onOpenChange: { figma: '(none)', figmaType: 'Not modelled', status: 'Code only', notes: 'Behavior: the trigger, choosing an item, Escape or a press outside.' },
+  },
   Select: {
     label: { figma: 'label', property: 'label', status: 'Aligned', notes: 'Same name. The visible label, which is also the name.' },
     options: { figma: '(none)', figmaType: 'Not modelled', status: 'Code only', notes: 'The list is the browser\u2019s or the phone\u2019s. Write the options in the handoff.' },
@@ -822,6 +830,20 @@ export function pages({ metadata, icons, lists, version }) {
       width: 448,
       sample: { tabs: ['Friday', 'Saturday', 'Sunday', 'Monday'], content: 'Pool play on courts 1 to 6.' },
     },
+    {
+      ...base('Menu'),
+      kind: 'menu',
+      variants: [{ icons: true }, { icons: false }],
+      sample: {
+        trigger: 'Match actions',
+        items: [
+          { label: 'Edit match', glyph: 'edit' },
+          { label: 'Share', glyph: 'share' },
+          { label: 'Enter score', glyph: 'confirm', disabled: true },
+          { label: 'Delete match', glyph: 'remove', danger: true },
+        ],
+      },
+    },
   ];
 }
 
@@ -975,7 +997,7 @@ async function inFigma(PAGE) {
   }
   // #end
 
-  // #kinds grid,text,heading,icon,stack,button,iconbutton,buttongroup,link,card,popover,textfield,textarea,select,combobox,checkbox,radiogroup,switch,slider,searchfield,spinner,progressbar,badge,skeleton,alert,tooltip,toast,dialog,sheet,divider,avatar,tag,emptystate,accordion,list,tabs
+  // #kinds grid,text,heading,icon,stack,button,iconbutton,buttongroup,link,card,popover,textfield,textarea,select,combobox,checkbox,radiogroup,switch,slider,searchfield,spinner,progressbar,badge,skeleton,alert,tooltip,toast,dialog,sheet,divider,avatar,tag,emptystate,accordion,list,tabs,menu
   // The component pages of other components, for instances (Stack's samples).
   const setOn = async (pageName, setName) => {
     const other = figma.root.children.find((candidate) => candidate.name === pageName);
@@ -1178,7 +1200,7 @@ async function inFigma(PAGE) {
   };
   // #end
 
-  // #kinds stack,button,iconbutton,buttongroup,link,card,popover,textfield,textarea,select,combobox,checkbox,radiogroup,switch,slider,searchfield,spinner,progressbar,badge,skeleton,alert,tooltip,toast,dialog,sheet,divider,avatar,tag,emptystate,accordion,list,tabs
+  // #kinds stack,button,iconbutton,buttongroup,link,card,popover,textfield,textarea,select,combobox,checkbox,radiogroup,switch,slider,searchfield,spinner,progressbar,badge,skeleton,alert,tooltip,toast,dialog,sheet,divider,avatar,tag,emptystate,accordion,list,tabs,menu
   // A grid with one row per value of the first properties (parts of them), for
   // sets whose variants differ in size so much that wrapping mixes the rows.
   const arrangeRows = (set, parts = 1) => {
@@ -2096,6 +2118,157 @@ async function inFigma(PAGE) {
         area.appendChild(row);
         row.appendChild(closed.createInstance());
         row.appendChild(opened.createInstance());
+      }),
+    );
+  }
+  // #end
+
+  // #kinds menu
+  // Menu: a Menu item set for one action, and the open panel around four
+  // exposed items (0118). The panel is Popover's: color/background/overlay,
+  // a thin border, radius/container and elevation/overlay, padded by
+  // space/inset/sm above and below. An item is at least size/target/min tall,
+  // a size/icon/sm Icon and a label/md label; danger is color/text/danger.
+  // state is Figma's.
+  if (PAGE.kind === 'menu') {
+    column1.push(await docs());
+    const iconSet = await setOn('Icon', 'Icon');
+    const iconName = propertyKey(iconSet, 'name');
+    const glyph = async (name) => (await setOn('Icon', `Icons/${name}`)).defaultVariant;
+    const overlay = (await figma.getLocalEffectStylesAsync()).find((style) => style.name === 'elevation/overlay');
+    if (!overlay) throw new Error('No elevation/overlay effect style: run the token sync first');
+    const ensureOn = (owner, name, type, defaultValue) => {
+      const key = propertyKey(owner, name);
+      if (key) {
+        owner.editComponentProperty(key, { defaultValue });
+        return key;
+      }
+      return owner.addComponentProperty(name, type, defaultValue);
+    };
+    const itemName = (entry) => `state=${entry.state}, danger=${entry.danger}, disabled=${entry.disabled}`;
+    const itemVariants = [];
+    for (const danger of [false, true]) {
+      for (const state of ['default', 'hover', 'focus']) itemVariants.push({ state, danger, disabled: false });
+    }
+    itemVariants.push({ state: 'default', danger: false, disabled: true });
+    const first = PAGE.sample.items[0];
+    const menuItem = await upsertSet(
+      'Menu item',
+      itemVariants.map((entry) => ({
+        name: itemName(entry),
+        build: async (component) => {
+          component.layoutMode = 'HORIZONTAL';
+          component.primaryAxisSizingMode = 'FIXED';
+          component.counterAxisSizingMode = 'AUTO';
+          component.resize(240, component.height);
+          component.counterAxisAlignItems = 'CENTER';
+          bind(component, ['itemSpacing'], 'space/inline/sm');
+          bind(component, ['paddingTop', 'paddingBottom'], 'space/inset/sm');
+          bind(component, ['paddingLeft', 'paddingRight'], 'space/inset/md');
+          bind(component, ['minHeight'], 'size/target/min');
+          component.fills = entry.state === 'default' || entry.disabled ? [] : [paint('color/background/subtle/hover')];
+          component.strokes = [];
+          for (const extra of [...component.children]) extra.remove();
+          const color = entry.disabled ? 'color/text/disabled' : entry.danger ? 'color/text/danger' : 'color/text/default';
+          const mark = iconSet.children.find((node) => node.name === 'size=sm').createInstance();
+          mark.name = 'icon';
+          mark.setProperties({ [iconName]: (await glyph(first.glyph)).id });
+          for (const shape of mark.findAll((node) => node.name === 'glyph')) shape.fills = [paint(color)];
+          component.appendChild(mark);
+          mark.isExposedInstance = true;
+          const words = await text(first.label, 'label/md', color, 'label');
+          component.appendChild(words);
+          words.layoutSizingHorizontal = 'FILL';
+          if (entry.state === 'focus') {
+            const ring = figma.createRectangle();
+            ring.name = 'focus ring';
+            component.appendChild(ring);
+            ring.layoutPositioning = 'ABSOLUTE';
+            ring.resize(component.width, component.height);
+            ring.x = 0;
+            ring.y = 0;
+            ring.constraints = { horizontal: 'STRETCH', vertical: 'STRETCH' };
+            ring.fills = [];
+            ring.strokes = [paint('color/border/focus')];
+            ring.strokeAlign = 'INSIDE';
+            bind(ring, ['strokeWeight'], 'border/width/thick');
+          }
+        },
+      })),
+      page,
+      `One action of Menu: set its label, icon, danger and disabled from the Menu instance. state is Figma's. ${PAGE.docs.link}`,
+    );
+    const itemKeys = { label: ensureOn(menuItem, 'label', 'TEXT', first.label), showIcon: ensureOn(menuItem, 'showIcon', 'BOOLEAN', true) };
+    for (const component of menuItem.children) {
+      component.findChild((node) => node.name === 'label').componentPropertyReferences = { characters: itemKeys.label };
+      component.findChild((node) => node.name === 'icon').componentPropertyReferences = { visible: itemKeys.showIcon };
+    }
+    const find = (entry) => menuItem.children.find((node) => node.name === itemName({ state: 'default', danger: false, disabled: false, ...entry }));
+    await find({}).setReactionsAsync([{ trigger: { type: 'ON_HOVER' }, actions: [{ type: 'NODE', destinationId: find({ state: 'hover' }).id, navigation: 'CHANGE_TO', transition: null }] }]);
+    arrangeRows(menuItem, 1);
+
+    const variantName = (entry) => `icons=${entry.icons}`;
+    const set = await upsertSet(
+      PAGE.name,
+      PAGE.variants.map((entry) => ({
+        name: variantName(entry),
+        build: async (component) => {
+          component.layoutMode = 'VERTICAL';
+          component.primaryAxisSizingMode = 'AUTO';
+          component.counterAxisSizingMode = 'AUTO';
+          bind(component, ['paddingTop', 'paddingBottom'], 'space/inset/sm');
+          component.paddingLeft = 0;
+          component.paddingRight = 0;
+          component.fills = [paint('color/background/overlay')];
+          component.strokes = [paint('color/border/default')];
+          component.strokeAlign = 'INSIDE';
+          bind(component, ['strokeWeight'], 'border/width/thin');
+          corners(component, 'radius/container');
+          await component.setEffectStyleIdAsync(overlay.id);
+          component.clipsContent = true;
+          const items = [];
+          for (const [index, sample] of PAGE.sample.items.entries()) {
+            const name = `item ${index + 1}`;
+            const main = find({ danger: !!sample.danger, disabled: !!sample.disabled });
+            let item = component.findChild((child) => child.type === 'INSTANCE' && child.name === name);
+            if (item) item.swapComponent(main);
+            else {
+              item = main.createInstance();
+              item.name = name;
+            }
+            const mark = item.findOne((node) => node.type === 'INSTANCE' && node.name === 'icon');
+            if (mark) mark.setProperties({ [iconName]: (await glyph(sample.glyph)).id });
+            item.setProperties({ [itemKeys.label]: sample.label, [itemKeys.showIcon]: entry.icons });
+            items.push(item);
+          }
+          items.forEach((node, index) => component.insertChild(index, node));
+          for (const extra of component.children.filter((node) => !items.includes(node))) extra.remove();
+          for (const item of items) item.isExposedInstance = true;
+        },
+      })),
+      page,
+      `${PAGE.docs.summary} Drawn open: place it under its Button or Icon button. Set each item's label, icon, danger and disabled; showItem3 and showItem4 show more. Write the label in the handoff. ${PAGE.docs.link}`,
+    );
+    const keys = { showItem3: ensureOn(set, 'showItem3', 'BOOLEAN', true), showItem4: ensureOn(set, 'showItem4', 'BOOLEAN', true) };
+    for (const component of set.children) {
+      component.findChild((node) => node.name === 'item 3').componentPropertyReferences = { visible: keys.showItem3 };
+      component.findChild((node) => node.name === 'item 4').componentPropertyReferences = { visible: keys.showItem4 };
+    }
+    arrangeRows(set, 1);
+    componentNode = set;
+    column1.push(set, menuItem);
+    propsFrame = await props(set);
+    const iconButtons = await setOn('Icon button', 'Icon button');
+    column1.push(
+      await prototype(async (area) => {
+        const stack = figma.createAutoLayout('VERTICAL', { name: PAGE.sample.trigger });
+        stack.fills = [];
+        bind(stack, ['itemSpacing'], 'space/stack/xs');
+        area.appendChild(stack);
+        const button = iconButtons.children.find((node) => node.name === 'variant=tertiary, size=md, state=default, disabled=false, loading=false').createInstance();
+        button.setProperties({ [propertyKey(iconButtons, 'icon')]: (await glyph('more')).id });
+        stack.appendChild(button);
+        stack.appendChild(set.defaultVariant.createInstance());
       }),
     );
   }
@@ -5126,7 +5299,7 @@ async function inFigma(PAGE) {
   }
   // #end
 
-  // #kinds grid,text,heading,icon,stack,button,iconbutton,buttongroup,link,card,popover,textfield,textarea,select,combobox,checkbox,radiogroup,switch,slider,searchfield,spinner,progressbar,badge,skeleton,alert,tooltip,toast,dialog,sheet,divider,avatar,tag,emptystate,accordion,list,tabs
+  // #kinds grid,text,heading,icon,stack,button,iconbutton,buttongroup,link,card,popover,textfield,textarea,select,combobox,checkbox,radiogroup,switch,slider,searchfield,spinner,progressbar,badge,skeleton,alert,tooltip,toast,dialog,sheet,divider,avatar,tag,emptystate,accordion,list,tabs,menu
   let y = 0;
   for (const node of column1) {
     node.x = 0;
@@ -5201,7 +5374,7 @@ export function pageScript(page) {
 export async function loadInputs() {
   const dir = new URL('../metadata/components/', import.meta.url);
   const metadata = {};
-  for (const file of ['accordion', 'alert', 'avatar', 'badge', 'button', 'button-group', 'grid', 'heading', 'icon', 'icon-button', 'link', 'card', 'checkbox', 'combobox', 'dialog', 'divider', 'empty-state', 'list', 'popover', 'progress-bar', 'radio-group', 'search-field', 'select', 'sheet', 'skeleton', 'slider', 'spinner', 'stack', 'switch', 'tabs', 'tag', 'text', 'text-area', 'text-field', 'toast', 'tooltip']) {
+  for (const file of ['accordion', 'alert', 'avatar', 'badge', 'button', 'button-group', 'grid', 'heading', 'icon', 'icon-button', 'link', 'card', 'checkbox', 'combobox', 'dialog', 'divider', 'empty-state', 'list', 'menu', 'popover', 'progress-bar', 'radio-group', 'search-field', 'select', 'sheet', 'skeleton', 'slider', 'spinner', 'stack', 'switch', 'tabs', 'tag', 'text', 'text-area', 'text-field', 'toast', 'tooltip']) {
     const entry = JSON.parse(readFileSync(new URL(`${file}.json`, dir), 'utf8'));
     metadata[entry.code] = entry;
   }

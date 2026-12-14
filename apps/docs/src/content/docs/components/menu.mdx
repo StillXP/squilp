@@ -1,0 +1,76 @@
+---
+title: Menu
+description: A list of actions that opens from a Button or Icon button.
+---
+
+## Overview
+
+Menu opens a short list of actions from a Button or Icon button, such as a match's edit, share and delete (0118). It opens where Popover opens, and closes when an action is chosen. Status: Alpha on web, iOS and Android.
+
+```tsx
+import { IconButton, Menu } from '@squilp/react'; // or '@squilp/react-native'
+
+<Menu
+  label="Match actions"
+  trigger={<IconButton icon="more" label="Match actions" />}
+  items={[
+    { key: 'edit', label: 'Edit match', icon: 'edit', onPress: editMatch },
+    { key: 'share', label: 'Share', icon: 'share', href: '/matches/12/share' },
+    { key: 'delete', label: 'Delete match', icon: 'remove', onPress: confirmDelete, danger: true },
+  ]}
+/>
+```
+
+## When to use
+
+- For actions on one thing that do not fit beside it.
+- Behind an Icon button with the `more` icon, in a row or a Top app bar.
+- To choose a form value, use Select. For content or a form, use Popover. For one or two actions with room, use Button group.
+
+## Anatomy
+
+Popover's panel, holding items at least `size.target.min` tall: an optional `size.icon.sm` icon and a `label.md` label.
+
+## Variants and states
+
+- **Danger:** an action that cannot be undone, such as delete, is in `color.text.danger`. Confirm it with a Dialog.
+- **Disabled:** an item that cannot be chosen now, in `color.text.disabled`, passed over by the arrow keys.
+- **Hover and focus** tint the item; focus also draws the ring inside it.
+
+## Platform notes
+
+- **Web** follows the WAI-ARIA menu button pattern, in a native popover: the browser closes it on Escape or a press outside and returns focus to the trigger.
+- **iOS and Android** open it in Popover's panel; the back button or the escape gesture closes it.
+- Screenshots come with the Beta release.
+
+## Accessibility
+
+- **Role:** the trigger has `aria-haspopup="menu"` and `aria-expanded`, and opens a menu named by `label`, of menu items.
+- **Keyboard:** Enter or Space on the trigger opens the menu on its first item; Up and Down move, wrapping; Home and End jump; Enter chooses; Escape or Tab closes.
+- **Announced:** the trigger's label, "menu button" and whether it is expanded; then each item's label, "menu item" and its place.
+- **Test record:** not tested yet.
+
+## Tokens
+
+`color.background.overlay`, `color.background.subtle.hover`, `color.background.subtle.pressed`, `color.border.default`, `color.border.focus`, `color.text.default`, `color.text.danger`, `color.text.disabled`, `border.width.thin`, `border.width.thick`, `radius.container`, `elevation.overlay`, `size.target.min`, `size.icon.sm`, `space.inline.sm`, `space.inset.sm`, `space.inset.md`, and the `label.md` text style.
+
+## API
+
+| Prop | Values | Default | Notes |
+| --- | --- | --- | --- |
+| `trigger` | a Button or Icon button | required | Menu tells it how to open the menu |
+| `label` | string | required | Names the menu |
+| `items` | `{ key, label, icon?, onPress?, href?, danger?, disabled? }[]` | required | The actions, in order |
+| `open` | boolean | none | Whether it is open, when the parent controls it |
+| `defaultOpen` | boolean | `false` | Whether it starts open |
+| `onOpenChange` | `(open: boolean) => void` | none | Called when it opens or closes |
+
+## Do and don't
+
+- **Do** start each label with a verb: "Edit match", not "Match".
+- **Do** give every item an icon, or none.
+- **Don't** put more than about seven actions in one menu.
+
+## Changelog
+
+- First version, at Alpha.

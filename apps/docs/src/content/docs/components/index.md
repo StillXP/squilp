@@ -41,7 +41,8 @@ description: The components Squilp ships, and their status on each platform.
 | [Accordion](/components/accordion/) | Alpha | Web, iOS, Android |
 | [List](/components/list/) | Alpha | Web, iOS, Android |
 | [Tabs](/components/tabs/) | Alpha | Web, iOS, Android |
+| [Menu](/components/menu/) | Alpha | Web, iOS, Android |
 
-That completes the first wave. The second, Inputs, has begun with Text field, Text area, Select, Combobox, Checkbox, Radio group, Switch, Slider and Search field; Date picker waits on a decision about its native picker. The third, Feedback, Dialog and Sheet, is complete: Spinner, Progress bar, Badge, Skeleton, Alert, Tooltip, Toast, Dialog and Sheet. The fourth, Navigation and Data display, has begun with Divider, Avatar, Tag, Empty state, Accordion, List and Tabs.
+That completes the first wave. The second, Inputs, has begun with Text field, Text area, Select, Combobox, Checkbox, Radio group, Switch, Slider and Search field; Date picker waits on a decision about its native picker. The third, Feedback, Dialog and Sheet, is complete: Spinner, Progress bar, Badge, Skeleton, Alert, Tooltip, Toast, Dialog and Sheet. The fourth, Navigation and Data display, has begun with Divider, Avatar, Tag, Empty state, Accordion, List, Tabs and Menu.
 
 Every component gets a page here before it reaches Beta. Each page follows the same template: overview, when to use, anatomy, variants and states, platform notes, accessibility, tokens, API, do and don't, and changelog.

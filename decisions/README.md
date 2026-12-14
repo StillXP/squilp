@@ -121,3 +121,4 @@ Squilp's architecture decision records, numbered and never deleted. A superseded
 | 0115 | [Accordion](0115-accordion.md) | Accepted |
 | 0116 | [List](0116-list.md) | Accepted |
 | 0117 | [Tabs](0117-tabs.md) | Accepted |
+| 0118 | [Menu](0118-menu.md) | Accepted |
