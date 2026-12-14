@@ -31,6 +31,7 @@ export { SearchField, type SearchFieldProps } from './components/SearchField/Sea
 export { Select, type SelectProps } from './components/Select/Select.js';
 export { Spinner, type SpinnerProps } from './components/Spinner/Spinner.js';
 export { Stack, type StackProps } from './components/Stack/Stack.js';
+export { Tag, type TagProps } from './components/Tag/Tag.js';
 export { Text, type TextProps } from './components/Text/Text.js';
 export { SquilpProvider, type ColorMode, type SquilpProviderProps } from './SquilpProvider.js';
 // For product layers such as VolleyXP's, which style with Squilp's semantic

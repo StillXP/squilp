@@ -2,7 +2,7 @@
 
 Builds the component pages of the Figma library from `@squilp/core` (decision records 0072 and 0073). Code is the source of truth: never edit these components or their Docs, Props and Prototype frames by hand. A script rebuilds them on its next run.
 
-Today it builds the primitives, Grid, Text, Heading, Icon and Stack, and the Actions: Button, Icon button, Button group and Link, Card and Popover, and the first of the Inputs, Text field, Text area, Select, Combobox, Checkbox, Radio group, Switch, Slider and Search field, and the first of Feedback, Spinner, Progress bar, Badge, Skeleton, Alert, Tooltip, Toast, Dialog and Sheet, and the first of Navigation and Data display, Divider and Avatar.
+Today it builds the primitives, Grid, Text, Heading, Icon and Stack, and the Actions: Button, Icon button, Button group and Link, Card and Popover, and the first of the Inputs, Text field, Text area, Select, Combobox, Checkbox, Radio group, Switch, Slider and Search field, and the first of Feedback, Spinner, Progress bar, Badge, Skeleton, Alert, Tooltip, Toast, Dialog and Sheet, and the first of Navigation and Data display, Divider, Avatar and Tag.
 
 ## What it uses
 
@@ -13,7 +13,7 @@ Today it builds the primitives, Grid, Text, Heading, Icon and Stack, and the Act
 ## Steps
 
 1. **Build** the package and the scripts: `pnpm turbo run build --filter=@squilp/core`, then `pnpm --filter @squilp/core figma`. This writes one script per page to `figma/dist/`, and two for Icon: `Icons.js` builds the icon sets, `Icon.js` the component.
-2. **Run the scripts** through the official Figma MCP, unchanged, in this order: Grid, Text, Heading, Icons, Icon, Stack, Button, Icon button, Button group, Card, Link, Popover, Text field, Text area, Select, Combobox, Checkbox, Radio group, Switch, Slider, Search field, Spinner, Progress bar, Badge, Skeleton, Alert, Tooltip, Toast, Dialog, Sheet, Divider, Avatar. Icon, Button and Icon button swap between the sets Icons builds, Stack's samples use Text, Heading and Icon, Button group's use Button and Icon button, Card's use Heading and Text, Link uses Icons and Text, Popover uses Button, Heading and Text, Text field and Search field use Icons and Icon button, and Text area, Select, Combobox, Checkbox and Radio group use Icons, so they come first. Try a change on the draft file before the library.
+2. **Run the scripts** through the official Figma MCP, unchanged, in this order: Grid, Text, Heading, Icons, Icon, Stack, Button, Icon button, Button group, Card, Link, Popover, Text field, Text area, Select, Combobox, Checkbox, Radio group, Switch, Slider, Search field, Spinner, Progress bar, Badge, Skeleton, Alert, Tooltip, Toast, Dialog, Sheet, Divider, Avatar, Tag. Icon, Button and Icon button swap between the sets Icons builds, Stack's samples use Text, Heading and Icon, Button group's use Button and Icon button, Card's use Heading and Text, Link uses Icons and Text, Popover uses Button, Heading and Text, Text field and Search field use Icons and Icon button, and Text area, Select, Combobox, Checkbox and Radio group use Icons, so they come first. Try a change on the draft file before the library.
 3. **Check the result.** Each script returns the components and frames it created, updated and removed, and the component's properties. Take a screenshot of the component set, the Props frame and the Prototype frame.
 
 ## What each page holds
@@ -56,6 +56,7 @@ Every page follows Lock In's format, on Squilp variables and text styles (0029, 
 | Sheet | Sheet, 2 variants: `screen` (`compact`, `regular`); text `title` and `description`, boolean `showDescription`, slots `children` and `actions` (0110) | `screen` is Figma's: code is as wide as the screen up to `size.overlay.md`. `open` and `onOpenChange` are code only |
 | Divider | Divider, 2 variants: `orientation` (`horizontal`, `vertical`), a line of `border/width/thin` in `color/border/default` (0111) | `decorative` is written in the handoff |
 | Avatar | Avatar, 6 variants: `shape` (`circle`, `square`) by `size` (`md`, `sm`, `lg`); text `initials` (0112) | Figma takes the initials, code the `name`. A picture is an image fill; `src` and `decorative` are written in the handoff |
+| Tag | Tag, 14 variants: `tone` (Badge's 7) by `size` (`md`, `sm`); text `label`, boolean `showRemove` (0113) | `showRemove` stands for `onRemove`; `icon` is written in the handoff |
 
 ## Updating
 

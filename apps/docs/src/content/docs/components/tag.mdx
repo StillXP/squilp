@@ -1,0 +1,67 @@
+---
+title: Tag
+description: A label people pick or remove, such as a filter.
+---
+
+## Overview
+
+Tag is a label people pick or remove, such as a filter on the standings (0113). It shares Badge's tones and subtle look and adds a remove button. Status: Alpha on web, iOS and Android.
+
+```tsx
+import { Tag } from '@squilp/react'; // or '@squilp/react-native'
+
+<Tag onRemove={() => removeFilter('division-1')}>Division 1</Tag>
+```
+
+## When to use
+
+- For the filters chosen on a page, each with a remove button.
+- For labels on an item that people set, such as a team's pools.
+- For a status people do not change, such as "Final", use Badge. For choosing among options, use Checkbox, Radio group or Select.
+
+## Anatomy
+
+Badge's pill in the tone's subtle colors: the status icon for info, success, warning and danger, the words, then a close icon for the remove button.
+
+## Variants and states
+
+- **Tones:** Badge's, `neutral` by default. Status tones show their icon, so the meaning is never color alone.
+- **Sizes:** `sm` and `md` (default).
+- **Removable:** with `onRemove`, a remove button follows the words.
+
+## Platform notes
+
+- **Web:** the remove button is a `button` whose target is `size.target.min`, reaching past the icon into the tag's padding.
+- **iOS and Android:** a pressable whose press reaches `size.target.min` past the icon.
+- Screenshots come with the Beta release.
+
+## Accessibility
+
+- **Role:** text; the remove button is a button named "Remove" and the words, such as "Remove Division 1".
+- **Keyboard:** Tab reaches the remove button; Enter or Space removes the tag.
+- **Focus:** after a tag is removed, move focus somewhere sensible, such as the next tag or the filter field. Tag cannot know where.
+- **Test record:** not tested yet.
+
+## Tokens
+
+Badge's subtle backgrounds and text colors, `color.border.focus`, `radius.pill`, `border.width.thin`, `border.width.thick`, `space.inline.xs`, `space.inline.sm`, `space.stack.xs`, `size.icon.sm`, `size.target.min` and the label text styles.
+
+## API
+
+| Prop | Values | Default | Notes |
+| --- | --- | --- | --- |
+| `children` | string | required | The words |
+| `tone` | Badge's tones | `neutral` | |
+| `size` | `sm`, `md` | `md` | |
+| `icon` | an icon name | the status tone's | |
+| `onRemove` | function | none | Shows the remove button |
+
+## Do and don't
+
+- **Do** keep the words short: one to three.
+- **Do** move focus after a removal.
+- **Don't** use a Tag for a status; use Badge.
+
+## Changelog
+
+- First version, at Alpha.

@@ -6,8 +6,9 @@ import { Icon } from '../Icon/Icon.js';
 
 export type BadgeProps = SharedBadgeProps;
 
-// The background, words and edge for each tone and variant (0104), as on the web.
-const look: Record<BadgeVariant, Record<BadgeTone, [ColorRole, ColorRole, ColorRole?]>> = {
+// The background, words and edge for each tone and variant (0104), as on the
+// web. Tag uses the subtle ones (0113).
+export const look: Record<BadgeVariant, Record<BadgeTone, [ColorRole, ColorRole, ColorRole?]>> = {
   subtle: {
     neutral: ['backgroundSubtle', 'textDefault'],
     accent: ['backgroundAccentSubtle', 'textOnAccentSubtle'],
