@@ -1,0 +1,75 @@
+{
+  "$schema": "../component.schema.json",
+  "name": "Divider",
+  "code": "Divider",
+  "category": "Data display",
+  "summary": "A thin line between groups of content.",
+  "status": "alpha",
+  "platforms": {
+    "web": {
+      "supported": true
+    },
+    "ios": {
+      "supported": true
+    },
+    "android": {
+      "supported": true
+    }
+  },
+  "usage": {
+    "when": [
+      "Between groups that need a clear edge, such as a match's details and its actions.",
+      "Vertical, between items side by side in a toolbar or a row of figures."
+    ],
+    "whenNot": [
+      {
+        "situation": "Space alone separates the groups well enough.",
+        "instead": "Stack's gap"
+      },
+      {
+        "situation": "A group that is its own unit, with a surface.",
+        "instead": "Card"
+      }
+    ]
+  },
+  "tokens": [
+    "color.border.default",
+    "border.width.thin",
+    "size.icon.md"
+  ],
+  "accessibility": {
+    "role": "On the web, an hr, or a separator with a vertical orientation; decorative, hidden. On iOS and Android, hidden from screen readers.",
+    "keyboard": [
+      {
+        "keys": "Tab",
+        "action": "Passes over it: it is not focusable."
+      }
+    ],
+    "announced": [
+      "\"Separator\" on the web, unless decorative."
+    ],
+    "tests": []
+  },
+  "api": {
+    "props": [
+      {
+        "name": "orientation",
+        "type": "string",
+        "values": [
+          "vertical",
+          "horizontal"
+        ],
+        "default": "horizontal",
+        "required": false,
+        "description": "horizontal separates stacked content; vertical separates content side by side, and takes the height of its row."
+      },
+      {
+        "name": "decorative",
+        "type": "boolean",
+        "default": false,
+        "required": false,
+        "description": "Hides it from screen readers, for a line that only draws, such as between the items of a list that already says how many it has. Off, the web says \"separator\"."
+      }
+    ]
+  }
+}

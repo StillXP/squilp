@@ -40,3 +40,4 @@ export { type TooltipProps } from './tooltip.js';
 export { toastLimit, toastTimeout, toastWords, type ToastProps, type Toaster, type ToastProviderProps } from './toast.js';
 export { dialogSizes, dialogWords, type DialogProps, type DialogSize } from './dialog.js';
 export { type SheetProps } from './sheet.js';
+export { dividerOrientations, type DividerOrientation, type DividerProps } from './divider.js';
