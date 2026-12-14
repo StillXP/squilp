@@ -23,3 +23,4 @@ packages/core/src/icons.generated.ts
 
 # Written by the Expo CLI when it starts.
 expo-env.d.ts
+evals/.out/

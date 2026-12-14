@@ -136,3 +136,4 @@ Squilp's architecture decision records, numbered and never deleted. A superseded
 | 0130 | [The product layer's Figma pages](0130-product-layer-figma-pages.md) | Accepted |
 | 0131 | [MCP server 0.2: resolve_token and check_usage](0131-mcp-server-0-2.md) | Accepted |
 | 0132 | [The scorekeeper app](0132-scorekeeper-app.md) | Accepted |
+| 0133 | [The agent eval set](0133-agent-eval-set.md) | Accepted |
