@@ -224,6 +224,32 @@ export default {
   metadata: { nestable: true },
 }`);
 
+  // open and onOpenChange are the parent's state, written as a placeholder (0109).
+  add('Dialog.figma.js', 'Dialog', 'Dialog', `
+const title = instance.getString('title')
+const description = instance.getBoolean('showDescription') ? instance.getString('description') : undefined
+const role = instance.getEnum('role', { dialog: 'dialog', alertdialog: 'alertdialog' })
+const size = instance.getEnum('size', { sm: 'sm', md: 'md' })
+const children = instance.getSlot('children')
+const actions = instance.getSlot('actions')
+
+export default {
+  example: figma.code\`<Dialog
+  title=\${JSON.stringify(title)}\${description ? \`
+  description=\${JSON.stringify(description)}\` : ''}\${role === 'alertdialog' ? \`
+  role="alertdialog"\` : ''}\${size === 'sm' ? \`
+  size="sm"\` : ''}
+  open={open}
+  onOpenChange={setOpen}
+  actions={<>\${actions}</>}
+>
+  \${children}
+</Dialog>\`,
+  imports: [${JSON.stringify(IMPORT('Dialog'))}],
+  id: 'dialog',
+  metadata: { nestable: false },
+}`);
+
   // A toast is shown through useToast; the action's label is the exposed Button's (0108).
   add('Toast.figma.js', 'Toast', 'Toast', `
 const message = instance.getString('message')

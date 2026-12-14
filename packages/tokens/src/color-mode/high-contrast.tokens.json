@@ -14,6 +14,10 @@
       "modal": {
         "$value": "{color.neutral.0}"
       },
+      "scrim": {
+        "$value": "{color.shade.80}",
+        "$description": "Dims the page behind a Dialog or Sheet (0109)."
+      },
       "subtle": {
         "$root": {
           "$value": "{color.neutral.100}"

@@ -38,3 +38,4 @@ export { skeletonShapes, type SkeletonProps, type SkeletonShape } from './skelet
 export { alertIcons, alertInterrupts, alertTones, alertWords, type AlertProps, type AlertTone } from './alert.js';
 export { type TooltipProps } from './tooltip.js';
 export { toastLimit, toastTimeout, toastWords, type ToastProps, type Toaster, type ToastProviderProps } from './toast.js';
+export { dialogSizes, dialogWords, type DialogProps, type DialogSize } from './dialog.js';

@@ -1,0 +1,84 @@
+---
+title: Dialog
+description: A modal panel in the middle of the screen for a short task or a decision, such as editing a match or confirming its removal.
+---
+
+## Overview
+
+Dialog holds a short task or a decision while the page behind it waits (0109). Status: Alpha on web, iOS and Android.
+
+```tsx
+import { Button, Dialog } from '@squilp/react'; // or '@squilp/react-native'
+
+const [open, setOpen] = useState(false);
+
+<Button onPress={() => setOpen(true)}>Remove match</Button>
+<Dialog
+  title="Remove this match?"
+  description="Its scores go too."
+  role="alertdialog"
+  open={open}
+  onOpenChange={setOpen}
+  actions={
+    <>
+      <Button variant="secondary" onPress={() => setOpen(false)}>Cancel</Button>
+      <Button variant="danger" onPress={removeMatch}>Remove</Button>
+    </>
+  }
+/>
+```
+
+## When to use
+
+- For a short task that needs the page out of the way, such as editing a match.
+- As an `alertdialog`, for a decision that interrupts, such as removing a match.
+- For details next to one thing, use Popover. For a long form or a list on a phone, use Sheet. For a confirmation that needs no answer, use Toast.
+
+## Anatomy
+
+The scrim over the page, and the panel: the title and description with a close button, the content, which scrolls, and the actions.
+
+## Variants and states
+
+- **Role:** `dialog` (default), or `alertdialog`, which a press on the scrim does not close.
+- **Size:** `md` (default) or `sm`. Never wider than the screen less its margins.
+
+## Platform notes
+
+- **Web:** the native `<dialog>`: the page behind it is inert and focus stays inside. Focus goes back to what opened it.
+- **iOS and Android:** a modal in the middle of the screen; the back button and the escape gesture close it.
+- Screenshots come with the Beta release.
+
+## Accessibility
+
+- **Announced:** its role, title and description when it opens.
+- **Keyboard:** Tab and Shift+Tab stay inside it. Escape closes it.
+- **Focus:** moves into it when it opens and back to what opened it when it closes.
+- **Test record:** not tested yet.
+
+## Tokens
+
+`color.background.modal`, `color.background.scrim`, `color.border.default`, `color.text.default`, `color.text.muted`, `elevation.modal`, `layer.modal`, `border.width.thin`, `radius.container`, `size.overlay.sm`, `size.overlay.md`, `space.inset.sm`, `space.inset.lg`, `space.inline.sm`, `space.stack.xs`, `layout.grid.margin.compact`, `motion.duration.normal`, `motion.easing.enter`, `text.heading.sm` and `text.body.md`.
+
+## API
+
+| Prop | Values | Default | Notes |
+| --- | --- | --- | --- |
+| `title` | string | required | Heading and name |
+| `description` | string | none | Read with the name |
+| `children` | node | none | Scrolls when long |
+| `actions` | node | none | Buttons, the main one last |
+| `open` | boolean | required | The parent owns it |
+| `onOpenChange` | `(open) => void` | required | Called with false to close |
+| `role` | `dialog`, `alertdialog` | `dialog` | |
+| `size` | `sm`, `md` | `md` | |
+
+## Do and don't
+
+- **Do** name the action on its button: Remove, not OK.
+- **Do** use `alertdialog` for decisions that cannot be undone.
+- **Don't** open a dialog from a dialog.
+
+## Changelog
+
+- First version, at Alpha.

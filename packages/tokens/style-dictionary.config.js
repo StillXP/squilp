@@ -12,9 +12,14 @@ function dimensionToNumber(token) {
   return value;
 }
 
-// Colors are OKLCH in the source and hex everywhere else.
+// Colors are OKLCH in the source and hex everywhere else. A color with an
+// alpha, such as a scrim's shade (0109), becomes rgba, which React Native reads too.
 function colorToHex(token) {
-  return typeof token.$value === 'string' ? token.$value : token.$value.hex;
+  if (typeof token.$value === 'string') return token.$value;
+  const { hex, components, alpha } = token.$value;
+  if (alpha === undefined) return hex;
+  const [r, g, b] = components.map((channel) => Math.round(channel * 255));
+  return `rgba(${r}, ${g}, ${b}, ${alpha})`;
 }
 
 // Type, spacing, sizes and layout are rem on the web, so they follow the browser's
