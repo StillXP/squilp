@@ -41,10 +41,9 @@ Do these in order. Steps 4 to 6 must finish within 2 days, or the trusted publis
 
 A package that stops being private later needs steps 4 and 5 before its first release.
 
-## Before the release that adds the React packages and the VolleyXP layer
+## Before the release that adds the React packages
 
-Decision record 0135 makes five more packages public: `@squilp/react`, `@squilp/react-native`, `@volleyxp/core`, `@volleyxp/react` and `@volleyxp/react-native`. Before merging the "chore: release" pull request that carries it:
+Decision record 0135 makes `@squilp/react` and `@squilp/react-native` public. Before merging the "chore: release" pull request that carries it:
 
-1. Create a free npm organization named `volleyxp` on npmjs.com, so the `@volleyxp` scope exists.
-2. Do steps 4 and 5 above for each of the five packages.
-3. Merge the release pull request within 2 days, then follow steps 3 and 4 of Every release. Tag release fails until all five are live.
+1. Do steps 4 and 5 above for both packages.
+2. Merge the release pull request within 2 days, then follow steps 3 and 4 of Every release. Tag release fails until both are live.

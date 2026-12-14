@@ -1,6 +1,7 @@
 {
   "name": "@volleyxp/react-native",
   "version": "0.0.0",
+  "private": true,
   "license": "MIT",
   "description": "VolleyXP's product layer for iOS and Android, built only from Squilp components and semantic tokens (decision records 0004 and 0084).",
   "repository": {

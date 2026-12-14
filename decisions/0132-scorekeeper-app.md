@@ -1,6 +1,6 @@
 # 0132: The scorekeeper app
 
-Status: Accepted · Date: 2026-12-14
+Status: Accepted, where the app lives superseded by 0137 · Date: 2026-12-14
 
 ## Context
 

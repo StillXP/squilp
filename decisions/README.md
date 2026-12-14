@@ -87,7 +87,7 @@ Squilp's architecture decision records, numbered and never deleted. A superseded
 | 0081 | [Card](0081-card.md) | Accepted |
 | 0082 | [State and size class hooks](0082-state-and-size-class-hooks.md) | Accepted |
 | 0083 | [Popover](0083-popover.md) | Accepted |
-| 0084 | [VolleyXP's product layer and Bracket](0084-volleyxp-product-layer-and-bracket.md) | Accepted, details superseded by 0088 |
+| 0084 | [VolleyXP's product layer and Bracket](0084-volleyxp-product-layer-and-bracket.md) | Accepted, details superseded by 0088, location by 0137 |
 | 0085 | [The Figma property check and the design QA template](0085-figma-property-check.md) | Accepted |
 | 0086 | [The contribution forms' functions](0086-contribution-functions.md) | Accepted |
 | 0087 | [Popover in Figma](0087-popover-in-figma.md) | Accepted |
@@ -135,8 +135,9 @@ Squilp's architecture decision records, numbered and never deleted. A superseded
 | 0129 | [Filter bar](0129-filter-bar.md) | Accepted |
 | 0130 | [The product layer's Figma pages](0130-product-layer-figma-pages.md) | Accepted |
 | 0131 | [MCP server 0.2: resolve_token and check_usage](0131-mcp-server-0-2.md) | Accepted |
-| 0132 | [The scorekeeper app](0132-scorekeeper-app.md) | Accepted |
+| 0132 | [The scorekeeper app](0132-scorekeeper-app.md) | Accepted, location superseded by 0137 |
 | 0133 | [The agent eval set](0133-agent-eval-set.md) | Accepted |
 | 0134 | [The VolleyXP migration guide](0134-volleyxp-migration-guide.md) | Accepted |
-| 0135 | [Publish the React packages and VolleyXP's product layer](0135-publish-react-and-the-volleyxp-layer.md) | Accepted |
+| 0135 | [Publish the React packages](0135-publish-the-react-packages.md) | Accepted |
 | 0136 | [VolleyXP's screens are designed in Figma, then built in VolleyXP's repo](0136-volleyxp-screens-figma-first.md) | Accepted |
+| 0137 | [VolleyXP's product layer and the scorekeeper move to VolleyXP's repo](0137-volleyxp-code-moves-to-its-own-repo.md) | Accepted |

@@ -1,6 +1,7 @@
 {
   "name": "@volleyxp/core",
   "version": "0.0.0",
+  "private": true,
   "license": "MIT",
   "description": "VolleyXP's product layer: the bracket model and the props its components share on web and React Native (decision records 0004 and 0084).",
   "repository": {
