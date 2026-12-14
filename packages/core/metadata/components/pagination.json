@@ -1,0 +1,113 @@
+{
+  "$schema": "../component.schema.json",
+  "name": "Pagination",
+  "code": "Pagination",
+  "category": "Navigation",
+  "summary": "Pages of results, one at a time, with Previous, Next and the pages between.",
+  "status": "alpha",
+  "platforms": {
+    "web": {
+      "supported": true
+    },
+    "ios": {
+      "supported": false,
+      "reason": "Apps on iOS load more results as people scroll, in a FlatList."
+    },
+    "android": {
+      "supported": false,
+      "reason": "Apps on Android load more results as people scroll, in a FlatList."
+    }
+  },
+  "usage": {
+    "when": [
+      "Below a long list or table split into pages, such as all past matches.",
+      "When people come back to a page, so its address should say which page it is: use href."
+    ],
+    "whenNot": [
+      {
+        "situation": "A short list that fits.",
+        "instead": "List or Data table, whole"
+      },
+      {
+        "situation": "A feed people scroll through.",
+        "instead": "a Load more Button"
+      }
+    ]
+  },
+  "tokens": [
+    "color.background.accent",
+    "color.background.subtle.hover",
+    "color.border.focus",
+    "color.text.default",
+    "color.text.muted",
+    "color.text.on-accent",
+    "color.text.disabled",
+    "border.width.thin",
+    "border.width.thick",
+    "radius.control",
+    "size.target.min",
+    "size.icon.sm",
+    "space.inline.xs",
+    "space.inset.sm",
+    "text.label.md"
+  ],
+  "accessibility": {
+    "role": "A navigation landmark named by label (\"Pagination\" by default) holding a list of links, or buttons without href. Each page is named \"Page 3\"; the current page has aria-current page. The gaps are hidden.",
+    "keyboard": [
+      {
+        "keys": "Tab",
+        "action": "Moves through Previous, the pages and Next. Previous on the first page and Next on the last are disabled buttons, passed over."
+      },
+      {
+        "keys": "Enter",
+        "action": "Goes to the page. Space also does, on a button."
+      }
+    ],
+    "announced": [
+      "\"Pagination, navigation\", then each page as \"Page 3\", the current one as the current page."
+    ],
+    "tests": []
+  },
+  "api": {
+    "props": [
+      {
+        "name": "count",
+        "type": "number",
+        "required": true,
+        "description": "How many pages there are."
+      },
+      {
+        "name": "value",
+        "type": "number",
+        "required": false,
+        "description": "The current page, from 1, when the parent controls it."
+      },
+      {
+        "name": "defaultValue",
+        "type": "number",
+        "default": "1",
+        "required": false,
+        "description": "The page it starts on, when Pagination keeps its own."
+      },
+      {
+        "name": "onValueChange",
+        "type": "(value: number) => void",
+        "required": false,
+        "description": "Called with the new page after one is chosen."
+      },
+      {
+        "name": "href",
+        "type": "(page: number) => string",
+        "required": false,
+        "description": "Makes each page a link to the address this returns, such as `/results?page=2`. Without it, pages are buttons."
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "default": "Pagination",
+        "required": false,
+        "description": "Names the navigation for screen readers."
+      }
+    ]
+  }
+}

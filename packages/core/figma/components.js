@@ -315,6 +315,14 @@ export const figmaProps = {
     items: { figma: 'step 1 to step 3, current', figmaType: 'Exposed Link instances and a text', status: 'Differs', notes: 'Set each step\u2019s link text and the current page; levels picks how many steps come before it. Write each href in the handoff.' },
     label: { figma: '(none)', figmaType: 'Write it in the handoff', status: 'Code only', notes: 'Names the navigation; "Breadcrumbs" when left out.' },
   },
+  Pagination: {
+    count: { figma: 'page 5', figmaType: 'The last exposed Page', status: 'Differs', notes: 'The last page\u2019s number is the count.' },
+    value: { figma: 'current', figmaType: 'On each Page', status: 'Differs', notes: 'Figma marks one page current; code takes its number.' },
+    defaultValue: { figma: '(none)', figmaType: 'Not modelled', status: 'Code only', notes: 'The page it starts on, 1 by default.' },
+    onValueChange: { figma: '(none)', figmaType: 'Not modelled', status: 'Code only', notes: 'Behavior: choosing a page, Previous or Next.' },
+    href: { figma: '(none)', figmaType: 'Write it in the handoff', status: 'Code only', notes: 'Makes pages links, such as /results?page=2.' },
+    label: { figma: '(none)', figmaType: 'Write it in the handoff', status: 'Code only', notes: 'Names the navigation; "Pagination" when left out.' },
+  },
   Select: {
     label: { figma: 'label', property: 'label', status: 'Aligned', notes: 'Same name. The visible label, which is also the name.' },
     options: { figma: '(none)', figmaType: 'Not modelled', status: 'Code only', notes: 'The list is the browser\u2019s or the phone\u2019s. Write the options in the handoff.' },
@@ -854,6 +862,12 @@ export function pages({ metadata, icons, lists, version }) {
       variants: [{ levels: 3 }, { levels: 2 }, { levels: 1 }],
       sample: { steps: ['Events', 'Summer Sand Classic', 'Pools'], current: 'Pool A' },
     },
+    {
+      ...base('Pagination'),
+      kind: 'pagination',
+      variants: [{ layout: 'regular' }, { layout: 'compact' }],
+      sample: { pages: ['1', 'gap', '9', '10', '11', 'gap', '20'], current: '10' },
+    },
   ];
 }
 
@@ -1007,7 +1021,7 @@ async function inFigma(PAGE) {
   }
   // #end
 
-  // #kinds grid,text,heading,icon,stack,button,iconbutton,buttongroup,link,card,popover,textfield,textarea,select,combobox,checkbox,radiogroup,switch,slider,searchfield,spinner,progressbar,badge,skeleton,alert,tooltip,toast,dialog,sheet,divider,avatar,tag,emptystate,accordion,list,tabs,menu,breadcrumbs
+  // #kinds grid,text,heading,icon,stack,button,iconbutton,buttongroup,link,card,popover,textfield,textarea,select,combobox,checkbox,radiogroup,switch,slider,searchfield,spinner,progressbar,badge,skeleton,alert,tooltip,toast,dialog,sheet,divider,avatar,tag,emptystate,accordion,list,tabs,menu,breadcrumbs,pagination
   // The component pages of other components, for instances (Stack's samples).
   const setOn = async (pageName, setName) => {
     const other = figma.root.children.find((candidate) => candidate.name === pageName);
@@ -1210,7 +1224,7 @@ async function inFigma(PAGE) {
   };
   // #end
 
-  // #kinds stack,button,iconbutton,buttongroup,link,card,popover,textfield,textarea,select,combobox,checkbox,radiogroup,switch,slider,searchfield,spinner,progressbar,badge,skeleton,alert,tooltip,toast,dialog,sheet,divider,avatar,tag,emptystate,accordion,list,tabs,menu,breadcrumbs
+  // #kinds stack,button,iconbutton,buttongroup,link,card,popover,textfield,textarea,select,combobox,checkbox,radiogroup,switch,slider,searchfield,spinner,progressbar,badge,skeleton,alert,tooltip,toast,dialog,sheet,divider,avatar,tag,emptystate,accordion,list,tabs,menu,breadcrumbs,pagination
   // A grid with one row per value of the first properties (parts of them), for
   // sets whose variants differ in size so much that wrapping mixes the rows.
   const arrangeRows = (set, parts = 1) => {
@@ -2128,6 +2142,153 @@ async function inFigma(PAGE) {
         area.appendChild(row);
         row.appendChild(closed.createInstance());
         row.appendChild(opened.createInstance());
+      }),
+    );
+  }
+  // #end
+
+  // #kinds pagination
+  // Pagination: a Page set for one page, and the row of Previous, five
+  // exposed Pages with gaps, and Next (0120). A page is at least
+  // size/target/min square, radius/control, label/md; current, it is
+  // color/background/accent with color/text/on-accent. layout is Figma's:
+  // compact draws Previous and Next as arrows alone, as below the medium size
+  // class. state is Figma's. Web only.
+  if (PAGE.kind === 'pagination') {
+    column1.push(await docs());
+    const iconSet = await setOn('Icon', 'Icon');
+    const iconName = propertyKey(iconSet, 'name');
+    const glyph = async (name) => (await setOn('Icon', `Icons/${name}`)).defaultVariant;
+    const ensureOn = (owner, name, type, defaultValue) => {
+      const key = propertyKey(owner, name);
+      if (key) {
+        owner.editComponentProperty(key, { defaultValue });
+        return key;
+      }
+      return owner.addComponentProperty(name, type, defaultValue);
+    };
+    const shape = (component) => {
+      component.layoutMode = 'HORIZONTAL';
+      component.primaryAxisSizingMode = 'AUTO';
+      component.counterAxisSizingMode = 'AUTO';
+      component.primaryAxisAlignItems = 'CENTER';
+      component.counterAxisAlignItems = 'CENTER';
+      bind(component, ['itemSpacing'], 'space/inline/xs');
+      bind(component, ['paddingLeft', 'paddingRight'], 'space/inset/sm');
+      bind(component, ['minWidth', 'minHeight'], 'size/target/min');
+      corners(component, 'radius/control');
+      component.strokes = [];
+    };
+    const ring = (component) => {
+      const node = figma.createRectangle();
+      node.name = 'focus ring';
+      component.appendChild(node);
+      node.layoutPositioning = 'ABSOLUTE';
+      const thick = resolved(variable('border/width/thick'));
+      const thin = resolved(variable('border/width/thin'));
+      node.resize(component.width + 2 * (thick + thin), component.height + 2 * (thick + thin));
+      node.x = -(thick + thin);
+      node.y = -(thick + thin);
+      node.constraints = { horizontal: 'STRETCH', vertical: 'STRETCH' };
+      node.fills = [];
+      node.strokes = [paint('color/border/focus')];
+      node.strokeAlign = 'INSIDE';
+      bind(node, ['strokeWeight'], 'border/width/thick');
+      node.cornerRadius = resolved(variable('radius/control')) + thick + thin;
+    };
+    const pageName = (entry) => `current=${entry.current}, state=${entry.state}`;
+    const pageVariants = [
+      { current: false, state: 'default' },
+      { current: false, state: 'hover' },
+      { current: false, state: 'focus' },
+      { current: true, state: 'default' },
+      { current: true, state: 'focus' },
+    ];
+    const pageSet = await upsertSet(
+      'Page',
+      pageVariants.map((entry) => ({
+        name: pageName(entry),
+        build: async (component) => {
+          shape(component);
+          component.fills = entry.current ? [paint('color/background/accent')] : entry.state === 'hover' ? [paint('color/background/subtle/hover')] : [];
+          component.clipsContent = false;
+          for (const extra of [...component.children]) extra.remove();
+          component.appendChild(await text('1', 'label/md', entry.current ? 'color/text/on-accent' : 'color/text/default', 'label'));
+          if (entry.state === 'focus') ring(component);
+        },
+      })),
+      page,
+      `One page of Pagination: set its number and whether it is current from the Pagination instance. state is Figma's. ${PAGE.docs.link}`,
+    );
+    const pageLabel = ensureOn(pageSet, 'label', 'TEXT', '1');
+    for (const component of pageSet.children) component.findChild((node) => node.name === 'label').componentPropertyReferences = { characters: pageLabel };
+    const findPage = (current, state = 'default') => pageSet.children.find((node) => node.name === pageName({ current, state }));
+    await findPage(false).setReactionsAsync([{ trigger: { type: 'ON_HOVER' }, actions: [{ type: 'NODE', destinationId: findPage(false, 'hover').id, navigation: 'CHANGE_TO', transition: null }] }]);
+    arrangeRows(pageSet, 1);
+
+    const step = async (component, name, words, icon, compact, disabled) => {
+      const frame = figma.createAutoLayout('HORIZONTAL', { name });
+      component.appendChild(frame);
+      shape(frame);
+      frame.fills = [];
+      const color = disabled ? 'color/text/disabled' : 'color/text/default';
+      const mark = iconSet.children.find((node) => node.name === 'size=sm').createInstance();
+      mark.setProperties({ [iconName]: (await glyph(icon)).id });
+      for (const part of mark.findAll((node) => node.name === 'glyph')) part.fills = [paint(color)];
+      const label = await text(words, 'label/md', color, 'label');
+      if (icon === 'previous') frame.appendChild(mark);
+      if (!compact) frame.appendChild(label);
+      else label.remove();
+      if (icon === 'next') frame.appendChild(mark);
+    };
+    const variantName = (entry) => `layout=${entry.layout}`;
+    const set = await upsertSet(
+      PAGE.name,
+      PAGE.variants.map((entry) => ({
+        name: variantName(entry),
+        build: async (component) => {
+          component.layoutMode = 'HORIZONTAL';
+          component.primaryAxisSizingMode = 'AUTO';
+          component.counterAxisSizingMode = 'AUTO';
+          component.counterAxisAlignItems = 'CENTER';
+          bind(component, ['itemSpacing'], 'space/inline/xs');
+          component.fills = [];
+          component.strokes = [];
+          component.clipsContent = false;
+          const compact = entry.layout === 'compact';
+          for (const extra of [...component.children]) extra.remove();
+          await step(component, 'previous', 'Previous', 'previous', compact, false);
+          const pages = [];
+          for (const words of PAGE.sample.pages) {
+            if (words === 'gap') {
+              const gap = figma.createAutoLayout('HORIZONTAL', { name: 'gap' });
+              component.appendChild(gap);
+              gap.fills = [];
+              gap.primaryAxisAlignItems = 'CENTER';
+              bind(gap, ['minWidth'], 'size/target/min');
+              gap.appendChild(await text('…', 'label/md', 'color/text/muted', 'label'));
+              continue;
+            }
+            const item = findPage(words === PAGE.sample.current).createInstance();
+            item.name = `page ${pages.length + 1}`;
+            item.setProperties({ [pageLabel]: words });
+            component.appendChild(item);
+            pages.push(item);
+          }
+          await step(component, 'next', 'Next', 'next', compact, false);
+          for (const item of pages) item.isExposedInstance = true;
+        },
+      })),
+      page,
+      `${PAGE.docs.summary} Set each page's number and which one is current; the last page's number is the count. layout is Figma's: compact draws Previous and Next as arrows alone. Write href and label in the handoff. Web only. ${PAGE.docs.link}`,
+    );
+    arrangeRows(set, 1);
+    componentNode = set;
+    column1.push(set, pageSet);
+    propsFrame = await props(set);
+    column1.push(
+      await prototype(async (area) => {
+        for (const entry of PAGE.variants) area.appendChild(set.children.find((node) => node.name === variantName(entry)).createInstance());
       }),
     );
   }
@@ -5378,7 +5539,7 @@ async function inFigma(PAGE) {
   }
   // #end
 
-  // #kinds grid,text,heading,icon,stack,button,iconbutton,buttongroup,link,card,popover,textfield,textarea,select,combobox,checkbox,radiogroup,switch,slider,searchfield,spinner,progressbar,badge,skeleton,alert,tooltip,toast,dialog,sheet,divider,avatar,tag,emptystate,accordion,list,tabs,menu,breadcrumbs
+  // #kinds grid,text,heading,icon,stack,button,iconbutton,buttongroup,link,card,popover,textfield,textarea,select,combobox,checkbox,radiogroup,switch,slider,searchfield,spinner,progressbar,badge,skeleton,alert,tooltip,toast,dialog,sheet,divider,avatar,tag,emptystate,accordion,list,tabs,menu,breadcrumbs,pagination
   let y = 0;
   for (const node of column1) {
     node.x = 0;
@@ -5453,7 +5614,7 @@ export function pageScript(page) {
 export async function loadInputs() {
   const dir = new URL('../metadata/components/', import.meta.url);
   const metadata = {};
-  for (const file of ['accordion', 'alert', 'avatar', 'badge', 'breadcrumbs', 'button', 'button-group', 'grid', 'heading', 'icon', 'icon-button', 'link', 'card', 'checkbox', 'combobox', 'dialog', 'divider', 'empty-state', 'list', 'menu', 'popover', 'progress-bar', 'radio-group', 'search-field', 'select', 'sheet', 'skeleton', 'slider', 'spinner', 'stack', 'switch', 'tabs', 'tag', 'text', 'text-area', 'text-field', 'toast', 'tooltip']) {
+  for (const file of ['accordion', 'alert', 'avatar', 'badge', 'breadcrumbs', 'button', 'button-group', 'grid', 'heading', 'icon', 'icon-button', 'link', 'card', 'checkbox', 'combobox', 'dialog', 'divider', 'empty-state', 'list', 'menu', 'pagination', 'popover', 'progress-bar', 'radio-group', 'search-field', 'select', 'sheet', 'skeleton', 'slider', 'spinner', 'stack', 'switch', 'tabs', 'tag', 'text', 'text-area', 'text-field', 'toast', 'tooltip']) {
     const entry = JSON.parse(readFileSync(new URL(`${file}.json`, dir), 'utf8'));
     metadata[entry.code] = entry;
   }
