@@ -1,0 +1,77 @@
+---
+title: Sheet
+description: A modal panel docked to the bottom of the screen, for a longer task, a list or details on a phone, such as a match's details.
+---
+
+## Overview
+
+Sheet holds details, a list or a form at the bottom of the screen while the page behind it waits (0110). Status: Alpha on web, iOS and Android.
+
+```tsx
+import { Button, Sheet, Text } from '@squilp/react'; // or '@squilp/react-native'
+
+const [open, setOpen] = useState(false);
+
+<Button onPress={() => setOpen(true)}>Match details</Button>
+<Sheet
+  title="Match details"
+  description="Quarterfinal - W1, Court 2."
+  open={open}
+  onOpenChange={setOpen}
+  actions={<Button onPress={() => setOpen(false)}>Done</Button>}
+>
+  <Text>Winner advances to Semifinal - W5.</Text>
+</Sheet>
+```
+
+## When to use
+
+- For details, a list or a form that needs more room than a Dialog, above all on a phone.
+- Select and Combobox use it for their options on iOS and Android.
+- For a decision that interrupts, use Dialog as an `alertdialog`. For a few words about one thing, use Popover.
+
+## Anatomy
+
+The scrim over the page, and the panel at the bottom: the title and description with a close button, the content, which scrolls, and the actions.
+
+## Variants and states
+
+- One look: as wide as the screen up to `size.overlay.md`, leaving room above it to press the scrim.
+
+## Platform notes
+
+- **Web:** the native `<dialog>`, as Dialog: the page behind it is inert and focus stays inside, then goes back to what opened it.
+- **iOS and Android:** it slides up from the bottom; the back button and the escape gesture close it. There is no drag to dismiss.
+- Screenshots come with the Beta release.
+
+## Accessibility
+
+- **Announced:** its role, title and description when it opens.
+- **Keyboard:** Tab and Shift+Tab stay inside it. Escape closes it.
+- **Focus:** moves into it when it opens and back to what opened it when it closes.
+- **Test record:** not tested yet.
+
+## Tokens
+
+`color.background.modal`, `color.background.scrim`, `color.border.default`, `color.text.default`, `color.text.muted`, `elevation.modal`, `layer.modal`, `border.width.thin`, `radius.container`, `size.overlay.md`, `size.target.min`, `space.inset.sm`, `space.inset.lg`, `space.inline.sm`, `space.stack.xs`, `motion.duration.normal`, `motion.easing.enter`, `text.heading.sm` and `text.body.md`.
+
+## API
+
+| Prop | Values | Default | Notes |
+| --- | --- | --- | --- |
+| `title` | string | required | Heading and name |
+| `description` | string | none | Read with the name |
+| `children` | node | none | Scrolls when long |
+| `actions` | node | none | Buttons, the main one last |
+| `open` | boolean | required | The parent owns it |
+| `onOpenChange` | `(open) => void` | required | Called with false to close |
+
+## Do and don't
+
+- **Do** keep a way to close it in view: Close stays at the top.
+- **Do** put the main action last.
+- **Don't** stack a Sheet on a Sheet.
+
+## Changelog
+
+- First version, at Alpha.

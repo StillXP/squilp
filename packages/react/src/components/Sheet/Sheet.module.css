@@ -1,0 +1,98 @@
+/*
+ * A panel docked to the bottom of the screen on layer.modal (0110), as wide as
+ * the screen up to size.overlay.md: Dialog's modal surface with its top
+ * corners rounded, over background.scrim. It leaves twice size.target.min of
+ * scrim above it to press. It slides up over motion.duration.normal, which is
+ * 0 when people reduce motion.
+ */
+.sheet {
+  z-index: var(--squilp-layer-modal);
+  box-sizing: border-box;
+  inline-size: 100%;
+  max-inline-size: var(--squilp-size-overlay-md);
+  max-block-size: calc(100% - 2 * var(--squilp-size-target-min));
+  margin-block: auto 0;
+  padding: 0;
+  border: var(--squilp-border-width-thin) solid var(--squilp-color-border-default);
+  border-block-end: 0;
+  border-start-start-radius: var(--squilp-radius-container);
+  border-start-end-radius: var(--squilp-radius-container);
+  background-color: var(--squilp-color-background-modal);
+  box-shadow: var(--squilp-elevation-modal);
+  color: var(--squilp-color-text-default);
+  overflow: hidden;
+}
+
+.sheet[open] {
+  display: flex;
+  animation: enter var(--squilp-motion-duration-normal) var(--squilp-motion-easing-enter);
+}
+
+.sheet::backdrop {
+  background-color: var(--squilp-color-background-scrim);
+}
+
+@keyframes enter {
+  from {
+    transform: translateY(100%);
+  }
+}
+
+:global(html):has(.sheet[open]) {
+  overflow: hidden;
+}
+
+.panel {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-block-size: 0;
+}
+
+.header {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--squilp-space-inline-sm);
+  padding-block: var(--squilp-space-inset-lg) var(--squilp-space-inset-sm);
+  padding-inline: var(--squilp-space-inset-lg) var(--squilp-space-inset-sm);
+}
+
+.titles {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--squilp-space-stack-xs);
+  padding-block-start: var(--squilp-space-stack-xs);
+}
+
+.title,
+.description {
+  margin: 0;
+}
+
+.description {
+  color: var(--squilp-color-text-muted);
+}
+
+.body {
+  flex: 1;
+  min-block-size: 0;
+  padding-block: var(--squilp-space-inset-sm);
+  padding-inline: var(--squilp-space-inset-lg);
+  overflow: auto;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--squilp-space-inline-sm);
+  padding: var(--squilp-space-inset-lg);
+  padding-block-start: var(--squilp-space-inset-sm);
+}
+
+@media (forced-colors: active) {
+  .sheet {
+    border-color: CanvasText;
+  }
+}
