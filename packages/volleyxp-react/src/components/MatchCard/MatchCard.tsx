@@ -1,64 +1,80 @@
-import { Text } from '@squilp/react';
 import textStyles from '@squilp/tokens/text-styles.module.css';
 import { matchStatusText, matchWords, type MatchCardProps as SharedMatchCardProps, type MatchSide, type MatchStatus } from '@volleyxp/core';
 import styles from './MatchCard.module.css';
 
-export type MatchCardProps = SharedMatchCardProps;
-
-const statusColor = { upcoming: 'info', live: 'live', completed: 'success' } as const satisfies Record<MatchStatus, string>;
+export interface MatchCardProps extends SharedMatchCardProps {
+  /** Called when the pointer moves onto a team, with its id. Web only: a pointer is what hovers. */
+  onTeamHover?: (teamId: string) => void;
+  /** Called when the pointer leaves a team. */
+  onTeamLeave?: () => void;
+}
 
 const cx = (...names: (string | false | undefined)[]) => names.filter(Boolean).join(' ');
 
-function TeamRow({ team, opponent, status }: { team: MatchSide; opponent: MatchSide; status: MatchStatus }) {
+// A highlighted team's row: green where it won, red where it lost, gray before the result.
+const highlight = (team: MatchSide, status: MatchStatus, highlightedTeamId: string | undefined) =>
+  team.teamId !== undefined && team.teamId === highlightedTeamId ? (status === 'completed' ? (team.winner ? styles.won : styles.lost) : styles.pending) : undefined;
+
+interface TeamRowProps extends Pick<MatchCardProps, 'highlightedTeamId' | 'onTeamHover' | 'onTeamLeave'> {
+  team: MatchSide;
+  opponent: MatchSide;
+  status: MatchStatus;
+}
+
+function TeamRow({ team, opponent, status, highlightedTeamId, onTeamHover, onTeamLeave }: TeamRowProps) {
   const played = status !== 'upcoming';
+  const { teamId } = team;
   return (
-    <div className={styles.team}>
-      {team.seed !== undefined && (
-        <Text variant="caption" color="muted" as="span">
-          {team.seed}
-        </Text>
-      )}
-      {/* The winner is in bold and has a filled set count, never color alone. */}
-      <span className={cx(styles.name, textStyles[team.winner ? 'label-lg' : 'body-md'], team.placeholder && styles.placeholder)}>
+    <div
+      className={cx(styles.team, highlight(team, status, highlightedTeamId))}
+      onMouseEnter={teamId !== undefined && onTeamHover ? () => onTeamHover(teamId) : undefined}
+      onMouseLeave={teamId !== undefined ? onTeamLeave : undefined}
+    >
+      {team.seed !== undefined && <span className={cx(textStyles.caption, styles.seed)}>{team.seed}</span>}
+      {/* The winner is in a heavier weight and has a filled set count, never color alone. */}
+      <span className={cx(team.winner ? textStyles['label-lg'] : textStyles['body-md'], styles.name, team.placeholder && styles.placeholder)}>
         {team.name}
         {team.winner && <span className={styles.hidden}>, {matchWords.won}</span>}
       </span>
-      {played && team.setScores && (
+      {played && team.setScores && team.setScores.length > 0 && (
         <span className={styles.sets}>
           {team.setScores.map((score, index) => (
-            <span key={index} className={cx(textStyles['label-sm'], styles.set, score > (opponent.setScores?.[index] ?? Infinity) && styles.setWon)}>
+            <span key={index} className={cx(score > (opponent.setScores?.[index] ?? Infinity) ? textStyles['label-sm'] : textStyles.caption, styles.set)}>
               {score}
             </span>
           ))}
         </span>
       )}
-      {played && team.totalSets !== undefined && <span className={cx(textStyles['label-lg'], styles.total, team.winner && styles.totalWon)}>{team.totalSets}</span>}
+      {played && team.totalSets !== undefined && <span className={cx(team.winner ? textStyles['label-lg'] : textStyles['body-md'], styles.total, team.winner && styles.totalWon)}>{team.totalSets}</span>}
     </div>
   );
 }
 
-// A match: its two teams with seeds and set scores, its status, and its court
-// and time (0084). Rebuilt from VolleyXP's MatchCard on Squilp's tokens. It has
-// no target of its own: Bracket makes the whole match one.
-export function MatchCard({ shortId, status, team1, team2, location, startTime }: MatchCardProps) {
-  const meta = [status !== 'completed' && location, status === 'upcoming' && startTime].filter(Boolean).join(' · ');
+// A match, drawn as VolleyXP draws it (0084, 0088): the short id on the card's
+// edge, two team rows with seeds and set scores, and the status with the court
+// and time under it. It has no target of its own: Bracket makes the whole match one.
+export function MatchCard({ shortId, status, team1, team2, location, startTime, highlightedTeamId, scoreOnly = false, onTeamHover, onTeamLeave }: MatchCardProps) {
+  const rows = { status, highlightedTeamId, ...(onTeamHover && { onTeamHover }), ...(onTeamLeave && { onTeamLeave }) };
+  const meta = [status !== 'completed' && location, status === 'upcoming' && startTime].filter((part): part is string => Boolean(part));
   return (
-    <div className={styles.match}>
+    <div className={cx(styles.match, scoreOnly && styles.scoreOnly)}>
       <div className={styles.score}>
-        {shortId && <span className={cx(textStyles['label-sm'], styles.id)}>{shortId}</span>}
-        <TeamRow team={team1} opponent={team2} status={status} />
-        <TeamRow team={team2} opponent={team1} status={status} />
+        {!scoreOnly && shortId && <span className={cx(textStyles['label-sm'], styles.id)}>{shortId}</span>}
+        <TeamRow team={team1} opponent={team2} {...rows} />
+        <TeamRow team={team2} opponent={team1} {...rows} />
       </div>
-      <div className={styles.footer}>
-        <Text variant="overline" color={statusColor[status]} as="span">
-          {matchStatusText[status]}
-        </Text>
-        {meta && (
-          <Text variant="caption" color="muted" as="span">
-            {meta}
-          </Text>
-        )}
-      </div>
+      {!scoreOnly && (
+        <div className={styles.footer}>
+          <span className={cx(textStyles.overline, styles.status, styles[status])}>{matchStatusText[status]}</span>
+          {meta.length > 0 && (
+            <span className={cx(textStyles.caption, styles.meta)}>
+              {meta.map((part) => (
+                <span key={part}>{part}</span>
+              ))}
+            </span>
+          )}
+        </div>
+      )}
     </div>
   );
 }

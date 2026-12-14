@@ -82,6 +82,13 @@
           "value": 320,
           "unit": "px"
         }
+      },
+      "md": {
+        "$value": {
+          "value": 448,
+          "unit": "px"
+        },
+        "$description": "Dialogs, such as a match's details."
       }
     }
   }

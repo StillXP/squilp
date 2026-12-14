@@ -27,6 +27,7 @@
     "hide": { "symbol": "visibility_off", "description": "Hides content, such as a password." },
     "date": { "symbol": "calendar_today", "description": "A date or a calendar." },
     "time": { "symbol": "schedule", "description": "A time." },
+    "location": { "symbol": "location_on", "description": "A place, such as a court or venue." },
     "person": { "symbol": "person", "description": "A person or an account." },
     "team": { "symbol": "group", "description": "A team or a group of people." },
     "notifications": { "symbol": "notifications", "description": "Notifications." },

@@ -33,7 +33,7 @@ export interface BracketProps {
   label?: string;
 }
 
-export const bracketSections = ['main', 'winners', 'losers', 'final'] as const;
+export const bracketSections = ['main', 'winners', 'losers'] as const;
 export type BracketSection = (typeof bracketSections)[number];
 
 /** A match, ready to draw and to describe. */
@@ -43,6 +43,8 @@ export interface BracketMatch extends MatchCardProps {
   /** The round and short id, such as "Round of 16 - W12". */
   title: string;
   roundKey: string;
+  /** The part of the bracket it is in, such as "Winners bracket". */
+  section: string;
   winnerPath: MatchPath;
   loserPath: MatchPath;
   /** Matches whose teams play here, winners' first. */
@@ -73,6 +75,8 @@ export interface BracketView {
   /** Every round, in reading order. */
   rounds: BracketRound[];
   matches: Record<string, BracketMatch>;
+  /** The matches each team has won, by team id, for highlighting its path. */
+  wins: Record<string, string[]>;
 }
 
 // The match a winner moves on to, from the id pattern, so it holds once results
@@ -155,12 +159,19 @@ export function bracketView(teams: BracketTeam[], data: BracketMatchData[] = [],
   };
   addRounds(wb, double ? 'winners' : 'main', (round) => (double ? getWBRoundDisplayName(round.roundName, round.roundIndex) : round.roundName), 'r');
   addRounds(lb, 'losers', (round) => round.roundName, 'lb-r');
-  if (gf) rounds.push({ key: 'gf', name: gf.title, section: 'final', slots: [gf.matchId], joins: 'none' });
+  // The grand final ends the winners' row, fed straight from the winners final, as in VolleyXP.
+  if (gf) {
+    const winnersFinal = rounds.filter((round) => round.section === 'winners').at(-1);
+    if (winnersFinal) winnersFinal.joins = 'straight';
+    rounds.push({ key: 'gf', name: matchWords.grandFinal, section: 'winners', slots: [gf.matchId], joins: 'none' });
+  }
 
   const roundOf = new Map<string, BracketRound>();
   for (const round of rounds) for (const slot of round.slots) if (slot) roundOf.set(slot, round);
 
+  const sectionName = (id: string) => (!double ? matchWords.bracket : id === 'gf-m1' ? matchWords.grandFinal : id.startsWith('lb-') ? matchWords.losers : matchWords.winners);
   const matches: Record<string, BracketMatch> = {};
+  const wins: Record<string, string[]> = {};
   for (const match of all) {
     const round = roundOf.get(match.matchId);
     if (!round) continue;
@@ -197,6 +208,7 @@ export function bracketView(teams: BracketTeam[], data: BracketMatchData[] = [],
       shortId: match.shortId,
       title: match.title,
       roundKey: round.key,
+      section: sectionName(match.matchId),
       winnerPath,
       loserPath,
       feeders: [],
@@ -206,6 +218,8 @@ export function bracketView(teams: BracketTeam[], data: BracketMatchData[] = [],
       ...(result?.videoUrl && { videoUrl: result.videoUrl }),
       description: describeMatch(match.title, card),
     };
+    const winner = card.team1.winner ? card.team1 : card.team2.winner ? card.team2 : undefined;
+    if (winner?.teamId) (wins[winner.teamId] ??= []).push(match.matchId);
   }
 
   // Feeders, winners first, then levels counted from the final.
@@ -225,11 +239,11 @@ export function bracketView(teams: BracketTeam[], data: BracketMatchData[] = [],
   };
   for (const id of Object.keys(matches)) matches[id].level = levelOf(id);
 
-  const sectionName: Record<BracketSection, string> = { main: matchWords.bracket, winners: matchWords.winners, losers: matchWords.losers, final: matchWords.grandFinal };
+  const names: Record<BracketSection, string> = { main: matchWords.bracket, winners: matchWords.winners, losers: matchWords.losers };
   const sections = bracketSections
-    .map((section) => ({ section, name: sectionName[section], rounds: rounds.filter((round) => round.section === section) }))
+    .map((section) => ({ section, name: names[section], rounds: rounds.filter((round) => round.section === section) }))
     .filter((entry) => entry.rounds.length > 0);
-  return { sections, rounds, matches };
+  return { sections, rounds, matches, wins };
 }
 
 export const bracketKeys = ['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Home', 'End'] as const;
@@ -252,4 +266,20 @@ export function bracketMove(view: BracketView, from: string, key: BracketKey): s
   const inRound = round ? round.slots.filter((slot): slot is string => slot !== null) : [];
   const index = inRound.indexOf(from);
   return key === 'ArrowUp' ? inRound[index - 1] : inRound[index + 1];
+}
+
+/** The props MatchView has on every platform: a match's details, opened from the bracket (0088). */
+export interface MatchViewProps {
+  /** The match to show. */
+  match: BracketMatch;
+  /** Whether it is open. */
+  open: boolean;
+  /** Called when it closes: Close, Escape, a press outside it, or the back gesture. */
+  onClose: () => void;
+  /** Called with a match's id when View goes to the match a team plays next. Without it, View is not shown. */
+  onNavigate?: (matchId: string) => void;
+  /**
+   * The link Share sends. Defaults to the page's address on the web; React Native shares nothing without it.
+   */
+  shareUrl?: string;
 }

@@ -54,6 +54,7 @@
         "border.strong",
         "border.accent",
         "border.danger",
+        "border.success",
         "border.focus",
         "background.accent",
         "background.danger",

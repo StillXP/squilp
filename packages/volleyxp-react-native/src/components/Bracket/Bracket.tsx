@@ -1,25 +1,26 @@
-import { Button, Heading, IconButton, Link, Popover, Stack, Text, theme, useColors, usePopoverTrigger } from '@squilp/react-native';
+import { IconButton, Stack, Text, theme, useColors } from '@squilp/react-native';
 import { sizeClassFor } from '@squilp/core';
-import { bracketView, matchStatusText, matchWords, type BracketMatch, type BracketProps as SharedBracketProps, type BracketRound, type BracketView } from '@volleyxp/core';
+import { bracketView, matchWords, type BracketMatch, type BracketProps as SharedBracketProps, type BracketRound } from '@volleyxp/core';
 import { useMemo, useState, type ReactNode } from 'react';
-import { Pressable, ScrollView, View, type ViewStyle } from 'react-native';
+import { Pressable, ScrollView, Text as NativeText, View, type ViewStyle } from 'react-native';
 import { MatchCard } from '../MatchCard/MatchCard.js';
+import { MatchView } from '../MatchView/MatchView.js';
 
-export type BracketProps = SharedBracketProps;
+export interface BracketProps extends SharedBracketProps {
+  /** Content for an open match's details, such as scoring controls, by match id. */
+  renderMatchActions?: (matchId: string) => ReactNode;
+}
 
-// One match: a button named by its summary, which opens its details in a
-// Popover (0083, 0084). The drawing is hidden from screen readers.
-function MatchItem({ match }: { match: BracketMatch }) {
-  const trigger = usePopoverTrigger();
+// One match: a button named by its summary, which opens its details in
+// MatchView (0084, 0088). The drawing is hidden from screen readers.
+function MatchItem({ match, onOpen }: { match: BracketMatch; onOpen: () => void }) {
   const colors = useColors();
   return (
     <Pressable
-      ref={trigger?.ref}
       role="button"
       aria-label={match.description}
-      aria-expanded={trigger?.expanded}
       accessibilityHint={matchWords.details}
-      onPress={trigger?.toggle}
+      onPress={onOpen}
       style={({ pressed }) => ({ flex: 1, borderRadius: theme.radius.control, backgroundColor: pressed ? colors.backgroundSubtlePressed : 'transparent' })}
     >
       <View importantForAccessibility="no-hide-descendants" accessibilityElementsHidden>
@@ -36,44 +37,11 @@ function MatchItem({ match }: { match: BracketMatch }) {
   );
 }
 
-function MatchDetails({ match, view, onGo }: { match: BracketMatch; view: BracketView; onGo: (id: string) => void }) {
-  const path = (prefix: string, destination: string, to: string | undefined) => (
-    <Stack gap="xs">
-      <Text variant="body-sm">{`${prefix} ${destination}`}</Text>
-      {to && view.matches[to] ? (
-        <Button variant="tertiary" size="sm" iconEnd="next" onPress={() => onGo(to)}>
-          {`${matchWords.goTo} ${view.matches[to].shortId}`}
-        </Button>
-      ) : null}
-    </Stack>
-  );
-  return (
-    <Stack gap="md">
-      <Stack gap="xs">
-        <Text variant="overline" color="muted">
-          {matchStatusText[match.status]}
-        </Text>
-        <Heading level={3} size="sm">
-          {match.title}
-        </Heading>
-      </Stack>
-      <MatchCard status={match.status} team1={match.team1} team2={match.team2} {...(match.location && { location: match.location })} {...(match.startTime && { startTime: match.startTime })} />
-      {path(match.winnerPath.eliminated ? matchWords.winnerFinishes : matchWords.winnerAdvances, match.winnerPath.destination, match.winnerPath.matchId)}
-      {path(match.loserPath.eliminated ? matchWords.loserFinishes : matchWords.loserGoes, match.loserPath.destination, match.loserPath.matchId)}
-      {match.videoUrl ? (
-        <Link href={match.videoUrl} variant="standalone" external>
-          {matchWords.watch}
-        </Link>
-      ) : null}
-    </Stack>
-  );
-}
-
-// The lines between rounds, drawn as borders on absolutely placed views.
+// The dashed lines between rounds, drawn as borders on absolutely placed views.
 function Connectors({ round, even, fed }: { round: BracketRound; even: boolean; fed: boolean }) {
   const colors = useColors();
-  const join = theme.space.inline.lg;
-  const line = { borderColor: colors.borderStrong } as const;
+  const join = theme.space.inset.lg;
+  const line = { borderColor: colors.borderStrong, borderStyle: 'dashed' } as const;
   const width = theme.border.width.thin;
   const out: ViewStyle | undefined =
     round.joins === 'pairs'
@@ -89,11 +57,12 @@ function Connectors({ round, even, fed }: { round: BracketRound; even: boolean; 
   );
 }
 
-// A tournament bracket, single or double elimination (0084), on Squilp. Below
-// the medium size class of its own width it shows one round at a time, with
-// buttons to move between rounds; wider, it draws every round in columns joined
-// by lines, scrolling sideways. Each match opens its details in a Popover.
-export function Bracket({ teams, matches, format = 'single', label = matchWords.bracket }: BracketProps) {
+// A tournament bracket, single or double elimination, drawn as VolleyXP draws
+// it (0084, 0088). Below the medium size class of its own width it shows one
+// round at a time, with buttons to move between rounds; wider, it draws every
+// round in columns joined by dashed lines, scrolling sideways, with the grand
+// final at the end of the winners' row. Each match opens its details in MatchView.
+export function Bracket({ teams, matches, format = 'single', label = matchWords.bracket, renderMatchActions }: BracketProps) {
   const view = useMemo(() => bracketView(teams, matches, format), [teams, matches, format]);
   const colors = useColors();
   const [width, setWidth] = useState<number>();
@@ -101,28 +70,18 @@ export function Bracket({ teams, matches, format = 'single', label = matchWords.
   const [open, setOpen] = useState<string>();
   const compact = width === undefined || sizeClassFor(width) === 'compact';
 
-  // Going to another match closes these details and opens that match's. iOS
-  // cannot present a Modal while another is closing, so the second waits for
-  // the first to go.
+  // View moves the open details to that match, and the pager to its round.
   const goTo = (id: string) => {
-    setOpen(undefined);
+    setOpen(id);
     const index = view.rounds.findIndex((round) => round.key === view.matches[id]?.roundKey);
     if (index >= 0) setShown(index);
-    setTimeout(() => setOpen(id), theme.motion.duration.slow);
   };
 
-  const item = (id: string): ReactNode =>
-    view.matches[id] ? (
-      <Popover label={view.matches[id].title} open={open === id} onOpenChange={(next) => setOpen(next ? id : undefined)} trigger={<MatchItem match={view.matches[id]} />}>
-        <MatchDetails match={view.matches[id]} view={view} onGo={goTo} />
-      </Popover>
-    ) : null;
+  const item = (id: string): ReactNode => (view.matches[id] ? <MatchItem match={view.matches[id]} onOpen={() => setOpen(id)} /> : null);
 
   const roundName = (name: string) => (
     <View style={{ paddingBottom: theme.space.stack.xs, borderBottomWidth: theme.border.width.thin, borderBottomColor: colors.borderDefault }} importantForAccessibility="no-hide-descendants" accessibilityElementsHidden>
-      <Text variant="overline" color="muted">
-        {name}
-      </Text>
+      <NativeText style={[theme.text.label.md, { color: colors.textMuted, textTransform: 'uppercase' }]}>{name}</NativeText>
     </View>
   );
 
@@ -153,10 +112,9 @@ export function Bracket({ teams, matches, format = 'single', label = matchWords.
       ) : (
         <ScrollView horizontal>
           <View style={{ gap: theme.space.stack.xl, padding: theme.space.inset.sm }}>
-            {view.sections.map(({ section, name, rounds }) => (
-              <View key={section} style={{ gap: theme.space.stack.md }}>
-                {view.sections.length > 1 && <Heading level={3} size="xs">{name}</Heading>}
-                <View style={{ flexDirection: 'row', alignItems: 'stretch', gap: 2 * theme.space.inline.lg }}>
+            {view.sections.map(({ section, rounds }) => (
+              <View key={section}>
+                <View style={{ flexDirection: 'row', alignItems: 'stretch', gap: 2 * theme.space.inset.lg }}>
                   {rounds.map((round, roundIndex) => (
                     <View key={round.key} style={{ gap: theme.space.stack.sm }}>
                       {roundName(round.name)}
@@ -185,6 +143,11 @@ export function Bracket({ teams, matches, format = 'single', label = matchWords.
           </View>
         </ScrollView>
       )}
+      {open && view.matches[open] ? (
+        <MatchView match={view.matches[open]} open onClose={() => setOpen(undefined)} onNavigate={goTo}>
+          {renderMatchActions?.(open)}
+        </MatchView>
+      ) : null}
     </View>
   );
 }

@@ -16,7 +16,7 @@ const layout = (width: number) => ({ nativeEvent: { layout: { width, height: 800
 describe('Bracket', () => {
   test('on a phone, shows one round at a time as a list of matches named by their summaries', async () => {
     await render(<Bracket teams={teams} matches={matches} />);
-    expect(screen.getByRole('button', { name: 'Quarterfinal - W1: Team 1 against Team 8, Final, 2 to 0 in sets, won by Team 1' })).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'Quarterfinal - W1: Team 1 against Team 8, Completed, 2 to 0 in sets, won by Team 1' })).toBeTruthy();
     expect(screen.queryByRole('button', { name: /^Semifinal - W5:/ })).toBeNull();
     await userEvent.setup().press(screen.getByRole('button', { name: 'Next round' }));
     expect(screen.getByRole('button', { name: /^Semifinal - W5: Team 1 against Winner of Quarterfinal - W2/ })).toBeTruthy();
@@ -30,12 +30,16 @@ describe('Bracket', () => {
     expect(screen.queryByRole('button', { name: 'Next round' })).toBeNull();
   });
 
-  test('a match opens its details, with where its winner and loser go', async () => {
+  test('a match opens its details, with where its winner and loser go, and View moves them on', async () => {
     await render(<Bracket teams={teams} matches={matches} />);
-    const match = screen.getByRole('button', { name: /^Quarterfinal - W1:/ });
-    await userEvent.setup().press(match);
-    expect(screen.getByText('Winner advances to Semifinal - W5')).toBeTruthy();
-    expect(screen.getByText('Loser finishes 5th')).toBeTruthy();
-    expect(screen.getByRole('button', { name: /^Quarterfinal - W1:/ })).toBeExpanded();
+    const user = userEvent.setup();
+    await user.press(screen.getByRole('button', { name: /^Quarterfinal - W1:/ }));
+    expect(screen.getByLabelText('Team 1 advance to Semifinal - W5')).toBeTruthy();
+    expect(screen.getByLabelText('Team 8 place 5th')).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'Video unavailable' })).toBeDisabled();
+    await user.press(screen.getByRole('button', { name: 'View' }));
+    expect(screen.getByLabelText('Semifinal - W5')).toBeTruthy();
+    await user.press(screen.getByRole('button', { name: 'Close' }));
+    expect(screen.queryByLabelText('Semifinal - W5')).toBeNull();
   });
 });
