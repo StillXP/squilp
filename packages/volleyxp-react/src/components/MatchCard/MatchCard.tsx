@@ -31,21 +31,21 @@ function TeamRow({ team, opponent, status, highlightedTeamId, onTeamHover, onTea
       onMouseLeave={teamId !== undefined ? onTeamLeave : undefined}
     >
       {team.seed !== undefined && <span className={cx(textStyles.caption, styles.seed)}>{team.seed}</span>}
-      {/* The winner is in a heavier weight and has a filled set count, never color alone. */}
-      <span className={cx(team.winner ? textStyles['label-lg'] : textStyles['body-md'], styles.name, team.placeholder && styles.placeholder)}>
+      {/* The winner is in bold and has a filled set count, never color alone. */}
+      <span className={cx(team.winner ? textStyles['strong-md'] : textStyles['body-md'], styles.name, team.placeholder && styles.placeholder)}>
         {team.name}
         {team.winner && <span className={styles.hidden}>, {matchWords.won}</span>}
       </span>
       {played && team.setScores && team.setScores.length > 0 && (
         <span className={styles.sets}>
           {team.setScores.map((score, index) => (
-            <span key={index} className={cx(score > (opponent.setScores?.[index] ?? Infinity) ? textStyles['label-sm'] : textStyles.caption, styles.set)}>
+            <span key={index} className={cx(score > (opponent.setScores?.[index] ?? Infinity) ? textStyles['strong-sm'] : textStyles.caption, styles.set)}>
               {score}
             </span>
           ))}
         </span>
       )}
-      {played && team.totalSets !== undefined && <span className={cx(team.winner ? textStyles['label-lg'] : textStyles['body-md'], styles.total, team.winner && styles.totalWon)}>{team.totalSets}</span>}
+      {played && team.totalSets !== undefined && <span className={cx(team.winner ? textStyles['strong-md'] : textStyles['body-md'], styles.total, team.winner && styles.totalWon)}>{team.totalSets}</span>}
     </div>
   );
 }

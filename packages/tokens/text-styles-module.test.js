@@ -10,7 +10,7 @@ const module = rules(await read('@squilp/tokens/text-styles.module.css'), '\\.')
 const tailwind = rules(await read('@squilp/tokens/tailwind.css'), '@utility text-');
 
 test('the text styles module has one class per text style (0066)', () => {
-  assert.equal(module.size, 15);
+  assert.equal(module.size, 17);
   assert.deepEqual([...module.keys()], [...tailwind.keys()]);
 });
 

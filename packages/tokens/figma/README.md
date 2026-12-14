@@ -5,7 +5,7 @@ Brings the token sources into the Figma library's variables and styles at releas
 ## What it uses
 
 - **Figma Console MCP**, pinned to 2.5.1, in Local mode with the Desktop Bridge plugin open in the target file. It imports the variables: the Primitives, Color, Typography and Dimensions collections, their modes, aliases and scopes.
-- **The official Figma MCP**, which runs `dist/figma/figma-script.js` unchanged. The script does what the import cannot: it hides Primitives from publishing, offers primitives and the grid column counts in no picker (0041, 0049), creates or updates the 15 text styles bound to the type scale (0044), the 3 elevation effect styles, and the 3 column grid styles bound to the grid variables (0049).
+- **The official Figma MCP**, which runs `dist/figma/figma-script.js` unchanged. The script does what the import cannot: it hides Primitives from publishing, offers primitives and the grid column counts in no picker (0041, 0049), creates or updates the 17 text styles bound to the type scale (0044), the 3 elevation effect styles, and the 3 column grid styles bound to the grid variables (0049).
 
 Two configs name the target file (0050):
 

@@ -1673,6 +1673,20 @@
         "font-weight": "font/weight/semibold",
         "line-height": "line-height/100",
         "letter-spacing": "letter-spacing/600"
+      },
+      "strong/md": {
+        "font-family": "text/family/default",
+        "font-size": "font/size/300",
+        "font-weight": "font/weight/bold",
+        "line-height": "line-height/300",
+        "letter-spacing": "letter-spacing/400"
+      },
+      "strong/sm": {
+        "font-family": "text/family/default",
+        "font-size": "font/size/100",
+        "font-weight": "font/weight/bold",
+        "line-height": "line-height/100",
+        "letter-spacing": "letter-spacing/400"
       }
     },
     "effects": {

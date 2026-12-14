@@ -23,6 +23,9 @@ const styles = {
   'label.lg': [16, 500, 20, 0],
   'label.md': [14, 500, 20, 0],
   'label.sm': [12, 500, 16, 0.24],
+  // Bold at body-md's and caption's sizes (0091).
+  'strong.md': [16, 700, 24, 0],
+  'strong.sm': [12, 700, 16, 0],
   caption: [12, 400, 16, 0],
   overline: [12, 600, 16, 0.72],
   code: [14, 400, 20, 0],
