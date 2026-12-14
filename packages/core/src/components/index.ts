@@ -28,3 +28,4 @@ export { selectSizes, selectWords, type SelectOption, type SelectProps, type Sel
 export { comboboxMatches, comboboxWords, type ComboboxProps } from './combobox.js';
 export { checkboxWords, type CheckboxProps } from './checkbox.js';
 export { radioGroupDirections, radioGroupWords, type RadioGroupDirection, type RadioGroupProps, type RadioOption } from './radio-group.js';
+export { type SwitchProps } from './switch.js';

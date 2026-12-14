@@ -102,3 +102,4 @@ Squilp's architecture decision records, numbered and never deleted. A superseded
 | 0096 | [Combobox](0096-combobox.md) | Accepted |
 | 0097 | [Checkbox](0097-checkbox.md) | Accepted |
 | 0098 | [Radio group](0098-radio-group.md) | Accepted |
+| 0099 | [Switch](0099-switch.md) | Accepted |

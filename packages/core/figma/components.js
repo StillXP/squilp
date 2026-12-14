@@ -165,6 +165,14 @@ export const figmaProps = {
     disabled: { figma: 'disabled', property: 'disabled', status: 'Differs', notes: 'Drawn only with invalid=false. Focus is drawn on an option: state on the Radio.' },
     name: { figma: '(none)', figmaType: 'Not modelled', status: 'Code only', notes: 'Web only: the group\u2019s name in a form.' },
   },
+  Switch: {
+    label: { figma: 'label', property: 'label', status: 'Aligned', notes: 'Same name. The setting it turns on or off.' },
+    checked: { figma: 'checked', property: 'checked', status: 'Aligned', notes: 'Same name and values.' },
+    defaultChecked: { figma: '(checked)', figmaType: 'Use checked', status: 'Differs', notes: 'Where an uncontrolled switch starts.' },
+    onCheckedChange: { figma: '(none)', figmaType: 'Not modelled', status: 'Code only', notes: 'Behavior.' },
+    description: { figma: 'description', property: 'description', status: 'Differs', notes: 'Shown when the Figma-only showDescription is on.' },
+    disabled: { figma: 'disabled', property: 'disabled', status: 'Aligned', notes: 'Same name. Drawn at the default state.' },
+  },
   Select: {
     label: { figma: 'label', property: 'label', status: 'Aligned', notes: 'Same name. The visible label, which is also the name.' },
     options: { figma: '(none)', figmaType: 'Not modelled', status: 'Code only', notes: 'The list is the browser\u2019s or the phone\u2019s. Write the options in the handoff.' },
@@ -269,6 +277,16 @@ function radioGroupVariants(directions) {
   const list = [];
   for (const direction of [directions.default, ...directions.values.filter((value) => value !== directions.default)]) {
     for (const [invalid, disabled] of [[false, false], [true, false], [false, true]]) list.push({ direction, invalid, disabled });
+  }
+  return list;
+}
+
+// Every Switch variant: off and on, at rest and focused, and disabled at rest
+// (0099). state is Figma's alone.
+function switchVariants() {
+  const list = [];
+  for (const checked of [false, true]) {
+    for (const [state, disabled] of [['default', false], ['focus', false], ['default', true]]) list.push({ checked, state, disabled });
   }
   return list;
 }
@@ -475,6 +493,15 @@ export function pages({ metadata, icons, lists, version }) {
       width: 320,
       sample: { label: 'Division', description: 'As on the entry form.', error: 'Choose a division.', options: ['Open', 'AA', 'A'], option: 'Open', optionDescription: 'Any level.' },
     },
+    {
+      ...base('Switch'),
+      name: 'Switch',
+      page: 'Switch',
+      kind: 'switch',
+      variants: switchVariants(),
+      width: 320,
+      sample: { label: 'Show scores live', description: 'Scores update as each rally ends.' },
+    },
   ];
 }
 
@@ -628,7 +655,7 @@ async function inFigma(PAGE) {
   }
   // #end
 
-  // #kinds grid,text,heading,icon,stack,button,iconbutton,buttongroup,link,card,popover,textfield,textarea,select,combobox,checkbox,radiogroup
+  // #kinds grid,text,heading,icon,stack,button,iconbutton,buttongroup,link,card,popover,textfield,textarea,select,combobox,checkbox,radiogroup,switch
   // The component pages of other components, for instances (Stack's samples).
   const setOn = async (pageName, setName) => {
     const other = figma.root.children.find((candidate) => candidate.name === pageName);
@@ -831,7 +858,7 @@ async function inFigma(PAGE) {
   };
   // #end
 
-  // #kinds stack,button,iconbutton,buttongroup,link,card,popover,textfield,textarea,select,combobox,checkbox,radiogroup
+  // #kinds stack,button,iconbutton,buttongroup,link,card,popover,textfield,textarea,select,combobox,checkbox,radiogroup,switch
   // A grid with one row per value of the first properties (parts of them), for
   // sets whose variants differ in size so much that wrapping mixes the rows.
   const arrangeRows = (set, parts = 1) => {
@@ -1748,6 +1775,139 @@ async function inFigma(PAGE) {
         area.appendChild(row);
         row.appendChild(closed.createInstance());
         row.appendChild(opened.createInstance());
+      }),
+    );
+  }
+  // #end
+
+  // #kinds switch
+  // Switch: the label, then the track at the end of the row (0099). The track
+  // is size/icon/lg tall and twice as wide, a pill with a thick border; the
+  // thumb is size/icon/sm, at the start when off and the end when on.
+  if (PAGE.kind === 'switch') {
+    column1.push(await docs());
+    const thin = resolved(variable('border/width/thin'));
+    const thick = resolved(variable('border/width/thick'));
+    const tall = resolved(variable('size/icon/lg'));
+    const knob = resolved(variable('size/icon/sm'));
+    const words = async (parent, name, characters, style, color) => {
+      let node = parent.findChild((child) => child.type === 'TEXT' && child.name === name);
+      if (!node) node = await text(characters, style, color, name);
+      else node.componentPropertyReferences = {};
+      await node.setTextStyleIdAsync(textStyle(style).id);
+      node.fills = [paint(color)];
+      return node;
+    };
+    const frameIn = (parent, name, direction) => {
+      let frame = parent.findChild((child) => child.type === 'FRAME' && child.name === name);
+      if (!frame) frame = figma.createAutoLayout(direction, { name });
+      frame.fills = [];
+      return frame;
+    };
+    const variantName = (entry) => `checked=${entry.checked}, state=${entry.state}, disabled=${entry.disabled}`;
+    const set = await upsertSet(
+      PAGE.name,
+      PAGE.variants.map((entry) => ({
+        name: variantName(entry),
+        build: async (component) => {
+          component.layoutMode = 'HORIZONTAL';
+          component.primaryAxisSizingMode = 'FIXED';
+          component.counterAxisSizingMode = 'AUTO';
+          component.resize(PAGE.width, component.height);
+          component.counterAxisAlignItems = 'CENTER';
+          bind(component, ['itemSpacing'], 'space/inline/md');
+          bind(component, ['minHeight'], 'size/target/min');
+          component.fills = [];
+          component.clipsContent = false;
+          const column = frameIn(component, 'text', 'VERTICAL');
+          column.itemSpacing = 0;
+          const label = await words(column, 'label', PAGE.sample.label, 'body/md', entry.disabled ? 'color/text/disabled' : 'color/text/default');
+          const description = await words(column, 'description', PAGE.sample.description, 'body/sm', 'color/text/muted');
+          [label, description].forEach((node, index) => column.insertChild(index, node));
+          for (const extra of column.children.filter((node) => node !== label && node !== description)) extra.remove();
+          const track = frameIn(component, 'track', 'HORIZONTAL');
+          track.primaryAxisSizingMode = 'FIXED';
+          track.counterAxisSizingMode = 'FIXED';
+          track.resize(tall * 2, tall);
+          track.counterAxisAlignItems = 'CENTER';
+          track.primaryAxisAlignItems = entry.checked ? 'MAX' : 'MIN';
+          track.paddingLeft = track.paddingRight = (tall - 2 * thick - knob) / 2;
+          track.clipsContent = false;
+          corners(track, 'radius/pill');
+          const on = entry.checked && !entry.disabled;
+          track.fills = [paint(entry.disabled ? 'color/background/disabled' : on ? 'color/background/accent' : 'color/background/raised')];
+          track.strokes = [paint(entry.disabled ? 'color/border/disabled' : on ? 'color/border/accent' : 'color/border/strong')];
+          track.strokeAlign = 'INSIDE';
+          bind(track, ['strokeWeight'], 'border/width/thick');
+          let thumb = track.findChild((child) => child.type === 'ELLIPSE' && child.name === 'thumb');
+          if (!thumb) {
+            thumb = figma.createEllipse();
+            thumb.name = 'thumb';
+            track.appendChild(thumb);
+          }
+          thumb.resize(knob, knob);
+          thumb.fills = [paint(entry.disabled ? 'color/text/disabled' : on ? 'color/background/raised' : 'color/border/strong')];
+          let ring = track.findChild((child) => child.type === 'FRAME' && child.name === 'focus ring');
+          if (entry.state === 'focus') {
+            if (!ring) {
+              ring = figma.createFrame();
+              ring.name = 'focus ring';
+              track.appendChild(ring);
+            }
+            ring.layoutPositioning = 'ABSOLUTE';
+            const out = thin + thick;
+            ring.resize(tall * 2 + 2 * out, tall + 2 * out);
+            ring.x = -out;
+            ring.y = -out;
+            corners(ring, 'radius/pill');
+            ring.fills = [];
+            ring.strokes = [paint('color/border/focus')];
+            ring.strokeAlign = 'INSIDE';
+            bind(ring, ['strokeWeight'], 'border/width/thick');
+          } else if (ring) ring.remove();
+          for (const extra of track.children.filter((node) => node !== thumb && node !== ring)) extra.remove();
+          [column, track].forEach((node, index) => component.insertChild(index, node));
+          for (const extra of component.children.filter((node) => node !== column && node !== track)) extra.remove();
+          column.layoutSizingHorizontal = 'FILL';
+          for (const node of [label, description]) {
+            node.layoutSizingHorizontal = 'FILL';
+            node.textAutoResize = 'HEIGHT';
+          }
+        },
+      })),
+      page,
+      `${PAGE.docs.summary} Set the label; checked turns it on, state draws focus. ${PAGE.docs.link}`,
+    );
+    const ensureOn = (name, type, defaultValue) => {
+      const key = propertyKey(set, name);
+      if (key) {
+        set.editComponentProperty(key, { defaultValue });
+        return key;
+      }
+      return set.addComponentProperty(name, type, defaultValue);
+    };
+    const keys = {
+      label: ensureOn('label', 'TEXT', PAGE.sample.label),
+      description: ensureOn('description', 'TEXT', PAGE.sample.description),
+      showDescription: ensureOn('showDescription', 'BOOLEAN', false),
+    };
+    for (const component of set.children) {
+      component.findOne((node) => node.name === 'label').componentPropertyReferences = { characters: keys.label };
+      component.findOne((node) => node.name === 'description').componentPropertyReferences = { characters: keys.description, visible: keys.showDescription };
+    }
+    arrangeRows(set, 1);
+    componentNode = set;
+    column1.push(set);
+    propsFrame = await props(set);
+    const find = (checked) => set.children.find((node) => node.name === variantName({ checked, state: 'default', disabled: false }));
+    column1.push(
+      await prototype(async (area) => {
+        const live = find(true).createInstance();
+        live.setProperties({ [keys.showDescription]: true });
+        area.appendChild(live);
+        const sound = find(false).createInstance();
+        sound.setProperties({ [keys.label]: 'Play a sound at each point' });
+        area.appendChild(sound);
       }),
     );
   }
@@ -2755,7 +2915,7 @@ async function inFigma(PAGE) {
   }
   // #end
 
-  // #kinds grid,text,heading,icon,stack,button,iconbutton,buttongroup,link,card,popover,textfield,textarea,select,combobox,checkbox,radiogroup
+  // #kinds grid,text,heading,icon,stack,button,iconbutton,buttongroup,link,card,popover,textfield,textarea,select,combobox,checkbox,radiogroup,switch
   let y = 0;
   for (const node of column1) {
     node.x = 0;
@@ -2830,7 +2990,7 @@ export function pageScript(page) {
 export async function loadInputs() {
   const dir = new URL('../metadata/components/', import.meta.url);
   const metadata = {};
-  for (const file of ['button', 'button-group', 'grid', 'heading', 'icon', 'icon-button', 'link', 'card', 'checkbox', 'combobox', 'popover', 'radio-group', 'select', 'stack', 'text', 'text-area', 'text-field']) {
+  for (const file of ['button', 'button-group', 'grid', 'heading', 'icon', 'icon-button', 'link', 'card', 'checkbox', 'combobox', 'popover', 'radio-group', 'select', 'stack', 'switch', 'text', 'text-area', 'text-field']) {
     const entry = JSON.parse(readFileSync(new URL(`${file}.json`, dir), 'utf8'));
     metadata[entry.code] = entry;
   }

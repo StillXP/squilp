@@ -47,5 +47,6 @@
   "Combobox": "130:198",
   "Checkbox": "131:200",
   "Icons/mixed": "132:90",
-  "Radio group": "134:259"
+  "Radio group": "134:259",
+  "Switch": "135:66"
 }

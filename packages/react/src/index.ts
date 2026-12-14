@@ -11,6 +11,7 @@ export { Icon, type IconProps } from './components/Icon/Icon.js';
 export { IconButton, type IconButtonProps } from './components/IconButton/IconButton.js';
 export { Link, type LinkProps } from './components/Link/Link.js';
 export { RadioGroup, type RadioGroupProps } from './components/RadioGroup/RadioGroup.js';
+export { Switch, type SwitchProps } from './components/Switch/Switch.js';
 export { Select, type SelectProps } from './components/Select/Select.js';
 export { Stack, type StackProps } from './components/Stack/Stack.js';
 export { Text, type TextProps } from './components/Text/Text.js';

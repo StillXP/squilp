@@ -1,0 +1,69 @@
+---
+title: Switch
+description: A setting people turn on or off, which takes effect at once.
+---
+
+## Overview
+
+Switch turns a setting on or off the moment it is pressed, such as showing scores live (0099). Status: Alpha on web, iOS and Android.
+
+```tsx
+import { Switch } from '@squilp/react'; // or '@squilp/react-native'
+
+<Switch label="Show scores live" checked={live} onCheckedChange={setLive} />
+```
+
+## When to use
+
+- For a setting that takes effect at once. For a yes or no sent with a form, use Checkbox.
+- With a label that names the setting, so that on means it is on: "Show scores live", not "Hide scores".
+- In a list of settings, one switch to a row.
+
+## Anatomy
+
+The label (`body-md`) and, under it, the description (`body-sm`, muted). The switch sits at the end of the row: a track with a thumb that moves to the end when on.
+
+## Variants and states
+
+- **Off and on.** On fills the track with the accent and moves the thumb to the end.
+- **Focus:** a `border.width.thick` outline in `color.border.focus` around the track on the web.
+- **Disabled:** the disabled colors; it cannot be pressed.
+
+## Platform notes
+
+- **Web:** the browser's checkbox with the switch role, invisible over the drawn track, with a real `<label>`, so a click on the label switches it too.
+- **iOS and Android:** the platform's own switch, in Squilp's colors, at the end of a row that presses as one, at least `size.target.min` tall. It looks like the platform's, not like the web's.
+- Screenshots come with the Beta release.
+
+## Accessibility
+
+- **Role:** a switch, named by its label.
+- **Announced:** the label, "switch", and "on" or "off", then the description.
+- **Keyboard (web):** Tab moves to it; Space turns it on or off.
+- **Motion:** the thumb slides with `motion.duration.fast`, and jumps when people reduce motion.
+- **Test record:** not tested yet.
+
+## Tokens
+
+`color.text.default`, `color.text.muted`, `color.text.disabled`, `color.background.raised`, `color.background.accent`, `color.background.disabled`, `color.border.strong`, `color.border.accent`, `color.border.disabled`, `color.border.focus`, `border.width.thin`, `border.width.thick`, `radius.pill`, `size.icon.lg`, `size.icon.sm`, `size.target.min`, `space.inline.md`, `motion.duration.fast`, `motion.easing.standard`, `text.body.md` and `text.body.sm`.
+
+## API
+
+| Prop | Values | Default | Notes |
+| --- | --- | --- | --- |
+| `label` | string | Required | The setting, and its name |
+| `checked` | boolean | None | When the parent controls it |
+| `defaultChecked` | boolean | `false` | When it keeps its own state |
+| `onCheckedChange` | function | None | Called with the new state |
+| `description` | string | None | Help under the label |
+| `disabled` | boolean | `false` | |
+
+## Do and don't
+
+- **Do** apply the change at once, without a save button.
+- **Do** name the setting so that on means it is on.
+- **Don't** use a switch in a form that is sent later; use Checkbox.
+
+## Changelog
+
+- First version, at Alpha.
