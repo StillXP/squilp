@@ -4,7 +4,7 @@
   "code": "IconButton",
   "category": "Actions",
   "summary": "Triggers an action shown as an icon alone, such as closing, editing or deleting.",
-  "status": "alpha",
+  "status": "beta",
   "platforms": {
     "web": {
       "supported": true
@@ -90,7 +90,27 @@
       "While loading, its label and \"Loading\", and that it is busy where the screen reader says so.",
       "When disabled, that it is dimmed or unavailable."
     ],
-    "tests": []
+    "tests": [
+      {
+        "date": "2026-12-13",
+        "platform": "web",
+        "technology": "VoiceOver with Safari on iOS, and NVDA with Chrome on Windows",
+        "tester": "StillXP",
+        "notes": "macOS VoiceOver is not tested yet (0024)."
+      },
+      {
+        "date": "2026-12-13",
+        "platform": "ios",
+        "technology": "VoiceOver",
+        "tester": "StillXP"
+      },
+      {
+        "date": "2026-12-13",
+        "platform": "android",
+        "technology": "TalkBack and Accessibility Scanner",
+        "tester": "StillXP"
+      }
+    ]
   },
   "api": {
     "props": [

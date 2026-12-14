@@ -4,7 +4,7 @@
   "code": "Link",
   "category": "Actions",
   "summary": "Takes people somewhere: another page, a screen or a site, inside a sentence or on a line of its own.",
-  "status": "alpha",
+  "status": "beta",
   "platforms": {
     "web": {
       "supported": true
@@ -64,7 +64,27 @@
       "Its text and \"link\".",
       "On the web, an external link adds \"(opens in a new tab)\"; on iOS and Android, the hint \"Opens in your browser\"."
     ],
-    "tests": []
+    "tests": [
+      {
+        "date": "2026-12-13",
+        "platform": "web",
+        "technology": "VoiceOver with Safari on iOS, and NVDA with Chrome on Windows",
+        "tester": "StillXP",
+        "notes": "macOS VoiceOver is not tested yet (0024)."
+      },
+      {
+        "date": "2026-12-13",
+        "platform": "ios",
+        "technology": "VoiceOver",
+        "tester": "StillXP"
+      },
+      {
+        "date": "2026-12-13",
+        "platform": "android",
+        "technology": "TalkBack and Accessibility Scanner",
+        "tester": "StillXP"
+      }
+    ]
   },
   "api": {
     "props": [

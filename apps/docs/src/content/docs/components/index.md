@@ -11,11 +11,11 @@ description: The components Squilp ships, and their status on each platform.
 | [Stack](/components/stack/) | Beta | Web, iOS, Android |
 | [Grid](/components/grid/) | Beta | Web, iOS, Android |
 | [Button](/components/button/) | Beta | Web, iOS, Android |
-| [Icon button](/components/icon-button/) | Alpha | Web, iOS, Android |
-| [Button group](/components/button-group/) | Alpha | Web, iOS, Android |
-| [Link](/components/link/) | Alpha | Web, iOS, Android |
-| [Card](/components/card/) | Alpha | Web, iOS, Android |
-| [Popover](/components/popover/) | Alpha | Web, iOS, Android |
+| [Icon button](/components/icon-button/) | Beta | Web, iOS, Android |
+| [Button group](/components/button-group/) | Beta | Web, iOS, Android |
+| [Link](/components/link/) | Beta | Web, iOS, Android |
+| [Card](/components/card/) | Beta | Web, iOS, Android |
+| [Popover](/components/popover/) | Beta | Web, iOS, Android |
 
 That completes the first wave. Bracket, in the VolleyXP product layer, builds on it next.
 

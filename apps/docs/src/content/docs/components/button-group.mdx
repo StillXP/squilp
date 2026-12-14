@@ -5,7 +5,7 @@ description: Lays out related Buttons and Icon buttons in a row that wraps when 
 
 ## Overview
 
-Button group holds related Buttons and Icon buttons: the actions at the end of a form or dialog, or a set of actions on one item. It spaces them with Button's own gap, wraps them onto a new line when the row runs out of room, and gives them a group role that a `label` can name (0079). Status: Alpha on web, iOS and Android.
+Button group holds related Buttons and Icon buttons: the actions at the end of a form or dialog, or a set of actions on one item. It spaces them with Button's own gap, wraps them onto a new line when the row runs out of room, and gives them a group role that a `label` can name (0079). Status: Beta on web, iOS and Android.
 
 ```tsx
 import { Button, ButtonGroup, IconButton } from '@squilp/react'; // or '@squilp/react-native'
@@ -49,7 +49,7 @@ A row of buttons with `space.inline.sm` between them, and `space.stack.sm` betwe
 - **Role:** a group. Named by its label when it has one; the buttons inside keep their own names.
 - **Announced:** its label and "group" on entering it, when it has one.
 - **Keyboard:** Tab and Shift+Tab move between the buttons in reading order. The group takes no focus.
-- **Test record:** not tested yet.
+- **Test record:** tested on 2026-12-13 by StillXP with VoiceOver and Safari on iOS and NVDA with Chrome on the web, VoiceOver on iOS, and TalkBack and Accessibility Scanner on Android. macOS VoiceOver is not tested yet (0024).
 
 ## Tokens
 
@@ -72,4 +72,5 @@ A row of buttons with `space.inline.sm` between them, and `space.stack.sm` betwe
 
 ## Changelog
 
+- At Beta, after screen reader, keyboard and text scaling tests on web, iOS and Android, with its Figma component and Code Connect template.
 - First version, at Alpha.

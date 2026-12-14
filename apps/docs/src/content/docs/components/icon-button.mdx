@@ -5,7 +5,7 @@ description: Triggers an action shown as an icon alone, such as closing, editing
 
 ## Overview
 
-Icon button triggers an action shown as an icon alone. Its `label` names it for screen readers, as no text is shown. It replaces Lock In's `iconOnly` Button, with Button's variants, sizes, states and loading behavior (0078). Status: Alpha on web, iOS and Android.
+Icon button triggers an action shown as an icon alone. Its `label` names it for screen readers, as no text is shown. It replaces Lock In's `iconOnly` Button, with Button's variants, sizes, states and loading behavior (0078). Status: Beta on web, iOS and Android.
 
 ```tsx
 import { IconButton } from '@squilp/react'; // or '@squilp/react-native'
@@ -45,7 +45,7 @@ A square container with one icon. While loading, a spinner takes the icon's plac
 - **Announced:** its label, then "button". While loading, its label and "Loading", and that it is busy where the screen reader says so. When disabled, that it is dimmed or unavailable.
 - **Keyboard:** Tab and Shift+Tab move focus; Enter and Space press it. A disabled button is skipped. A loading one keeps focus but ignores presses.
 - **Contrast:** the icon uses Button's text colors, which reach 4.5:1, above the 3:1 non-text contrast an icon needs (WCAG 1.4.11), in every mode, checked in CI.
-- **Test record:** not tested yet.
+- **Test record:** tested on 2026-12-13 by StillXP with VoiceOver and Safari on iOS and NVDA with Chrome on the web, VoiceOver on iOS, and TalkBack and Accessibility Scanner on Android. macOS VoiceOver is not tested yet (0024).
 
 ## Tokens
 
@@ -73,4 +73,5 @@ Button's color tokens, `size.control`, `size.target.min`, `size.icon`, `radius.c
 
 ## Changelog
 
+- At Beta, after screen reader, keyboard and text scaling tests on web, iOS and Android, with its Figma component and Code Connect template.
 - First version, at Alpha.
