@@ -17,11 +17,12 @@ Fifteen **text styles** cover everything the components need. Each style sets th
 | `text.heading.xl`, `text.heading.lg`, `text.heading.md`, `text.heading.sm`, `text.heading.xs` | Headings, from page titles down to small section titles |
 | `text.body.lg`, `text.body.md`, `text.body.sm` | Running text; `text.body.md` is the default |
 | `text.label.lg`, `text.label.md`, `text.label.sm` | Labels on controls, such as buttons and inputs |
+| `text.strong.md`, `text.strong.sm` | Bold at `text.body.md`'s and `text.caption`'s sizes, for words that must stand out, such as a match's winner |
 | `text.caption` | Small supporting text |
 | `text.overline` | A small heading above a title |
 | `text.code` | Code |
 
-Display and the largest heading are bold, the other headings and the overline semibold, labels medium, and everything else regular.
+Display, the largest heading and the strong styles are bold, the other headings and the overline semibold, labels medium, and everything else regular.
 
 The type scale is made of `font.size`, `font.weight`, `line-height` and `letter-spacing`. Its steps are numbered, so a new step can go between two others. The families are `text.family.default` and `text.family.code`.
 

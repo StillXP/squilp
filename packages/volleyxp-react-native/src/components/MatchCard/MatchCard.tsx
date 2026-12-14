@@ -36,10 +36,10 @@ function TeamRow({ team, opponent, status, first, highlightedTeamId }: { team: M
       }}
     >
       {team.seed !== undefined && <NativeText style={[theme.text.caption, { color: colors.textMuted }]}>{team.seed}</NativeText>}
-      {/* The winner is in a heavier weight and has a filled set count, never color alone. */}
+      {/* The winner is in bold and has a filled set count, never color alone. */}
       <NativeText
         style={[
-          team.winner ? theme.text.label.lg : theme.text.body.md,
+          team.winner ? theme.text.strong.md : theme.text.body.md,
           { flex: 1, color: team.placeholder ? colors.textMuted : colors.textDefault },
           team.placeholder && { fontStyle: 'italic' },
         ]}
@@ -52,14 +52,14 @@ function TeamRow({ team, opponent, status, first, highlightedTeamId }: { team: M
         team.setScores?.map((score, index) => (
           <NativeText
             key={index}
-            style={[score > (opponent.setScores?.[index] ?? Infinity) ? theme.text.label.sm : theme.text.caption, { minWidth: theme.size.icon.sm, textAlign: 'center', color: colors.textDefault }]}
+            style={[score > (opponent.setScores?.[index] ?? Infinity) ? theme.text.strong.sm : theme.text.caption, { minWidth: theme.size.icon.sm, textAlign: 'center', color: colors.textDefault }]}
           >
             {score}
           </NativeText>
         ))}
       {played && team.totalSets !== undefined && (
         <View style={{ minWidth: theme.size.icon.md, alignItems: 'center', justifyContent: 'center', backgroundColor: team.winner ? colors.backgroundSuccess : 'transparent' }}>
-          <NativeText style={[team.winner ? theme.text.label.lg : theme.text.body.md, { color: team.winner ? colors.textOnSuccess : colors.textDefault }]}>{team.totalSets}</NativeText>
+          <NativeText style={[team.winner ? theme.text.strong.md : theme.text.body.md, { color: team.winner ? colors.textOnSuccess : colors.textDefault }]}>{team.totalSets}</NativeText>
         </View>
       )}
     </View>

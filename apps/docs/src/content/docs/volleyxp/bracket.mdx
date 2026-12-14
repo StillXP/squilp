@@ -27,7 +27,7 @@ import { Bracket } from '@volleyxp/react'; // or '@volleyxp/react-native'
 ## Anatomy
 
 - **Rounds** in columns, named above in capitals, joined by dashed lines in `color.border.strong`. Each match sits midway between the two that feed it, and the lines leave and reach each card at the middle of its teams. In double elimination the grand final ends the winners' row and the losers bracket sits under it.
-- **Match card:** a fixed width (`size.card.sm`, 280px, as in VolleyXP), with names too long for it cut short with an ellipsis; a thick frame, square at the start where the short id (W1, L3, GF) sits; two rows with seed, team name, set scores and sets won; then the status in capitals and the court and time. The winner is set in the heavier label style (label-lg for the name and total, label-sm for each set it won), has a filled `color.background.success` set count and is named "won" for screen readers, so the result never relies on color alone. Teams not known yet show where they come from, such as "Winner of Quarterfinal - W2", in italics and `color.text.muted`.
+- **Match card:** a fixed width (`size.card.sm`, `text.strong.md`, `text.strong.sm`, 280px, as in VolleyXP), with names too long for it cut short with an ellipsis; a thick frame, square at the start where the short id (W1, L3, GF) sits; two rows with seed, team name, set scores and sets won; then the status in capitals and the court and time. The winner is in bold (`text.strong.md` for the name and set count, `text.strong.sm` for each set it won), has a filled `color.background.success` set count and is named "won" for screen readers, so the result never relies on color alone. Teams not known yet show where they come from, such as "Winner of Quarterfinal - W2", in italics and `color.text.muted`.
 - **Team path:** on the web, the pointer on a team highlights its rows in every match, green where it won, red where it lost and gray before the result, and turns the lines of the matches it won solid `color.border.success`. It adds to what the cards say; nothing depends on it.
 - **Match details (MatchView):** pressing a match opens a dialog with the bracket section, the match name and status, the score, the time and court, the bracket paths (where the winner and loser go, with View to move to those matches), and Watch live or Watch replay, Share and Close.
 - **Byes** keep their place, so the lines still meet, but show nothing.
@@ -79,6 +79,7 @@ MatchCard and MatchView are exported too. MatchCard takes `highlightedTeamId`, `
 
 ## Changelog
 
+- The winner is in bold, as in VolleyXP, with the new strong text styles (0091).
 - Cards are VolleyXP's fixed width with long names cut short, the lines meet each card at the middle of its teams, and a highlighted row no longer covers the card's rounded border (0090).
 - Matches VolleyXP's look (0088): dashed lines, the team path, the thick square-edged card, italic placeholders, the grand final in the winners' row, and match details in MatchView instead of a Popover. "Final" as a status is now "Completed".
 - First version, at Alpha, rebuilt from VolleyXP's bracket.

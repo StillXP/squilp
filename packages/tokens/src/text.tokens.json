@@ -279,6 +279,54 @@
         }
       }
     },
+    "strong": {
+      "md": {
+        "$description": "Bold at body-md's size, for a word that must stand out in running text, such as a match's winner.",
+        "font-family": {
+          "$type": "fontFamily",
+          "$value": "{text.family.default}"
+        },
+        "font-size": {
+          "$type": "dimension",
+          "$value": "{font.size.300}"
+        },
+        "font-weight": {
+          "$type": "fontWeight",
+          "$value": "{font.weight.bold}"
+        },
+        "line-height": {
+          "$type": "dimension",
+          "$value": "{line-height.300}"
+        },
+        "letter-spacing": {
+          "$type": "dimension",
+          "$value": "{letter-spacing.400}"
+        }
+      },
+      "sm": {
+        "$description": "Bold at caption's size, such as a set the winner took.",
+        "font-family": {
+          "$type": "fontFamily",
+          "$value": "{text.family.default}"
+        },
+        "font-size": {
+          "$type": "dimension",
+          "$value": "{font.size.100}"
+        },
+        "font-weight": {
+          "$type": "fontWeight",
+          "$value": "{font.weight.bold}"
+        },
+        "line-height": {
+          "$type": "dimension",
+          "$value": "{line-height.100}"
+        },
+        "letter-spacing": {
+          "$type": "dimension",
+          "$value": "{letter-spacing.400}"
+        }
+      }
+    },
     "caption": {
       "font-family": {
         "$type": "fontFamily",

@@ -110,8 +110,8 @@ test('Color and Typography variables are offered only in their own pickers', () 
   assert.ok(leaves(doc.Primitives).every(({ token }) => token.$extensions[EXT].scopes === undefined));
 });
 
-test('the 15 text styles bind all five properties to Typography variables', () => {
-  assert.equal(styles.length, 15);
+test('the 17 text styles bind all five properties to Typography variables', () => {
+  assert.equal(styles.length, 17);
   const typography = new Set(leaves(doc.Typography).map(({ path }) => path.join('/')));
   for (const { name, bindings } of styles) {
     assert.deepEqual(Object.keys(bindings), ['font-family', 'font-size', 'font-weight', 'line-height', 'letter-spacing'], name);
