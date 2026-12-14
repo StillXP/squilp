@@ -92,3 +92,4 @@ Squilp's architecture decision records, numbered and never deleted. A superseded
 | 0086 | [The contribution forms' functions](0086-contribution-functions.md) | Accepted |
 | 0087 | [Popover in Figma](0087-popover-in-figma.md) | Accepted |
 | 0088 | [Bracket matches VolleyXP's design, with MatchView for details](0088-bracket-matches-volleyxp.md) | Accepted |
+| 0089 | [Root scripts start the two Storybooks](0089-root-storybook-scripts.md) | Accepted |
