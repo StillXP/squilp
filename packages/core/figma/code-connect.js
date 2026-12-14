@@ -224,6 +224,23 @@ export default {
   metadata: { nestable: true },
 }`);
 
+  // state is Figma's alone (0100). Figma's value is the shown words; when it
+  // is a plain number it becomes defaultValue, and min, max and step are
+  // written in the handoff.
+  add('Slider.figma.js', 'Slider', 'Slider', `
+const label = instance.getString('label')
+const shown = instance.getString('value').trim()
+const disabled = instance.getEnum('disabled', { true: true, false: false })
+const description = instance.getBoolean('showDescription') ? instance.getString('description') : undefined
+const number = /^-?\\d+(\\.\\d+)?$/.test(shown) ? shown : undefined
+
+export default {
+  example: figma.code\`<Slider label="\${label}" min={0} max={100}\${number ? \` defaultValue={\${number}}\` : ''}\${description ? \` description="\${description}"\` : ''}\${disabled ? ' disabled' : ''} />\`,
+  imports: [${JSON.stringify(IMPORT('Slider'))}],
+  id: 'slider',
+  metadata: { nestable: true },
+}`);
+
   // state is Figma's alone (0099).
   add('Switch.figma.js', 'Switch', 'Switch', `
 const label = instance.getString('label')

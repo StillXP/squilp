@@ -173,6 +173,19 @@ export const figmaProps = {
     description: { figma: 'description', property: 'description', status: 'Differs', notes: 'Shown when the Figma-only showDescription is on.' },
     disabled: { figma: 'disabled', property: 'disabled', status: 'Aligned', notes: 'Same name. Drawn at the default state.' },
   },
+  Slider: {
+    label: { figma: 'label', property: 'label', status: 'Aligned', notes: 'Same name. What the number is.' },
+    value: { figma: 'value', property: 'value', status: 'Differs', notes: 'Figma writes the shown value as text, and draws the thumb at 60%; code takes a number.' },
+    defaultValue: { figma: '(value)', figmaType: 'Use value', status: 'Differs', notes: 'Where an uncontrolled slider starts; min without it.' },
+    onValueChange: { figma: '(none)', figmaType: 'Not modelled', status: 'Code only', notes: 'Behavior.' },
+    min: { figma: '(none)', figmaType: 'Write it in the handoff', status: 'Code only', notes: 'The lowest value.' },
+    max: { figma: '(none)', figmaType: 'Write it in the handoff', status: 'Code only', notes: 'The highest value.' },
+    step: { figma: '(none)', figmaType: 'Write it in the handoff', status: 'Code only', notes: 'How far a step moves it.' },
+    formatValue: { figma: '(value)', figmaType: 'Write the words in value', status: 'Code only', notes: 'Figma\u2019s value is already words, such as "15 minutes".' },
+    description: { figma: 'description', property: 'description', status: 'Differs', notes: 'Shown when the Figma-only showDescription is on.' },
+    disabled: { figma: 'disabled', property: 'disabled', status: 'Aligned', notes: 'Same name. Drawn at the default state.' },
+    name: { figma: '(none)', figmaType: 'Not modelled', status: 'Code only', notes: 'Web only: the field\u2019s name in a form.' },
+  },
   Select: {
     label: { figma: 'label', property: 'label', status: 'Aligned', notes: 'Same name. The visible label, which is also the name.' },
     options: { figma: '(none)', figmaType: 'Not modelled', status: 'Code only', notes: 'The list is the browser\u2019s or the phone\u2019s. Write the options in the handoff.' },
@@ -502,6 +515,19 @@ export function pages({ metadata, icons, lists, version }) {
       width: 320,
       sample: { label: 'Show scores live', description: 'Scores update as each rally ends.' },
     },
+    {
+      ...base('Slider'),
+      name: 'Slider',
+      page: 'Slider',
+      kind: 'slider',
+      variants: [
+        { state: 'default', disabled: false },
+        { state: 'focus', disabled: false },
+        { state: 'default', disabled: true },
+      ],
+      width: 320,
+      sample: { label: 'Break between matches', value: '15 minutes', description: 'Teams warm up during the break.', fill: 0.6 },
+    },
   ];
 }
 
@@ -655,7 +681,7 @@ async function inFigma(PAGE) {
   }
   // #end
 
-  // #kinds grid,text,heading,icon,stack,button,iconbutton,buttongroup,link,card,popover,textfield,textarea,select,combobox,checkbox,radiogroup,switch
+  // #kinds grid,text,heading,icon,stack,button,iconbutton,buttongroup,link,card,popover,textfield,textarea,select,combobox,checkbox,radiogroup,switch,slider
   // The component pages of other components, for instances (Stack's samples).
   const setOn = async (pageName, setName) => {
     const other = figma.root.children.find((candidate) => candidate.name === pageName);
@@ -858,7 +884,7 @@ async function inFigma(PAGE) {
   };
   // #end
 
-  // #kinds stack,button,iconbutton,buttongroup,link,card,popover,textfield,textarea,select,combobox,checkbox,radiogroup,switch
+  // #kinds stack,button,iconbutton,buttongroup,link,card,popover,textfield,textarea,select,combobox,checkbox,radiogroup,switch,slider
   // A grid with one row per value of the first properties (parts of them), for
   // sets whose variants differ in size so much that wrapping mixes the rows.
   const arrangeRows = (set, parts = 1) => {
@@ -1775,6 +1801,157 @@ async function inFigma(PAGE) {
         area.appendChild(row);
         row.appendChild(closed.createInstance());
         row.appendChild(opened.createInstance());
+      }),
+    );
+  }
+  // #end
+
+  // #kinds slider
+  // Slider: the label and the value on one row, the description, then the
+  // track (0100). The track is a quarter of size/icon/sm tall, filled with the
+  // accent to the thumb, drawn at sample.fill; the thumb is size/icon/md,
+  // raised, with a thick accent border. state is Figma's alone.
+  if (PAGE.kind === 'slider') {
+    column1.push(await docs());
+    const thin = resolved(variable('border/width/thin'));
+    const thick = resolved(variable('border/width/thick'));
+    const knob = resolved(variable('size/icon/md'));
+    const bar = resolved(variable('size/icon/sm')) / 4;
+    const reach = resolved(variable('size/target/min'));
+    const words = async (parent, name, characters, style, color) => {
+      let node = parent.findChild((child) => child.type === 'TEXT' && child.name === name);
+      if (!node) node = await text(characters, style, color, name);
+      else node.componentPropertyReferences = {};
+      await node.setTextStyleIdAsync(textStyle(style).id);
+      node.fills = [paint(color)];
+      return node;
+    };
+    const frameIn = (parent, name, direction) => {
+      let frame = parent.findChild((child) => child.type === 'FRAME' && child.name === name);
+      if (!frame) frame = figma.createAutoLayout(direction, { name });
+      frame.fills = [];
+      return frame;
+    };
+    const shape = (parent, type, name) => {
+      let node = parent.findChild((child) => child.type === type && child.name === name);
+      if (!node) {
+        node = type === 'ELLIPSE' ? figma.createEllipse() : figma.createRectangle();
+        node.name = name;
+        parent.appendChild(node);
+      }
+      return node;
+    };
+    const variantName = (entry) => `state=${entry.state}, disabled=${entry.disabled}`;
+    const set = await upsertSet(
+      PAGE.name,
+      PAGE.variants.map((entry) => ({
+        name: variantName(entry),
+        build: async (component) => {
+          component.layoutMode = 'VERTICAL';
+          component.primaryAxisSizingMode = 'AUTO';
+          component.counterAxisSizingMode = 'FIXED';
+          component.resize(PAGE.width, component.height);
+          bind(component, ['itemSpacing'], 'space/stack/xs');
+          component.fills = [];
+          component.clipsContent = false;
+          const top = frameIn(component, 'top', 'HORIZONTAL');
+          top.primaryAxisAlignItems = 'SPACE_BETWEEN';
+          top.counterAxisAlignItems = 'BASELINE';
+          bind(top, ['itemSpacing'], 'space/inline/md');
+          const label = await words(top, 'label', PAGE.sample.label, 'label/md', entry.disabled ? 'color/text/disabled' : 'color/text/default');
+          const value = await words(top, 'value', PAGE.sample.value, 'body/md', entry.disabled ? 'color/text/muted' : 'color/text/default');
+          [label, value].forEach((node, index) => top.insertChild(index, node));
+          const description = await words(component, 'description', PAGE.sample.description, 'body/sm', 'color/text/muted');
+          // The track: a frame as wide as the slider and size/target/min tall,
+          // drawn without auto layout so the thumb can sit anywhere along it.
+          let area = component.findChild((child) => child.type === 'FRAME' && child.name === 'track');
+          if (!area) {
+            area = figma.createFrame();
+            area.name = 'track';
+          }
+          area.fills = [];
+          area.clipsContent = false;
+          const kept = [top, description, area];
+          kept.forEach((node, index) => component.insertChild(index, node));
+          for (const extra of component.children.filter((node) => !kept.includes(node))) extra.remove();
+          for (const node of [top, description]) node.layoutSizingHorizontal = 'FILL';
+          description.textAutoResize = 'HEIGHT';
+          area.resize(PAGE.width, reach);
+          area.layoutSizingHorizontal = 'FILL';
+          const done = entry.disabled ? 'color/text/disabled' : 'color/background/accent';
+          const rail = shape(area, 'RECTANGLE', 'rail');
+          rail.resize(PAGE.width - knob, bar);
+          rail.x = knob / 2;
+          rail.y = (reach - bar) / 2;
+          corners(rail, 'radius/pill');
+          rail.fills = [paint(entry.disabled ? 'color/border/disabled' : 'color/border/strong')];
+          const filled = shape(area, 'RECTANGLE', 'fill');
+          filled.resize((PAGE.width - knob) * PAGE.sample.fill, bar);
+          filled.x = knob / 2;
+          filled.y = rail.y;
+          corners(filled, 'radius/pill');
+          filled.fills = [paint(done)];
+          const thumb = shape(area, 'ELLIPSE', 'thumb');
+          thumb.resize(knob, knob);
+          thumb.x = (PAGE.width - knob) * PAGE.sample.fill;
+          thumb.y = (reach - knob) / 2;
+          thumb.fills = [paint('color/background/raised')];
+          thumb.strokes = [paint(done)];
+          thumb.strokeAlign = 'INSIDE';
+          bind(thumb, ['strokeWeight'], 'border/width/thick');
+          const parts = [rail, filled, thumb];
+          if (entry.state === 'focus') {
+            const ring = shape(area, 'ELLIPSE', 'focus ring');
+            const out = thin + thick;
+            ring.resize(knob + 2 * out, knob + 2 * out);
+            ring.x = thumb.x - out;
+            ring.y = thumb.y - out;
+            ring.fills = [];
+            ring.strokes = [paint('color/border/focus')];
+            ring.strokeAlign = 'INSIDE';
+            bind(ring, ['strokeWeight'], 'border/width/thick');
+            parts.push(ring);
+          }
+          parts.forEach((node, index) => area.insertChild(index, node));
+          for (const extra of area.children.filter((node) => !parts.includes(node))) extra.remove();
+          for (const node of parts) node.constraints = { horizontal: 'SCALE', vertical: 'CENTER' };
+        },
+      })),
+      page,
+      `${PAGE.docs.summary} Set the label and the shown value; state draws focus. Write min, max and step in the handoff. ${PAGE.docs.link}`,
+    );
+    const ensureOn = (name, type, defaultValue) => {
+      const key = propertyKey(set, name);
+      if (key) {
+        set.editComponentProperty(key, { defaultValue });
+        return key;
+      }
+      return set.addComponentProperty(name, type, defaultValue);
+    };
+    const keys = {
+      label: ensureOn('label', 'TEXT', PAGE.sample.label),
+      value: ensureOn('value', 'TEXT', PAGE.sample.value),
+      description: ensureOn('description', 'TEXT', PAGE.sample.description),
+      showDescription: ensureOn('showDescription', 'BOOLEAN', false),
+    };
+    for (const component of set.children) {
+      component.findOne((node) => node.name === 'label').componentPropertyReferences = { characters: keys.label };
+      component.findOne((node) => node.name === 'value').componentPropertyReferences = { characters: keys.value };
+      component.findOne((node) => node.name === 'description').componentPropertyReferences = { characters: keys.description, visible: keys.showDescription };
+    }
+    arrangeRows(set, 1);
+    componentNode = set;
+    column1.push(set);
+    propsFrame = await props(set);
+    const resting = set.children.find((node) => node.name === variantName({ state: 'default', disabled: false }));
+    column1.push(
+      await prototype(async (area) => {
+        const pause = resting.createInstance();
+        pause.setProperties({ [keys.showDescription]: true });
+        area.appendChild(pause);
+        const points = resting.createInstance();
+        points.setProperties({ [keys.label]: 'Points to win a set', [keys.value]: '21' });
+        area.appendChild(points);
       }),
     );
   }
@@ -2915,7 +3092,7 @@ async function inFigma(PAGE) {
   }
   // #end
 
-  // #kinds grid,text,heading,icon,stack,button,iconbutton,buttongroup,link,card,popover,textfield,textarea,select,combobox,checkbox,radiogroup,switch
+  // #kinds grid,text,heading,icon,stack,button,iconbutton,buttongroup,link,card,popover,textfield,textarea,select,combobox,checkbox,radiogroup,switch,slider
   let y = 0;
   for (const node of column1) {
     node.x = 0;
@@ -2990,7 +3167,7 @@ export function pageScript(page) {
 export async function loadInputs() {
   const dir = new URL('../metadata/components/', import.meta.url);
   const metadata = {};
-  for (const file of ['button', 'button-group', 'grid', 'heading', 'icon', 'icon-button', 'link', 'card', 'checkbox', 'combobox', 'popover', 'radio-group', 'select', 'stack', 'switch', 'text', 'text-area', 'text-field']) {
+  for (const file of ['button', 'button-group', 'grid', 'heading', 'icon', 'icon-button', 'link', 'card', 'checkbox', 'combobox', 'popover', 'radio-group', 'select', 'slider', 'stack', 'switch', 'text', 'text-area', 'text-field']) {
     const entry = JSON.parse(readFileSync(new URL(`${file}.json`, dir), 'utf8'));
     metadata[entry.code] = entry;
   }

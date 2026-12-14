@@ -1,0 +1,118 @@
+/*
+ * The label and the value on one row, the description, then the track
+ * (0100). The track is a quarter of size.icon.sm tall, color.border.strong,
+ * filled with the accent up to the thumb; --fill, set from the value, says how
+ * far. The thumb is size.icon.md, raised, with a thick accent border. The
+ * input is size.target.min tall, so the thumb is easy to reach.
+ */
+.slider {
+  display: flex;
+  flex-direction: column;
+  gap: var(--squilp-space-stack-xs);
+}
+
+.top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--squilp-space-inline-md);
+}
+
+.label {
+  color: var(--squilp-color-text-default);
+}
+
+.value {
+  color: var(--squilp-color-text-default);
+  font-variant-numeric: tabular-nums;
+}
+
+.description {
+  margin: 0;
+  color: var(--squilp-color-text-muted);
+}
+
+.input {
+  --track: calc(var(--squilp-size-icon-sm) / 4);
+  --done: var(--squilp-color-background-accent);
+  --left: var(--squilp-color-border-strong);
+
+  appearance: none;
+  inline-size: 100%;
+  block-size: var(--squilp-size-target-min);
+  margin: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.input::-webkit-slider-runnable-track {
+  block-size: var(--track);
+  border-radius: var(--squilp-radius-pill);
+  background: linear-gradient(to right, var(--done) var(--fill), var(--left) var(--fill));
+}
+
+.input:dir(rtl)::-webkit-slider-runnable-track {
+  background: linear-gradient(to left, var(--done) var(--fill), var(--left) var(--fill));
+}
+
+.input::-moz-range-track {
+  block-size: var(--track);
+  border-radius: var(--squilp-radius-pill);
+  background: var(--left);
+}
+
+.input::-moz-range-progress {
+  block-size: var(--track);
+  border-radius: var(--squilp-radius-pill);
+  background: var(--done);
+}
+
+.input::-webkit-slider-thumb {
+  appearance: none;
+  box-sizing: border-box;
+  inline-size: var(--squilp-size-icon-md);
+  block-size: var(--squilp-size-icon-md);
+  margin-block-start: calc((var(--track) - var(--squilp-size-icon-md)) / 2);
+  border: var(--squilp-border-width-thick) solid var(--done);
+  border-radius: var(--squilp-radius-pill);
+  background: var(--squilp-color-background-raised);
+}
+
+.input::-moz-range-thumb {
+  box-sizing: border-box;
+  inline-size: var(--squilp-size-icon-md);
+  block-size: var(--squilp-size-icon-md);
+  border: var(--squilp-border-width-thick) solid var(--done);
+  border-radius: var(--squilp-radius-pill);
+  background: var(--squilp-color-background-raised);
+}
+
+.input:focus-visible {
+  outline: none;
+}
+
+.input:focus-visible::-webkit-slider-thumb {
+  outline: var(--squilp-border-width-thick) solid var(--squilp-color-border-focus);
+  outline-offset: var(--squilp-border-width-thin);
+}
+
+.input:focus-visible::-moz-range-thumb {
+  outline: var(--squilp-border-width-thick) solid var(--squilp-color-border-focus);
+  outline-offset: var(--squilp-border-width-thin);
+}
+
+.disabled .input {
+  --done: var(--squilp-color-text-disabled);
+  --left: var(--squilp-color-border-disabled);
+
+  cursor: not-allowed;
+}
+
+.disabled .label {
+  color: var(--squilp-color-text-disabled);
+}
+
+/* The value stays readable when disabled: it is text, not part of the control. */
+.disabled .value {
+  color: var(--squilp-color-text-muted);
+}

@@ -1,0 +1,161 @@
+{
+  "$schema": "../component.schema.json",
+  "name": "Slider",
+  "code": "Slider",
+  "category": "Inputs",
+  "summary": "A number picked by dragging along a track, such as the points to win a set.",
+  "status": "alpha",
+  "platforms": {
+    "web": {
+      "supported": true
+    },
+    "ios": {
+      "supported": true
+    },
+    "android": {
+      "supported": true
+    }
+  },
+  "usage": {
+    "when": [
+      "For a number in a known range where the exact value matters less than moving it quickly, such as a break between matches.",
+      "With the value shown beside the label, written with formatValue when it has a unit.",
+      "With a step that matches the choices people really make."
+    ],
+    "whenNot": [
+      {
+        "situation": "An exact number, or a range so wide that a step is hard to hit.",
+        "instead": "Text field"
+      },
+      {
+        "situation": "A few named choices.",
+        "instead": "Radio group"
+      }
+    ]
+  },
+  "tokens": [
+    "color.text.default",
+    "color.text.muted",
+    "color.text.disabled",
+    "color.background.raised",
+    "color.background.accent",
+    "color.border.strong",
+    "color.border.disabled",
+    "color.border.focus",
+    "border.width.thin",
+    "border.width.thick",
+    "radius.pill",
+    "size.icon.md",
+    "size.icon.sm",
+    "size.target.min",
+    "space.stack.xs",
+    "space.inline.md",
+    "text.label.md",
+    "text.body.md",
+    "text.body.sm"
+  ],
+  "accessibility": {
+    "role": "A slider, named by its visible label: the browser’s range input on the web, a view with the adjustable role on iOS and Android.",
+    "keyboard": [
+      {
+        "keys": "Tab and Shift+Tab",
+        "action": "Move to and from the slider."
+      },
+      {
+        "keys": "Arrow keys",
+        "action": "Move it a step."
+      },
+      {
+        "keys": "Page Up and Page Down",
+        "action": "Move it a larger step."
+      },
+      {
+        "keys": "Home and End",
+        "action": "Move it to the lowest or highest value."
+      }
+    ],
+    "announced": [
+      "Its label, \"slider\" or \"adjustable\", and its value, in formatValue’s words when given.",
+      "Then the description.",
+      "On iOS and Android, swiping up or down moves it a step."
+    ],
+    "tests": []
+  },
+  "api": {
+    "props": [
+      {
+        "name": "label",
+        "type": "string",
+        "required": true,
+        "description": "The visible label above the track, which is also its name."
+      },
+      {
+        "name": "value",
+        "type": "number",
+        "required": false,
+        "description": "The value, when the parent controls it."
+      },
+      {
+        "name": "defaultValue",
+        "type": "number",
+        "required": false,
+        "description": "Where it starts, when it keeps its own state. Without it, the slider starts at min."
+      },
+      {
+        "name": "onValueChange",
+        "type": "(value: number) => void",
+        "required": false,
+        "description": "Called with the new value as it moves."
+      },
+      {
+        "name": "min",
+        "type": "number",
+        "default": "0",
+        "required": false,
+        "description": "The lowest value."
+      },
+      {
+        "name": "max",
+        "type": "number",
+        "default": "100",
+        "required": false,
+        "description": "The highest value."
+      },
+      {
+        "name": "step",
+        "type": "number",
+        "default": "1",
+        "required": false,
+        "description": "How far one step moves it, by arrow key or by swipe."
+      },
+      {
+        "name": "formatValue",
+        "type": "(value: number) => string",
+        "required": false,
+        "description": "Writes the value for people and screen readers, such as \"15 minutes\". Without it, the number is shown."
+      },
+      {
+        "name": "description",
+        "type": "string",
+        "required": false,
+        "description": "Help under the label. Screen readers read it after the name."
+      },
+      {
+        "name": "disabled",
+        "type": "boolean",
+        "default": false,
+        "required": false,
+        "description": "Whether it is turned off."
+      },
+      {
+        "name": "name",
+        "type": "string",
+        "required": false,
+        "description": "The field's name in a form.",
+        "platformOnly": [
+          "web"
+        ]
+      }
+    ]
+  }
+}

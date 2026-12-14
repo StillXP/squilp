@@ -1,0 +1,82 @@
+---
+title: Slider
+description: A number picked by dragging along a track, such as the points to win a set.
+---
+
+## Overview
+
+Slider picks a number in a known range by dragging a thumb along a track, with the value always shown beside the label (0100). Status: Alpha on web, iOS and Android.
+
+```tsx
+import { Slider } from '@squilp/react'; // or '@squilp/react-native'
+
+<Slider
+  label="Break between matches"
+  min={0}
+  max={30}
+  step={5}
+  value={breakMinutes}
+  onValueChange={setBreakMinutes}
+  formatValue={(minutes) => `${minutes} minutes`}
+/>
+```
+
+## When to use
+
+- For a number in a known range, where moving it quickly matters more than typing it.
+- With a step that matches the choices people really make, such as 5 minutes.
+- For an exact number, or a range too wide to hit a step, use Text field. For a few named choices, use Radio group.
+
+## Anatomy
+
+The label (`label-md`) with the value (`body-md`) at the end of its row, the description (`body-sm`, muted), then the track with its fill and the thumb.
+
+## Variants and states
+
+- **The value:** the fill runs from the start of the track to the thumb.
+- **Focus:** a `border.width.thick` outline in `color.border.focus` around the thumb on the web.
+- **Disabled:** the disabled colors; it cannot be moved. The value stays readable.
+
+## Platform notes
+
+- **Web:** the browser's range input, styled. `name` sends the value with a form.
+- **iOS and Android:** drawn by Squilp, since React Native has no slider of its own. Drag the thumb or press along the track; the whole row is at least `size.target.min` tall.
+- Screenshots come with the Beta release.
+
+## Accessibility
+
+- **Role:** a slider ("adjustable" on iOS), named by its label.
+- **Announced:** the label and the value, in `formatValue`'s words when given, then the description.
+- **Keyboard (web):** arrow keys move a step; Page Up and Page Down move further; Home and End go to the ends.
+- **Screen readers on iOS and Android:** swipe up or down to move a step.
+- **Test record:** not tested yet.
+
+## Tokens
+
+`color.text.default`, `color.text.muted`, `color.text.disabled`, `color.background.raised`, `color.background.accent`, `color.border.strong`, `color.border.disabled`, `color.border.focus`, `border.width.thin`, `border.width.thick`, `radius.pill`, `size.icon.md`, `size.icon.sm`, `size.target.min`, `space.stack.xs`, `space.inline.md`, `text.label.md`, `text.body.md` and `text.body.sm`.
+
+## API
+
+| Prop | Values | Default | Notes |
+| --- | --- | --- | --- |
+| `label` | string | Required | What the number is, and its name |
+| `value` | number | None | When the parent controls it |
+| `defaultValue` | number | `min` | When it keeps its own state |
+| `onValueChange` | function | None | Called with the new value as it moves |
+| `min` | number | `0` | |
+| `max` | number | `100` | |
+| `step` | number | `1` | |
+| `formatValue` | function | None | Writes the value, such as "15 minutes" |
+| `description` | string | None | Help under the label |
+| `disabled` | boolean | `false` | |
+| `name` | string | None | Web only |
+
+## Do and don't
+
+- **Do** give units with `formatValue`, so the value reads on its own.
+- **Do** choose a step people can hit with a finger.
+- **Don't** use a slider for a value people need to set exactly; use Text field.
+
+## Changelog
+
+- First version, at Alpha.
