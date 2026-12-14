@@ -20,9 +20,9 @@ const won = (matchId: string, winnerId: string, sets: [number[], number[]], extr
 // Eight teams: the quarterfinals played, one semifinal live, one upcoming.
 export const demoMatches: BracketMatchData[] = [
   won('r1-m1', 't1', [[21, 21], [15, 18]]),
-  won('r1-m2', 't5', [[21, 18, 15], [17, 21, 12]]),
+  won('r1-m2', 't5', [[17, 21, 12], [21, 18, 15]]),
   won('r1-m3', 't2', [[21, 21], [14, 19]]),
-  won('r1-m4', 't6', [[19, 21, 15], [21, 17, 13]]),
+  won('r1-m4', 't6', [[21, 17, 13], [19, 21, 15]]),
   { matchId: 'r2-m1', status: 'live', location: 'Court 1', team1Score: { setScores: [21, 12], totalSets: 1 }, team2Score: { setScores: [18, 15], totalSets: 0 }, videoUrl: 'https://example.com/live' },
   { matchId: 'r2-m2', status: 'upcoming', location: 'Court 2', startTime: '2:00 PM' },
   { matchId: 'r3-m1', status: 'upcoming', location: 'Center court', startTime: '5:00 PM' },

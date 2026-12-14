@@ -16,6 +16,9 @@ export const SingleElimination: Story = {
   play: async ({ canvas, userEvent }) => {
     const tree = canvas.getByRole('tree', { name: 'Bracket' });
     const first = within(tree).getByRole('treeitem', { name: /^Quarterfinal - W1:/ });
+    // The winner has the most sets: the summary says so.
+    within(tree).getByRole('treeitem', { name: /^Quarterfinal - W2: .*1 to 2 in sets, won by Whitfield\/Castillo/ });
+    within(tree).getByRole('treeitem', { name: /^Quarterfinal - W4: .*1 to 2 in sets, won by Ibarra\/Kowal/ });
     // One tab stop for the whole bracket; arrow keys move as it is drawn.
     await userEvent.tab();
     await expect(first).toHaveFocus();
