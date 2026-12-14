@@ -1,4 +1,5 @@
 export { Alert, type AlertProps } from './components/Alert/Alert.js';
+export { Avatar, type AvatarProps } from './components/Avatar/Avatar.js';
 export { Badge, type BadgeProps } from './components/Badge/Badge.js';
 export { Button, type ButtonProps } from './components/Button/Button.js';
 export { Card, type CardProps } from './components/Card/Card.js';

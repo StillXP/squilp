@@ -1,0 +1,67 @@
+---
+title: Avatar
+description: A person's or a team's picture, or their initials when there is none.
+---
+
+## Overview
+
+Avatar shows a person's or a team's picture, or their initials when there is no picture (0112). Status: Alpha on web, iOS and Android.
+
+```tsx
+import { Avatar } from '@squilp/react'; // or '@squilp/react-native'
+
+<Avatar name="Net Gains VC" src={team.crest} shape="square" />
+```
+
+## When to use
+
+- Next to a person's or a team's name, in lists, match cards and standings.
+- Square for a team's crest, a circle for a person.
+- For an icon of a kind of thing, use Icon. For a count or a status, use Badge.
+
+## Anatomy
+
+A square of `size.control`, cut to a circle or to the control radius, holding the picture. Without one, the initials of the first two words of `name`, in label text on `color.background.accent-subtle`.
+
+## Variants and states
+
+- **Sizes:** `sm`, `md` (default) and `lg`, from `size.control`, so avatars line up with buttons and fields in a row.
+- **Shapes:** `circle` (default) for people, `square` for team crests.
+- **No picture:** with no `src`, or when it fails to load, the initials show.
+
+## Platform notes
+
+- **Web:** an `img` with `name` as its alt text; the initials are a `span` with the image role.
+- **iOS and Android:** an `Image`, or a view with the image role holding the initials.
+- Screenshots come with the Beta release.
+
+## Accessibility
+
+- **Role:** an image named by `name`.
+- **Decorative:** when the name is written next to it, use `decorative`, so screen readers do not say the name twice.
+- **Keyboard:** not focusable.
+- **Test record:** not tested yet.
+
+## Tokens
+
+`size.control.sm`, `size.control.md`, `size.control.lg`, `radius.pill`, `radius.control`, `color.background.subtle`, `color.background.accent-subtle`, `color.text.on-accent-subtle` and the label text styles.
+
+## API
+
+| Prop | Values | Default | Notes |
+| --- | --- | --- | --- |
+| `name` | string | required | Names it and gives the initials |
+| `src` | string | none | The picture's address |
+| `size` | `sm`, `md`, `lg` | `md` | From `size.control` |
+| `shape` | `circle`, `square` | `circle` | |
+| `decorative` | boolean | `false` | Hides it from screen readers |
+
+## Do and don't
+
+- **Do** use the full name, not the initials: Avatar writes them.
+- **Do** make it decorative when the name is next to it.
+- **Don't** use it for a generic person icon; use Icon.
+
+## Changelog
+
+- First version, at Alpha.

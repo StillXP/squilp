@@ -1,0 +1,51 @@
+/*
+ * A square of size.control (0112), cut to a circle for people or to the
+ * control radius for team crests. Without an image, the initials sit on
+ * accent-subtle in on-accent-subtle.
+ */
+.avatar {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  overflow: hidden;
+  object-fit: cover;
+  vertical-align: middle;
+  background-color: var(--squilp-color-background-subtle);
+}
+
+.sm {
+  inline-size: var(--squilp-size-control-sm);
+  block-size: var(--squilp-size-control-sm);
+}
+
+.md {
+  inline-size: var(--squilp-size-control-md);
+  block-size: var(--squilp-size-control-md);
+}
+
+.lg {
+  inline-size: var(--squilp-size-control-lg);
+  block-size: var(--squilp-size-control-lg);
+}
+
+.circle {
+  border-radius: var(--squilp-radius-pill);
+}
+
+.square {
+  border-radius: var(--squilp-radius-control);
+}
+
+.initials {
+  color: var(--squilp-color-text-on-accent-subtle);
+  background-color: var(--squilp-color-background-accent-subtle);
+  user-select: none;
+}
+
+@media (forced-colors: active) {
+  .avatar {
+    border: var(--squilp-border-width-thin) solid CanvasText;
+  }
+}
