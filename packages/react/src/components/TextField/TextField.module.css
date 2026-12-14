@@ -1,0 +1,112 @@
+/*
+ * A label, an optional description, the box and an optional error, stacked
+ * (0093). The box draws the border and focus ring around the input and its
+ * icon, prefix, suffix and password button. An error adds an inset shadow the
+ * width of a thin border, so the border looks thick without moving the text.
+ */
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--squilp-space-stack-xs);
+  inline-size: 100%;
+  min-inline-size: 0;
+}
+
+.label {
+  color: var(--squilp-color-text-default);
+}
+
+.required {
+  color: var(--squilp-color-text-danger);
+}
+
+.description {
+  margin: 0;
+  color: var(--squilp-color-text-muted);
+}
+
+.control {
+  display: flex;
+  align-items: center;
+  gap: var(--squilp-space-inline-sm);
+  min-block-size: var(--squilp-size-control-md);
+  padding-inline: var(--squilp-space-inset-md);
+  border: var(--squilp-border-width-thin) solid var(--squilp-color-border-strong);
+  border-radius: var(--squilp-radius-control);
+  background-color: var(--squilp-color-background-raised);
+  color: var(--squilp-color-text-muted);
+  cursor: text;
+}
+
+.sm {
+  min-block-size: var(--squilp-size-control-sm);
+  padding-inline: var(--squilp-space-inset-sm);
+}
+
+/* The password button sits close to the end, its own padding doing the rest. */
+.button {
+  padding-inline-end: var(--squilp-space-inline-xs);
+}
+
+.lg {
+  min-block-size: var(--squilp-size-control-lg);
+}
+
+.control:focus-within {
+  outline: var(--squilp-border-width-thick) solid var(--squilp-color-border-focus);
+  outline-offset: var(--squilp-border-width-thin);
+}
+
+.invalid {
+  border-color: var(--squilp-color-border-danger);
+  box-shadow: inset 0 0 0 var(--squilp-border-width-thin) var(--squilp-color-border-danger);
+}
+
+.disabled {
+  border-color: var(--squilp-color-border-disabled);
+  background-color: var(--squilp-color-background-disabled);
+  color: var(--squilp-color-text-disabled);
+  cursor: not-allowed;
+}
+
+.input {
+  flex: 1;
+  min-inline-size: 0;
+  align-self: stretch;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--squilp-color-text-default);
+}
+
+.input:focus {
+  outline: none;
+}
+
+.input::placeholder {
+  color: var(--squilp-color-text-muted);
+  opacity: 1;
+}
+
+.input:disabled {
+  color: var(--squilp-color-text-disabled);
+  cursor: not-allowed;
+}
+
+.affix {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.error {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--squilp-space-inline-xs);
+  margin: 0;
+  color: var(--squilp-color-text-danger);
+}
+
+.error > :first-child {
+  flex-shrink: 0;
+  margin-block-start: var(--squilp-border-width-thick);
+}

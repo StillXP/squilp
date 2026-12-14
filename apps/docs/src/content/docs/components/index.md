@@ -16,7 +16,8 @@ description: The components Squilp ships, and their status on each platform.
 | [Link](/components/link/) | Beta | Web, iOS, Android |
 | [Card](/components/card/) | Beta | Web, iOS, Android |
 | [Popover](/components/popover/) | Beta | Web, iOS, Android |
+| [Text field](/components/text-field/) | Alpha | Web, iOS, Android |
 
-That completes the first wave. Bracket, in the VolleyXP product layer, builds on it next.
+That completes the first wave. The second, Inputs, starts with Text field.
 
 Every component gets a page here before it reaches Beta. Each page follows the same template: overview, when to use, anatomy, variants and states, platform notes, accessibility, tokens, API, do and don't, and changelog.

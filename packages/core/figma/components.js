@@ -90,6 +90,25 @@ export const figmaProps = {
     defaultOpen: { figma: '(open)', figmaType: 'Use open', status: 'Differs', notes: 'Where an uncontrolled popover starts. Draw it with open.' },
     onOpenChange: { figma: '(none)', figmaType: 'Not modelled', status: 'Code only', notes: 'Behavior. The prototype opens and closes it on a press.' },
   },
+  TextField: {
+    label: { figma: 'label', property: 'label', status: 'Aligned', notes: 'Same name. The visible label, which is also the name.' },
+    value: { figma: 'value', property: 'value', status: 'Differs', notes: 'Sample text in the field. Code takes the text from value or keeps its own.' },
+    defaultValue: { figma: '(value)', figmaType: 'Use value', status: 'Differs', notes: 'Where an uncontrolled field starts. Draw it with value.' },
+    onValueChange: { figma: '(none)', figmaType: 'Not modelled', status: 'Code only', notes: 'Behavior.' },
+    onBlur: { figma: '(none)', figmaType: 'Not modelled', status: 'Code only', notes: 'Behavior: a good moment to check what was typed.' },
+    description: { figma: 'description', property: 'description', status: 'Differs', notes: 'Shown when the Figma-only showDescription is on.' },
+    error: { figma: 'error', property: 'error', status: 'Differs', notes: 'Shown when invalid=true, Figma only. In code, setting error makes the field invalid.' },
+    type: { figma: 'showPasswordButton', property: 'showPasswordButton', status: 'Differs', notes: 'Only password looks different: it has Show password. The others change the keyboard. Write the type in the handoff.' },
+    size: { figma: 'size', property: 'size', status: 'Aligned', notes: 'Same names, values and default.' },
+    iconStart: { figma: 'iconStart', property: 'iconStart', status: 'Differs', notes: 'Shown when showIconStart is on. Code takes an icon name; Figma swaps an Icons/<name> component.' },
+    prefix: { figma: 'prefix', property: 'prefix', status: 'Differs', notes: 'Shown when showPrefix is on.' },
+    suffix: { figma: 'suffix', property: 'suffix', status: 'Differs', notes: 'Shown when showSuffix is on.' },
+    placeholder: { figma: '(value)', figmaType: 'Draw it in value, in color/text/muted', status: 'Differs', notes: 'Not a property. Write it in the handoff.' },
+    required: { figma: 'required', property: 'required', status: 'Aligned', notes: 'Same name and default. Shows the asterisk.' },
+    disabled: { figma: 'disabled', property: 'disabled', status: 'Differs', notes: 'Drawn only with state=default and invalid=false. state, Figma only, draws focus.' },
+    autoComplete: { figma: '(none)', figmaType: 'Not modelled', status: 'Code only', notes: 'Changes nothing you can see. Write it in the handoff for fields about the person.' },
+    name: { figma: '(none)', figmaType: 'Not modelled', status: 'Code only', notes: 'Web only: the field\u2019s name in a form.' },
+  },
   IconButton: {
     icon: { figma: 'icon', property: 'icon', status: 'Differs', notes: 'Code takes an icon name; Figma swaps in an Icons/<name> component.' },
     label: { figma: '(none)', figmaType: 'Not modelled', status: 'Code only', notes: 'Required in code: the name screen readers read. Write it in the handoff for every instance.' },
@@ -150,6 +169,19 @@ function linkVariants(variants) {
           icon: external ? 'external' : variant === 'standalone' ? 'next' : null,
         });
       }
+    }
+  }
+  return list;
+}
+
+// Every Text field variant: each size, with focus, invalid and disabled drawn
+// as Figma-only states (0093). disabled is drawn only at state=default. The
+// default comes first.
+function textFieldVariants(sizes) {
+  const list = [];
+  for (const size of [sizes.default, ...sizes.values.filter((value) => value !== sizes.default)]) {
+    for (const [state, invalid, disabled] of [['default', false, false], ['focus', false, false], ['default', true, false], ['focus', true, false], ['default', false, true]]) {
+      list.push({ size, state, invalid, disabled });
     }
   }
   return list;
@@ -284,6 +316,18 @@ export function pages({ metadata, icons, lists, version }) {
       trigger: 'Match details',
       title: 'Quarterfinal - W1',
       body: 'Winner advances to Semifinal - W5. Loser finishes 5th.',
+    },
+    {
+      ...base('TextField'),
+      name: 'Text field',
+      page: 'Text field',
+      kind: 'textfield',
+      variants: textFieldVariants(prop('TextField', 'size')),
+      glyphs: icons.map((icon) => icon.name),
+      iconStart: 'search',
+      // A field's usual width in a form.
+      width: 320,
+      sample: { label: 'Team name', value: 'Lopez/Reyes', description: 'As it appears on the bracket.', error: 'Enter a team name.', prefix: '$', suffix: 'pts' },
     },
   ];
 }
@@ -438,7 +482,7 @@ async function inFigma(PAGE) {
   }
   // #end
 
-  // #kinds grid,text,heading,icon,stack,button,iconbutton,buttongroup,link,card,popover
+  // #kinds grid,text,heading,icon,stack,button,iconbutton,buttongroup,link,card,popover,textfield
   // The component pages of other components, for instances (Stack's samples).
   const setOn = async (pageName, setName) => {
     const other = figma.root.children.find((candidate) => candidate.name === pageName);
@@ -641,7 +685,7 @@ async function inFigma(PAGE) {
   };
   // #end
 
-  // #kinds stack,button,iconbutton,buttongroup,link,card,popover
+  // #kinds stack,button,iconbutton,buttongroup,link,card,popover,textfield
   // A grid with one row per value of the first properties (parts of them), for
   // sets whose variants differ in size so much that wrapping mixes the rows.
   const arrangeRows = (set, parts = 1) => {
@@ -1563,7 +1607,201 @@ async function inFigma(PAGE) {
   }
   // #end
 
-  // #kinds grid,text,heading,icon,stack,button,iconbutton,buttongroup,link,card,popover
+  // #kinds textfield
+  // Text field: the label with its asterisk, the description, the box and the
+  // error (0093). Texts linked to a property share their styling, so each is
+  // unlinked while it is styled and linked again once every variant is built.
+  if (PAGE.kind === 'textfield') {
+    column1.push(await docs());
+    const glyphSet = async (name) => setOn('Icon', `Icons/${name}`);
+    const glyphs = await Promise.all(PAGE.glyphs.map(glyphSet));
+    const glyphFor = (name) => glyphs[PAGE.glyphs.indexOf(name)].defaultVariant;
+    const iconButtons = await setOn('Icon button', 'Icon button');
+    const eye = iconButtons.children.find((node) => node.name === 'variant=tertiary, size=sm, state=default, disabled=false, loading=false');
+    const thin = resolved(variable('border/width/thin'));
+    const thick = resolved(variable('border/width/thick'));
+    const fieldName = (entry) => `size=${entry.size}, state=${entry.state}, invalid=${entry.invalid}, disabled=${entry.disabled}`;
+    const words = async (parent, name, characters, style, color) => {
+      let node = parent.findChild((child) => child.type === 'TEXT' && child.name === name);
+      if (!node) node = await text(characters, style, color, name);
+      else node.componentPropertyReferences = {};
+      await node.setTextStyleIdAsync(textStyle(style).id);
+      node.fills = [paint(color)];
+      return node;
+    };
+    const row = (parent, name, direction = 'HORIZONTAL') => {
+      let frame = parent.findChild((child) => child.type === 'FRAME' && child.name === name);
+      if (!frame) frame = figma.createAutoLayout(direction, { name });
+      frame.fills = [];
+      return frame;
+    };
+    const glyph = (parent, name, iconName, size, color) => {
+      let mark = parent.findChild((child) => child.type === 'INSTANCE' && child.name === name);
+      if (!mark) {
+        mark = glyphFor(iconName).createInstance();
+        mark.name = name;
+      } else {
+        // A hidden instance has no layers to reach: unlink and show it while it
+        // is styled. Its properties hide it again once every variant is built.
+        mark.componentPropertyReferences = {};
+        mark.visible = true;
+      }
+      bind(mark, ['width', 'height'], `size/icon/${size}`);
+      mark.findOne((node) => node.name === 'glyph').fills = [paint(color)];
+      return mark;
+    };
+    const set = await upsertSet(
+      PAGE.name,
+      PAGE.variants.map((entry) => ({
+        name: fieldName(entry),
+        build: async (component) => {
+          component.layoutMode = 'VERTICAL';
+          component.primaryAxisSizingMode = 'AUTO';
+          component.counterAxisSizingMode = 'FIXED';
+          component.resize(PAGE.width, component.height);
+          bind(component, ['itemSpacing'], 'space/stack/xs');
+          component.fills = [];
+          component.clipsContent = false;
+          const top = row(component, 'label');
+          top.itemSpacing = 0;
+          const label = await words(top, 'label', PAGE.sample.label, 'label/md', 'color/text/default');
+          const star = await words(top, 'required', ' *', 'label/md', 'color/text/danger');
+          [label, star].forEach((node, index) => top.insertChild(index, node));
+          const description = await words(component, 'description', PAGE.sample.description, 'body/sm', 'color/text/muted');
+          const box = row(component, 'box');
+          box.counterAxisAlignItems = 'CENTER';
+          box.clipsContent = false;
+          bind(box, ['minHeight'], `size/control/${entry.size}`);
+          bind(box, ['itemSpacing'], 'space/inline/sm');
+          bind(box, ['paddingLeft', 'paddingRight'], entry.size === 'sm' ? 'space/inset/sm' : 'space/inset/md');
+          box.paddingTop = 0;
+          box.paddingBottom = 0;
+          corners(box, 'radius/control');
+          box.fills = [paint(entry.disabled ? 'color/background/disabled' : 'color/background/raised')];
+          box.strokes = [paint(entry.disabled ? 'color/border/disabled' : entry.invalid ? 'color/border/danger' : 'color/border/strong')];
+          box.strokeAlign = 'INSIDE';
+          bind(box, ['strokeWeight'], entry.invalid ? 'border/width/thick' : 'border/width/thin');
+          const muted = entry.disabled ? 'color/text/disabled' : 'color/text/muted';
+          const start = glyph(box, 'iconStart', PAGE.iconStart, 'md', muted);
+          const prefix = await words(box, 'prefix', PAGE.sample.prefix, 'body/md', muted);
+          const value = await words(box, 'value', PAGE.sample.value, 'body/md', entry.disabled ? 'color/text/disabled' : 'color/text/default');
+          const suffix = await words(box, 'suffix', PAGE.sample.suffix, 'body/md', muted);
+          let button = box.findChild((child) => child.type === 'INSTANCE' && child.name === 'password');
+          if (!button) {
+            button = eye.createInstance();
+            button.name = 'password';
+          } else {
+            button.componentPropertyReferences = {};
+            button.visible = true;
+          }
+          button.setProperties({ [propertyKey(iconButtons, 'icon')]: glyphFor('show').id });
+          const boxKept = [start, prefix, value, suffix, button];
+          boxKept.forEach((node, index) => box.insertChild(index, node));
+          value.layoutGrow = 1;
+          value.textAutoResize = 'HEIGHT';
+          value.textTruncation = 'ENDING';
+          value.maxLines = 1;
+          for (const extra of box.children.filter((node) => !boxKept.includes(node) && node.name !== 'focus ring')) extra.remove();
+          const kept = [top, description, box];
+          if (entry.invalid) {
+            const error = row(component, 'error');
+            bind(error, ['itemSpacing'], 'space/inline/xs');
+            const mark = glyph(error, 'icon', 'error', 'sm', 'color/text/danger');
+            const message = await words(error, 'message', PAGE.sample.error, 'body/sm', 'color/text/danger');
+            [mark, message].forEach((node, index) => error.insertChild(index, node));
+            for (const extra of error.children.filter((node) => node !== mark && node !== message)) extra.remove();
+            kept.push(error);
+          }
+          kept.forEach((node, index) => component.insertChild(index, node));
+          for (const node of kept.slice(1)) node.layoutSizingHorizontal = 'FILL';
+          description.textAutoResize = 'HEIGHT';
+          let ring = box.findChild((child) => child.type === 'RECTANGLE' && child.name === 'focus ring');
+          if (entry.state === 'focus') {
+            if (!ring) {
+              ring = figma.createRectangle();
+              ring.name = 'focus ring';
+              box.appendChild(ring);
+            }
+            ring.layoutPositioning = 'ABSOLUTE';
+            const out = thin + thick;
+            ring.resize(box.width + 2 * out, box.height + 2 * out);
+            ring.x = -out;
+            ring.y = -out;
+            ring.constraints = { horizontal: 'STRETCH', vertical: 'STRETCH' };
+            ring.fills = [];
+            ring.strokes = [paint('color/border/focus')];
+            ring.strokeAlign = 'INSIDE';
+            bind(ring, ['strokeWeight'], 'border/width/thick');
+            ring.cornerRadius = resolved(variable('radius/control')) + out;
+          }
+          if (entry.state !== 'focus' && ring) ring.remove();
+          for (const extra of component.children.filter((node) => !kept.includes(node))) extra.remove();
+          const message = component.findOne((node) => node.name === 'message');
+          if (message) {
+            message.layoutSizingHorizontal = 'FILL';
+            message.textAutoResize = 'HEIGHT';
+          }
+        },
+      })),
+      page,
+      `${PAGE.docs.summary} Set the label and value, turn on what the field shows, and write type, autoComplete and placeholder in the handoff. state draws focus; invalid draws an error. ${PAGE.docs.link}`,
+    );
+    const ensure = (name, type, defaultValue, options) => {
+      const key = propertyKey(set, name);
+      if (key) {
+        set.editComponentProperty(key, { defaultValue, ...(options ?? {}) });
+        return key;
+      }
+      return set.addComponentProperty(name, type, defaultValue, options);
+    };
+    const keys = {};
+    for (const name of ['label', 'value', 'description', 'error', 'prefix', 'suffix']) keys[name] = ensure(name, 'TEXT', PAGE.sample[name]);
+    for (const name of ['required', 'showDescription', 'showIconStart', 'showPrefix', 'showSuffix', 'showPasswordButton']) keys[name] = ensure(name, 'BOOLEAN', false);
+    keys.iconStart = ensure('iconStart', 'INSTANCE_SWAP', glyphFor(PAGE.iconStart).id, { preferredValues: glyphs.map((glyph) => ({ type: 'COMPONENT_SET', key: glyph.key })) });
+    for (const component of set.children) {
+      const at = (name) => component.findOne((node) => node.name === name);
+      at('label').findChild((node) => node.name === 'label').componentPropertyReferences = { characters: keys.label };
+      at('required').componentPropertyReferences = { visible: keys.required };
+      component.findChild((node) => node.name === 'description').componentPropertyReferences = { characters: keys.description, visible: keys.showDescription };
+      at('value').componentPropertyReferences = { characters: keys.value };
+      at('prefix').componentPropertyReferences = { characters: keys.prefix, visible: keys.showPrefix };
+      at('suffix').componentPropertyReferences = { characters: keys.suffix, visible: keys.showSuffix };
+      at('iconStart').componentPropertyReferences = { visible: keys.showIconStart, mainComponent: keys.iconStart };
+      at('password').componentPropertyReferences = { visible: keys.showPasswordButton };
+      const message = at('message');
+      if (message) message.componentPropertyReferences = { characters: keys.error };
+    }
+    arrangeRows(set, 1);
+    componentNode = set;
+    column1.push(set);
+    propsFrame = await props(set);
+    const find = (size, state, invalid, disabled) => set.children.find((node) => node.name === fieldName({ size, state, invalid, disabled }));
+    await find('md', 'default', false, false).setReactionsAsync([
+      { trigger: { type: 'ON_CLICK' }, actions: [{ type: 'NODE', destinationId: find('md', 'focus', false, false).id, navigation: 'CHANGE_TO', transition: null }] },
+    ]);
+    column1.push(
+      await prototype(async (area) => {
+        const form = figma.createAutoLayout('VERTICAL', { name: 'Sign up a team' });
+        form.fills = [];
+        bind(form, ['itemSpacing'], 'space/stack/md');
+        area.appendChild(form);
+        for (const [invalid, properties] of [
+          [false, { [keys.label]: 'Team name', [keys.value]: 'Lopez/Reyes', [keys.required]: true }],
+          [true, { [keys.label]: 'Email', [keys.value]: 'lopez@', [keys.required]: true, [keys.error]: 'Enter an email address like name@example.com.' }],
+          [false, { [keys.label]: 'Phone', [keys.value]: '555 0142', [keys.showDescription]: true, [keys.description]: 'We text you when your match is called.' }],
+          [false, { [keys.label]: 'Password', [keys.value]: '•••••••••', [keys.showPasswordButton]: true }],
+          [false, { [keys.label]: 'Entry fee', [keys.value]: '40', [keys.showPrefix]: true, [keys.showSuffix]: true, [keys.suffix]: 'per team' }],
+        ]) {
+          const field = find('md', 'default', invalid, false).createInstance();
+          field.setProperties(properties);
+          form.appendChild(field);
+        }
+      }),
+    );
+  }
+  // #end
+
+  // #kinds grid,text,heading,icon,stack,button,iconbutton,buttongroup,link,card,popover,textfield
   let y = 0;
   for (const node of column1) {
     node.x = 0;
@@ -1638,7 +1876,7 @@ export function pageScript(page) {
 export async function loadInputs() {
   const dir = new URL('../metadata/components/', import.meta.url);
   const metadata = {};
-  for (const file of ['button', 'button-group', 'grid', 'heading', 'icon', 'icon-button', 'link', 'card', 'popover', 'stack', 'text']) {
+  for (const file of ['button', 'button-group', 'grid', 'heading', 'icon', 'icon-button', 'link', 'card', 'popover', 'stack', 'text', 'text-field']) {
     const entry = JSON.parse(readFileSync(new URL(`${file}.json`, dir), 'utf8'));
     metadata[entry.code] = entry;
   }

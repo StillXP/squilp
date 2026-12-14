@@ -10,4 +10,5 @@ export { IconButton, type IconButtonProps } from './components/IconButton/IconBu
 export { Link, type LinkProps } from './components/Link/Link.js';
 export { Stack, type StackProps } from './components/Stack/Stack.js';
 export { Text, type TextProps } from './components/Text/Text.js';
+export { TextField, type TextFieldProps } from './components/TextField/TextField.js';
 export { ButtonGroup, type ButtonGroupProps } from './components/ButtonGroup/ButtonGroup.js';
