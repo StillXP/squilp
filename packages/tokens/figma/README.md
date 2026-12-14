@@ -34,6 +34,7 @@ Never use `figma_execute`, and never write variables or styles freehand.
 ## Known limits
 
 - Figma stores numbers as 32-bit floats, so fractional values such as letter spacing always show in the dry run. The drift check allows for this.
+- The same goes for a color's alpha: the dry run and the export show it as the last byte of an 8-digit hex, so 0.7 shows as `B2`. The drift and snapshot checks round a token's alpha the same way before comparing.
 - The import reads an empty scope list as every scope, so primitives get theirs from the Figma script.
 - A renamed token shows in the dry run as a delete and a create, never as a rename, and the import makes a new variable: layers bound to the old one lose their link. The review page pairs these up so they get a close look.
 - Composite tokens cannot be Figma variables, which is why text styles are groups of scale references (0044) and elevation shadows are effect styles (0049).

@@ -13,7 +13,7 @@ import console from 'node:console';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { argv, env, exit } from 'node:process';
 import { fileURLToPath } from 'node:url';
-import { TOLERANCE } from './drift.js';
+import { colorHex, TOLERANCE } from './drift.js';
 import { figmaImport } from './import.js';
 
 const EXT = 'figma-console-mcp';
@@ -29,13 +29,13 @@ function leaves(node, path = [], out = []) {
 }
 
 // One value, the same way for both sides: references as written, colors as
-// upper-case hex, dimensions and numbers as numbers, everything else as is.
+// upper-case hex (8 digits with alpha, as Figma rounds it), dimensions and numbers as numbers, everything else as is.
 function plain(value) {
-  if (typeof value === 'string') return /^#[0-9a-f]{6,8}$/i.test(value) ? value.toUpperCase() : value;
+  if (typeof value === 'string') return colorHex(value) ?? value;
   if (value && typeof value === 'object') {
     if ('reference' in value) return value.reference;
     if ('literal' in value) return plain(value.literal);
-    if ('hex' in value) return value.hex.toUpperCase();
+    if ('hex' in value) return colorHex(value);
     if ('value' in value) return value.value;
   }
   return value;
