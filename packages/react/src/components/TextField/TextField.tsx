@@ -5,6 +5,7 @@ import textStyles from '@squilp/tokens/text-styles.module.css';
 import { useId, useRef, useState } from 'react';
 import { useControllableState } from '../../hooks/useControllableState.js';
 import { cx } from '../../internal/cx.js';
+import { Field, fieldIds } from '../../internal/Field.js';
 import { Icon } from '../Icon/Icon.js';
 import { IconButton } from '../IconButton/IconButton.js';
 import styles from './TextField.module.css';
@@ -23,9 +24,8 @@ const inputTypes = {
   url: { type: 'url', inputMode: undefined },
 } as const;
 
-// One line of text with its label, description and error (0093). The label is
-// a real <label>; the description, prefix, suffix and error describe the input.
-// The error sits in a polite live region, so it is announced when it appears.
+// One line of text in Field's label, description and error (0093, 0094). The
+// description, prefix, suffix and error describe the input.
 export function TextField({
   label,
   value,
@@ -49,25 +49,12 @@ export function TextField({
   const input = useRef<HTMLInputElement>(null);
   const [text, setText] = useControllableState({ value, defaultValue, onChange: onValueChange });
   const [shown, setShown] = useState(false);
-  const ids = { input: `${id}-input`, description: `${id}-description`, prefix: `${id}-prefix`, suffix: `${id}-suffix`, error: `${id}-error` };
+  const ids = { ...fieldIds(id), prefix: `${id}-prefix`, suffix: `${id}-suffix` };
   const describedBy = [description && ids.description, prefix && ids.prefix, suffix && ids.suffix, error && ids.error].filter(Boolean).join(' ') || undefined;
   const kind = type === 'password' && shown ? inputTypes.text : inputTypes[type];
 
   return (
-    <div className={styles.field}>
-      <label htmlFor={ids.input} className={cx(textStyles['label-md'], styles.label)}>
-        {label}
-        {required && (
-          <span className={styles.required} aria-hidden="true">
-            {' *'}
-          </span>
-        )}
-      </label>
-      {description && (
-        <p id={ids.description} className={cx(textStyles['body-sm'], styles.description)}>
-          {description}
-        </p>
-      )}
+    <Field id={id} label={label} description={description} error={error} required={required}>
       {/* A press anywhere in the box focuses the input, as on a phone. */}
       <div
         className={cx(styles.control, styles[size], type === 'password' && !disabled && styles.button, error && styles.invalid, disabled && styles.disabled)}
@@ -115,14 +102,6 @@ export function TextField({
           />
         )}
       </div>
-      <div aria-live="polite">
-        {error && (
-          <p id={ids.error} className={cx(textStyles['body-sm'], styles.error)}>
-            <Icon name="error" size="sm" />
-            {error}
-          </p>
-        )}
-      </div>
-    </div>
+    </Field>
   );
 }

@@ -97,3 +97,4 @@ Squilp's architecture decision records, numbered and never deleted. A superseded
 | 0091 | [Strong text styles for bold words](0091-strong-text-styles.md) | Accepted |
 | 0092 | [VolleyXP's Bracket page in Figma is built by hand from the library](0092-volleyxp-figma-page-by-hand.md) | Accepted |
 | 0093 | [Text field](0093-text-field.md) | Accepted |
+| 0094 | [Text area](0094-text-area.md) | Accepted |

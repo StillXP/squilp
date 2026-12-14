@@ -224,6 +224,27 @@ export default {
   metadata: { nestable: true },
 }`);
 
+  // state and invalid are Figma's alone (0094): invalid draws the error, which
+  // code shows when error is set. The count stands for maxLength: the template
+  // reads the limit from its words, such as "68 of 500 characters".
+  add('TextArea.figma.js', 'TextArea', 'TextArea', `
+const label = instance.getString('label')
+const value = instance.getString('value')
+const invalid = instance.getEnum('invalid', { true: true, false: false })
+const disabled = instance.getEnum('disabled', { true: true, false: false })
+const required = instance.getBoolean('required')
+const description = instance.getBoolean('showDescription') ? instance.getString('description') : undefined
+const error = invalid ? instance.getString('error') : undefined
+const limit = instance.getBoolean('showCount') ? (instance.getString('count').match(/of (\\d+)/) || [])[1] : undefined
+const text = (name, words) => (words ? \` \${name}="\${words.replace(/\\n/g, '\\\\n')}"\` : '')
+
+export default {
+  example: figma.code\`<TextArea label="\${label}"\${text('defaultValue', value.trim())}\${text('description', description)}\${text('error', error)}\${limit ? \` maxLength={\${limit}}\` : ''}\${required ? ' required' : ''}\${disabled ? ' disabled' : ''} />\`,
+  imports: [${JSON.stringify(IMPORT('TextArea'))}],
+  id: 'text-area',
+  metadata: { nestable: true },
+}`);
+
   // state and invalid are Figma's alone (0093): invalid draws the error, which
   // code shows when error is set. Only password looks different among the
   // types, so showPasswordButton stands for type="password".

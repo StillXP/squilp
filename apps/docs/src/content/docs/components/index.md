@@ -16,8 +16,9 @@ description: The components Squilp ships, and their status on each platform.
 | [Link](/components/link/) | Beta | Web, iOS, Android |
 | [Card](/components/card/) | Beta | Web, iOS, Android |
 | [Popover](/components/popover/) | Beta | Web, iOS, Android |
+| [Text area](/components/text-area/) | Alpha | Web, iOS, Android |
 | [Text field](/components/text-field/) | Alpha | Web, iOS, Android |
 
-That completes the first wave. The second, Inputs, starts with Text field.
+That completes the first wave. The second, Inputs, has begun with Text field and Text area.
 
 Every component gets a page here before it reaches Beta. Each page follows the same template: overview, when to use, anatomy, variants and states, platform notes, accessibility, tokens, API, do and don't, and changelog.

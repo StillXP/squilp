@@ -11,6 +11,7 @@
   "Link": "90:96",
   "Popover": "103:71",
   "TextField": "123:319",
+  "TextArea": "127:86",
   "Icons/close": "52:31",
   "Icons/confirm": "52:42",
   "Icons/search": "52:53",

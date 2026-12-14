@@ -1,8 +1,9 @@
 import { textFieldWords, type TextFieldProps as SharedTextFieldProps, type TextFieldType } from '@squilp/core';
-import { useEffect, useRef, useState, type ComponentRef } from 'react';
-import { AccessibilityInfo, Pressable, Text as NativeText, TextInput, View, type KeyboardTypeOptions } from 'react-native';
+import { useRef, useState, type ComponentRef } from 'react';
+import { Pressable, Text as NativeText, TextInput, type KeyboardTypeOptions } from 'react-native';
 import { useControllableState } from '../../hooks/useControllableState.js';
 import { CurrentColorContext, useColors } from '../../internal/color.js';
+import { Field, fieldHint } from '../../internal/Field.js';
 import { theme } from '../../internal/theme.js';
 import { Icon } from '../Icon/Icon.js';
 import { IconButton } from '../IconButton/IconButton.js';
@@ -20,10 +21,9 @@ const keyboards: Record<TextFieldType, KeyboardTypeOptions> = {
   url: 'url',
 };
 
-// One line of text with its label, description and error (0093). React Native
-// has no label element, so the input is named by label and hinted by the
-// description, the prefix and suffix, "Required" and the error. An error that
-// appears is announced, as the web's live region does.
+// One line of text in Field's label, description and error (0093, 0094). The
+// input is named by label and hinted by the error, the description, the prefix
+// and suffix and "Required".
 export function TextField({
   label,
   value,
@@ -48,14 +48,7 @@ export function TextField({
   const [shown, setShown] = useState(false);
   const [focused, setFocused] = useState(false);
 
-  useEffect(() => {
-    if (error) AccessibilityInfo.announceForAccessibility(error);
-  }, [error]);
-
-  const hint = [error, description, [prefix, suffix].filter(Boolean).join(' '), required && textFieldWords.required]
-    .filter((part): part is string => Boolean(part))
-    .map((part) => part.replace(/[.\s]+$/, ''))
-    .join('. ') || undefined;
+  const hint = fieldHint([error, description, [prefix, suffix].filter(Boolean).join(' '), required && textFieldWords.required]);
   const plain = type === 'email' || type === 'url' || type === 'password';
   const border = disabled ? colors.borderDisabled : error ? colors.borderDanger : focused ? colors.borderFocus : colors.borderStrong;
   const affix = (words: string) => (
@@ -65,16 +58,7 @@ export function TextField({
   );
 
   return (
-    <View style={{ gap: theme.space.stack.xs, alignSelf: 'stretch' }}>
-      <NativeText style={[theme.text.label.md, { color: colors.textDefault }]} aria-hidden>
-        {label}
-        {required && <NativeText style={{ color: colors.textDanger }}>{' *'}</NativeText>}
-      </NativeText>
-      {description && (
-        <NativeText style={[theme.text.body.sm, { color: colors.textMuted }]} aria-hidden>
-          {description}
-        </NativeText>
-      )}
+    <Field label={label} description={description} error={error} required={required}>
       {/* A press anywhere in the box focuses the input. */}
       <Pressable
         accessible={false}
@@ -134,14 +118,6 @@ export function TextField({
           />
         )}
       </Pressable>
-      {error && (
-        <View style={{ flexDirection: 'row', gap: theme.space.inline.xs }} aria-hidden>
-          <CurrentColorContext.Provider value="textDanger">
-            <Icon name="error" size="sm" />
-          </CurrentColorContext.Provider>
-          <NativeText style={[theme.text.body.sm, { flex: 1, color: colors.textDanger }]}>{error}</NativeText>
-        </View>
-      )}
-    </View>
+    </Field>
   );
 }

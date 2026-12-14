@@ -1,0 +1,176 @@
+{
+  "$schema": "../component.schema.json",
+  "name": "Text area",
+  "code": "TextArea",
+  "category": "Inputs",
+  "summary": "Several lines of text people write, such as notes or a message, with its label, help, count and error.",
+  "status": "alpha",
+  "platforms": {
+    "web": {
+      "supported": true
+    },
+    "ios": {
+      "supported": true
+    },
+    "android": {
+      "supported": true
+    }
+  },
+  "usage": {
+    "when": [
+      "For free text that can run to several lines: notes on a match, a message to a team, a description.",
+      "With a label that says what to write, always visible, and help in description.",
+      "With maxLength when there is a limit, so people see the count before they reach it.",
+      "With rows set to about the length you expect, so the field's size hints at how much to write."
+    ],
+    "whenNot": [
+      {
+        "situation": "One line, such as a name, an email address or a score.",
+        "instead": "Text field"
+      },
+      {
+        "situation": "Choosing from a known list.",
+        "instead": "Select, Radio group or Combobox"
+      }
+    ]
+  },
+  "tokens": [
+    "color.text.default",
+    "color.text.muted",
+    "color.text.danger",
+    "color.text.disabled",
+    "color.background.raised",
+    "color.background.disabled",
+    "color.border.strong",
+    "color.border.focus",
+    "color.border.danger",
+    "color.border.disabled",
+    "border.width.thin",
+    "border.width.thick",
+    "radius.control",
+    "space.inset.sm",
+    "space.inset.md",
+    "space.inline.xs",
+    "space.inline.md",
+    "space.stack.xs",
+    "text.label.md",
+    "text.body.md",
+    "text.body.sm"
+  ],
+  "accessibility": {
+    "role": "A multi-line text field, named by its visible label. The description, count and error describe it.",
+    "keyboard": [
+      {
+        "keys": "Tab and Shift+Tab",
+        "action": "Move to and from the field."
+      },
+      {
+        "keys": "Typing and Enter",
+        "action": "Change the text. Enter starts a new line, so it never submits a form."
+      }
+    ],
+    "announced": [
+      "Its label, \"edit text\" or \"text field\", \"multi-line\" on the web, \"required\" when required, and its value.",
+      "Then the description, the count and the error.",
+      "The characters left, once, when 90% of maxLength is used, and once at the limit.",
+      "On the web, \"invalid\" when it has an error, and the error when it appears; on iOS and Android, the error when it appears, and \"Required\" in the hint."
+    ],
+    "tests": []
+  },
+  "api": {
+    "props": [
+      {
+        "name": "label",
+        "type": "string",
+        "required": true,
+        "description": "The visible label, which is also the field's name. A placeholder is never a label."
+      },
+      {
+        "name": "value",
+        "type": "string",
+        "required": false,
+        "description": "The text, when the parent controls it."
+      },
+      {
+        "name": "defaultValue",
+        "type": "string",
+        "default": "\"\"",
+        "required": false,
+        "description": "The first text, when the field keeps its own."
+      },
+      {
+        "name": "onValueChange",
+        "type": "(value: string) => void",
+        "required": false,
+        "description": "Called with the new text on each change."
+      },
+      {
+        "name": "onBlur",
+        "type": "() => void",
+        "required": false,
+        "description": "Called when the field loses focus: a good moment to check what was written."
+      },
+      {
+        "name": "description",
+        "type": "string",
+        "required": false,
+        "description": "Help under the label, such as what to write. Screen readers read it after the name."
+      },
+      {
+        "name": "error",
+        "type": "string",
+        "required": false,
+        "description": "What is wrong and how to fix it. It turns the field red, sits under it and is announced."
+      },
+      {
+        "name": "placeholder",
+        "type": "string",
+        "required": false,
+        "description": "An example in the empty field. It disappears as people type, so never put instructions in it."
+      },
+      {
+        "name": "rows",
+        "type": "number",
+        "default": "3",
+        "required": false,
+        "description": "The lines it shows when empty. It grows with the text from here."
+      },
+      {
+        "name": "maxRows",
+        "type": "number",
+        "default": "8",
+        "required": false,
+        "description": "The lines it grows to before it scrolls. Set it to rows for a field that never grows."
+      },
+      {
+        "name": "maxLength",
+        "type": "number",
+        "required": false,
+        "description": "The most characters it takes. A count under the field shows how many are used, and is announced near the limit."
+      },
+      {
+        "name": "required",
+        "type": "boolean",
+        "default": false,
+        "required": false,
+        "description": "Whether the field must be filled. It shows an asterisk, and screen readers say \"required\"."
+      },
+      {
+        "name": "disabled",
+        "type": "boolean",
+        "default": false,
+        "required": false,
+        "description": "Whether the field is turned off. Prefer explaining why something cannot be written."
+      },
+      {
+        "name": "name",
+        "type": "string",
+        "required": false,
+        "description": "The field's name in a form.",
+        "platformOnly": [
+          "web"
+        ]
+      }
+    ]
+  }
+}

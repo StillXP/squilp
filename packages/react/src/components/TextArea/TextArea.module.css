@@ -1,0 +1,64 @@
+/*
+ * The box, inside Field's label, description and error (0094). The textarea
+ * is the box: the same border, radius, focus ring and error shadow as Text
+ * field's, with padding on every side. Its height is set from its line height
+ * as the text grows, so it never shows a resize handle.
+ */
+.area {
+  display: block;
+  inline-size: 100%;
+  box-sizing: border-box;
+  margin: 0;
+  padding-block: var(--squilp-space-inset-sm);
+  padding-inline: var(--squilp-space-inset-md);
+  border: var(--squilp-border-width-thin) solid var(--squilp-color-border-strong);
+  border-radius: var(--squilp-radius-control);
+  background-color: var(--squilp-color-background-raised);
+  color: var(--squilp-color-text-default);
+  resize: none;
+  overflow-y: auto;
+}
+
+.area:focus {
+  outline: var(--squilp-border-width-thick) solid var(--squilp-color-border-focus);
+  outline-offset: var(--squilp-border-width-thin);
+}
+
+.area::placeholder {
+  color: var(--squilp-color-text-muted);
+  opacity: 1;
+}
+
+.invalid {
+  border-color: var(--squilp-color-border-danger);
+  box-shadow: inset 0 0 0 var(--squilp-border-width-thin) var(--squilp-color-border-danger);
+}
+
+.area:disabled {
+  border-color: var(--squilp-color-border-disabled);
+  background-color: var(--squilp-color-background-disabled);
+  color: var(--squilp-color-text-disabled);
+  cursor: not-allowed;
+}
+
+.count {
+  flex-shrink: 0;
+  margin: 0;
+  color: var(--squilp-color-text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* At the limit the count turns the error's color, its numbers saying the same. */
+.full {
+  color: var(--squilp-color-text-danger);
+}
+
+/* Read by screen readers, not shown. */
+.hidden {
+  position: absolute;
+  inline-size: var(--squilp-border-width-thin);
+  block-size: var(--squilp-border-width-thin);
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
