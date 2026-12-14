@@ -284,6 +284,13 @@ export const figmaProps = {
     action: { figma: 'action', property: 'action', status: 'Aligned', notes: 'A slot: put one Button in it, or empty it.' },
     headingLevel: { figma: '(none)', figmaType: 'Write it in the handoff', status: 'Code only', notes: 'The title\u2019s level in the outline, 2 by default.' },
   },
+  Accordion: {
+    items: { figma: 'title, content', figmaType: 'One instance per section', status: 'Differs', notes: 'Figma draws one section: stack an instance per item, with its title and its content in the slot.' },
+    value: { figma: 'expanded', property: 'expanded', status: 'Differs', notes: 'Figma draws each section open or closed; code takes the open sections\u2019 values.' },
+    defaultValue: { figma: '(none)', figmaType: 'Not modelled', status: 'Code only', notes: 'The sections open at first, when the component keeps its own state.' },
+    onValueChange: { figma: '(none)', figmaType: 'Not modelled', status: 'Code only', notes: 'Behavior: pressing a title.' },
+    headingLevel: { figma: '(none)', figmaType: 'Write it in the handoff', status: 'Code only', notes: 'The titles\u2019 level in the outline on the web, 3 by default.' },
+  },
   Select: {
     label: { figma: 'label', property: 'label', status: 'Aligned', notes: 'Same name. The visible label, which is also the name.' },
     options: { figma: '(none)', figmaType: 'Not modelled', status: 'Code only', notes: 'The list is the browser\u2019s or the phone\u2019s. Write the options in the handoff.' },
@@ -765,6 +772,19 @@ export function pages({ metadata, icons, lists, version }) {
       ],
       sample: { title: 'No matches yet', description: 'The schedule is published on Friday.', glyph: 'date', action: 'Refresh' },
     },
+    {
+      ...base('Accordion'),
+      kind: 'accordion',
+      variants: [{ expanded: false }, { expanded: true }],
+      width: 448,
+      sample: {
+        sections: [
+          ['Format', 'Pool play on Saturday, then single elimination on Sunday.'],
+          ['Scoring', 'Best of three sets to 25, the third to 15. Win by two.'],
+          ['Refunds', 'Full refunds until the schedule is published.'],
+        ],
+      },
+    },
   ];
 }
 
@@ -918,7 +938,7 @@ async function inFigma(PAGE) {
   }
   // #end
 
-  // #kinds grid,text,heading,icon,stack,button,iconbutton,buttongroup,link,card,popover,textfield,textarea,select,combobox,checkbox,radiogroup,switch,slider,searchfield,spinner,progressbar,badge,skeleton,alert,tooltip,toast,dialog,sheet,divider,avatar,tag,emptystate
+  // #kinds grid,text,heading,icon,stack,button,iconbutton,buttongroup,link,card,popover,textfield,textarea,select,combobox,checkbox,radiogroup,switch,slider,searchfield,spinner,progressbar,badge,skeleton,alert,tooltip,toast,dialog,sheet,divider,avatar,tag,emptystate,accordion
   // The component pages of other components, for instances (Stack's samples).
   const setOn = async (pageName, setName) => {
     const other = figma.root.children.find((candidate) => candidate.name === pageName);
@@ -1121,7 +1141,7 @@ async function inFigma(PAGE) {
   };
   // #end
 
-  // #kinds stack,button,iconbutton,buttongroup,link,card,popover,textfield,textarea,select,combobox,checkbox,radiogroup,switch,slider,searchfield,spinner,progressbar,badge,skeleton,alert,tooltip,toast,dialog,sheet,divider,avatar,tag,emptystate
+  // #kinds stack,button,iconbutton,buttongroup,link,card,popover,textfield,textarea,select,combobox,checkbox,radiogroup,switch,slider,searchfield,spinner,progressbar,badge,skeleton,alert,tooltip,toast,dialog,sheet,divider,avatar,tag,emptystate,accordion
   // A grid with one row per value of the first properties (parts of them), for
   // sets whose variants differ in size so much that wrapping mixes the rows.
   const arrangeRows = (set, parts = 1) => {
@@ -2039,6 +2059,94 @@ async function inFigma(PAGE) {
         area.appendChild(row);
         row.appendChild(closed.createInstance());
         row.appendChild(opened.createInstance());
+      }),
+    );
+  }
+  // #end
+
+  // #kinds accordion
+  // Accordion: one section (0115). A heading/xs title and the expand chevron
+  // in color/text/muted, turned when expanded, over a line of
+  // border/width/thin; the content slot shows when expanded. Stack one
+  // instance per section.
+  if (PAGE.kind === 'accordion') {
+    column1.push(await docs());
+    const iconSet = await setOn('Icon', 'Icon');
+    const chevron = (await setOn('Icon', 'Icons/expand')).defaultVariant;
+    const textSet = await setOn('Text', 'Text');
+    const [firstTitle, firstBody] = PAGE.sample.sections[0];
+    const variantName = (entry) => `expanded=${entry.expanded}`;
+    const set = await upsertSet(
+      PAGE.name,
+      PAGE.variants.map((entry) => ({
+        name: variantName(entry),
+        build: async (component) => {
+          component.layoutMode = 'VERTICAL';
+          component.primaryAxisSizingMode = 'AUTO';
+          component.counterAxisSizingMode = 'FIXED';
+          component.resize(PAGE.width, component.height);
+          component.fills = [];
+          sideStroke(component, 'color/border/default', { Bottom: 'border/width/thin' });
+          for (const extra of component.children.filter((node) => node.type !== 'SLOT')) extra.remove();
+          const row = figma.createAutoLayout('HORIZONTAL', { name: 'title row' });
+          row.fills = [];
+          row.counterAxisAlignItems = 'CENTER';
+          bind(row, ['itemSpacing'], 'space/inline/sm');
+          bind(row, ['paddingTop', 'paddingBottom'], 'space/inset/sm');
+          bind(row, ['minHeight'], 'size/target/min');
+          component.insertChild(0, row);
+          row.layoutSizingHorizontal = 'FILL';
+          const title = await text(firstTitle, 'heading/xs', 'color/text/default', 'title');
+          row.appendChild(title);
+          title.layoutSizingHorizontal = 'FILL';
+          const mark = iconSet.children.find((node) => node.name === 'size=md').createInstance();
+          mark.name = 'chevron';
+          mark.setProperties({ [propertyKey(iconSet, 'name')]: chevron.id });
+          for (const shape of mark.findAll((node) => node.name === 'glyph')) shape.fills = [paint('color/text/muted')];
+          row.appendChild(mark);
+          if (entry.expanded) mark.rotation = 180;
+          let content = component.findChild((node) => node.type === 'SLOT' && node.name === 'content');
+          if (!content) {
+            content = component.createSlot();
+            content.name = 'content';
+          }
+          content.layoutMode = 'VERTICAL';
+          content.primaryAxisSizingMode = 'AUTO';
+          content.fills = [];
+          bind(content, ['paddingBottom'], 'space/inset/md');
+          clear(content);
+          const words = textSet.defaultVariant.createInstance();
+          words.setProperties({ [propertyKey(textSet, 'children')]: firstBody });
+          content.appendChild(words);
+          component.insertChild(1, content);
+          content.layoutSizingHorizontal = 'FILL';
+          content.visible = entry.expanded;
+        },
+      })),
+      page,
+      `${PAGE.docs.summary} One instance is one section: stack an instance per item, write the title, put the content in the slot and pick expanded. Write the heading level in the handoff. ${PAGE.docs.link}`,
+    );
+    const key = propertyKey(set, 'title') ?? set.addComponentProperty('title', 'TEXT', firstTitle);
+    set.editComponentProperty(key, { defaultValue: firstTitle });
+    for (const component of set.children) component.findOne((node) => node.name === 'title').componentPropertyReferences = { characters: key };
+    arrangeRows(set, 1);
+    componentNode = set;
+    column1.push(set);
+    propsFrame = await props(set);
+    column1.push(
+      await prototype(async (area) => {
+        const stack = figma.createAutoLayout('VERTICAL', { name: 'Event details' });
+        stack.fills = [];
+        sideStroke(stack, 'color/border/default', { Top: 'border/width/thin' });
+        area.appendChild(stack);
+        for (const [index, [title, body]] of PAGE.sample.sections.entries()) {
+          const section = set.children.find((node) => node.name === variantName({ expanded: index === 1 })).createInstance();
+          section.setProperties({ [key]: title });
+          const slot = section.findOne((node) => node.type === 'SLOT' && node.name === 'content');
+          const line = slot && slot.findOne((node) => node.type === 'INSTANCE');
+          if (line) line.setProperties({ [propertyKey(textSet, 'children')]: body });
+          stack.appendChild(section);
+        }
       }),
     );
   }
@@ -4695,7 +4803,7 @@ async function inFigma(PAGE) {
   }
   // #end
 
-  // #kinds grid,text,heading,icon,stack,button,iconbutton,buttongroup,link,card,popover,textfield,textarea,select,combobox,checkbox,radiogroup,switch,slider,searchfield,spinner,progressbar,badge,skeleton,alert,tooltip,toast,dialog,sheet,divider,avatar,tag,emptystate
+  // #kinds grid,text,heading,icon,stack,button,iconbutton,buttongroup,link,card,popover,textfield,textarea,select,combobox,checkbox,radiogroup,switch,slider,searchfield,spinner,progressbar,badge,skeleton,alert,tooltip,toast,dialog,sheet,divider,avatar,tag,emptystate,accordion
   let y = 0;
   for (const node of column1) {
     node.x = 0;
@@ -4770,7 +4878,7 @@ export function pageScript(page) {
 export async function loadInputs() {
   const dir = new URL('../metadata/components/', import.meta.url);
   const metadata = {};
-  for (const file of ['alert', 'avatar', 'badge', 'button', 'button-group', 'grid', 'heading', 'icon', 'icon-button', 'link', 'card', 'checkbox', 'combobox', 'dialog', 'divider', 'empty-state', 'popover', 'progress-bar', 'radio-group', 'search-field', 'select', 'sheet', 'skeleton', 'slider', 'spinner', 'stack', 'switch', 'tag', 'text', 'text-area', 'text-field', 'toast', 'tooltip']) {
+  for (const file of ['accordion', 'alert', 'avatar', 'badge', 'button', 'button-group', 'grid', 'heading', 'icon', 'icon-button', 'link', 'card', 'checkbox', 'combobox', 'dialog', 'divider', 'empty-state', 'popover', 'progress-bar', 'radio-group', 'search-field', 'select', 'sheet', 'skeleton', 'slider', 'spinner', 'stack', 'switch', 'tag', 'text', 'text-area', 'text-field', 'toast', 'tooltip']) {
     const entry = JSON.parse(readFileSync(new URL(`${file}.json`, dir), 'utf8'));
     metadata[entry.code] = entry;
   }

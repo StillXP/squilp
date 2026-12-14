@@ -225,6 +225,24 @@ export default {
   metadata: { nestable: true },
 }`);
 
+  // One instance is one section: the template writes it as one item, and the
+  // value comes from the title. headingLevel is written in the handoff (0115).
+  add('Accordion.figma.js', 'Accordion', 'Accordion', `
+const title = instance.getString('title')
+const expanded = instance.getEnum('expanded', { true: true, false: false })
+const content = instance.getSlot('content')
+const value = title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
+
+export default {
+  example: figma.code\`<Accordion
+  items={[{ value: "\${value}", title: \${JSON.stringify(title)}, content: <>\${content}</> }]}\${expanded ? \`
+  defaultValue={["\${value}"]}\` : ''}
+/>\`,
+  imports: [${JSON.stringify(IMPORT('Accordion'))}],
+  id: 'accordion',
+  metadata: { nestable: false },
+}`);
+
   // The exposed icon gives icon through its own template's name; headingLevel is written in the handoff (0114).
   add('EmptyState.figma.js', 'Empty state', 'EmptyState', `
 const title = instance.getString('title')

@@ -1,0 +1,71 @@
+/*
+ * Sections between lines of border.width.thin in color.border.default (0115).
+ * The title row is at least size.target.min tall; the chevron turns when the
+ * section opens, over motion.duration.fast, and stays still when people
+ * reduce motion.
+ */
+.accordion {
+  display: flex;
+  flex-direction: column;
+  border-block-start: var(--squilp-border-width-thin) solid var(--squilp-color-border-default);
+}
+
+.item {
+  border-block-end: var(--squilp-border-width-thin) solid var(--squilp-color-border-default);
+}
+
+.heading {
+  margin: 0;
+}
+
+.trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--squilp-space-inline-sm);
+  box-sizing: border-box;
+  inline-size: 100%;
+  min-block-size: var(--squilp-size-target-min);
+  margin: 0;
+  padding-block: var(--squilp-space-inset-sm);
+  padding-inline: 0;
+  border: 0;
+  background: none;
+  color: var(--squilp-color-text-default);
+  text-align: start;
+  cursor: pointer;
+}
+
+.trigger:hover .title {
+  text-decoration: underline;
+  text-decoration-thickness: var(--squilp-border-width-thin);
+}
+
+.trigger:focus-visible {
+  outline: var(--squilp-border-width-thick) solid var(--squilp-color-border-focus);
+  outline-offset: var(--squilp-border-width-thin);
+}
+
+.trigger:disabled {
+  color: var(--squilp-color-text-disabled);
+  cursor: not-allowed;
+}
+
+.trigger:disabled .title {
+  text-decoration: none;
+}
+
+.chevron {
+  display: inline-flex;
+  flex-shrink: 0;
+  color: var(--squilp-color-text-muted);
+  transition: transform var(--squilp-motion-duration-fast) var(--squilp-motion-easing-standard);
+}
+
+.expanded {
+  transform: rotate(180deg);
+}
+
+.panel {
+  padding-block-end: var(--squilp-space-inset-md);
+}
