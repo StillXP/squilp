@@ -42,8 +42,8 @@ description: The components Squilp ships, and their status on each platform.
 | [List](/components/list/) | Alpha | Web, iOS, Android |
 | [Tabs](/components/tabs/) | Alpha | Web, iOS, Android |
 | [Menu](/components/menu/) | Alpha | Web, iOS, Android |
-| [Breadcrumbs](/components/breadcrumbs/) | Alpha | Web, iOS, Android |
-| [Pagination](/components/pagination/) | Alpha | Web, iOS, Android |
+| [Breadcrumbs](/components/breadcrumbs/) | Alpha | Web |
+| [Pagination](/components/pagination/) | Alpha | Web |
 | [Top app bar](/components/top-app-bar/) | Alpha | Web, iOS, Android |
 | [Side navigation](/components/side-navigation/) | Alpha | Web, iOS, Android |
 | [Bottom navigation](/components/bottom-navigation/) | Alpha | Web, iOS, Android |
