@@ -30,7 +30,8 @@ description: The components Squilp ships, and their status on each platform.
 | [Badge](/components/badge/) | Alpha | Web, iOS, Android |
 | [Skeleton](/components/skeleton/) | Alpha | Web, iOS, Android |
 | [Alert](/components/alert/) | Alpha | Web, iOS, Android |
+| [Tooltip](/components/tooltip/) | Alpha | Web, iOS, Android |
 
-That completes the first wave. The second, Inputs, has begun with Text field, Text area, Select, Combobox, Checkbox, Radio group, Switch, Slider and Search field; Date picker waits on a decision about its native picker. The third, Feedback, has begun with Spinner, Progress bar, Badge, Skeleton and Alert.
+That completes the first wave. The second, Inputs, has begun with Text field, Text area, Select, Combobox, Checkbox, Radio group, Switch, Slider and Search field; Date picker waits on a decision about its native picker. The third, Feedback, has begun with Spinner, Progress bar, Badge, Skeleton, Alert and Tooltip.
 
 Every component gets a page here before it reaches Beta. Each page follows the same template: overview, when to use, anatomy, variants and states, platform notes, accessibility, tokens, API, do and don't, and changelog.

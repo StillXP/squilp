@@ -4,6 +4,7 @@ import { buttonLoadingText, type ButtonProps as SharedButtonProps } from '@squil
 import textStyles from '@squilp/tokens/text-styles.module.css';
 import { cx } from '../../internal/cx.js';
 import { popoverButtonProps, usePopoverTrigger } from '../../internal/popover-trigger.js';
+import { useTooltipDescription } from '../../internal/tooltip-trigger.js';
 import { Icon } from '../Icon/Icon.js';
 import styles from './Button.module.css';
 
@@ -28,9 +29,12 @@ export function Button({
   const iconSize = iconSizes[size];
   // Popover, when this button opens one, adds its target, state and anchor (0083).
   const trigger = usePopoverTrigger();
+  // Tooltip, when it explains this button, describes it (0107).
+  const describedBy = useTooltipDescription(children);
   return (
     <button
       {...popoverButtonProps(trigger)}
+      aria-describedby={describedBy}
       type={type}
       className={cx(
         styles.button,

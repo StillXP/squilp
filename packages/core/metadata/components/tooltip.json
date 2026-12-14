@@ -1,0 +1,89 @@
+{
+  "$schema": "../component.schema.json",
+  "name": "Tooltip",
+  "code": "Tooltip",
+  "category": "Feedback",
+  "summary": "A few words about a Button or Icon button, shown on hover, focus or a long press.",
+  "status": "alpha",
+  "platforms": {
+    "web": {
+      "supported": true
+    },
+    "ios": {
+      "supported": true
+    },
+    "android": {
+      "supported": true
+    }
+  },
+  "usage": {
+    "when": [
+      "To name or explain an Icon button whose icon may not be clear, such as \"Edit match\".",
+      "For words that help but are not needed: a tooltip is easy to miss.",
+      "Around one Button or Icon button, its trigger."
+    ],
+    "whenNot": [
+      {
+        "situation": "Content with links, buttons or more than a sentence.",
+        "instead": "Popover"
+      },
+      {
+        "situation": "Help a field needs.",
+        "instead": "the field's description"
+      },
+      {
+        "situation": "Something people must read.",
+        "instead": "Alert"
+      }
+    ]
+  },
+  "tokens": [
+    "color.background.overlay",
+    "color.border.default",
+    "color.text.default",
+    "elevation.overlay",
+    "border.width.thin",
+    "radius.control",
+    "space.inset.sm",
+    "space.stack.xs",
+    "size.overlay.sm",
+    "layout.grid.margin.compact",
+    "text.body.sm",
+    "motion.duration.slow",
+    "motion.duration.fast"
+  ],
+  "accessibility": {
+    "role": "On the web, an element with the tooltip role that describes its button, unless its words are the button’s name. On iOS and Android, the button’s hint.",
+    "keyboard": [
+      {
+        "keys": "Tab",
+        "action": "Shows it when its button takes focus, and hides it when focus leaves."
+      },
+      {
+        "keys": "Escape",
+        "action": "Hides it."
+      }
+    ],
+    "announced": [
+      "The button’s name and role, then the tooltip’s words as its description or hint.",
+      "It stays while the pointer rests on it, so people can read it at any zoom."
+    ],
+    "tests": []
+  },
+  "api": {
+    "props": [
+      {
+        "name": "children",
+        "type": "ReactNode",
+        "required": true,
+        "description": "The Button or Icon button it explains. Tooltip tells it how."
+      },
+      {
+        "name": "content",
+        "type": "string",
+        "required": true,
+        "description": "A few words, such as \"Edit match\". Never the only place something is said: screen readers hear it as a description, and touch screens show it on a long press."
+      }
+    ]
+  }
+}
