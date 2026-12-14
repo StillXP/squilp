@@ -1,0 +1,89 @@
+{
+  "$schema": "../component.schema.json",
+  "name": "Bottom navigation",
+  "code": "BottomNavigation",
+  "category": "Navigation",
+  "summary": "The app's main places along the bottom of a phone screen, each an icon over a label.",
+  "status": "alpha",
+  "platforms": {
+    "web": {
+      "supported": false,
+      "reason": "Web pages put their main places in Side navigation, or behind a Top app bar's menu on a phone."
+    },
+    "ios": {
+      "supported": true
+    },
+    "android": {
+      "supported": true
+    }
+  },
+  "usage": {
+    "when": [
+      "At the bottom of the app's top-level screens on a phone.",
+      "For three to five main places, such as Events, Teams and Players."
+    ],
+    "whenNot": [
+      {
+        "situation": "A tablet or other wide layout.",
+        "instead": "Side navigation"
+      },
+      {
+        "situation": "Views of the same thing on one screen.",
+        "instead": "Tabs"
+      }
+    ]
+  },
+  "tokens": [
+    "color.background.page",
+    "color.background.subtle.pressed",
+    "color.border.default",
+    "color.text.accent",
+    "color.text.muted",
+    "border.width.thin",
+    "size.icon.md",
+    "size.target.min",
+    "space.inset.sm",
+    "space.stack.xs",
+    "text.label.sm"
+  ],
+  "accessibility": {
+    "role": "A tab bar named by label (\"Main\" by default), with each place a tab named by its label; the current one is selected.",
+    "keyboard": [
+      {
+        "keys": "Tab, or swiping with VoiceOver and TalkBack",
+        "action": "Moves through the places."
+      },
+      {
+        "keys": "Enter, or a double tap",
+        "action": "Goes to the place."
+      }
+    ],
+    "announced": [
+      "Each place as \"Events, tab, 1 of 3\", the current one as selected."
+    ],
+    "tests": []
+  },
+  "api": {
+    "props": [
+      {
+        "name": "items",
+        "type": "BottomNavigationItem[]",
+        "required": true,
+        "description": "Three to five places, in order. Each needs an icon."
+      },
+      {
+        "name": "value",
+        "type": "string",
+        "required": false,
+        "description": "The key of the current place."
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "default": "Main",
+        "required": false,
+        "description": "Names the navigation for screen readers."
+      }
+    ]
+  }
+}

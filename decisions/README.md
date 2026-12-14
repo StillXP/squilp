@@ -126,3 +126,4 @@ Squilp's architecture decision records, numbered and never deleted. A superseded
 | 0120 | [Pagination](0120-pagination.md) | Accepted |
 | 0121 | [Top app bar](0121-top-app-bar.md) | Accepted |
 | 0122 | [Side navigation](0122-side-navigation.md) | Accepted |
+| 0123 | [Bottom navigation](0123-bottom-navigation.md) | Accepted |

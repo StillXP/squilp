@@ -52,3 +52,4 @@ export { breadcrumbsWords, type BreadcrumbItem, type BreadcrumbsProps } from './
 export { paginationRange, paginationWords, type PaginationProps } from './pagination.js';
 export { topAppBarWords, type TopAppBarAction, type TopAppBarProps } from './top-app-bar.js';
 export { sideNavigationWords, type NavigationItem, type SideNavigationProps } from './side-navigation.js';
+export { type BottomNavigationItem, type BottomNavigationProps } from './bottom-navigation.js';

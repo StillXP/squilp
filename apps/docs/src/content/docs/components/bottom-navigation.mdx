@@ -1,0 +1,73 @@
+---
+title: Bottom navigation
+description: The app's main places along the bottom of a phone screen, each an icon over a label.
+---
+
+## Overview
+
+Bottom navigation is a tab bar of the app's three to five main places, along the bottom of a phone screen (0123). Status: Alpha on iOS and Android. It is not on the web, where pages use Side navigation, or a Top app bar's menu on a phone.
+
+```tsx
+import { BottomNavigation } from '@squilp/react-native';
+
+<BottomNavigation
+  value="events"
+  items={[
+    { key: 'events', label: 'Events', icon: 'date', onPress: () => router.navigate('/events') },
+    { key: 'teams', label: 'Teams', icon: 'team', onPress: () => router.navigate('/teams') },
+    { key: 'players', label: 'Players', icon: 'person', onPress: () => router.navigate('/players') },
+  ]}
+/>
+```
+
+## When to use
+
+- At the bottom of the app's top-level screens on a phone.
+- For three to five main places, the same ones as Side navigation on a tablet.
+- On a tablet or other wide layout, use Side navigation. For views of the same thing on one screen, use Tabs.
+
+## Anatomy
+
+Places of equal width on `color.background.page`, below a `border.width.thin` line in `color.border.default`. Each place is a `size.icon.md` icon over a `label.sm` label, at least `size.target.min` tall.
+
+## Variants and states
+
+- **Current:** the icon and label are `color.text.accent`, and the icon is filled.
+- **Other places:** `color.text.muted`.
+- **Pressed:** `color.background.subtle.pressed`.
+
+## Platform notes
+
+- **iOS and Android only.**
+- The bar does not pad for the home indicator. Place it inside the app's safe area, which Expo Router and React Navigation provide.
+- The router owns which place is current. Pass its key as `value`. `onPress` is called, or else the `href` is opened.
+- Screenshots come with the Beta release.
+
+## Accessibility
+
+- **Role:** a tab bar named by `label` ("Main" by default). Each place is a tab named by its label, and the current one is selected.
+- **Keyboard and screen readers:** Tab or swiping moves through the places. Enter or a double tap goes to one.
+- **Announced:** each place as "Events, tab, 1 of 3", the current one as selected.
+- **Test record:** not tested yet.
+
+## Tokens
+
+`color.background.page`, `color.background.subtle.pressed`, `color.border.default`, `color.text.accent`, `color.text.muted`, `border.width.thin`, `size.icon.md`, `size.target.min`, `space.inset.sm`, `space.stack.xs`, and the `label.sm` text style.
+
+## API
+
+| Prop | Values | Default | Notes |
+| --- | --- | --- | --- |
+| `items` | `{ key, label, icon, href?, onPress? }[]` | required | Three to five places, each with an icon |
+| `value` | string | none | The current place's key |
+| `label` | string | `Main` | Names the tab bar |
+
+## Do and don't
+
+- **Do** keep labels to one short word, such as Events.
+- **Do** show the bar only on top-level screens, and hide it on screens deeper in.
+- **Don't** use it for actions, such as Add match.
+
+## Changelog
+
+- First version, at Alpha.
