@@ -187,6 +187,17 @@
         "SHAPE_FILL"
       ]
     },
+    "Color/color/background/scrim": {
+      "values": {
+        "Dark": "{primitives.color.shade.70}",
+        "High contrast": "{primitives.color.shade.80}",
+        "Light": "{primitives.color.shade.50}"
+      },
+      "scopes": [
+        "FRAME_FILL",
+        "SHAPE_FILL"
+      ]
+    },
     "Color/color/background/subtle": {
       "values": {
         "Dark": "{primitives.color.neutral.800}",
@@ -1237,6 +1248,21 @@
     "Primitives/color/red/950": {
       "values": {
         "Value": "#4A1312"
+      }
+    },
+    "Primitives/color/shade/50": {
+      "values": {
+        "Value": "#00000080"
+      }
+    },
+    "Primitives/color/shade/70": {
+      "values": {
+        "Value": "#000000B2"
+      }
+    },
+    "Primitives/color/shade/80": {
+      "values": {
+        "Value": "#000000CC"
       }
     },
     "Primitives/color/yellow/100": {
