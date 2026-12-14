@@ -11,6 +11,21 @@
   padding-block: 0;
 }
 
+/* An empty first row as tall as the footer keeps the teams in the middle. */
+.centered {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: 1fr auto 1fr;
+}
+
+.centered > .score {
+  grid-row: 2;
+}
+
+.centered > .footer {
+  grid-row: 3;
+}
+
 /* A thick frame, square where the short id sits and rounded at the end. */
 .score {
   position: relative;
@@ -49,6 +64,27 @@
   transition: background-color var(--squilp-motion-duration-fast) var(--squilp-motion-easing-standard);
 }
 
+/*
+ * A highlighted row follows the frame's rounded corners, inside its border, so
+ * its background never covers the stroke. The frame does not clip: the short id
+ * sits across its edge.
+ */
+.team:first-of-type {
+  border-start-end-radius: calc(var(--squilp-radius-control) - var(--squilp-border-width-thick));
+}
+
+.team:last-of-type {
+  border-end-end-radius: calc(var(--squilp-radius-control) - var(--squilp-border-width-thick));
+}
+
+.scoreOnly .team:first-of-type {
+  border-start-start-radius: calc(var(--squilp-radius-control) - var(--squilp-border-width-thick));
+}
+
+.scoreOnly .team:last-of-type {
+  border-end-start-radius: calc(var(--squilp-radius-control) - var(--squilp-border-width-thick));
+}
+
 .team + .team {
   border-block-start: var(--squilp-border-width-thin) solid var(--squilp-color-border-default);
 }
@@ -72,9 +108,11 @@
 
 .name {
   flex: 1;
+  min-inline-size: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
   white-space: nowrap;
 }
-
 
 /* Where a team will come from, not who it is. */
 .placeholder {

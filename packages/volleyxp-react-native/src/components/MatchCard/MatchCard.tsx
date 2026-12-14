@@ -1,5 +1,6 @@
 import { theme, useColors, type ColorRole } from '@squilp/react-native';
 import { matchStatusText, type MatchCardProps as SharedMatchCardProps, type MatchSide, type MatchStatus } from '@volleyxp/core';
+import { useState } from 'react';
 import { Text as NativeText, View } from 'react-native';
 
 export type MatchCardProps = SharedMatchCardProps;
@@ -42,6 +43,8 @@ function TeamRow({ team, opponent, status, first, highlightedTeamId }: { team: M
           { flex: 1, color: team.placeholder ? colors.textMuted : colors.textDefault },
           team.placeholder && { fontStyle: 'italic' },
         ]}
+        numberOfLines={1}
+        ellipsizeMode="tail"
       >
         {team.name}
       </NativeText>
@@ -66,12 +69,16 @@ function TeamRow({ team, opponent, status, first, highlightedTeamId }: { team: M
 // A match, drawn as VolleyXP draws it (0084, 0088): the short id on the card's
 // edge, two team rows with seeds and set scores, and the status with the court
 // and time under it. Bracket names it for screen readers and hides this drawing.
-export function MatchCard({ shortId, status, team1, team2, location, startTime, highlightedTeamId, scoreOnly = false }: MatchCardProps) {
+export function MatchCard({ shortId, status, team1, team2, location, startTime, highlightedTeamId, scoreOnly = false, centered = false }: MatchCardProps) {
   const colors = useColors();
   const meta = [status !== 'completed' && location, status === 'upcoming' && startTime].filter(Boolean).join('  ');
   const endRadius = theme.radius.control;
+  // Centered: room above the teams as tall as the status line under them.
+  const [footer, setFooter] = useState(0);
+  const balance = centered && !scoreOnly;
   return (
     <View style={{ gap: theme.space.stack.xs, paddingVertical: scoreOnly ? 0 : theme.space.stack.sm, paddingLeft: shortId && !scoreOnly ? theme.space.inline.md : 0 }}>
+      {balance && <View style={{ height: footer }} />}
       <View>
       <View
         style={{
@@ -106,7 +113,7 @@ export function MatchCard({ shortId, status, team1, team2, location, startTime, 
       )}
       </View>
       {!scoreOnly && (
-        <View style={{ flexDirection: 'row', justifyContent: 'space-between', gap: theme.space.inline.md }}>
+        <View style={{ flexDirection: 'row', justifyContent: 'space-between', gap: theme.space.inline.md }} onLayout={balance ? (event) => setFooter(event.nativeEvent.layout.height) : undefined}>
           <NativeText style={[theme.text.overline, { color: colors[statusColor[status]], textTransform: 'uppercase' }]}>{matchStatusText[status]}</NativeText>
           {meta ? <NativeText style={[theme.text.caption, { color: colors.textMuted }]}>{meta}</NativeText> : null}
         </View>

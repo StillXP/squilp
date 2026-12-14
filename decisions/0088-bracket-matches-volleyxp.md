@@ -1,6 +1,6 @@
 # 0088: Bracket matches VolleyXP's design, with MatchView for details
 
-Status: Accepted · Date: 2026-12-13
+Status: Accepted, card width superseded by 0090 · Date: 2026-12-13
 
 ## Context
 

@@ -53,6 +53,11 @@ export interface MatchCardProps {
    * @default false
    */
   scoreOnly?: boolean;
+  /**
+   * Leaves room above the teams as tall as the status line under them, so the teams sit in the middle of the card, where a bracket's lines meet it.
+   * @default false
+   */
+  centered?: boolean;
 }
 
 export const matchWords = {

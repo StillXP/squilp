@@ -26,8 +26,8 @@ import { Bracket } from '@volleyxp/react'; // or '@volleyxp/react-native'
 
 ## Anatomy
 
-- **Rounds** in columns, named above in capitals, joined by dashed lines in `color.border.strong`. Each match sits midway between the two that feed it. In double elimination the grand final ends the winners' row and the losers bracket sits under it.
-- **Match card:** a thick frame, square at the start where the short id (W1, L3, GF) sits; two rows with seed, team name, set scores and sets won; then the status in capitals and the court and time. The winner is set in the heavier label style (label-lg for the name and total, label-sm for each set it won), has a filled `color.background.success` set count and is named "won" for screen readers, so the result never relies on color alone. Teams not known yet show where they come from, such as "Winner of Quarterfinal - W2", in italics and `color.text.muted`.
+- **Rounds** in columns, named above in capitals, joined by dashed lines in `color.border.strong`. Each match sits midway between the two that feed it, and the lines leave and reach each card at the middle of its teams. In double elimination the grand final ends the winners' row and the losers bracket sits under it.
+- **Match card:** a fixed width (`size.card.sm`, 280px, as in VolleyXP), with names too long for it cut short with an ellipsis; a thick frame, square at the start where the short id (W1, L3, GF) sits; two rows with seed, team name, set scores and sets won; then the status in capitals and the court and time. The winner is set in the heavier label style (label-lg for the name and total, label-sm for each set it won), has a filled `color.background.success` set count and is named "won" for screen readers, so the result never relies on color alone. Teams not known yet show where they come from, such as "Winner of Quarterfinal - W2", in italics and `color.text.muted`.
 - **Team path:** on the web, the pointer on a team highlights its rows in every match, green where it won, red where it lost and gray before the result, and turns the lines of the matches it won solid `color.border.success`. It adds to what the cards say; nothing depends on it.
 - **Match details (MatchView):** pressing a match opens a dialog with the bracket section, the match name and status, the score, the time and court, the bracket paths (where the winner and loser go, with View to move to those matches), and Watch live or Watch replay, Share and Close.
 - **Byes** keep their place, so the lines still meet, but show nothing.
@@ -42,7 +42,7 @@ import { Bracket } from '@volleyxp/react'; // or '@volleyxp/react-native'
 ## Platform notes
 
 - **Web:** the rounds scroll sideways when they are wider than the page. Arrow keys move through the matches. The details open in a modal `<dialog>`, centered, with the actions stacked on phones. Share uses the system share sheet where there is one and copies the link elsewhere.
-- **iOS and Android:** each match is a button in a list for the round on phones; on tablets every round is drawn and scrolls sideways. Arrow keys and the team path are not supported: screen readers move through the matches in order. The details open as a sheet (a page sheet on iOS, full screen on Android); Share shows only when `shareUrl` is given.
+- **iOS and Android:** each match is a button in a list for the round on phones, as wide as the screen; on tablets every round is drawn and scrolls sideways. Arrow keys and the team path are not supported: screen readers move through the matches in order. The details open as a sheet (a page sheet on iOS, full screen on Android); Share shows only when `shareUrl` is given.
 - Squilp's Dialog and Sheet, in wave 3, will take over MatchView's frame.
 - Screenshots come with the Beta release.
 
@@ -55,7 +55,7 @@ import { Bracket } from '@volleyxp/react'; // or '@volleyxp/react-native'
 
 ## Tokens
 
-`color.border.strong`, `color.border.default`, `color.border.success`, `color.border.danger`, `color.border.focus`, `color.background.raised`, `color.background.modal`, `color.background.subtle`, `color.background.success`, `color.background.success-subtle`, `color.background.danger`, `color.background.danger-subtle`, `color.text.on-success`, `color.text.on-danger`, `color.text.accent`, `color.text.muted`, `color.text.info`, `color.text.live`, `color.text.success`, `color.text.danger`, `border.width.thin`, `border.width.thick`, `radius.control`, `radius.container`, `radius.pill`, `size.control.md`, `size.icon.*`, `size.overlay.md`, `elevation.modal`, `font.weight.*`, `motion.duration.fast`, `space.inline.*`, `space.stack.*` and `space.inset.*`.
+`color.border.strong`, `color.border.default`, `color.border.success`, `color.border.danger`, `color.border.focus`, `color.background.raised`, `color.background.modal`, `color.background.subtle`, `color.background.success`, `color.background.success-subtle`, `color.background.danger`, `color.background.danger-subtle`, `color.text.on-success`, `color.text.on-danger`, `color.text.accent`, `color.text.muted`, `color.text.info`, `color.text.live`, `color.text.success`, `color.text.danger`, `border.width.thin`, `border.width.thick`, `radius.control`, `radius.container`, `radius.pill`, `size.control.md`, `size.icon.*`, `size.overlay.md`, `size.card.sm`, `elevation.modal`, `font.weight.*`, `motion.duration.fast`, `space.inline.*`, `space.stack.*` and `space.inset.*`.
 
 ## API
 
@@ -67,7 +67,7 @@ import { Bracket } from '@volleyxp/react'; // or '@volleyxp/react-native'
 | `label` | string | `Bracket` | Its name for screen readers |
 | `renderMatchActions` | `(matchId) => ReactNode` | none | Content in an open match's details, under the score, such as scoring controls |
 
-MatchCard and MatchView are exported too. MatchCard takes `highlightedTeamId` and `scoreOnly`, and on the web `onTeamHover` and `onTeamLeave`. MatchView takes `match` (from `bracketView`), `open`, `onClose`, `onNavigate`, `shareUrl` and `children`.
+MatchCard and MatchView are exported too. MatchCard takes `highlightedTeamId`, `scoreOnly` and `centered` (room above the teams as tall as the status line, so a bracket's lines meet the middle of the teams), and on the web `onTeamHover` and `onTeamLeave`. MatchView takes `match` (from `bracketView`), `open`, `onClose`, `onNavigate`, `shareUrl` and `children`.
 
 `@volleyxp/core` also exports `bracketView`, which builds what Bracket draws, so a server or another screen can use the same rounds, titles and paths.
 
@@ -79,5 +79,6 @@ MatchCard and MatchView are exported too. MatchCard takes `highlightedTeamId` an
 
 ## Changelog
 
+- Cards are VolleyXP's fixed width with long names cut short, the lines meet each card at the middle of its teams, and a highlighted row no longer covers the card's rounded border (0090).
 - Matches VolleyXP's look (0088): dashed lines, the team path, the thick square-edged card, italic placeholders, the grand final in the winners' row, and match details in MatchView instead of a Popover. "Final" as a status is now "Completed".
 - First version, at Alpha, rebuilt from VolleyXP's bracket.

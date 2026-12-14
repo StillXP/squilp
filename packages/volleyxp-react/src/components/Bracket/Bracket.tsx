@@ -20,7 +20,7 @@ const cx = (...names: (string | false | null | undefined)[]) => names.filter(Boo
 const byeSide = { name: matchWords.tbd, placeholder: true, winner: false };
 const bye = (
   <div className={styles.bye} aria-hidden="true">
-    <MatchCard status="upcoming" team1={byeSide} team2={byeSide} />
+    <MatchCard status="upcoming" team1={byeSide} team2={byeSide} centered />
   </div>
 );
 
@@ -71,6 +71,7 @@ function MatchItem({ match, tabbable, register, onFocus, onOpen, highlightedTeam
           {...(highlightedTeamId !== undefined && { highlightedTeamId })}
           onTeamHover={onTeamHover}
           onTeamLeave={onTeamLeave}
+          centered
         />
       </div>
     </div>
