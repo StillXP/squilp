@@ -95,3 +95,4 @@ Squilp's architecture decision records, numbered and never deleted. A superseded
 | 0089 | [Root scripts start the two Storybooks](0089-root-storybook-scripts.md) | Accepted |
 | 0090 | [Bracket cards are VolleyXP's fixed width, and lines meet their middle](0090-bracket-cards-fixed-width.md) | Accepted |
 | 0091 | [Strong text styles for bold words](0091-strong-text-styles.md) | Accepted |
+| 0092 | [VolleyXP's Bracket page in Figma is built by hand from the library](0092-volleyxp-figma-page-by-hand.md) | Accepted |
