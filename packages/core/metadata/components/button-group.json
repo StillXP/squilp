@@ -4,7 +4,7 @@
   "code": "ButtonGroup",
   "category": "Actions",
   "summary": "Lays out related Buttons and Icon buttons in a row that wraps when it runs out of room.",
-  "status": "alpha",
+  "status": "beta",
   "platforms": {
     "web": {
       "supported": true
@@ -53,7 +53,27 @@
       "Its label and \"group\" on entering it, when it has a label.",
       "Each button as Button and Icon button announce it."
     ],
-    "tests": []
+    "tests": [
+      {
+        "date": "2026-12-13",
+        "platform": "web",
+        "technology": "VoiceOver with Safari on iOS, and NVDA with Chrome on Windows",
+        "tester": "StillXP",
+        "notes": "macOS VoiceOver is not tested yet (0024)."
+      },
+      {
+        "date": "2026-12-13",
+        "platform": "ios",
+        "technology": "VoiceOver",
+        "tester": "StillXP"
+      },
+      {
+        "date": "2026-12-13",
+        "platform": "android",
+        "technology": "TalkBack and Accessibility Scanner",
+        "tester": "StillXP"
+      }
+    ]
   },
   "api": {
     "props": [

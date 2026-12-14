@@ -5,7 +5,7 @@ description: Shows a little more about something, anchored to the button that op
 
 ## Overview
 
-Popover shows details, or a few choices, about one thing without leaving the page, anchored to the Button or Icon button that opens it. Focus moves into it when it opens, and Escape or a press outside it closes it (0083). Status: Alpha on web, iOS and Android.
+Popover shows details, or a few choices, about one thing without leaving the page, anchored to the Button or Icon button that opens it. Focus moves into it when it opens, and Escape or a press outside it closes it (0083). Status: Beta on web, iOS and Android.
 
 ```tsx
 import { Button, Heading, Link, Popover, Stack, Text } from '@squilp/react'; // or '@squilp/react-native'
@@ -46,7 +46,7 @@ A panel in `color.background.overlay` with a `border.width.thin` border in `colo
 - **Role:** a dialog, named by `label`. The trigger is a button that says "collapsed" or "expanded".
 - **Announced:** on opening, the label and "dialog", then the content.
 - **Keyboard:** Enter or Space on the trigger opens and closes it, and opening moves focus into it. Tab moves through its content. Escape closes it.
-- **Test record:** not tested yet.
+- **Test record:** tested on 2026-12-13 by StillXP with VoiceOver and Safari on iOS and NVDA with Chrome on the web, VoiceOver on iOS, and TalkBack and Accessibility Scanner on Android. macOS VoiceOver is not tested yet (0024).
 
 ## Tokens
 
@@ -74,4 +74,5 @@ The open state comes from `useControllableState`, which both packages export for
 
 ## Changelog
 
+- At Beta, after screen reader, keyboard and text scaling tests on web, iOS and Android, with its Figma component and Code Connect template.
 - First version, at Alpha.

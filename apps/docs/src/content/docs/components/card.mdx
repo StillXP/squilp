@@ -5,7 +5,7 @@ description: Groups content about one thing on a raised surface, and can take pe
 
 ## Overview
 
-Card groups the content about one thing, such as a match, a team or a pool, on a raised surface. A card can also be one target: with `href` the whole card is a link, and with `onPress` alone it is a button. It never holds a target inside a target (0081). Status: Alpha on web, iOS and Android.
+Card groups the content about one thing, such as a match, a team or a pool, on a raised surface. A card can also be one target: with `href` the whole card is a link, and with `onPress` alone it is a button. It never holds a target inside a target (0081). Status: Beta on web, iOS and Android.
 
 ```tsx
 import { Card, Heading, Stack, Text } from '@squilp/react'; // or '@squilp/react-native'
@@ -49,7 +49,7 @@ A surface in `color.background.raised` with a `border.width.thin` border in `col
 - **Role:** none when static; a link or a button when it can be pressed, named by its content. Keep the content short and start it with a heading.
 - **Announced:** a static card's content is read in order. A card you can press reads its content, then "link" or "button".
 - **Keyboard:** Tab reaches a card you can press as one stop. Enter follows or presses it; Space presses a button card.
-- **Test record:** not tested yet.
+- **Test record:** tested on 2026-12-13 by StillXP with VoiceOver and Safari on iOS and NVDA with Chrome on the web, VoiceOver on iOS, and TalkBack and Accessibility Scanner on Android. macOS VoiceOver is not tested yet (0024).
 
 ## Tokens
 
@@ -73,4 +73,5 @@ A surface in `color.background.raised` with a `border.width.thin` border in `col
 
 ## Changelog
 
+- At Beta, after screen reader, keyboard and text scaling tests on web, iOS and Android, with its Figma component and Code Connect template.
 - First version, at Alpha.
