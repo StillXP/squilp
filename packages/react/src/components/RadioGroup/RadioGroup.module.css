@@ -1,0 +1,133 @@
+/*
+ * A fieldset of options (0098). Each option is the circle and its label on one
+ * row, with its description under the label. The circle is size.icon.md, a
+ * thick strong border; chosen, the border turns the accent and an accent dot
+ * fills its middle. The invisible input covers the circle.
+ */
+.group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--squilp-space-stack-xs);
+  min-inline-size: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.label {
+  padding: 0;
+  color: var(--squilp-color-text-default);
+}
+
+.required {
+  color: var(--squilp-color-text-danger);
+}
+
+.description {
+  margin: 0;
+  color: var(--squilp-color-text-muted);
+}
+
+.options {
+  display: flex;
+  gap: var(--squilp-space-stack-xs) var(--squilp-space-inline-lg);
+}
+
+.vertical {
+  flex-direction: column;
+}
+
+.horizontal {
+  flex-direction: row;
+  flex-wrap: wrap;
+}
+
+.option {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  column-gap: var(--squilp-space-inline-sm);
+  min-block-size: var(--squilp-size-target-min);
+}
+
+.control {
+  position: relative;
+  display: flex;
+}
+
+.input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.circle {
+  box-sizing: border-box;
+  inline-size: var(--squilp-size-icon-md);
+  block-size: var(--squilp-size-icon-md);
+  border: var(--squilp-border-width-thick) solid var(--squilp-color-border-strong);
+  border-radius: var(--squilp-radius-pill);
+  background-color: var(--squilp-color-background-raised);
+}
+
+/* The dot: the accent fill shows inside a ring of the background. */
+.input:checked + .circle {
+  border-color: var(--squilp-color-border-accent);
+  background-color: var(--squilp-color-background-accent);
+  box-shadow: inset 0 0 0 calc(var(--squilp-size-icon-md) / 4 - var(--squilp-border-width-thick)) var(--squilp-color-background-raised);
+}
+
+.input:focus-visible + .circle {
+  outline: var(--squilp-border-width-thick) solid var(--squilp-color-border-focus);
+  outline-offset: var(--squilp-border-width-thin);
+}
+
+.invalid .circle,
+.invalid .input:checked + .circle {
+  border-color: var(--squilp-color-border-danger);
+}
+
+.input:disabled {
+  cursor: not-allowed;
+}
+
+.input:disabled + .circle {
+  border-color: var(--squilp-color-border-disabled);
+  background-color: var(--squilp-color-background-disabled);
+  box-shadow: none;
+}
+
+.input:disabled:checked + .circle {
+  background-color: var(--squilp-color-text-disabled);
+  box-shadow: inset 0 0 0 calc(var(--squilp-size-icon-md) / 4 - var(--squilp-border-width-thick)) var(--squilp-color-background-disabled);
+}
+
+.optionLabel {
+  color: var(--squilp-color-text-default);
+  cursor: pointer;
+}
+
+.option:has(.input:disabled) .optionLabel {
+  color: var(--squilp-color-text-disabled);
+  cursor: not-allowed;
+}
+
+.optionDescription {
+  grid-column: 2;
+  color: var(--squilp-color-text-muted);
+}
+
+.error {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--squilp-space-inline-xs);
+  margin: 0;
+  color: var(--squilp-color-text-danger);
+}
+
+.error > :first-child {
+  flex-shrink: 0;
+  margin-block-start: var(--squilp-border-width-thick);
+}

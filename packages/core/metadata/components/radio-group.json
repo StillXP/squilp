@@ -1,0 +1,171 @@
+{
+  "$schema": "../component.schema.json",
+  "name": "Radio group",
+  "code": "RadioGroup",
+  "category": "Inputs",
+  "summary": "One choice from two to five options, all shown, such as a division or who serves first.",
+  "status": "alpha",
+  "platforms": {
+    "web": {
+      "supported": true
+    },
+    "ios": {
+      "supported": true
+    },
+    "android": {
+      "supported": true
+    }
+  },
+  "usage": {
+    "when": [
+      "For one choice from two to five options that people should see side by side before choosing.",
+      "With a label that asks the question, and options that answer it in a few words each.",
+      "With a sensible option chosen first when there is one, so people can move on."
+    ],
+    "whenNot": [
+      {
+        "situation": "Six or more options, or a list that is long to show.",
+        "instead": "Select"
+      },
+      {
+        "situation": "Any number of choices.",
+        "instead": "Checkbox"
+      },
+      {
+        "situation": "A setting that takes effect at once.",
+        "instead": "Switch"
+      }
+    ]
+  },
+  "tokens": [
+    "color.text.default",
+    "color.text.muted",
+    "color.text.danger",
+    "color.text.disabled",
+    "color.background.raised",
+    "color.background.accent",
+    "color.background.disabled",
+    "color.border.strong",
+    "color.border.accent",
+    "color.border.danger",
+    "color.border.disabled",
+    "color.border.focus",
+    "border.width.thin",
+    "border.width.thick",
+    "size.icon.md",
+    "size.icon.sm",
+    "size.target.min",
+    "space.inline.sm",
+    "space.inline.lg",
+    "space.inline.xs",
+    "space.stack.xs",
+    "text.body.md",
+    "text.body.sm",
+    "radius.pill",
+    "text.label.md"
+  ],
+  "accessibility": {
+    "role": "A radio group named by its label: the browser's radios in a fieldset with the radiogroup role on the web; radios in a view with the radiogroup role on iOS and Android.",
+    "keyboard": [
+      {
+        "keys": "Tab and Shift+Tab",
+        "action": "Move into the group, onto the chosen option or the first one, and out of it."
+      },
+      {
+        "keys": "Arrow keys",
+        "action": "Move to the next or previous option and choose it."
+      },
+      {
+        "keys": "Space",
+        "action": "Chooses the focused option when none is chosen."
+      }
+    ],
+    "announced": [
+      "The group's label, \"radio group\", and \"required\" when required, with its description and error.",
+      "Each option's label, \"radio button\", whether it is selected, and its place, such as \"2 of 3\".",
+      "An error that appears is announced."
+    ],
+    "tests": []
+  },
+  "api": {
+    "props": [
+      {
+        "name": "label",
+        "type": "string",
+        "required": true,
+        "description": "The question the group answers, shown above it and naming it."
+      },
+      {
+        "name": "options",
+        "type": "RadioOption[]",
+        "required": true,
+        "description": "The choices, in the order shown. Use two to five; for more, use Select."
+      },
+      {
+        "name": "value",
+        "type": "string",
+        "required": false,
+        "description": "The chosen value, when the parent controls it. \"\" is no choice."
+      },
+      {
+        "name": "defaultValue",
+        "type": "string",
+        "default": "\"\"",
+        "required": false,
+        "description": "The first chosen value, when the group keeps its own. \"\" is no choice."
+      },
+      {
+        "name": "onValueChange",
+        "type": "(value: string) => void",
+        "required": false,
+        "description": "Called with the chosen value."
+      },
+      {
+        "name": "description",
+        "type": "string",
+        "required": false,
+        "description": "Help under the label. Screen readers read it with the group."
+      },
+      {
+        "name": "error",
+        "type": "string",
+        "required": false,
+        "description": "What is wrong and how to fix it. It turns the circles red, sits under the group and is announced."
+      },
+      {
+        "name": "direction",
+        "type": "string",
+        "values": [
+          "vertical",
+          "horizontal"
+        ],
+        "default": "vertical",
+        "required": false,
+        "description": "Whether the options run down or across. Across wraps when there is no room."
+      },
+      {
+        "name": "required",
+        "type": "boolean",
+        "default": false,
+        "required": false,
+        "description": "Whether a choice must be made. It shows an asterisk, and screen readers say \"required\"."
+      },
+      {
+        "name": "disabled",
+        "type": "boolean",
+        "default": false,
+        "required": false,
+        "description": "Whether the whole group is turned off."
+      },
+      {
+        "name": "name",
+        "type": "string",
+        "required": false,
+        "description": "The group's name in a form.",
+        "platformOnly": [
+          "web"
+        ]
+      }
+    ]
+  }
+}

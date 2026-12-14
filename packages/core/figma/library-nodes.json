@@ -46,5 +46,6 @@
   "Select": "128:198",
   "Combobox": "130:198",
   "Checkbox": "131:200",
-  "Icons/mixed": "132:90"
+  "Icons/mixed": "132:90",
+  "Radio group": "134:259"
 }
