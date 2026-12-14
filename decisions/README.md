@@ -105,3 +105,4 @@ Squilp's architecture decision records, numbered and never deleted. A superseded
 | 0099 | [Switch](0099-switch.md) | Accepted |
 | 0100 | [Slider](0100-slider.md) | Accepted |
 | 0101 | [Search field](0101-search-field.md) | Accepted |
+| 0102 | [Spinner](0102-spinner.md) | Accepted |
