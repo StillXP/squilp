@@ -1,0 +1,188 @@
+{
+  "$schema": "../component.schema.json",
+  "name": "Select",
+  "code": "Select",
+  "category": "Inputs",
+  "summary": "One choice from a list, such as a court or a division, with its label, help and error.",
+  "status": "alpha",
+  "platforms": {
+    "web": {
+      "supported": true
+    },
+    "ios": {
+      "supported": true
+    },
+    "android": {
+      "supported": true
+    }
+  },
+  "usage": {
+    "when": [
+      "For one choice from six or more options, or a list too long to show at once: a court, a division, a country.",
+      "With a label that says what to choose, and a placeholder that names the choice, such as \"Choose a court\".",
+      "With options in an order people expect: alphabetical, numerical or by how often they are used.",
+      "On the web it is the browser's own select, so phones show their picker."
+    ],
+    "whenNot": [
+      {
+        "situation": "Five or fewer options that should all be seen.",
+        "instead": "Radio group"
+      },
+      {
+        "situation": "A long list people search by typing.",
+        "instead": "Combobox"
+      },
+      {
+        "situation": "Several choices.",
+        "instead": "Checkboxes or Combobox"
+      },
+      {
+        "situation": "A list of actions, not a value.",
+        "instead": "Popover with Buttons"
+      }
+    ]
+  },
+  "tokens": [
+    "color.text.default",
+    "color.text.muted",
+    "color.text.danger",
+    "color.text.disabled",
+    "color.background.raised",
+    "color.background.disabled",
+    "color.border.strong",
+    "color.border.focus",
+    "color.border.danger",
+    "color.border.disabled",
+    "border.width.thin",
+    "border.width.thick",
+    "radius.control",
+    "size.control.sm",
+    "size.control.md",
+    "size.control.lg",
+    "space.inset.sm",
+    "space.inset.md",
+    "space.inline.xs",
+    "space.stack.xs",
+    "text.label.md",
+    "text.body.md",
+    "text.body.sm",
+    "color.background.overlay",
+    "color.background.accent-subtle",
+    "color.border.default",
+    "radius.container",
+    "elevation.overlay",
+    "size.target.min",
+    "size.icon.md"
+  ],
+  "accessibility": {
+    "role": "On the web, the browser's select, named by its visible label. On iOS and Android, a button that opens a list of options, each a radio.",
+    "keyboard": [
+      {
+        "keys": "Tab and Shift+Tab",
+        "action": "Move to and from the field."
+      },
+      {
+        "keys": "Space, Enter or Alt+Down",
+        "action": "Open the list on the web. Arrow keys and typing choose without opening it."
+      },
+      {
+        "keys": "Escape",
+        "action": "Close the list without changing the choice."
+      }
+    ],
+    "announced": [
+      "Its label, \"popup button\" or \"combo box\" on the web, \"button\" on iOS and Android, and the choice or the placeholder.",
+      "Then the description and the error; \"required\" when required.",
+      "On iOS and Android the list is titled with the label, and each option says whether it is selected."
+    ],
+    "tests": []
+  },
+  "api": {
+    "props": [
+      {
+        "name": "label",
+        "type": "string",
+        "required": true,
+        "description": "The visible label, which is also the field's name."
+      },
+      {
+        "name": "options",
+        "type": "SelectOption[]",
+        "required": true,
+        "description": "The choices, in the order shown. Use Radio group for five or fewer that should all be seen."
+      },
+      {
+        "name": "value",
+        "type": "string",
+        "required": false,
+        "description": "The chosen value, when the parent controls it. \"\" is no choice."
+      },
+      {
+        "name": "defaultValue",
+        "type": "string",
+        "default": "\"\"",
+        "required": false,
+        "description": "The first chosen value, when the field keeps its own. \"\" is no choice."
+      },
+      {
+        "name": "onValueChange",
+        "type": "(value: string) => void",
+        "required": false,
+        "description": "Called with the chosen value."
+      },
+      {
+        "name": "description",
+        "type": "string",
+        "required": false,
+        "description": "Help under the label. Screen readers read it after the name."
+      },
+      {
+        "name": "error",
+        "type": "string",
+        "required": false,
+        "description": "What is wrong and how to fix it. It turns the field red, sits under it and is announced."
+      },
+      {
+        "name": "placeholder",
+        "type": "string",
+        "required": false,
+        "description": "What the field shows before a choice, such as \"Choose a court\". Defaults to \"Choose one\"."
+      },
+      {
+        "name": "size",
+        "type": "string",
+        "values": [
+          "sm",
+          "md",
+          "lg"
+        ],
+        "default": "md",
+        "required": false,
+        "description": "The field's height, from size.control."
+      },
+      {
+        "name": "required",
+        "type": "boolean",
+        "default": false,
+        "required": false,
+        "description": "Whether a choice must be made. It shows an asterisk, and screen readers say \"required\"."
+      },
+      {
+        "name": "disabled",
+        "type": "boolean",
+        "default": false,
+        "required": false,
+        "description": "Whether the field is turned off."
+      },
+      {
+        "name": "name",
+        "type": "string",
+        "required": false,
+        "description": "The field's name in a form.",
+        "platformOnly": [
+          "web"
+        ]
+      }
+    ]
+  }
+}
