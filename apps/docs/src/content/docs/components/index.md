@@ -46,7 +46,7 @@ description: The components Squilp ships, and their status on each platform.
 | [Pagination](/components/pagination/) | Alpha | Web |
 | [Top app bar](/components/top-app-bar/) | Alpha | Web, iOS, Android |
 | [Side navigation](/components/side-navigation/) | Alpha | Web, iOS, Android |
-| [Bottom navigation](/components/bottom-navigation/) | Alpha | Web, iOS, Android |
+| [Bottom navigation](/components/bottom-navigation/) | Alpha | iOS, Android |
 
 That completes the first wave. The second, Inputs, has begun with Text field, Text area, Select, Combobox, Checkbox, Radio group, Switch, Slider and Search field; Date picker waits on a decision about its native picker. The third, Feedback, Dialog and Sheet, is complete: Spinner, Progress bar, Badge, Skeleton, Alert, Tooltip, Toast, Dialog and Sheet. The fourth, Navigation and Data display, has begun with Divider, Avatar, Tag, Empty state, Accordion, List, Tabs, Menu, Breadcrumbs, Pagination, Top app bar, Side navigation and Bottom navigation.
 
