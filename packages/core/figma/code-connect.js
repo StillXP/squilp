@@ -225,6 +225,46 @@ export default {
   metadata: { nestable: true },
 }`);
 
+  // Each tab is an exposed Tab instance, so its label, selected and disabled
+  // are read from it, and values are made from the labels. The content slot
+  // is the selected tab's; the others get null. label is written in the handoff (0117).
+  add('Tabs.figma.js', 'Tabs', 'Tabs', `
+const fitted = instance.getEnum('fitted', { true: true, false: false })
+const shown = [true, true, instance.getBoolean('showTab3'), instance.getBoolean('showTab4')]
+const content = instance.getSlot('content')
+const key = (words) => words.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
+const quote = (words) => words.replace(/'/g, "\\\\'")
+const before = []
+const after = []
+let chosen
+for (let index = 1; index <= 4; index += 1) {
+  if (!shown[index - 1]) continue
+  const tab = instance.findInstance(\`tab \${index}\`)
+  if (!tab || tab.type !== 'INSTANCE') continue
+  const words = String(tab.getPropertyValue('label')).trim()
+  const disabled = String(tab.getPropertyValue('disabled')) === 'true' ? ', disabled: true' : ''
+  if (!chosen && String(tab.getPropertyValue('selected')) === 'true') {
+    chosen = { value: key(words), label: quote(words) }
+    continue
+  }
+  ;(chosen ? after : before).push(\`\\n    { value: '\${key(words)}', label: '\${quote(words)}', content: null\${disabled} },\`)
+}
+
+export default {
+  example: chosen
+    ? figma.code\`<Tabs\${fitted ? ' fitted' : ''}
+  items={[\${before.join('')}
+    { value: '\${chosen.value}', label: '\${chosen.label}', content: <>\${content}</> },\${after.join('')}
+  ]}
+  defaultValue="\${chosen.value}"
+/>\`
+    : figma.code\`<Tabs\${fitted ? ' fitted' : ''} items={[\${before.join('')}
+  ]} />\`,
+  imports: [${JSON.stringify(IMPORT('Tabs'))}],
+  id: 'tabs',
+  metadata: { nestable: false },
+}`);
+
   // One instance is one row: the template writes it as one item. pressable
   // writes onPress as a placeholder; label and href are written in the handoff (0116).
   add('List.figma.js', 'List', 'List', `

@@ -1,0 +1,75 @@
+---
+title: Tabs
+description: Views of one place, one at a time, such as a schedule by day.
+---
+
+## Overview
+
+Tabs show one of a few views of the same place, with a row of tabs to switch between them (0117). Status: Alpha on web, iOS and Android.
+
+```tsx
+import { Tabs } from '@squilp/react'; // or '@squilp/react-native'
+
+<Tabs
+  label="Days"
+  items={[
+    { value: 'sat', label: 'Saturday', content: <SaturdayMatches /> },
+    { value: 'sun', label: 'Sunday', content: <SundayMatches /> },
+  ]}
+/>
+```
+
+## When to use
+
+- For two to six views of the same thing, such as a schedule by day or by court.
+- When people switch between the views and compare them.
+- To move between the app's main places, use Bottom navigation or Side navigation. For sections people read in order, use Accordion or Headings.
+
+## Anatomy
+
+A row of tabs over a line of `color.border.default`, then the selected tab's panel. Each tab is at least `size.target.min` tall, in `label.md`.
+
+## Variants and states
+
+- **Selected:** `color.text.accent` over a bar of `border.width.thick` in `color.border.accent`, so it never shows by color alone.
+- **Hover** darkens the label to `color.text.default`. **Focus** draws the ring inside the tab.
+- **Disabled:** a tab with `disabled` cannot be selected and is passed over by the arrow keys.
+- **Fitted:** `fitted` shares the width equally, for two to four tabs on a phone. Otherwise the row scrolls sideways when the tabs do not fit.
+
+## Platform notes
+
+- **Web** follows the WAI-ARIA tabs pattern, with Lock In's keyboard model: one tab stop, and the arrows select as they move.
+- **iOS and Android** draw only the selected tab's content.
+- Screenshots come with the Beta release.
+
+## Accessibility
+
+- **Role:** a tablist named by `label`, of tabs that say whether they are selected, each controlling a tabpanel named by the tab.
+- **Keyboard:** Tab reaches the selected tab, then its panel. Left and Right move and select, wrapping at the ends; Home and End go to the first and last.
+- **Announced:** the tab's label, "tab", whether it is selected, and its place, such as 2 of 4.
+- **Test record:** not tested yet.
+
+## Tokens
+
+`color.border.default`, `color.border.accent`, `color.border.focus`, `color.text.default`, `color.text.muted`, `color.text.accent`, `color.text.disabled`, `border.width.thin`, `border.width.thick`, `size.target.min`, `space.inset.md`, `space.stack.md`, and the `label.md` text style.
+
+## API
+
+| Prop | Values | Default | Notes |
+| --- | --- | --- | --- |
+| `items` | `{ value, label, content, disabled? }[]` | required | The tabs, in order |
+| `value` | string | none | The selected tab, when the parent controls it |
+| `defaultValue` | string | the first tab not disabled | The tab selected at first |
+| `onValueChange` | `(value: string) => void` | none | Called after a tab is selected |
+| `label` | string | none | Names the row of tabs |
+| `fitted` | boolean | `false` | Shares the width equally |
+
+## Do and don't
+
+- **Do** keep labels to a word or two.
+- **Do** give the row a `label` when no heading names it.
+- **Don't** use Tabs for steps people go through in order.
+
+## Changelog
+
+- First version, at Alpha.

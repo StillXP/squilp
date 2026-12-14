@@ -295,6 +295,14 @@ export const figmaProps = {
     items: { figma: 'title, description, leading, trailing', figmaType: 'One instance per row', status: 'Differs', notes: 'Figma draws one row: stack an instance per item, with Dividers between.' },
     label: { figma: '(none)', figmaType: 'Write it in the handoff', status: 'Code only', notes: 'Names the list for screen readers.' },
   },
+  Tabs: {
+    items: { figma: 'tab 1 to tab 4, content', figmaType: 'Exposed Tab instances and a slot', status: 'Differs', notes: 'Set each exposed tab\u2019s label, selected and disabled; showTab3 and showTab4 show more. The content slot is the selected tab\u2019s panel.' },
+    value: { figma: 'selected', figmaType: 'On each Tab', status: 'Differs', notes: 'Figma marks one tab selected; code takes its value.' },
+    defaultValue: { figma: '(none)', figmaType: 'Not modelled', status: 'Code only', notes: 'The tab selected at first, when the component keeps its own state.' },
+    onValueChange: { figma: '(none)', figmaType: 'Not modelled', status: 'Code only', notes: 'Behavior: pressing a tab, or the arrow keys.' },
+    label: { figma: '(none)', figmaType: 'Write it in the handoff', status: 'Code only', notes: 'Names the row of tabs for screen readers.' },
+    fitted: { figma: 'fitted', property: 'fitted', status: 'Aligned', notes: 'Same name.' },
+  },
   Select: {
     label: { figma: 'label', property: 'label', status: 'Aligned', notes: 'Same name. The visible label, which is also the name.' },
     options: { figma: '(none)', figmaType: 'Not modelled', status: 'Code only', notes: 'The list is the browser\u2019s or the phone\u2019s. Write the options in the handoff.' },
@@ -807,6 +815,13 @@ export function pages({ metadata, icons, lists, version }) {
         trailing: 'Final',
       },
     },
+    {
+      ...base('Tabs'),
+      kind: 'tabs',
+      variants: [{ fitted: false }, { fitted: true }],
+      width: 448,
+      sample: { tabs: ['Friday', 'Saturday', 'Sunday', 'Monday'], content: 'Pool play on courts 1 to 6.' },
+    },
   ];
 }
 
@@ -960,7 +975,7 @@ async function inFigma(PAGE) {
   }
   // #end
 
-  // #kinds grid,text,heading,icon,stack,button,iconbutton,buttongroup,link,card,popover,textfield,textarea,select,combobox,checkbox,radiogroup,switch,slider,searchfield,spinner,progressbar,badge,skeleton,alert,tooltip,toast,dialog,sheet,divider,avatar,tag,emptystate,accordion,list
+  // #kinds grid,text,heading,icon,stack,button,iconbutton,buttongroup,link,card,popover,textfield,textarea,select,combobox,checkbox,radiogroup,switch,slider,searchfield,spinner,progressbar,badge,skeleton,alert,tooltip,toast,dialog,sheet,divider,avatar,tag,emptystate,accordion,list,tabs
   // The component pages of other components, for instances (Stack's samples).
   const setOn = async (pageName, setName) => {
     const other = figma.root.children.find((candidate) => candidate.name === pageName);
@@ -1163,7 +1178,7 @@ async function inFigma(PAGE) {
   };
   // #end
 
-  // #kinds stack,button,iconbutton,buttongroup,link,card,popover,textfield,textarea,select,combobox,checkbox,radiogroup,switch,slider,searchfield,spinner,progressbar,badge,skeleton,alert,tooltip,toast,dialog,sheet,divider,avatar,tag,emptystate,accordion,list
+  // #kinds stack,button,iconbutton,buttongroup,link,card,popover,textfield,textarea,select,combobox,checkbox,radiogroup,switch,slider,searchfield,spinner,progressbar,badge,skeleton,alert,tooltip,toast,dialog,sheet,divider,avatar,tag,emptystate,accordion,list,tabs
   // A grid with one row per value of the first properties (parts of them), for
   // sets whose variants differ in size so much that wrapping mixes the rows.
   const arrangeRows = (set, parts = 1) => {
@@ -2081,6 +2096,153 @@ async function inFigma(PAGE) {
         area.appendChild(row);
         row.appendChild(closed.createInstance());
         row.appendChild(opened.createInstance());
+      }),
+    );
+  }
+  // #end
+
+  // #kinds tabs
+  // Tabs: a Tab set for one tab, and the row around four exposed Tab
+  // instances over a content slot (0117). A tab is at least size/target/min
+  // tall in label/md; selected, it is in color/text/accent over a bar of
+  // border/width/thick in color/border/accent. state is Figma's.
+  if (PAGE.kind === 'tabs') {
+    column1.push(await docs());
+    const textSet = await setOn('Text', 'Text');
+    const ensureOn = (owner, name, type, defaultValue) => {
+      const key = propertyKey(owner, name);
+      if (key) {
+        owner.editComponentProperty(key, { defaultValue });
+        return key;
+      }
+      return owner.addComponentProperty(name, type, defaultValue);
+    };
+    const tabName = (entry) => `selected=${entry.selected}, state=${entry.state}, disabled=${entry.disabled}`;
+    const tabVariants = [];
+    for (const selected of [false, true]) {
+      for (const state of ['default', 'hover', 'focus']) tabVariants.push({ selected, state, disabled: false });
+    }
+    tabVariants.push({ selected: false, state: 'default', disabled: true });
+    const tab = await upsertSet(
+      'Tab',
+      tabVariants.map((entry) => ({
+        name: tabName(entry),
+        build: async (component) => {
+          component.layoutMode = 'HORIZONTAL';
+          component.primaryAxisSizingMode = 'AUTO';
+          component.counterAxisSizingMode = 'AUTO';
+          component.primaryAxisAlignItems = 'CENTER';
+          component.counterAxisAlignItems = 'CENTER';
+          bind(component, ['paddingLeft', 'paddingRight'], 'space/inset/md');
+          bind(component, ['minHeight'], 'size/target/min');
+          component.fills = [];
+          if (entry.selected) sideStroke(component, 'color/border/accent', { Bottom: 'border/width/thick' });
+          else component.strokes = [];
+          for (const extra of [...component.children]) extra.remove();
+          const color = entry.disabled ? 'color/text/disabled' : entry.selected ? 'color/text/accent' : entry.state === 'hover' ? 'color/text/default' : 'color/text/muted';
+          component.appendChild(await text(PAGE.sample.tabs[0], 'label/md', color, 'label'));
+          if (entry.state === 'focus') {
+            const ring = figma.createRectangle();
+            ring.name = 'focus ring';
+            component.appendChild(ring);
+            ring.layoutPositioning = 'ABSOLUTE';
+            ring.resize(component.width, component.height);
+            ring.x = 0;
+            ring.y = 0;
+            ring.constraints = { horizontal: 'STRETCH', vertical: 'STRETCH' };
+            ring.fills = [];
+            ring.strokes = [paint('color/border/focus')];
+            ring.strokeAlign = 'INSIDE';
+            bind(ring, ['strokeWeight'], 'border/width/thick');
+          }
+        },
+      })),
+      page,
+      `One tab of Tabs: set its label, selected and disabled from the Tabs instance. state is Figma's. ${PAGE.docs.link}`,
+    );
+    const tabLabel = ensureOn(tab, 'label', 'TEXT', PAGE.sample.tabs[0]);
+    for (const component of tab.children) component.findOne((node) => node.name === 'label').componentPropertyReferences = { characters: tabLabel };
+    const find = (state, selected = false) => tab.children.find((node) => node.name === tabName({ selected, state, disabled: false }));
+    const to = (state) => ({ type: 'NODE', destinationId: find(state).id, navigation: 'CHANGE_TO', transition: null });
+    await find('default').setReactionsAsync([{ trigger: { type: 'ON_HOVER' }, actions: [to('hover')] }]);
+    arrangeRows(tab, 1);
+
+    const variantName = (entry) => `fitted=${entry.fitted}`;
+    const set = await upsertSet(
+      PAGE.name,
+      PAGE.variants.map((entry) => ({
+        name: variantName(entry),
+        build: async (component) => {
+          component.layoutMode = 'VERTICAL';
+          component.primaryAxisSizingMode = 'AUTO';
+          component.counterAxisSizingMode = 'FIXED';
+          component.resize(PAGE.width, component.height);
+          bind(component, ['itemSpacing'], 'space/stack/md');
+          component.fills = [];
+          component.strokes = [];
+          let row = component.findChild((node) => node.name === 'tabs' && node.type === 'FRAME');
+          if (!row) {
+            row = figma.createAutoLayout('HORIZONTAL', { name: 'tabs' });
+            component.appendChild(row);
+          }
+          row.fills = [];
+          sideStroke(row, 'color/border/default', { Bottom: 'border/width/thin' });
+          row.layoutSizingHorizontal = 'FILL';
+          row.clipsContent = false;
+          const items = [];
+          for (const [index, words] of PAGE.sample.tabs.entries()) {
+            const name = `tab ${index + 1}`;
+            const main = index === 1 ? find('default', true) : tab.children.find((node) => node.name === tabName({ selected: false, state: 'default', disabled: index === 3 }));
+            let item = row.findChild((child) => child.type === 'INSTANCE' && child.name === name);
+            if (item) item.swapComponent(main);
+            else {
+              item = main.createInstance();
+              item.name = name;
+            }
+            item.setProperties({ [tabLabel]: words });
+            items.push(item);
+          }
+          items.forEach((node, index) => row.insertChild(index, node));
+          for (const extra of row.children.filter((node) => !items.includes(node))) extra.remove();
+          for (const item of items) item.layoutSizingHorizontal = entry.fitted ? 'FILL' : 'HUG';
+          let content = component.findChild((node) => node.type === 'SLOT' && node.name === 'content');
+          if (!content) {
+            content = component.createSlot();
+            content.name = 'content';
+          }
+          content.layoutMode = 'VERTICAL';
+          content.primaryAxisSizingMode = 'AUTO';
+          content.fills = [];
+          clear(content);
+          const words = textSet.defaultVariant.createInstance();
+          words.setProperties({ [propertyKey(textSet, 'children')]: PAGE.sample.content });
+          content.appendChild(words);
+          [row, content].forEach((node, index) => component.insertChild(index, node));
+          for (const extra of component.children.filter((node) => node !== row && node !== content)) extra.remove();
+          content.layoutSizingHorizontal = 'FILL';
+          // Exposed, so a designer sets each tab from the row; only once inside it.
+          for (const item of items) item.isExposedInstance = true;
+        },
+      })),
+      page,
+      `${PAGE.docs.summary} Set each tab's label and which one is selected; showTab3 and showTab4 show more. Put the selected tab's content in the slot. Write the label in the handoff. ${PAGE.docs.link}`,
+    );
+    const keys = { showTab3: ensureOn(set, 'showTab3', 'BOOLEAN', true), showTab4: ensureOn(set, 'showTab4', 'BOOLEAN', true) };
+    for (const component of set.children) {
+      const row = component.findChild((node) => node.name === 'tabs');
+      row.findChild((node) => node.name === 'tab 3').componentPropertyReferences = { visible: keys.showTab3 };
+      row.findChild((node) => node.name === 'tab 4').componentPropertyReferences = { visible: keys.showTab4 };
+    }
+    arrangeRows(set, 1);
+    componentNode = set;
+    column1.push(set, tab);
+    propsFrame = await props(set);
+    column1.push(
+      await prototype(async (area) => {
+        area.appendChild(set.children.find((node) => node.name === variantName({ fitted: false })).createInstance());
+        const phone = set.children.find((node) => node.name === variantName({ fitted: true })).createInstance();
+        phone.setProperties({ [keys.showTab4]: false });
+        area.appendChild(phone);
       }),
     );
   }
@@ -4964,7 +5126,7 @@ async function inFigma(PAGE) {
   }
   // #end
 
-  // #kinds grid,text,heading,icon,stack,button,iconbutton,buttongroup,link,card,popover,textfield,textarea,select,combobox,checkbox,radiogroup,switch,slider,searchfield,spinner,progressbar,badge,skeleton,alert,tooltip,toast,dialog,sheet,divider,avatar,tag,emptystate,accordion,list
+  // #kinds grid,text,heading,icon,stack,button,iconbutton,buttongroup,link,card,popover,textfield,textarea,select,combobox,checkbox,radiogroup,switch,slider,searchfield,spinner,progressbar,badge,skeleton,alert,tooltip,toast,dialog,sheet,divider,avatar,tag,emptystate,accordion,list,tabs
   let y = 0;
   for (const node of column1) {
     node.x = 0;
@@ -5039,7 +5201,7 @@ export function pageScript(page) {
 export async function loadInputs() {
   const dir = new URL('../metadata/components/', import.meta.url);
   const metadata = {};
-  for (const file of ['accordion', 'alert', 'avatar', 'badge', 'button', 'button-group', 'grid', 'heading', 'icon', 'icon-button', 'link', 'card', 'checkbox', 'combobox', 'dialog', 'divider', 'empty-state', 'list', 'popover', 'progress-bar', 'radio-group', 'search-field', 'select', 'sheet', 'skeleton', 'slider', 'spinner', 'stack', 'switch', 'tag', 'text', 'text-area', 'text-field', 'toast', 'tooltip']) {
+  for (const file of ['accordion', 'alert', 'avatar', 'badge', 'button', 'button-group', 'grid', 'heading', 'icon', 'icon-button', 'link', 'card', 'checkbox', 'combobox', 'dialog', 'divider', 'empty-state', 'list', 'popover', 'progress-bar', 'radio-group', 'search-field', 'select', 'sheet', 'skeleton', 'slider', 'spinner', 'stack', 'switch', 'tabs', 'tag', 'text', 'text-area', 'text-field', 'toast', 'tooltip']) {
     const entry = JSON.parse(readFileSync(new URL(`${file}.json`, dir), 'utf8'));
     metadata[entry.code] = entry;
   }
