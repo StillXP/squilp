@@ -131,3 +131,4 @@ Squilp's architecture decision records, numbered and never deleted. A superseded
 | 0125 | [Team identity](0125-team-identity.md) | Accepted |
 | 0126 | [Stat tile](0126-stat-tile.md) | Accepted |
 | 0127 | [Standings table](0127-standings-table.md) | Accepted |
+| 0128 | [Schedule list](0128-schedule-list.md) | Accepted |
