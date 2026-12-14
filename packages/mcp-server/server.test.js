@@ -5,7 +5,8 @@ import { Client } from '@modelcontextprotocol/sdk/client/index.js';
 import { InMemoryTransport } from '@modelcontextprotocol/sdk/inMemory.js';
 import { createServer, loadData, searchComponents } from './dist/index.js';
 
-// Made-up components, so the samples never stand in for real metadata.
+// Made-up components, so the samples never stand in for real metadata. Keyed
+// by file name, as metadata.json is.
 const sample = (name, code, category, summary, when) => ({
   name,
   code,
@@ -16,9 +17,9 @@ const sample = (name, code, category, summary, when) => ({
   usage: { when: [when], whenNot: [{ situation: 'Going to another page', instead: 'Sample link' }] },
 });
 const components = {
-  SampleAction: sample('Sample action', 'SampleAction', 'Actions', 'Starts an action.', 'Submitting a form'),
-  SampleActionGroup: sample('Sample action group', 'SampleActionGroup', 'Actions', 'Groups related actions.', 'Several choices'),
-  SampleField: sample('Sample field', 'SampleField', 'Inputs', 'Takes typed text.', 'Entering a team name'),
+  'sample-action': sample('Sample action', 'SampleAction', 'Actions', 'Starts an action.', 'Submitting a form'),
+  'sample-action-group': sample('Sample action group', 'SampleActionGroup', 'Actions', 'Groups related actions.', 'Several choices'),
+  'sample-field': sample('Sample field', 'SampleField', 'Inputs', 'Takes typed text.', 'Entering a team name'),
 };
 
 const real = await loadData();
@@ -80,8 +81,8 @@ test('searchComponents ignores case and an empty query', () => {
 
 test('get_component finds a component by code or by name', async () => {
   const client = await connect();
-  assert.deepEqual((await call(client, 'get_component', { name: 'SampleField' })).body, components.SampleField);
-  assert.deepEqual((await call(client, 'get_component', { name: 'sample field' })).body, components.SampleField);
+  assert.deepEqual((await call(client, 'get_component', { name: 'SampleField' })).body, components['sample-field']);
+  assert.deepEqual((await call(client, 'get_component', { name: 'sample field' })).body, components['sample-field']);
 });
 
 test('get_component refuses a component that does not exist, and suggests others', async () => {
@@ -124,8 +125,8 @@ test('the resources serve the same data as the tools', async () => {
   const client = await connect();
   assert.deepEqual(await read(client, 'squilp://tokens'), real.tokens);
   assert.deepEqual(Object.keys((await read(client, 'squilp://tokens/space')).tokens), Object.keys(real.tokens.tokens).filter((name) => name.startsWith('space.')));
-  assert.deepEqual((await read(client, 'squilp://components')).map(({ code }) => code), Object.keys(components));
-  assert.deepEqual(await read(client, 'squilp://components/SampleAction'), components.SampleAction);
+  assert.deepEqual((await read(client, 'squilp://components')).map(({ code }) => code), Object.values(components).map(({ code }) => code));
+  assert.deepEqual(await read(client, 'squilp://components/SampleAction'), components['sample-action']);
 });
 
 test('a resource that does not exist is an error', async () => {

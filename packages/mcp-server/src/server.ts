@@ -26,12 +26,14 @@ function inMode(token: Token, mode: string | undefined): Token {
 export function createServer(data: Data): McpServer {
   const server = new McpServer({ name: 'squilp', title: 'Squilp design system', version: data.version });
   const components = Object.values(data.components);
+  // The metadata is keyed by file name, such as icon-button; agents use the code name.
+  const byCode = Object.fromEntries(components.map((component) => [component.code, component]));
   const categories = [...new Set(Object.values(data.tokens.tokens).map((token) => token.category))];
   const tokensIn = (category: string | undefined) =>
     Object.fromEntries(Object.entries(data.tokens.tokens).filter(([, token]) => !category || token.category === category));
   // By code, such as IconButton, or by name in any case, such as icon button.
   const find = (name: string) =>
-    data.components[name] ?? components.find((component) => component.name.toLowerCase() === name.trim().toLowerCase());
+    byCode[name.trim()] ?? components.find((component) => component.name.toLowerCase() === name.trim().toLowerCase());
 
   server.registerResource(
     'tokens',
@@ -82,7 +84,7 @@ export function createServer(data: Data): McpServer {
     }),
     { title: 'Component', description: 'One component’s full metadata: platforms, usage, API, tokens and accessibility.', mimeType: 'application/json' },
     (uri, { code }) => {
-      const component = data.components[String(code)];
+      const component = byCode[String(code)];
       if (!component) throw new Error(`There is no component "${String(code)}"`);
       return { contents: [{ uri: uri.href, mimeType: 'application/json', text: json(component) }] };
     },

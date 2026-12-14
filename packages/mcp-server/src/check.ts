@@ -186,14 +186,14 @@ function distance(a: string, b: string): number {
 // @squilp/react, that its metadata does not know.
 function checkComponents(components: Record<string, Component>, code: string): Finding[] {
   const findings: Finding[] = [];
-  const known = Object.keys(components);
+  const known = Object.values(components).map(({ code }) => code);
   for (const imported of code.matchAll(/import\s*(?:type\s*)?\{([^}]*)\}\s*from\s*['"]@squilp\/(?:react|react-native)['"]/g)) {
     for (const part of imported[1].split(',')) {
       const [name, alias] = part.trim().replace(/^type\s+/, '').split(/\s+as\s+/);
       const local = (alias ?? name)?.trim();
       if (!name || !local || !/^[A-Z]/.test(name)) continue;
       const use = new RegExp(`<${local}[\\s/>.]`).exec(code);
-      if (!use || components[name]) continue;
+      if (!use || known.includes(name)) continue;
       const limit = Math.max(2, Math.floor(name.length / 4));
       const similar = known
         .map((code) => ({ code, distance: distance(code.toLowerCase(), name.toLowerCase()) }))
