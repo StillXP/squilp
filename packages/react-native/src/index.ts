@@ -12,6 +12,7 @@ export { Checkbox, type CheckboxProps } from './components/Checkbox/Checkbox.js'
 export { Combobox, type ComboboxProps } from './components/Combobox/Combobox.js';
 export { Dialog, type DialogProps } from './components/Dialog/Dialog.js';
 export { Divider, type DividerProps } from './components/Divider/Divider.js';
+export { EmptyState, type EmptyStateProps } from './components/EmptyState/EmptyState.js';
 export { Grid, type GridProps } from './components/Grid/Grid.js';
 export { Heading, type HeadingProps } from './components/Heading/Heading.js';
 export { Icon, type IconProps } from './components/Icon/Icon.js';

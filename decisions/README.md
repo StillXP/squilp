@@ -117,3 +117,4 @@ Squilp's architecture decision records, numbered and never deleted. A superseded
 | 0111 | [Divider](0111-divider.md) | Accepted |
 | 0112 | [Avatar](0112-avatar.md) | Accepted |
 | 0113 | [Tag](0113-tag.md) | Accepted |
+| 0114 | [Empty state](0114-empty-state.md) | Accepted |

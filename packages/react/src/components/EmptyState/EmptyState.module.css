@@ -1,0 +1,26 @@
+/*
+ * Centered in its region, at most size.overlay.md wide so the sentence keeps
+ * a short measure (0114).
+ */
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--squilp-space-stack-md);
+  box-sizing: border-box;
+  max-inline-size: var(--squilp-size-overlay-md);
+  margin-inline: auto;
+  padding: var(--squilp-space-inset-lg);
+  text-align: center;
+}
+
+.words {
+  display: flex;
+  flex-direction: column;
+  gap: var(--squilp-space-stack-xs);
+}
+
+.action {
+  display: flex;
+  justify-content: center;
+}
