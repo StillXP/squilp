@@ -139,6 +139,19 @@ export const figmaProps = {
     disabled: { figma: 'disabled', property: 'disabled', status: 'Differs', notes: 'Drawn only with state=default and invalid=false. state, Figma only, draws focus.' },
     name: { figma: '(none)', figmaType: 'Not modelled', status: 'Code only', notes: 'Web only: the field\u2019s name in a form.' },
   },
+  Checkbox: {
+    label: { figma: 'label', property: 'label', status: 'Aligned', notes: 'Same name. The text beside the box, which is also its name.' },
+    checked: { figma: 'checked', property: 'checked', status: 'Differs', notes: 'Figma\u2019s checked is false, true or mixed. Code\u2019s is a boolean; mixed is indeterminate.' },
+    defaultChecked: { figma: '(checked)', figmaType: 'Use checked', status: 'Differs', notes: 'Where an uncontrolled checkbox starts. Draw it with checked.' },
+    onCheckedChange: { figma: '(none)', figmaType: 'Not modelled', status: 'Code only', notes: 'Behavior.' },
+    indeterminate: { figma: '(checked=mixed)', figmaType: 'Use checked=mixed', status: 'Differs', notes: 'Drawn as checked=mixed: the dash.' },
+    description: { figma: 'description', property: 'description', status: 'Differs', notes: 'Shown when the Figma-only showDescription is on.' },
+    error: { figma: 'error', property: 'error', status: 'Differs', notes: 'Shown when invalid=true, Figma only. In code, setting error makes the box red.' },
+    required: { figma: 'required', property: 'required', status: 'Aligned', notes: 'Same name and default. Shows the asterisk.' },
+    disabled: { figma: 'disabled', property: 'disabled', status: 'Differs', notes: 'Drawn only with state=default and invalid=false. state, Figma only, draws focus.' },
+    name: { figma: '(none)', figmaType: 'Not modelled', status: 'Code only', notes: 'Web only: the field\u2019s name in a form.' },
+    value: { figma: '(none)', figmaType: 'Not modelled', status: 'Code only', notes: 'Web only: what a form sends when it is checked.' },
+  },
   Select: {
     label: { figma: 'label', property: 'label', status: 'Aligned', notes: 'Same name. The visible label, which is also the name.' },
     options: { figma: '(none)', figmaType: 'Not modelled', status: 'Code only', notes: 'The list is the browser\u2019s or the phone\u2019s. Write the options in the handoff.' },
@@ -222,6 +235,19 @@ function linkVariants(variants) {
 // states (0094). disabled is drawn only at state=default. The default comes first.
 function textAreaVariants() {
   return [['default', false, false], ['focus', false, false], ['default', true, false], ['focus', true, false], ['default', false, true]].map(([state, invalid, disabled]) => ({ state, invalid, disabled }));
+}
+
+// Every Checkbox variant: unchecked, checked and mixed, each with focus and
+// invalid drawn as Figma-only states, and disabled only at state=default
+// (0097). The default comes first.
+function checkboxVariants() {
+  const list = [];
+  for (const checked of ['false', 'true', 'mixed']) {
+    for (const [state, invalid, disabled] of [['default', false, false], ['focus', false, false], ['default', true, false], ['focus', true, false], ['default', false, true]]) {
+      list.push({ checked, state, invalid, disabled });
+    }
+  }
+  return list;
 }
 
 // Every Text field variant: each size, with focus, invalid and disabled drawn
@@ -408,6 +434,15 @@ export function pages({ metadata, icons, lists, version }) {
       width: 320,
       sample: { label: 'Team', value: 'Dig Deep', description: 'As on the entry form.', error: 'Choose your team.', typed: 'sp', matches: ['Spike Lee', 'Top Spin'] },
     },
+    {
+      ...base('Checkbox'),
+      name: 'Checkbox',
+      page: 'Checkbox',
+      kind: 'checkbox',
+      variants: checkboxVariants(),
+      width: 320,
+      sample: { label: 'Email me the schedule', description: 'Sent the evening before each match day.', error: 'Agree to the rules to enter.' },
+    },
   ];
 }
 
@@ -561,7 +596,7 @@ async function inFigma(PAGE) {
   }
   // #end
 
-  // #kinds grid,text,heading,icon,stack,button,iconbutton,buttongroup,link,card,popover,textfield,textarea,select,combobox
+  // #kinds grid,text,heading,icon,stack,button,iconbutton,buttongroup,link,card,popover,textfield,textarea,select,combobox,checkbox
   // The component pages of other components, for instances (Stack's samples).
   const setOn = async (pageName, setName) => {
     const other = figma.root.children.find((candidate) => candidate.name === pageName);
@@ -764,7 +799,7 @@ async function inFigma(PAGE) {
   };
   // #end
 
-  // #kinds stack,button,iconbutton,buttongroup,link,card,popover,textfield,textarea,select,combobox
+  // #kinds stack,button,iconbutton,buttongroup,link,card,popover,textfield,textarea,select,combobox,checkbox
   // A grid with one row per value of the first properties (parts of them), for
   // sets whose variants differ in size so much that wrapping mixes the rows.
   const arrangeRows = (set, parts = 1) => {
@@ -1686,6 +1721,192 @@ async function inFigma(PAGE) {
   }
   // #end
 
+  // #kinds checkbox
+  // Checkbox: the box and the label on one row, the description and the error
+  // under the label (0097). The box is size/icon/md square with a thick
+  // border, filled with the accent and the confirm or mixed icon when checked
+  // or mixed. Texts are unlinked while styled and linked again after.
+  if (PAGE.kind === 'checkbox') {
+    column1.push(await docs());
+    const confirm = (await setOn('Icon', 'Icons/confirm')).defaultVariant;
+    const dash = (await setOn('Icon', 'Icons/mixed')).defaultVariant;
+    const errorGlyph = (await setOn('Icon', 'Icons/error')).defaultVariant;
+    const thin = resolved(variable('border/width/thin'));
+    const thick = resolved(variable('border/width/thick'));
+    const square = resolved(variable('size/icon/md'));
+    const line = textStyle('body/md').lineHeight;
+    const lineHeight = line.unit === 'PIXELS' ? line.value : square;
+    const fieldName = (entry) => `checked=${entry.checked}, state=${entry.state}, invalid=${entry.invalid}, disabled=${entry.disabled}`;
+    const words = async (parent, name, characters, style, color) => {
+      let node = parent.findChild((child) => child.type === 'TEXT' && child.name === name);
+      if (!node) node = await text(characters, style, color, name);
+      else node.componentPropertyReferences = {};
+      await node.setTextStyleIdAsync(textStyle(style).id);
+      node.fills = [paint(color)];
+      return node;
+    };
+    const frameIn = (parent, name, direction) => {
+      let frame = parent.findChild((child) => child.type === 'FRAME' && child.name === name);
+      if (!frame) frame = figma.createAutoLayout(direction, { name });
+      frame.fills = [];
+      return frame;
+    };
+    const set = await upsertSet(
+      PAGE.name,
+      PAGE.variants.map((entry) => ({
+        name: fieldName(entry),
+        build: async (component) => {
+          component.layoutMode = 'HORIZONTAL';
+          component.primaryAxisSizingMode = 'FIXED';
+          component.counterAxisSizingMode = 'AUTO';
+          component.resize(PAGE.width, component.height);
+          component.counterAxisAlignItems = 'MIN';
+          bind(component, ['itemSpacing'], 'space/inline/sm');
+          bind(component, ['minHeight'], 'size/target/min');
+          component.fills = [];
+          component.clipsContent = false;
+          // The box, centered on the label's first line.
+          const control = frameIn(component, 'control', 'VERTICAL');
+          control.clipsContent = false;
+          control.paddingTop = (lineHeight - square) / 2;
+          const box = frameIn(control, 'box', 'VERTICAL');
+          box.primaryAxisAlignItems = 'CENTER';
+          box.counterAxisAlignItems = 'CENTER';
+          box.primaryAxisSizingMode = 'FIXED';
+          box.counterAxisSizingMode = 'FIXED';
+          bind(box, ['width', 'height'], 'size/icon/md');
+          box.clipsContent = false;
+          box.cornerRadius = resolved(variable('radius/control')) / 2;
+          const filled = entry.checked !== 'false';
+          box.fills = [paint(entry.disabled ? 'color/background/disabled' : filled ? 'color/background/accent' : 'color/background/raised')];
+          box.strokes = [paint(entry.disabled ? 'color/border/disabled' : entry.invalid ? 'color/border/danger' : filled ? 'color/border/accent' : 'color/border/strong')];
+          box.strokeAlign = 'INSIDE';
+          bind(box, ['strokeWeight'], 'border/width/thick');
+          for (const old of box.children.filter((node) => node.type === 'INSTANCE')) old.remove();
+          if (filled) {
+            const mark = (entry.checked === 'mixed' ? dash : confirm).createInstance();
+            mark.name = 'mark';
+            box.appendChild(mark);
+            bind(mark, ['width', 'height'], 'size/icon/sm');
+            mark.findOne((node) => node.name === 'glyph').fills = [paint(entry.disabled ? 'color/text/disabled' : 'color/text/on-accent')];
+          }
+          let ring = box.findChild((child) => child.type === 'RECTANGLE' && child.name === 'focus ring');
+          if (entry.state === 'focus') {
+            if (!ring) {
+              ring = figma.createRectangle();
+              ring.name = 'focus ring';
+              box.appendChild(ring);
+            }
+            ring.layoutPositioning = 'ABSOLUTE';
+            const out = thin + thick;
+            ring.resize(square + 2 * out, square + 2 * out);
+            ring.x = -out;
+            ring.y = -out;
+            ring.fills = [];
+            ring.strokes = [paint('color/border/focus')];
+            ring.strokeAlign = 'INSIDE';
+            bind(ring, ['strokeWeight'], 'border/width/thick');
+            ring.cornerRadius = box.cornerRadius + out;
+          } else if (ring) ring.remove();
+          control.insertChild(0, box);
+          // The label, description and error.
+          const column = frameIn(component, 'text', 'VERTICAL');
+          bind(column, ['itemSpacing'], 'space/stack/xs');
+          const top = frameIn(column, 'label', 'HORIZONTAL');
+          top.itemSpacing = 0;
+          const label = await words(top, 'label', PAGE.sample.label, 'body/md', entry.disabled ? 'color/text/disabled' : 'color/text/default');
+          const star = await words(top, 'required', ' *', 'body/md', 'color/text/danger');
+          [label, star].forEach((node, index) => top.insertChild(index, node));
+          const description = await words(column, 'description', PAGE.sample.description, 'body/sm', 'color/text/muted');
+          const kept = [top, description];
+          if (entry.invalid) {
+            const error = frameIn(column, 'error', 'HORIZONTAL');
+            bind(error, ['itemSpacing'], 'space/inline/xs');
+            let mark = error.findChild((child) => child.type === 'INSTANCE' && child.name === 'icon');
+            if (!mark) {
+              mark = errorGlyph.createInstance();
+              mark.name = 'icon';
+            }
+            bind(mark, ['width', 'height'], 'size/icon/sm');
+            mark.findOne((node) => node.name === 'glyph').fills = [paint('color/text/danger')];
+            const message = await words(error, 'message', PAGE.sample.error, 'body/sm', 'color/text/danger');
+            [mark, message].forEach((node, index) => error.insertChild(index, node));
+            kept.push(error);
+          }
+          kept.forEach((node, index) => column.insertChild(index, node));
+          for (const extra of column.children.filter((node) => !kept.includes(node))) extra.remove();
+          [control, column].forEach((node, index) => component.insertChild(index, node));
+          for (const extra of component.children.filter((node) => node !== control && node !== column)) extra.remove();
+          column.layoutGrow = 1;
+          for (const node of kept.slice(1)) node.layoutSizingHorizontal = 'FILL';
+          label.layoutGrow = 1;
+          label.textAutoResize = 'HEIGHT';
+          description.textAutoResize = 'HEIGHT';
+          const message = column.findOne((node) => node.name === 'message');
+          if (message) {
+            message.layoutSizingHorizontal = 'FILL';
+            message.textAutoResize = 'HEIGHT';
+          }
+        },
+      })),
+      page,
+      `${PAGE.docs.summary} Set the label, choose checked, and turn on what it shows. state draws focus; invalid draws an error. ${PAGE.docs.link}`,
+    );
+    const ensure = (name, type, defaultValue) => {
+      const key = propertyKey(set, name);
+      if (key) {
+        set.editComponentProperty(key, { defaultValue });
+        return key;
+      }
+      return set.addComponentProperty(name, type, defaultValue);
+    };
+    const keys = {};
+    for (const name of ['label', 'description', 'error']) keys[name] = ensure(name, 'TEXT', PAGE.sample[name]);
+    for (const name of ['required', 'showDescription']) keys[name] = ensure(name, 'BOOLEAN', false);
+    for (const component of set.children) {
+      const at = (name) => component.findOne((node) => node.name === name);
+      at('label').findChild((node) => node.name === 'label').componentPropertyReferences = { characters: keys.label };
+      at('required').componentPropertyReferences = { visible: keys.required };
+      at('description').componentPropertyReferences = { characters: keys.description, visible: keys.showDescription };
+      const message = at('message');
+      if (message) message.componentPropertyReferences = { characters: keys.error };
+    }
+    arrangeRows(set, 1);
+    componentNode = set;
+    column1.push(set);
+    propsFrame = await props(set);
+    const find = (checked, state, invalid, disabled) => set.children.find((node) => node.name === fieldName({ checked, state, invalid, disabled }));
+    await find('false', 'default', false, false).setReactionsAsync([
+      { trigger: { type: 'ON_CLICK' }, actions: [{ type: 'NODE', destinationId: find('true', 'default', false, false).id, navigation: 'CHANGE_TO', transition: null }] },
+    ]);
+    await find('true', 'default', false, false).setReactionsAsync([
+      { trigger: { type: 'ON_CLICK' }, actions: [{ type: 'NODE', destinationId: find('false', 'default', false, false).id, navigation: 'CHANGE_TO', transition: null }] },
+    ]);
+    column1.push(
+      await prototype(async (area) => {
+        const group = figma.createAutoLayout('VERTICAL', { name: 'Match days' });
+        group.fills = [];
+        bind(group, ['itemSpacing'], 'space/stack/xs');
+        area.appendChild(group);
+        for (const [checked, words, indent] of [['mixed', 'Both days', false], ['true', 'Saturday', true], ['false', 'Sunday', true]]) {
+          const box = find(checked, 'default', false, false).createInstance();
+          box.setProperties({ [keys.label]: words });
+          if (indent) {
+            const row = figma.createAutoLayout('HORIZONTAL', { name: words });
+            row.fills = [];
+            bind(row, ['paddingLeft'], 'space/inset/lg');
+            group.appendChild(row);
+            row.appendChild(box);
+          } else group.appendChild(box);
+        }
+        const agree = find('false', 'default', true, false).createInstance();
+        agree.setProperties({ [keys.label]: 'I agree to the tournament rules', [keys.required]: true });
+        area.appendChild(agree);
+      }),
+    );
+  }
+  // #end
+
   // #kinds select,combobox
   // Select: Text field's label, description, box and error, with the choice
   // and the expand icon in the box (0095). The open list is the browser's or
@@ -2270,7 +2491,7 @@ async function inFigma(PAGE) {
   }
   // #end
 
-  // #kinds grid,text,heading,icon,stack,button,iconbutton,buttongroup,link,card,popover,textfield,textarea,select,combobox
+  // #kinds grid,text,heading,icon,stack,button,iconbutton,buttongroup,link,card,popover,textfield,textarea,select,combobox,checkbox
   let y = 0;
   for (const node of column1) {
     node.x = 0;
@@ -2345,7 +2566,7 @@ export function pageScript(page) {
 export async function loadInputs() {
   const dir = new URL('../metadata/components/', import.meta.url);
   const metadata = {};
-  for (const file of ['button', 'button-group', 'grid', 'heading', 'icon', 'icon-button', 'link', 'card', 'combobox', 'popover', 'select', 'stack', 'text', 'text-area', 'text-field']) {
+  for (const file of ['button', 'button-group', 'grid', 'heading', 'icon', 'icon-button', 'link', 'card', 'checkbox', 'combobox', 'popover', 'select', 'stack', 'text', 'text-area', 'text-field']) {
     const entry = JSON.parse(readFileSync(new URL(`${file}.json`, dir), 'utf8'));
     metadata[entry.code] = entry;
   }

@@ -1,0 +1,166 @@
+{
+  "$schema": "../component.schema.json",
+  "name": "Checkbox",
+  "code": "Checkbox",
+  "category": "Inputs",
+  "summary": "A box people check to say yes to one thing, or to choose several from a list.",
+  "status": "alpha",
+  "platforms": {
+    "web": {
+      "supported": true
+    },
+    "ios": {
+      "supported": true
+    },
+    "android": {
+      "supported": true
+    }
+  },
+  "usage": {
+    "when": [
+      "For one yes or no that takes effect when a form is sent, such as agreeing to terms.",
+      "For choosing any number from a short list, each a checkbox, in a group with a heading.",
+      "With a label that says what checking it means, written so that checked is yes."
+    ],
+    "whenNot": [
+      {
+        "situation": "A setting that takes effect at once.",
+        "instead": "Switch"
+      },
+      {
+        "situation": "One choice from a short list.",
+        "instead": "Radio group"
+      },
+      {
+        "situation": "Several choices from a long list.",
+        "instead": "Combobox"
+      }
+    ]
+  },
+  "tokens": [
+    "color.text.default",
+    "color.text.muted",
+    "color.text.danger",
+    "color.text.disabled",
+    "color.text.on-accent",
+    "color.background.raised",
+    "color.background.accent",
+    "color.background.disabled",
+    "color.border.strong",
+    "color.border.accent",
+    "color.border.danger",
+    "color.border.disabled",
+    "color.border.focus",
+    "border.width.thin",
+    "border.width.thick",
+    "radius.control",
+    "size.icon.md",
+    "size.icon.sm",
+    "size.target.min",
+    "space.inline.sm",
+    "space.inline.xs",
+    "space.stack.xs",
+    "text.body.md",
+    "text.body.sm"
+  ],
+  "accessibility": {
+    "role": "A checkbox, named by its visible label: the browser's own on the web, a pressable with the checkbox role on iOS and Android.",
+    "keyboard": [
+      {
+        "keys": "Tab and Shift+Tab",
+        "action": "Move to and from the checkbox."
+      },
+      {
+        "keys": "Space",
+        "action": "Checks or unchecks it."
+      }
+    ],
+    "announced": [
+      "Its label, \"checkbox\", and \"checked\", \"not checked\" or \"mixed\".",
+      "Then the description and the error; \"required\" when required.",
+      "An error that appears is announced."
+    ],
+    "tests": []
+  },
+  "api": {
+    "props": [
+      {
+        "name": "label",
+        "type": "string",
+        "required": true,
+        "description": "The visible label beside the box, which is also its name."
+      },
+      {
+        "name": "checked",
+        "type": "boolean",
+        "required": false,
+        "description": "Whether it is checked, when the parent controls it."
+      },
+      {
+        "name": "defaultChecked",
+        "type": "boolean",
+        "default": false,
+        "required": false,
+        "description": "Whether it starts checked, when it keeps its own state."
+      },
+      {
+        "name": "onCheckedChange",
+        "type": "(checked: boolean) => void",
+        "required": false,
+        "description": "Called with the new state when it is pressed."
+      },
+      {
+        "name": "indeterminate",
+        "type": "boolean",
+        "default": false,
+        "required": false,
+        "description": "Shows a dash for \"some\", as a parent of checkboxes that are partly checked. Pressing it calls onCheckedChange(true)."
+      },
+      {
+        "name": "description",
+        "type": "string",
+        "required": false,
+        "description": "Help under the label. Screen readers read it after the name."
+      },
+      {
+        "name": "error",
+        "type": "string",
+        "required": false,
+        "description": "What is wrong and how to fix it. It turns the box red, sits under the label and is announced."
+      },
+      {
+        "name": "required",
+        "type": "boolean",
+        "default": false,
+        "required": false,
+        "description": "Whether it must be checked, such as agreeing to terms. It shows an asterisk, and screen readers say \"required\"."
+      },
+      {
+        "name": "disabled",
+        "type": "boolean",
+        "default": false,
+        "required": false,
+        "description": "Whether it is turned off."
+      },
+      {
+        "name": "name",
+        "type": "string",
+        "required": false,
+        "description": "The field's name in a form.",
+        "platformOnly": [
+          "web"
+        ]
+      },
+      {
+        "name": "value",
+        "type": "string",
+        "default": "on",
+        "required": false,
+        "description": "What a form sends when it is checked.",
+        "platformOnly": [
+          "web"
+        ]
+      }
+    ]
+  }
+}

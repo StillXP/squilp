@@ -3,6 +3,7 @@ export { Card, type CardProps } from './components/Card/Card.js';
 export { Popover, type PopoverProps } from './components/Popover/Popover.js';
 export { useControllableState, type ControllableStateOptions } from './hooks/useControllableState.js';
 export { usePopoverTrigger, type PopoverTrigger } from './internal/popover-trigger.js';
+export { Checkbox, type CheckboxProps } from './components/Checkbox/Checkbox.js';
 export { Combobox, type ComboboxProps } from './components/Combobox/Combobox.js';
 export { Grid, type GridProps } from './components/Grid/Grid.js';
 export { Heading, type HeadingProps } from './components/Heading/Heading.js';

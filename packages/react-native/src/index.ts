@@ -5,6 +5,7 @@ export { useControllableState, type ControllableStateOptions } from './hooks/use
 export { useSizeClass } from './hooks/useSizeClass.js';
 export { usePopoverTrigger, type PopoverTrigger } from './internal/popover-trigger.js';
 export { ButtonGroup, type ButtonGroupProps } from './components/ButtonGroup/ButtonGroup.js';
+export { Checkbox, type CheckboxProps } from './components/Checkbox/Checkbox.js';
 export { Combobox, type ComboboxProps } from './components/Combobox/Combobox.js';
 export { Grid, type GridProps } from './components/Grid/Grid.js';
 export { Heading, type HeadingProps } from './components/Heading/Heading.js';

@@ -100,3 +100,4 @@ Squilp's architecture decision records, numbered and never deleted. A superseded
 | 0094 | [Text area](0094-text-area.md) | Accepted |
 | 0095 | [Select](0095-select.md) | Accepted |
 | 0096 | [Combobox](0096-combobox.md) | Accepted |
+| 0097 | [Checkbox](0097-checkbox.md) | Accepted |

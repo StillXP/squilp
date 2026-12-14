@@ -44,5 +44,7 @@
   "Icons/notifications": "52:328",
   "Icons/favorite": "52:339",
   "Select": "128:198",
-  "Combobox": "130:198"
+  "Combobox": "130:198",
+  "Checkbox": "131:200",
+  "Icons/mixed": "132:90"
 }
