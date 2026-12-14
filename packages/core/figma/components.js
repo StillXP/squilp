@@ -211,6 +211,14 @@ export const figmaProps = {
     formatValue: { figma: 'shown', property: 'shown', status: 'Differs', notes: 'Figma writes the shown words; code writes them from the value.' },
     description: { figma: 'description', property: 'description', status: 'Differs', notes: 'Shown when the Figma-only showDescription is on.' },
   },
+  Badge: {
+    children: { figma: 'label', property: 'label', status: 'Differs', notes: 'Figma calls the words label.' },
+    tone: { figma: 'tone', property: 'tone', status: 'Aligned', notes: 'Same names and values.' },
+    variant: { figma: 'variant', property: 'variant', status: 'Aligned', notes: 'Same names and values.' },
+    size: { figma: 'size', property: 'size', status: 'Aligned', notes: 'Same names and values.' },
+    icon: { figma: '(none)', figmaType: 'Write it in the handoff', status: 'Code only', notes: 'Figma draws each status tone\u2019s own icon.' },
+    showIcon: { figma: 'showIcon', property: 'showIcon', status: 'Aligned', notes: 'Same name; hides the status icon.' },
+  },
   Select: {
     label: { figma: 'label', property: 'label', status: 'Aligned', notes: 'Same name. The visible label, which is also the name.' },
     options: { figma: '(none)', figmaType: 'Not modelled', status: 'Code only', notes: 'The list is the browser\u2019s or the phone\u2019s. Write the options in the handoff.' },
@@ -591,6 +599,15 @@ export function pages({ metadata, icons, lists, version }) {
       width: 320,
       sample: { label: 'Uploading roster', shown: '40%', description: 'Pool play, Saturday.' },
     },
+    {
+      ...base('Badge'),
+      name: 'Badge',
+      page: 'Badge',
+      kind: 'badge',
+      // tone by variant by size, the defaults first: 28 variants.
+      variants: ['neutral', 'accent', 'info', 'success', 'warning', 'danger', 'live'].flatMap((tone) => ['subtle', 'solid'].flatMap((variant) => ['md', 'sm'].map((size) => ({ tone, variant, size })))),
+      glyphs: { info: 'info', success: 'success', warning: 'warning', danger: 'error' },
+    },
   ];
 }
 
@@ -744,7 +761,7 @@ async function inFigma(PAGE) {
   }
   // #end
 
-  // #kinds grid,text,heading,icon,stack,button,iconbutton,buttongroup,link,card,popover,textfield,textarea,select,combobox,checkbox,radiogroup,switch,slider,searchfield,spinner,progressbar
+  // #kinds grid,text,heading,icon,stack,button,iconbutton,buttongroup,link,card,popover,textfield,textarea,select,combobox,checkbox,radiogroup,switch,slider,searchfield,spinner,progressbar,badge
   // The component pages of other components, for instances (Stack's samples).
   const setOn = async (pageName, setName) => {
     const other = figma.root.children.find((candidate) => candidate.name === pageName);
@@ -947,7 +964,7 @@ async function inFigma(PAGE) {
   };
   // #end
 
-  // #kinds stack,button,iconbutton,buttongroup,link,card,popover,textfield,textarea,select,combobox,checkbox,radiogroup,switch,slider,searchfield,spinner,progressbar
+  // #kinds stack,button,iconbutton,buttongroup,link,card,popover,textfield,textarea,select,combobox,checkbox,radiogroup,switch,slider,searchfield,spinner,progressbar,badge
   // A grid with one row per value of the first properties (parts of them), for
   // sets whose variants differ in size so much that wrapping mixes the rows.
   const arrangeRows = (set, parts = 1) => {
@@ -1865,6 +1882,111 @@ async function inFigma(PAGE) {
         area.appendChild(row);
         row.appendChild(closed.createInstance());
         row.appendChild(opened.createInstance());
+      }),
+    );
+  }
+  // #end
+
+  // #kinds badge
+  // Badge: a pill of the tone's colors around its words (0104). Status tones
+  // draw their icon before the words, hidden by showIcon. Solid neutral is
+  // outlined in color/border/strong.
+  if (PAGE.kind === 'badge') {
+    column1.push(await docs());
+    const looks = {
+      subtle: { neutral: ['subtle', 'default'], accent: ['accent-subtle', 'on-accent-subtle'], live: ['subtle', 'live'] },
+      solid: { neutral: ['subtle', 'default'] },
+    };
+    const look = (entry) => (looks[entry.variant][entry.tone] ?? (entry.variant === 'subtle' ? [`${entry.tone}-subtle`, entry.tone] : [entry.tone, `on-${entry.tone}`]));
+    const glyphs = {};
+    for (const [tone, name] of Object.entries(PAGE.glyphs)) glyphs[tone] = (await setOn('Icon', `Icons/${name}`)).defaultVariant;
+    const variantName = (entry) => `tone=${entry.tone}, variant=${entry.variant}, size=${entry.size}`;
+    const set = await upsertSet(
+      PAGE.name,
+      PAGE.variants.map((entry) => ({
+        name: variantName(entry),
+        build: async (component) => {
+          const [background, words] = look(entry);
+          component.layoutMode = 'HORIZONTAL';
+          component.primaryAxisSizingMode = 'AUTO';
+          component.counterAxisSizingMode = 'AUTO';
+          component.counterAxisAlignItems = 'CENTER';
+          bind(component, ['itemSpacing'], 'space/inline/xs');
+          bind(component, ['paddingLeft', 'paddingRight'], 'space/inline/sm');
+          if (entry.size === 'md') bind(component, ['paddingTop', 'paddingBottom'], 'space/stack/xs');
+          else {
+            for (const field of ['paddingTop', 'paddingBottom']) component.setBoundVariable(field, null);
+            component.paddingTop = 0;
+            component.paddingBottom = 0;
+          }
+          corners(component, 'radius/pill');
+          component.fills = [paint(`color/background/${background}`)];
+          if (entry.variant === 'solid' && entry.tone === 'neutral') {
+            component.strokes = [paint('color/border/strong')];
+            bind(component, ['strokeWeight'], 'border/width/thin');
+            component.strokeAlign = 'INSIDE';
+          } else component.strokes = [];
+          const kept = [];
+          if (glyphs[entry.tone]) {
+            let mark = component.findChild((child) => child.type === 'INSTANCE' && child.name === 'icon');
+            if (!mark) {
+              mark = glyphs[entry.tone].createInstance();
+              mark.name = 'icon';
+            }
+            bind(mark, ['width', 'height'], 'size/icon/sm');
+            mark.findOne((node) => node.name === 'glyph').fills = [paint(`color/text/${words}`)];
+            kept.push(mark);
+          }
+          let label = component.findChild((child) => child.type === 'TEXT' && child.name === 'label');
+          const style = entry.size === 'sm' ? 'label/sm' : 'label/md';
+          if (!label) label = await text('Final', style, `color/text/${words}`, 'label');
+          else label.componentPropertyReferences = {};
+          await label.setTextStyleIdAsync(textStyle(style).id);
+          label.fills = [paint(`color/text/${words}`)];
+          kept.push(label);
+          kept.forEach((node, index) => component.insertChild(index, node));
+          for (const extra of component.children.filter((node) => !kept.includes(node))) extra.remove();
+        },
+      })),
+      page,
+      `${PAGE.docs.summary} Pick a tone, variant and size and write the label. ${PAGE.docs.link}`,
+    );
+    const ensure = (name, type, defaultValue) => {
+      const key = propertyKey(set, name);
+      if (key) {
+        set.editComponentProperty(key, { defaultValue });
+        return key;
+      }
+      return set.addComponentProperty(name, type, defaultValue);
+    };
+    const keys = { label: ensure('label', 'TEXT', 'Final'), showIcon: ensure('showIcon', 'BOOLEAN', true) };
+    for (const component of set.children) {
+      component.findChild((node) => node.name === 'label').componentPropertyReferences = { characters: keys.label };
+      const mark = component.findChild((node) => node.name === 'icon');
+      if (mark) mark.componentPropertyReferences = { visible: keys.showIcon };
+    }
+    arrangeRows(set, 1);
+    componentNode = set;
+    column1.push(set);
+    propsFrame = await props(set);
+    const find = (entry) => set.children.find((node) => node.name === variantName({ variant: 'subtle', size: 'md', ...entry }));
+    column1.push(
+      await prototype(async (area) => {
+        const row = figma.createAutoLayout('HORIZONTAL', { name: 'Match card badges' });
+        row.counterAxisAlignItems = 'CENTER';
+        bind(row, ['itemSpacing'], 'space/inline/sm');
+        row.fills = [];
+        for (const [entry, words] of [
+          [{ tone: 'live', variant: 'solid' }, 'Live'],
+          [{ tone: 'neutral' }, 'Final'],
+          [{ tone: 'success', size: 'sm' }, 'Clinched'],
+          [{ tone: 'accent', size: 'sm' }, 'Pool A'],
+        ]) {
+          const badge = find(entry).createInstance();
+          badge.setProperties({ [keys.label]: words });
+          row.appendChild(badge);
+        }
+        area.appendChild(row);
       }),
     );
   }
@@ -3490,7 +3612,7 @@ async function inFigma(PAGE) {
   }
   // #end
 
-  // #kinds grid,text,heading,icon,stack,button,iconbutton,buttongroup,link,card,popover,textfield,textarea,select,combobox,checkbox,radiogroup,switch,slider,searchfield,spinner,progressbar
+  // #kinds grid,text,heading,icon,stack,button,iconbutton,buttongroup,link,card,popover,textfield,textarea,select,combobox,checkbox,radiogroup,switch,slider,searchfield,spinner,progressbar,badge
   let y = 0;
   for (const node of column1) {
     node.x = 0;
@@ -3565,7 +3687,7 @@ export function pageScript(page) {
 export async function loadInputs() {
   const dir = new URL('../metadata/components/', import.meta.url);
   const metadata = {};
-  for (const file of ['button', 'button-group', 'grid', 'heading', 'icon', 'icon-button', 'link', 'card', 'checkbox', 'combobox', 'popover', 'progress-bar', 'radio-group', 'search-field', 'select', 'slider', 'spinner', 'stack', 'switch', 'text', 'text-area', 'text-field']) {
+  for (const file of ['badge', 'button', 'button-group', 'grid', 'heading', 'icon', 'icon-button', 'link', 'card', 'checkbox', 'combobox', 'popover', 'progress-bar', 'radio-group', 'search-field', 'select', 'slider', 'spinner', 'stack', 'switch', 'text', 'text-area', 'text-field']) {
     const entry = JSON.parse(readFileSync(new URL(`${file}.json`, dir), 'utf8'));
     metadata[entry.code] = entry;
   }

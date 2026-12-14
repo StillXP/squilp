@@ -1,3 +1,4 @@
+export { Badge, type BadgeProps } from './components/Badge/Badge.js';
 export { Button, type ButtonProps } from './components/Button/Button.js';
 export { Card, type CardProps } from './components/Card/Card.js';
 export { Popover, type PopoverProps } from './components/Popover/Popover.js';

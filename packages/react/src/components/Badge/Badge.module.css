@@ -1,0 +1,96 @@
+/*
+ * A pill of the tone's colors (0104). subtle tints the background; solid fills
+ * it, with the on-color for the words. Neutral has no fill color, so its solid
+ * badge is outlined in color.border.strong. A transparent border keeps every
+ * badge's edge in Windows High Contrast.
+ */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--squilp-space-inline-xs);
+  box-sizing: border-box;
+  border: var(--squilp-border-width-thin) solid transparent;
+  border-radius: var(--squilp-radius-pill);
+  white-space: nowrap;
+  vertical-align: middle;
+}
+
+.sm {
+  padding-inline: var(--squilp-space-inline-sm);
+}
+
+.md {
+  padding-block: var(--squilp-space-stack-xs);
+  padding-inline: var(--squilp-space-inline-sm);
+}
+
+.subtle-neutral {
+  background-color: var(--squilp-color-background-subtle);
+  color: var(--squilp-color-text-default);
+}
+
+.subtle-accent {
+  background-color: var(--squilp-color-background-accent-subtle);
+  color: var(--squilp-color-text-on-accent-subtle);
+}
+
+.subtle-live {
+  background-color: var(--squilp-color-background-subtle);
+  color: var(--squilp-color-text-live);
+}
+
+.solid-neutral {
+  border-color: var(--squilp-color-border-strong);
+  background-color: var(--squilp-color-background-subtle);
+  color: var(--squilp-color-text-default);
+}
+
+.subtle-info {
+  background-color: var(--squilp-color-background-info-subtle);
+  color: var(--squilp-color-text-info);
+}
+
+.subtle-success {
+  background-color: var(--squilp-color-background-success-subtle);
+  color: var(--squilp-color-text-success);
+}
+
+.subtle-warning {
+  background-color: var(--squilp-color-background-warning-subtle);
+  color: var(--squilp-color-text-warning);
+}
+
+.subtle-danger {
+  background-color: var(--squilp-color-background-danger-subtle);
+  color: var(--squilp-color-text-danger);
+}
+
+.solid-accent {
+  background-color: var(--squilp-color-background-accent);
+  color: var(--squilp-color-text-on-accent);
+}
+
+.solid-info {
+  background-color: var(--squilp-color-background-info);
+  color: var(--squilp-color-text-on-info);
+}
+
+.solid-success {
+  background-color: var(--squilp-color-background-success);
+  color: var(--squilp-color-text-on-success);
+}
+
+.solid-warning {
+  background-color: var(--squilp-color-background-warning);
+  color: var(--squilp-color-text-on-warning);
+}
+
+.solid-danger {
+  background-color: var(--squilp-color-background-danger);
+  color: var(--squilp-color-text-on-danger);
+}
+
+.solid-live {
+  background-color: var(--squilp-color-background-live);
+  color: var(--squilp-color-text-on-live);
+}
