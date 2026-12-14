@@ -18,12 +18,15 @@ The owner chose to move them, when this record recommends.
 
 - `@volleyxp/core`, `@volleyxp/react`, `@volleyxp/react-native` and the scorekeeper app move to github.com/StillXP/volleyXP, as private workspace packages there.
 - **When:** after the first release that puts `@squilp/react` and `@squilp/react-native` on npm. Until then VolleyXP has nothing to install, and vendoring tarballs is the Lock In habit the audit dropped.
-- **With them go** their stories, tests, metadata, Code Connect templates and the VolleyXP Figma file's mapping. VolleyXP gets its own Storybook and CI.
+- **With them go** their stories, tests, metadata and Code Connect templates. VolleyXP gets its own Storybook and CI.
+- **The Figma components stay in one file.** Figma allows Code Connect for only one library, so the product layer's component sets move from the VolleyXP Figma file into the Squilp library, in their own section after Squilp's components. Their Code Connect templates publish to that library from VolleyXP's repo. The VolleyXP Figma file keeps the screens (0136). This part does not wait for the release.
 - **What stays:** Squilp's docs site keeps the migration guide (0134), and its VolleyXP section links to VolleyXP's Storybook instead of hosting the components' pages. The eval set (0133) keeps its VolleyXP tasks, because they are built from Squilp's components only.
 - They are removed from this repo in the same step, so there is never a second copy.
 
 ## Consequences
 
-- Parts of 0084 (where the product layer lives) and 0132 (where the scorekeeper lives) are superseded.
+- Parts of 0084 (where the product layer lives), 0132 (where the scorekeeper lives), and 0092 and 0130 (where the product layer's Figma pages live) are superseded.
+- Publishing the library publishes VolleyXP's components with Squilp's, so the library's release notes name them apart.
+- Before Code Connect is published from two repos to one library, a trial checks that one repo's publish does not remove the other's mappings.
 - VolleyXP moves from npm to a workspace setup that can hold an Expo app, and gains CI. The pull requests that do it will lay out the options.
 - Squilp's Chromatic budget and Storybook shrink to Squilp's own components.

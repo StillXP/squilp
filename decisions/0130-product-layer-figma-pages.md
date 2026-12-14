@@ -1,6 +1,6 @@
 # 0130: The product layer's Figma pages
 
-Status: Accepted · Date: 2026-12-14
+Status: Accepted, which file the pages live in superseded by 0137 · Date: 2026-12-14
 
 ## Context
 
