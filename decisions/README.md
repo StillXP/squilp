@@ -138,3 +138,5 @@ Squilp's architecture decision records, numbered and never deleted. A superseded
 | 0132 | [The scorekeeper app](0132-scorekeeper-app.md) | Accepted |
 | 0133 | [The agent eval set](0133-agent-eval-set.md) | Accepted |
 | 0134 | [The VolleyXP migration guide](0134-volleyxp-migration-guide.md) | Accepted |
+| 0135 | [Publish the React packages and VolleyXP's product layer](0135-publish-react-and-the-volleyxp-layer.md) | Accepted |
+| 0136 | [VolleyXP's screens are designed in Figma, then built in VolleyXP's repo](0136-volleyxp-screens-figma-first.md) | Accepted |
