@@ -1,0 +1,101 @@
+{
+  "$schema": "../component.schema.json",
+  "name": "Progress bar",
+  "code": "ProgressBar",
+  "category": "Feedback",
+  "summary": "A bar that fills as a wait with known progress goes on, such as uploading a roster.",
+  "status": "alpha",
+  "platforms": {
+    "web": {
+      "supported": true
+    },
+    "ios": {
+      "supported": true
+    },
+    "android": {
+      "supported": true
+    }
+  },
+  "usage": {
+    "when": [
+      "For a wait whose progress is known, such as an upload or matches played out of a schedule.",
+      "With a label that says what is progressing, and formatValue when a percentage says less than a count.",
+      "Updated as the work goes on, not jumping from empty to full."
+    ],
+    "whenNot": [
+      {
+        "situation": "A wait whose length is unknown.",
+        "instead": "Spinner"
+      },
+      {
+        "situation": "A value people set.",
+        "instead": "Slider"
+      }
+    ]
+  },
+  "tokens": [
+    "color.text.default",
+    "color.text.muted",
+    "color.background.accent",
+    "color.border.strong",
+    "radius.pill",
+    "size.icon.sm",
+    "space.stack.xs",
+    "space.inline.md",
+    "motion.duration.normal",
+    "motion.easing.standard",
+    "text.label.md",
+    "text.body.md",
+    "text.body.sm"
+  ],
+  "accessibility": {
+    "role": "A progress bar named by its visible label, with its value from 0 to max: an element with the progressbar role on the web, a view with the progressbar role on iOS and Android.",
+    "keyboard": [
+      {
+        "keys": "Tab",
+        "action": "Passes over it: it is not focusable. Screen readers reach it as they read."
+      }
+    ],
+    "announced": [
+      "Its label, \"progress bar\" and its value, in formatValue’s words or as a percentage.",
+      "Then the description.",
+      "It does not announce each change; when the work ends, the page says so in a live region."
+    ],
+    "tests": []
+  },
+  "api": {
+    "props": [
+      {
+        "name": "label",
+        "type": "string",
+        "required": true,
+        "description": "The visible label above the bar, which is also its name, such as \"Uploading roster\"."
+      },
+      {
+        "name": "value",
+        "type": "number",
+        "required": true,
+        "description": "How far along it is, from 0 to max."
+      },
+      {
+        "name": "max",
+        "type": "number",
+        "default": "100",
+        "required": false,
+        "description": "The value when done."
+      },
+      {
+        "name": "formatValue",
+        "type": "(value: number, max: number) => string",
+        "required": false,
+        "description": "Writes the value for people and screen readers, such as \"3 of 8 matches\". Without it, a percentage is shown."
+      },
+      {
+        "name": "description",
+        "type": "string",
+        "required": false,
+        "description": "Help under the label. Screen readers read it after the name."
+      }
+    ]
+  }
+}

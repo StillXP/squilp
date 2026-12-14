@@ -204,6 +204,13 @@ export const figmaProps = {
     size: { figma: 'size', property: 'size', status: 'Aligned', notes: 'Same names and values, from size.icon.' },
     color: { figma: '(ring fill)', figmaType: 'Change the ring\u2019s color variable', status: 'Differs', notes: 'Figma draws accent, the default; swap the ring\u2019s fill to another color.text variable.' },
   },
+  ProgressBar: {
+    label: { figma: 'label', property: 'label', status: 'Aligned', notes: 'Same name. What is progressing.' },
+    value: { figma: 'progress', property: 'progress', status: 'Differs', notes: 'Figma draws quarters, 0 to 100; code takes any value up to max.' },
+    max: { figma: '(none)', figmaType: 'Write it in the handoff', status: 'Code only', notes: 'The value when done; 100 by default.' },
+    formatValue: { figma: 'shown', property: 'shown', status: 'Differs', notes: 'Figma writes the shown words; code writes them from the value.' },
+    description: { figma: 'description', property: 'description', status: 'Differs', notes: 'Shown when the Figma-only showDescription is on.' },
+  },
   Select: {
     label: { figma: 'label', property: 'label', status: 'Aligned', notes: 'Same name. The visible label, which is also the name.' },
     options: { figma: '(none)', figmaType: 'Not modelled', status: 'Code only', notes: 'The list is the browser\u2019s or the phone\u2019s. Write the options in the handoff.' },
@@ -575,6 +582,15 @@ export function pages({ metadata, icons, lists, version }) {
       // md, the default, first, as Figma takes the first variant as the default.
       variants: ((sizes) => [sizes.default, ...sizes.values.filter((size) => size !== sizes.default)])(prop('Spinner', 'size')).map((size) => ({ size })),
     },
+    {
+      ...base('ProgressBar'),
+      name: 'Progress bar',
+      page: 'Progress bar',
+      kind: 'progressbar',
+      variants: [40, 0, 25, 50, 75, 100].map((progress) => ({ progress })),
+      width: 320,
+      sample: { label: 'Uploading roster', shown: '40%', description: 'Pool play, Saturday.' },
+    },
   ];
 }
 
@@ -728,7 +744,7 @@ async function inFigma(PAGE) {
   }
   // #end
 
-  // #kinds grid,text,heading,icon,stack,button,iconbutton,buttongroup,link,card,popover,textfield,textarea,select,combobox,checkbox,radiogroup,switch,slider,searchfield,spinner
+  // #kinds grid,text,heading,icon,stack,button,iconbutton,buttongroup,link,card,popover,textfield,textarea,select,combobox,checkbox,radiogroup,switch,slider,searchfield,spinner,progressbar
   // The component pages of other components, for instances (Stack's samples).
   const setOn = async (pageName, setName) => {
     const other = figma.root.children.find((candidate) => candidate.name === pageName);
@@ -931,7 +947,7 @@ async function inFigma(PAGE) {
   };
   // #end
 
-  // #kinds stack,button,iconbutton,buttongroup,link,card,popover,textfield,textarea,select,combobox,checkbox,radiogroup,switch,slider,searchfield,spinner
+  // #kinds stack,button,iconbutton,buttongroup,link,card,popover,textfield,textarea,select,combobox,checkbox,radiogroup,switch,slider,searchfield,spinner,progressbar
   // A grid with one row per value of the first properties (parts of them), for
   // sets whose variants differ in size so much that wrapping mixes the rows.
   const arrangeRows = (set, parts = 1) => {
@@ -1452,9 +1468,10 @@ async function inFigma(PAGE) {
         name: `align=${align}`,
         build: async (component) => {
           component.layoutMode = 'VERTICAL';
-          component.primaryAxisSizingMode = 'AUTO';
-          component.counterAxisSizingMode = 'FIXED';
+          // resize fixes both axes, so the height hugs again after it.
           component.resize(PAGE.width, component.height);
+          component.counterAxisSizingMode = 'FIXED';
+          component.primaryAxisSizingMode = 'AUTO';
           component.fills = [];
           let slot = component.findChild((node) => node.type === 'SLOT');
           if (!slot) slot = component.createSlot();
@@ -1848,6 +1865,116 @@ async function inFigma(PAGE) {
         area.appendChild(row);
         row.appendChild(closed.createInstance());
         row.appendChild(opened.createInstance());
+      }),
+    );
+  }
+  // #end
+
+  // #kinds progressbar
+  // Progress bar: the label and the shown value on one row, the description,
+  // then the bar (0103): half of size/icon/sm tall, a color/border/strong pill
+  // filled with the accent to the variant's progress.
+  if (PAGE.kind === 'progressbar') {
+    column1.push(await docs());
+    const bar = resolved(variable('size/icon/sm')) / 2;
+    const words = async (parent, name, characters, style, color) => {
+      let node = parent.findChild((child) => child.type === 'TEXT' && child.name === name);
+      if (!node) node = await text(characters, style, color, name);
+      else node.componentPropertyReferences = {};
+      await node.setTextStyleIdAsync(textStyle(style).id);
+      node.fills = [paint(color)];
+      return node;
+    };
+    const variantName = (entry) => `progress=${entry.progress}`;
+    const set = await upsertSet(
+      PAGE.name,
+      PAGE.variants.map((entry) => ({
+        name: variantName(entry),
+        build: async (component) => {
+          component.layoutMode = 'VERTICAL';
+          component.primaryAxisSizingMode = 'AUTO';
+          component.counterAxisSizingMode = 'FIXED';
+          component.resize(PAGE.width, component.height);
+          bind(component, ['itemSpacing'], 'space/stack/xs');
+          component.fills = [];
+          component.clipsContent = false;
+          let top = component.findChild((child) => child.type === 'FRAME' && child.name === 'top');
+          if (!top) top = figma.createAutoLayout('HORIZONTAL', { name: 'top' });
+          top.fills = [];
+          top.primaryAxisAlignItems = 'SPACE_BETWEEN';
+          top.counterAxisAlignItems = 'BASELINE';
+          bind(top, ['itemSpacing'], 'space/inline/md');
+          const label = await words(top, 'label', PAGE.sample.label, 'label/md', 'color/text/default');
+          const shown = await words(top, 'shown', `${entry.progress}%`, 'body/md', 'color/text/default');
+          [label, shown].forEach((node, index) => top.insertChild(index, node));
+          for (const extra of top.children.filter((node) => node !== label && node !== shown)) extra.remove();
+          const description = await words(component, 'description', PAGE.sample.description, 'body/sm', 'color/text/muted');
+          let track = component.findChild((child) => child.type === 'FRAME' && child.name === 'track');
+          if (!track) {
+            track = figma.createFrame();
+            track.name = 'track';
+          }
+          const kept = [top, description, track];
+          kept.forEach((node, index) => component.insertChild(index, node));
+          for (const extra of component.children.filter((node) => !kept.includes(node))) extra.remove();
+          for (const node of kept) node.layoutSizingHorizontal = 'FILL';
+          description.textAutoResize = 'HEIGHT';
+          track.resize(PAGE.width, bar);
+          track.layoutSizingHorizontal = 'FILL';
+          track.clipsContent = true;
+          corners(track, 'radius/pill');
+          track.fills = [paint('color/border/strong')];
+          let fill = track.findChild((child) => child.type === 'RECTANGLE' && child.name === 'fill');
+          if (!fill) {
+            fill = figma.createRectangle();
+            fill.name = 'fill';
+            track.appendChild(fill);
+          }
+          fill.visible = entry.progress > 0;
+          fill.resize(Math.max(1, (PAGE.width * entry.progress) / 100), bar);
+          fill.x = 0;
+          fill.y = 0;
+          fill.constraints = { horizontal: 'SCALE', vertical: 'STRETCH' };
+          corners(fill, 'radius/pill');
+          fill.fills = [paint('color/background/accent')];
+          for (const extra of track.children.filter((node) => node !== fill)) extra.remove();
+        },
+      })),
+      page,
+      `${PAGE.docs.summary} Pick the progress and write the shown value; write max in the handoff. ${PAGE.docs.link}`,
+    );
+    const ensure = (name, type, defaultValue) => {
+      const key = propertyKey(set, name);
+      if (key) {
+        set.editComponentProperty(key, { defaultValue });
+        return key;
+      }
+      return set.addComponentProperty(name, type, defaultValue);
+    };
+    const keys = {
+      label: ensure('label', 'TEXT', PAGE.sample.label),
+      shown: ensure('shown', 'TEXT', PAGE.sample.shown),
+      description: ensure('description', 'TEXT', PAGE.sample.description),
+      showDescription: ensure('showDescription', 'BOOLEAN', false),
+    };
+    for (const component of set.children) {
+      component.findOne((node) => node.name === 'label').componentPropertyReferences = { characters: keys.label };
+      component.findOne((node) => node.name === 'shown').componentPropertyReferences = { characters: keys.shown };
+      component.findOne((node) => node.name === 'description').componentPropertyReferences = { characters: keys.description, visible: keys.showDescription };
+    }
+    arrangeRows(set, 1);
+    componentNode = set;
+    column1.push(set);
+    propsFrame = await props(set);
+    const find = (progress) => set.children.find((node) => node.name === variantName({ progress }));
+    column1.push(
+      await prototype(async (area) => {
+        const upload = find(75).createInstance();
+        upload.setProperties({ [keys.shown]: '75%' });
+        area.appendChild(upload);
+        const played = find(25).createInstance();
+        played.setProperties({ [keys.label]: 'Matches played', [keys.shown]: '2 of 8 matches', [keys.showDescription]: true });
+        area.appendChild(played);
       }),
     );
   }
@@ -3363,7 +3490,7 @@ async function inFigma(PAGE) {
   }
   // #end
 
-  // #kinds grid,text,heading,icon,stack,button,iconbutton,buttongroup,link,card,popover,textfield,textarea,select,combobox,checkbox,radiogroup,switch,slider,searchfield,spinner
+  // #kinds grid,text,heading,icon,stack,button,iconbutton,buttongroup,link,card,popover,textfield,textarea,select,combobox,checkbox,radiogroup,switch,slider,searchfield,spinner,progressbar
   let y = 0;
   for (const node of column1) {
     node.x = 0;
@@ -3438,7 +3565,7 @@ export function pageScript(page) {
 export async function loadInputs() {
   const dir = new URL('../metadata/components/', import.meta.url);
   const metadata = {};
-  for (const file of ['button', 'button-group', 'grid', 'heading', 'icon', 'icon-button', 'link', 'card', 'checkbox', 'combobox', 'popover', 'radio-group', 'search-field', 'select', 'slider', 'spinner', 'stack', 'switch', 'text', 'text-area', 'text-field']) {
+  for (const file of ['button', 'button-group', 'grid', 'heading', 'icon', 'icon-button', 'link', 'card', 'checkbox', 'combobox', 'popover', 'progress-bar', 'radio-group', 'search-field', 'select', 'slider', 'spinner', 'stack', 'switch', 'text', 'text-area', 'text-field']) {
     const entry = JSON.parse(readFileSync(new URL(`${file}.json`, dir), 'utf8'));
     metadata[entry.code] = entry;
   }

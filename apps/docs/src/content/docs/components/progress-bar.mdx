@@ -1,0 +1,70 @@
+---
+title: Progress bar
+description: A bar that fills as a wait with known progress goes on, such as uploading a roster.
+---
+
+## Overview
+
+Progress bar shows how far along a wait with known progress is (0103). Status: Alpha on web, iOS and Android.
+
+```tsx
+import { ProgressBar } from '@squilp/react'; // or '@squilp/react-native'
+
+<ProgressBar label="Uploading roster" value={40} />
+<ProgressBar label="Matches played" value={3} max={8} formatValue={(value, max) => `${value} of ${max} matches`} />
+```
+
+## When to use
+
+- For a wait whose progress is known, such as an upload or matches played out of a schedule.
+- With a label that says what is progressing.
+- For a wait of unknown length, use Spinner. For a value people set, use Slider.
+
+## Anatomy
+
+The label and the value on one row, an optional description, then the bar.
+
+## Variants and states
+
+- **Value:** from 0 to `max` (100 by default). Values past the ends stop at them.
+- **Shown value:** a whole percentage, or `formatValue`'s words.
+- **Description:** optional help under the label.
+- There is no indeterminate state: use Spinner.
+
+## Platform notes
+
+- **Web:** an element with the progressbar role, drawn with tokens. The fill grows smoothly, and jumps when people reduce motion.
+- **iOS and Android:** one view with the progressbar role.
+- Screenshots come with the Beta release.
+
+## Accessibility
+
+- **Role:** a progress bar named by its visible label, with its value from 0 to `max`.
+- **Announced:** the label, "progress bar" and the value in `formatValue`'s words or as a percentage, then the description.
+- **Changes are not announced** as the value moves. When the work ends, say so in a live region of the page.
+- **Keyboard:** not focusable.
+- **Test record:** not tested yet.
+
+## Tokens
+
+`color.text.default`, `color.text.muted`, `color.background.accent`, `color.border.strong`, `radius.pill`, `size.icon.sm`, `space.stack.xs`, `space.inline.md`, `motion.duration.normal`, `motion.easing.standard`, `text.label.md`, `text.body.md` and `text.body.sm`.
+
+## API
+
+| Prop | Values | Default | Notes |
+| --- | --- | --- | --- |
+| `label` | string | required | Visible, and the name |
+| `value` | number | required | From 0 to `max` |
+| `max` | number | `100` | The value when done |
+| `formatValue` | `(value, max) => string` | a percentage | The shown and announced value |
+| `description` | string | none | Help under the label |
+
+## Do and don't
+
+- **Do** use counts when they say more than a percentage, such as "3 of 8 matches".
+- **Do** update the value as the work goes on.
+- **Don't** use it for a wait of unknown length; use Spinner.
+
+## Changelog
+
+- First version, at Alpha.
