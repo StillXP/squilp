@@ -5,7 +5,7 @@ description: A tournament bracket, single or double elimination, that people can
 
 ## Overview
 
-Bracket draws a tournament, single or double elimination, from its teams and results. It is VolleyXP's flagship part, rebuilt on Squilp from VolleyXP's own bracket: the model that seeds teams and moves winners and losers on is kept as it was, and the drawing, the match card and the match details are rebuilt on Squilp's components and semantic tokens to look as VolleyXP's do (0084, 0088). It lives in VolleyXP's product layer, not in Squilp (0004). Status: Alpha on web, iOS and Android.
+Bracket draws a tournament, single or double elimination, from its teams and results. It is VolleyXP's flagship part, rebuilt on Squilp from VolleyXP's own bracket: the model that seeds teams and moves winners and losers on is kept as it was, and the drawing, the match card and the match details are rebuilt on Squilp's components and semantic tokens to look as VolleyXP's do (0084, 0088). It lives in VolleyXP's product layer, not in Squilp (0004). Status: Beta on web, iOS and Android.
 
 ```tsx
 import { Bracket } from '@volleyxp/react'; // or '@volleyxp/react-native'
@@ -52,7 +52,7 @@ import { Bracket } from '@volleyxp/react'; // or '@volleyxp/react-native'
 - **Role:** on the web, a tree named "Bracket", with a tree item for each match at its depth from the final, one tab stop for the whole bracket. On iOS and Android, a button for each match.
 - **Announced:** a match's summary, such as "Quarterfinal - W1: Lopez/Reyes against Fischer/Mbeki, Completed, 2 to 0 in sets, won by Lopez/Reyes". The drawn card is hidden from screen readers, as the summary says the same.
 - **Keyboard (web):** Tab reaches the bracket. Up and Down move within a round. Right moves to the match the winner plays next; Left to the first match that feeds it. Home and End go to the first and last match. Enter or Space opens the details, a dialog named by the match that takes focus; Tab stays inside it; Escape or Close closes it and returns focus to the match.
-- **Test record:** not tested yet.
+- **Test record:** tested on 2026-12-13 by StillXP with VoiceOver and Safari on iOS and NVDA with Chrome on the web, VoiceOver on iOS, and TalkBack and Accessibility Scanner on Android, with MatchCard and MatchView. macOS VoiceOver is not tested yet (0024).
 
 ## Tokens
 
@@ -80,6 +80,7 @@ MatchCard and MatchView are exported too. MatchCard takes `highlightedTeamId`, `
 
 ## Changelog
 
+- At Beta, after screen reader, keyboard and text scaling tests on web, iOS and Android, with its page in VolleyXP's Figma file (0092).
 - The winner is in bold, as in VolleyXP, with the new strong text styles (0091).
 - Cards are VolleyXP's fixed width with long names cut short, the lines meet each card at the middle of its teams, and a highlighted row no longer covers the card's rounded border (0090).
 - Matches VolleyXP's look (0088): dashed lines, the team path, the thick square-edged card, italic placeholders, the grand final in the winners' row, and match details in MatchView instead of a Popover. "Final" as a status is now "Completed".
