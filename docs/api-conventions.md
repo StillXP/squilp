@@ -11,8 +11,6 @@ Docs and Figma use the component's readable name. Code uses the same words with 
 | Button | `Button` |
 | Text field | `TextField` |
 | Top app bar | `TopAppBar` |
-| Side navigation | `SideNavigation` | `items`: `{ key, label, icon?, href?, onPress? }[]`, required. `value`: the current place's key. `label` (`Main`) | None |
-| Bottom navigation | `BottomNavigation` | `items`: `{ key, label, icon, href?, onPress? }[]`, three to five, required. `value`: the current place's key. `label` (`Main`) | iOS and Android only. The app's safe area pads it for the home indicator |
 
 Props are written the same way everywhere, in Figma too: `variant=primary` in Figma is `variant="primary"` in code.
 
@@ -95,6 +93,8 @@ Components have no `className` or `style` prop. Space between components comes f
 | Breadcrumbs | `Breadcrumbs` | `items`: `{ label, href?, onPress? }[]`, required, the current page last. `label` (`Breadcrumbs`) | Web only |
 | Pagination | `Pagination` | `count`, required. `value`, `defaultValue` (`1`), `onValueChange`. `href`: `(page) => string`, makes pages links. `label` (`Pagination`) | Web only |
 | Top app bar | `TopAppBar` | `title`, required. `onBack`: shows a back button. `actions`: `{ key, icon, label, onPress?, disabled? }[]`, up to two. `menu`: Menu's items, behind More actions. `headingLevel` (`1`), web only | None. The app's safe area pads it for the status bar |
+| Side navigation | `SideNavigation` | `items`: `{ key, label, icon?, href?, onPress? }[]`, required. `value`: the current place's key. `label` (`Main`) | None |
+| Bottom navigation | `BottomNavigation` | `items`: `{ key, label, icon, href?, onPress? }[]`, three to five, required. `value`: the current place's key. `label` (`Main`) | iOS and Android only. The app's safe area pads it for the home indicator |
 | Text area | `TextArea` | `label`: string, required. `value`, `defaultValue` (`""`), `onValueChange`, `onBlur`. `description`, `error`, `placeholder`. `rows` (3), `maxRows` (8), `maxLength`, `required`, `disabled` | `name`, web |
 | Text field | `TextField` | `label`: string, required. `value`, `defaultValue` (`""`), `onValueChange`, `onBlur`. `description`, `error`. `type`: `text` (default), `email`, `password`, `number`, `tel`, `url`. `size`: as Button. `iconStart`, `prefix`, `suffix`, `placeholder`, `required`, `disabled`, `autoComplete` | `name`, web |
 
