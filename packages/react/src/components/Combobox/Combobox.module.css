@@ -1,0 +1,155 @@
+/*
+ * The box, inside Field's label, description and error (0096): Text field's
+ * border, radius, focus ring and error shadow around a text box, with the
+ * expand icon at its end. The list is a popover anchored under the box, as
+ * wide as it, flipping above it when there is no room below.
+ */
+.control {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-block-size: var(--squilp-size-control-md);
+  border: var(--squilp-border-width-thin) solid var(--squilp-color-border-strong);
+  border-radius: var(--squilp-radius-control);
+  background-color: var(--squilp-color-background-raised);
+  color: var(--squilp-color-text-muted);
+}
+
+.sm {
+  min-block-size: var(--squilp-size-control-sm);
+}
+
+.lg {
+  min-block-size: var(--squilp-size-control-lg);
+}
+
+.control:focus-within {
+  outline: var(--squilp-border-width-thick) solid var(--squilp-color-border-focus);
+  outline-offset: var(--squilp-border-width-thin);
+}
+
+.invalid {
+  border-color: var(--squilp-color-border-danger);
+  box-shadow: inset 0 0 0 var(--squilp-border-width-thin) var(--squilp-color-border-danger);
+}
+
+.disabled {
+  border-color: var(--squilp-color-border-disabled);
+  background-color: var(--squilp-color-background-disabled);
+  color: var(--squilp-color-text-disabled);
+}
+
+.input {
+  flex: 1;
+  align-self: stretch;
+  min-inline-size: 0;
+  margin: 0;
+  padding-block: 0;
+  padding-inline: var(--squilp-space-inset-md) calc(var(--squilp-space-inset-md) + var(--squilp-size-icon-md) + var(--squilp-space-inline-sm));
+  border: 0;
+  background: transparent;
+  color: var(--squilp-color-text-default);
+}
+
+.sm .input {
+  padding-inline-start: var(--squilp-space-inset-sm);
+}
+
+.input:focus {
+  outline: none;
+}
+
+.input::placeholder {
+  color: var(--squilp-color-text-muted);
+  opacity: 1;
+}
+
+.input:disabled {
+  color: var(--squilp-color-text-disabled);
+  cursor: not-allowed;
+}
+
+.chevron {
+  position: absolute;
+  inset-inline-end: var(--squilp-space-inset-md);
+  display: flex;
+  pointer-events: none;
+}
+
+.sm .chevron {
+  inset-inline-end: var(--squilp-space-inset-sm);
+}
+
+.panel {
+  position-area: block-end span-inline-end;
+  position-try-fallbacks: flip-block;
+  box-sizing: border-box;
+  inset: auto;
+  inline-size: anchor-size(width);
+  max-block-size: calc(8 * var(--squilp-size-control-sm));
+  margin: var(--squilp-space-stack-xs) 0;
+  padding: var(--squilp-space-inset-sm) 0;
+  overflow-y: auto;
+  border: var(--squilp-border-width-thin) solid var(--squilp-color-border-default);
+  border-radius: var(--squilp-radius-container);
+  background-color: var(--squilp-color-background-overlay);
+  box-shadow: var(--squilp-elevation-overlay);
+  color: var(--squilp-color-text-default);
+}
+
+.list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.option {
+  display: flex;
+  align-items: center;
+  gap: var(--squilp-space-inline-sm);
+  min-block-size: var(--squilp-size-control-sm);
+  padding-inline: var(--squilp-space-inset-md);
+  color: var(--squilp-color-text-default);
+  cursor: pointer;
+}
+
+.label {
+  flex: 1;
+}
+
+.option:hover,
+.active {
+  background-color: var(--squilp-color-background-subtle-hover);
+}
+
+.selected {
+  background-color: var(--squilp-color-background-accent-subtle);
+  color: var(--squilp-color-text-on-accent-subtle);
+}
+
+/* The highlighted option, outlined so it shows on the chosen one too. */
+.active {
+  outline: var(--squilp-border-width-thick) solid var(--squilp-color-border-focus);
+  outline-offset: calc(-1 * var(--squilp-border-width-thick));
+}
+
+.option[aria-disabled='true'] {
+  color: var(--squilp-color-text-disabled);
+  cursor: not-allowed;
+}
+
+.none {
+  margin: 0;
+  padding: var(--squilp-space-inset-sm) var(--squilp-space-inset-md);
+  color: var(--squilp-color-text-muted);
+}
+
+/* Read by screen readers, not shown. */
+.announcer {
+  position: absolute;
+  inline-size: var(--squilp-border-width-thin);
+  block-size: var(--squilp-border-width-thin);
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

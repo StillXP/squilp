@@ -224,6 +224,29 @@ export default {
   metadata: { nestable: true },
 }`);
 
+  // state and invalid are Figma's alone (0096): invalid draws the error, which
+  // code shows when error is set. Figma draws the chosen option's label in
+  // value; the options are written in the handoff, so the snippet lists that
+  // one, with a value made from its label.
+  add('Combobox.figma.js', 'Combobox', 'Combobox', `
+const label = instance.getString('label')
+const value = instance.getString('value').trim()
+const size = instance.getEnum('size', { sm: 'sm', md: 'md', lg: 'lg' })
+const invalid = instance.getEnum('invalid', { true: true, false: false })
+const disabled = instance.getEnum('disabled', { true: true, false: false })
+const required = instance.getBoolean('required')
+const description = instance.getBoolean('showDescription') ? instance.getString('description') : undefined
+const error = invalid ? instance.getString('error') : undefined
+const key = value.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
+const text = (name, words) => (words ? \` \${name}="\${words}"\` : '')
+
+export default {
+  example: figma.code\`<Combobox label="\${label}" options={[{ value: '\${key}', label: '\${value.replace(/'/g, "\\\\'")}' }]} defaultValue="\${key}"\${size === 'md' ? '' : \` size="\${size}"\`}\${text('description', description)}\${text('error', error)}\${required ? ' required' : ''}\${disabled ? ' disabled' : ''} />\`,
+  imports: [${JSON.stringify(IMPORT('Combobox'))}],
+  id: 'combobox',
+  metadata: { nestable: true },
+}`);
+
   // state and invalid are Figma's alone (0095): invalid draws the error, which
   // code shows when error is set. Figma draws the chosen option's label in
   // value; the options are written in the handoff, so the snippet lists that
