@@ -1,14 +1,25 @@
-import { Text, theme, useColors } from '@squilp/react-native';
+import { theme, useColors, type ColorRole } from '@squilp/react-native';
 import { matchStatusText, type MatchCardProps as SharedMatchCardProps, type MatchSide, type MatchStatus } from '@volleyxp/core';
 import { Text as NativeText, View } from 'react-native';
 
 export type MatchCardProps = SharedMatchCardProps;
 
-const statusColor = { upcoming: 'info', live: 'live', completed: 'success' } as const satisfies Record<MatchStatus, string>;
+const statusColor = { upcoming: 'textInfo', live: 'textLive', completed: 'textSuccess' } as const satisfies Record<MatchStatus, ColorRole>;
 
-function TeamRow({ team, opponent, status, first }: { team: MatchSide; opponent: MatchSide; status: MatchStatus; first: boolean }) {
+// A highlighted team's row: green where it won, red where it lost, gray before the result.
+const highlight = (team: MatchSide, status: MatchStatus, highlightedTeamId: string | undefined): ColorRole | undefined =>
+  team.teamId !== undefined && team.teamId === highlightedTeamId
+    ? status === 'completed'
+      ? team.winner
+        ? 'backgroundSuccessSubtle'
+        : 'backgroundDangerSubtle'
+      : 'backgroundSubtle'
+    : undefined;
+
+function TeamRow({ team, opponent, status, first, highlightedTeamId }: { team: MatchSide; opponent: MatchSide; status: MatchStatus; first: boolean; highlightedTeamId: string | undefined }) {
   const colors = useColors();
   const played = status !== 'upcoming';
+  const background = highlight(team, status, highlightedTeamId);
   return (
     <View
       style={{
@@ -20,68 +31,86 @@ function TeamRow({ team, opponent, status, first }: { team: MatchSide; opponent:
         paddingRight: theme.space.inset.sm,
         borderTopWidth: first ? 0 : theme.border.width.thin,
         borderTopColor: colors.borderDefault,
+        backgroundColor: background ? colors[background] : 'transparent',
       }}
     >
-      {team.seed !== undefined && (
-        <Text variant="caption" color="muted">
-          {String(team.seed)}
-        </Text>
-      )}
-      {/* The winner is in bold and has a filled set count, never color alone. */}
-      <NativeText style={[team.winner ? theme.text.label.lg : theme.text.body.md, { flex: 1, color: team.placeholder ? colors.textMuted : colors.textDefault }]}>{team.name}</NativeText>
+      {team.seed !== undefined && <NativeText style={[theme.text.caption, { color: colors.textMuted }]}>{team.seed}</NativeText>}
+      {/* The winner is in a heavier weight and has a filled set count, never color alone. */}
+      <NativeText
+        style={[
+          team.winner ? theme.text.label.lg : theme.text.body.md,
+          { flex: 1, color: team.placeholder ? colors.textMuted : colors.textDefault },
+          team.placeholder && { fontStyle: 'italic' },
+        ]}
+      >
+        {team.name}
+      </NativeText>
       {played &&
         team.setScores?.map((score, index) => (
-          <NativeText key={index} style={[theme.text.label.sm, { color: score > (opponent.setScores?.[index] ?? Infinity) ? colors.textDefault : colors.textMuted }]}>
+          <NativeText
+            key={index}
+            style={[score > (opponent.setScores?.[index] ?? Infinity) ? theme.text.label.sm : theme.text.caption, { minWidth: theme.size.icon.sm, textAlign: 'center', color: colors.textDefault }]}
+          >
             {score}
           </NativeText>
         ))}
       {played && team.totalSets !== undefined && (
-        <View style={{ minWidth: theme.size.icon.lg, height: theme.size.icon.lg, alignItems: 'center', justifyContent: 'center', borderRadius: theme.radius.control, backgroundColor: team.winner ? colors.backgroundSuccess : 'transparent' }}>
-          <NativeText style={[theme.text.label.lg, { color: team.winner ? colors.textOnSuccess : colors.textDefault }]}>{team.totalSets}</NativeText>
+        <View style={{ minWidth: theme.size.icon.md, alignItems: 'center', justifyContent: 'center', backgroundColor: team.winner ? colors.backgroundSuccess : 'transparent' }}>
+          <NativeText style={[team.winner ? theme.text.label.lg : theme.text.body.md, { color: team.winner ? colors.textOnSuccess : colors.textDefault }]}>{team.totalSets}</NativeText>
         </View>
       )}
     </View>
   );
 }
 
-// A match: its two teams with seeds and set scores, its status, and its court
-// and time (0084). Bracket names it for screen readers and hides this drawing.
-export function MatchCard({ shortId, status, team1, team2, location, startTime }: MatchCardProps) {
+// A match, drawn as VolleyXP draws it (0084, 0088): the short id on the card's
+// edge, two team rows with seeds and set scores, and the status with the court
+// and time under it. Bracket names it for screen readers and hides this drawing.
+export function MatchCard({ shortId, status, team1, team2, location, startTime, highlightedTeamId, scoreOnly = false }: MatchCardProps) {
   const colors = useColors();
-  const meta = [status !== 'completed' && location, status === 'upcoming' && startTime].filter(Boolean).join(' · ');
+  const meta = [status !== 'completed' && location, status === 'upcoming' && startTime].filter(Boolean).join('  ');
+  const endRadius = theme.radius.control;
   return (
-    <View style={{ gap: theme.space.stack.xs, paddingLeft: shortId ? theme.space.inline.md : 0 }}>
-      <View style={{ borderWidth: theme.border.width.thin, borderColor: colors.borderStrong, borderRadius: theme.radius.control, backgroundColor: colors.backgroundRaised }}>
-        <TeamRow team={team1} opponent={team2} status={status} first />
-        <TeamRow team={team2} opponent={team1} status={status} first={false} />
-        {shortId && (
-          <View
-            style={{
-              position: 'absolute',
-              left: -theme.space.inline.md,
-              top: '50%',
-              transform: [{ translateY: '-50%' }],
-              paddingHorizontal: theme.space.inline.xs,
-              borderWidth: theme.border.width.thin,
-              borderColor: colors.borderStrong,
-              borderRadius: theme.radius.control,
-              backgroundColor: colors.backgroundRaised,
-            }}
-          >
-            <NativeText style={[theme.text.label.sm, { color: colors.textDefault }]}>{shortId}</NativeText>
-          </View>
-        )}
+    <View style={{ gap: theme.space.stack.xs, paddingVertical: scoreOnly ? 0 : theme.space.stack.sm, paddingLeft: shortId && !scoreOnly ? theme.space.inline.md : 0 }}>
+      <View>
+      <View
+        style={{
+          borderWidth: theme.border.width.thick,
+          borderColor: colors.borderStrong,
+          borderTopRightRadius: endRadius,
+          borderBottomRightRadius: endRadius,
+          borderTopLeftRadius: scoreOnly ? endRadius : 0,
+          borderBottomLeftRadius: scoreOnly ? endRadius : 0,
+          backgroundColor: colors.backgroundRaised,
+          overflow: 'hidden',
+        }}
+      >
+        <TeamRow team={team1} opponent={team2} status={status} first highlightedTeamId={highlightedTeamId} />
+        <TeamRow team={team2} opponent={team1} status={status} first={false} highlightedTeamId={highlightedTeamId} />
       </View>
-      <View style={{ flexDirection: 'row', justifyContent: 'space-between', gap: theme.space.inline.md }}>
-        <Text variant="overline" color={statusColor[status]}>
-          {matchStatusText[status]}
-        </Text>
-        {meta ? (
-          <Text variant="caption" color="muted">
-            {meta}
-          </Text>
-        ) : null}
+      {shortId && !scoreOnly && (
+        <View
+          style={{
+            position: 'absolute',
+            left: -theme.space.inline.md,
+            top: '50%',
+            transform: [{ translateY: '-50%' }],
+            paddingHorizontal: theme.space.inline.xs,
+            borderWidth: theme.border.width.thin,
+            borderColor: colors.borderStrong,
+            backgroundColor: colors.backgroundRaised,
+          }}
+        >
+          <NativeText style={[theme.text.label.sm, { color: colors.textDefault }]}>{shortId}</NativeText>
+        </View>
+      )}
       </View>
+      {!scoreOnly && (
+        <View style={{ flexDirection: 'row', justifyContent: 'space-between', gap: theme.space.inline.md }}>
+          <NativeText style={[theme.text.overline, { color: colors[statusColor[status]], textTransform: 'uppercase' }]}>{matchStatusText[status]}</NativeText>
+          {meta ? <NativeText style={[theme.text.caption, { color: colors.textMuted }]}>{meta}</NativeText> : null}
+        </View>
+      )}
     </View>
   );
 }

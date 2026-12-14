@@ -8,7 +8,7 @@ export type MatchStatus = (typeof matchStatuses)[number];
 export const matchStatusText: Record<MatchStatus, string> = {
   upcoming: 'Upcoming',
   live: 'Live',
-  completed: 'Final',
+  completed: 'Completed',
 };
 
 /** One side of a match, ready to draw. */
@@ -46,6 +46,13 @@ export interface MatchCardProps {
   location?: string;
   /** When it starts, as the app formats it, such as "12:00 PM". */
   startTime?: string;
+  /** The team whose rows are highlighted, as VolleyXP does for the team under the pointer. */
+  highlightedTeamId?: string;
+  /**
+   * Draws only the two teams, without the short id, status, court or time, as a match's details show it.
+   * @default false
+   */
+  scoreOnly?: boolean;
 }
 
 export const matchWords = {
@@ -56,11 +63,19 @@ export const matchWords = {
   won: 'won',
   sets: 'sets',
   winnerAdvances: 'Winner advances to',
-  winnerFinishes: 'Winner finishes',
-  loserGoes: 'Loser goes to',
-  loserFinishes: 'Loser finishes',
-  goTo: 'Go to',
-  watch: 'Watch',
+  winnerPlaces: 'Winner places',
+  loserAdvances: 'Loser advances to',
+  loserPlaces: 'Loser places',
+  advanceTo: 'advance to',
+  place: 'place',
+  bracketPaths: 'Bracket paths',
+  view: 'View',
+  watchLive: 'Watch live',
+  watchReplay: 'Watch replay',
+  videoUnavailable: 'Video unavailable',
+  share: 'Share',
+  linkCopied: 'Link copied',
+  close: 'Close',
   details: 'Match details',
   previousRound: 'Previous round',
   nextRound: 'Next round',
@@ -81,6 +96,32 @@ export function describeMatch(title: string, { status, team1, team2, location, s
   if (status !== 'completed' && location) parts.push(location);
   if (status === 'upcoming' && startTime) parts.push(startTime);
   return parts.join(', ');
+}
+
+/** How a path reads: green once the match is won, red for the loser, gray before. */
+export type PathTone = 'win' | 'loss' | 'neutral';
+
+/**
+ * What a match's details say about where its teams go, as VolleyXP wrote it:
+ * "Winner advances to", or, once the match is over, "Lopez/Reyes advance to";
+ * "places" when there is no next match.
+ */
+export function matchPaths({ status, team1, team2, winnerPath, loserPath }: Pick<MatchCardProps, 'status' | 'team1' | 'team2'> & { winnerPath: MatchPath; loserPath: MatchPath }) {
+  const done = status === 'completed' && (team1.winner || team2.winner);
+  const winner = done ? (team1.winner ? team1 : team2) : undefined;
+  const loser = done ? (team1.winner ? team2 : team1) : undefined;
+  const label = (team: MatchSide | undefined, path: MatchPath, advances: string, places: string) =>
+    team ? `${team.name} ${path.eliminated ? matchWords.place : matchWords.advanceTo}` : path.eliminated ? places : advances;
+  return {
+    winner: { label: label(winner, winnerPath, matchWords.winnerAdvances, matchWords.winnerPlaces), tone: (done ? 'win' : 'neutral') as PathTone, path: winnerPath },
+    loser: { label: label(loser, loserPath, matchWords.loserAdvances, matchWords.loserPlaces), tone: (done ? 'loss' : 'neutral') as PathTone, path: loserPath },
+  };
+}
+
+/** What the video button says. */
+export function videoText(status: MatchStatus, videoUrl: string | undefined): string {
+  if (!videoUrl) return matchWords.videoUnavailable;
+  return status === 'live' ? matchWords.watchLive : matchWords.watchReplay;
 }
 
 /** 1st, 2nd, 3rd, 9th, 11th... */

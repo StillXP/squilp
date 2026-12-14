@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect } from 'storybook/test';
 import { MatchCard } from './MatchCard';
 
-const side = (name: string, seed: number, setScores?: number[], totalSets?: number, winner = false) => ({ name, seed, placeholder: false, winner, ...(setScores && { setScores }), ...(totalSets !== undefined && { totalSets }) });
+const side = (name: string, seed: number, setScores?: number[], totalSets?: number, winner = false) => ({ name, seed, teamId: name, placeholder: false, winner, ...(setScores && { setScores }), ...(totalSets !== undefined && { totalSets }) });
 
 const meta = {
   title: 'VolleyXP/Match card',
@@ -23,7 +23,7 @@ export const Completed: Story = {
   play: async ({ canvas }) => {
     // The winner is named in words too, not only by weight and color.
     await expect(canvas.getByText(', won', { exact: false })).toBeInTheDocument();
-    await expect(canvas.getByText('Final')).toBeVisible();
+    await expect(canvas.getByText('Completed')).toBeVisible();
   },
 };
 
@@ -41,6 +41,21 @@ export const Upcoming: Story = {
     team2: { name: 'Winner of Round of 16 - W13', placeholder: true, winner: false },
   },
   play: async ({ canvas }) => {
-    await expect(canvas.getByText('Court 2 · 12:00 PM')).toBeVisible();
+    await expect(canvas.getByText('Court 2')).toBeVisible();
+    await expect(canvas.getByText('12:00 PM')).toBeVisible();
+  },
+};
+
+// The team under the pointer: green where it won, red where it lost.
+export const Highlighted: Story = {
+  args: { highlightedTeamId: 'Quinn/Barros' },
+};
+
+// Only the teams, as a match's details show them.
+export const ScoreOnly: Story = {
+  args: { scoreOnly: true },
+  play: async ({ canvas }) => {
+    await expect(canvas.queryByText('W1')).toBeNull();
+    await expect(canvas.queryByText('Completed')).toBeNull();
   },
 };

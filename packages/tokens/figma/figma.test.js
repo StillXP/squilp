@@ -27,7 +27,7 @@ test('the import has the four collections, with their modes', () => {
 
 test('Dimensions holds spacing, sizes, radius names, border widths and layout, in their own pickers', () => {
   const scopes = Object.fromEntries(leaves(doc.Dimensions).map(({ path, token }) => [path.join('/'), token.$extensions[EXT].scopes]));
-  assert.equal(Object.keys(scopes).length, 56);
+  assert.equal(Object.keys(scopes).length, 57);
   assert.deepEqual(scopes['space/4'], ['GAP']);
   assert.deepEqual(scopes['space/inset/md'], ['GAP']);
   assert.deepEqual(scopes['size/control/md'], ['WIDTH_HEIGHT']);

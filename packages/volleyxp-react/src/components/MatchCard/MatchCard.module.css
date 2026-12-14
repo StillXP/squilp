@@ -1,31 +1,43 @@
-/* A match on Squilp's semantic tokens (0084). */
+/* A match as VolleyXP draws it, on Squilp's semantic tokens (0084, 0088). */
 .match {
   display: flex;
   flex-direction: column;
   gap: var(--squilp-space-stack-xs);
   inline-size: 100%;
+  padding-block: var(--squilp-space-stack-sm);
 }
 
+.scoreOnly {
+  padding-block: 0;
+}
+
+/* A thick frame, square where the short id sits and rounded at the end. */
 .score {
   position: relative;
   display: flex;
   flex-direction: column;
-  border: var(--squilp-border-width-thin) solid var(--squilp-color-border-strong);
-  border-radius: var(--squilp-radius-control);
+  border: var(--squilp-border-width-thick) solid var(--squilp-color-border-strong);
+  border-start-end-radius: var(--squilp-radius-control);
+  border-end-end-radius: var(--squilp-radius-control);
   background-color: var(--squilp-color-background-raised);
   color: var(--squilp-color-text-default);
 }
 
-/* The short id sits on the card's start edge, as in VolleyXP. */
+.scoreOnly .score {
+  border-start-start-radius: var(--squilp-radius-control);
+  border-end-start-radius: var(--squilp-radius-control);
+}
+
+/* The short id straddles the card's start edge, between the two teams. */
 .id {
   position: absolute;
   inset-block-start: 50%;
   inset-inline-start: 0;
-  translate: -50% -50%;
+  translate: -60% -50%;
   padding-inline: var(--squilp-space-inline-xs);
   border: var(--squilp-border-width-thin) solid var(--squilp-color-border-strong);
-  border-radius: var(--squilp-radius-control);
   background-color: var(--squilp-color-background-raised);
+  text-transform: uppercase;
 }
 
 .team {
@@ -34,10 +46,28 @@
   gap: var(--squilp-space-inline-sm);
   min-block-size: var(--squilp-size-control-md);
   padding-inline: var(--squilp-space-inset-md) var(--squilp-space-inset-sm);
+  transition: background-color var(--squilp-motion-duration-fast) var(--squilp-motion-easing-standard);
 }
 
 .team + .team {
   border-block-start: var(--squilp-border-width-thin) solid var(--squilp-color-border-default);
+}
+
+/* The team under the pointer, in every match it plays. */
+.won {
+  background-color: var(--squilp-color-background-success-subtle);
+}
+
+.lost {
+  background-color: var(--squilp-color-background-danger-subtle);
+}
+
+.pending {
+  background-color: var(--squilp-color-background-subtle);
+}
+
+.seed {
+  color: var(--squilp-color-text-muted);
 }
 
 .name {
@@ -45,30 +75,30 @@
   white-space: nowrap;
 }
 
+
+/* Where a team will come from, not who it is. */
 .placeholder {
   color: var(--squilp-color-text-muted);
+  font-style: italic;
 }
 
+/* Set scores in columns that line up between the two teams. */
 .sets {
   display: flex;
   gap: var(--squilp-space-inline-sm);
 }
 
 .set {
-  color: var(--squilp-color-text-muted);
+  min-inline-size: var(--squilp-size-icon-sm);
+  text-align: center;
 }
 
-.setWon {
-  color: var(--squilp-color-text-default);
-}
 
 .total {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-inline-size: var(--squilp-size-icon-lg);
-  block-size: var(--squilp-size-icon-lg);
-  border-radius: var(--squilp-radius-control);
+  min-inline-size: var(--squilp-size-icon-md);
 }
 
 .totalWon {
@@ -78,8 +108,31 @@
 
 .footer {
   display: flex;
+  align-items: center;
   justify-content: space-between;
   gap: var(--squilp-space-inline-md);
+}
+
+.status {
+  text-transform: uppercase;
+}
+
+.upcoming {
+  color: var(--squilp-color-text-info);
+}
+
+.live {
+  color: var(--squilp-color-text-live);
+}
+
+.completed {
+  color: var(--squilp-color-text-success);
+}
+
+.meta {
+  display: flex;
+  gap: var(--squilp-space-inline-xs);
+  color: var(--squilp-color-text-muted);
 }
 
 .hidden {

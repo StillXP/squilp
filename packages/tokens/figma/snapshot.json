@@ -324,6 +324,16 @@
         "STROKE_COLOR"
       ]
     },
+    "Color/color/border/success": {
+      "values": {
+        "Dark": "{primitives.color.green.400}",
+        "High contrast": "{primitives.color.green.800}",
+        "Light": "{primitives.color.green.700}"
+      },
+      "scopes": [
+        "STROKE_COLOR"
+      ]
+    },
     "Color/color/text/accent": {
       "values": {
         "Dark": "{primitives.color.purple.400}",
@@ -702,6 +712,14 @@
     "Dimensions/size/icon/xl": {
       "values": {
         "Value": 32
+      },
+      "scopes": [
+        "WIDTH_HEIGHT"
+      ]
+    },
+    "Dimensions/size/overlay/md": {
+      "values": {
+        "Value": 448
       },
       "scopes": [
         "WIDTH_HEIGHT"

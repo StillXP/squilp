@@ -36,13 +36,30 @@ export const MatchDetails: Story = {
   play: async ({ canvas, userEvent }) => {
     const match = canvas.getByRole('treeitem', { name: /^Quarterfinal - W1:/ });
     await userEvent.click(match);
-    const details = await canvas.findByRole('dialog', { name: 'Quarterfinal - W1' });
-    await expect(within(details).getByText('Winner advances to Semifinal - W5')).toBeVisible();
-    await expect(within(details).getByText('Loser finishes 5th')).toBeVisible();
-    // Going to the next match closes the details and moves focus there.
-    await userEvent.click(within(details).getByRole('button', { name: 'Go to W5' }));
+    // The dialog is in the top layer, outside the story's canvas.
+    const page = within(document.body);
+    const details = await page.findByRole('dialog', { name: 'Quarterfinal - W1' });
+    await expect(details).toHaveFocus();
+    await expect(within(details).getByRole('group', { name: 'Lopez/Reyes advance to Semifinal - W5' })).toBeVisible();
+    await expect(within(details).getByRole('group', { name: 'Fischer/Mbeki place 5th' })).toBeVisible();
+    await expect(within(details).getByRole('button', { name: 'Video unavailable' })).toBeDisabled();
+    // View moves the details to the match the winner plays next.
+    await userEvent.click(within(details).getByRole('button', { name: 'View' }));
+    await expect(await page.findByRole('dialog', { name: 'Semifinal - W5' })).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Watch live' })).toBeEnabled();
+    // Escape closes them and hands focus back to that match.
+    await userEvent.keyboard('{Escape}');
     await waitFor(() => expect(canvas.getByRole('treeitem', { name: /^Semifinal - W5:/ })).toHaveFocus());
-    await waitFor(() => expect(canvas.queryByRole('dialog')).toBeNull());
+    await expect(page.queryByRole('dialog')).toBeNull();
+  },
+};
+
+// The pointer on a team highlights its rows and lights the lines of the matches it won.
+export const TeamPath: Story = {
+  play: async ({ canvasElement, userEvent }) => {
+    const [row] = within(canvasElement).getAllByText('Lopez/Reyes');
+    await userEvent.hover(row!);
+    await waitFor(() => expect(canvasElement.querySelectorAll('[class*="wonOut"]').length).toBe(1));
   },
 };
 

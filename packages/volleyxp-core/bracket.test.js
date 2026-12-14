@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { bracketMove, bracketView, describeMatch, getSeedOrder, ordinal } from './dist/index.js';
+import { bracketMove, bracketView, describeMatch, getSeedOrder, matchPaths, ordinal, videoText } from './dist/index.js';
 
 const teams = (count) => Array.from({ length: count }, (_, index) => ({ id: `t${index + 1}`, name: `Team ${index + 1}`, seed: index + 1 }));
 
@@ -39,12 +39,16 @@ test('results fill in winners, scores, places and placeholders', () => {
   assert.equal(view.matches['r2-m1'].team1.name, 'Team 1');
   assert.equal(view.matches['r2-m1'].team2.name, 'Winner of Semifinal - W2');
   assert.equal(view.matches['r2-m1'].team2.placeholder, true);
-  assert.equal(semi.description, 'Semifinal - W1: Team 1 against Team 4, Final, 2 to 0 in sets, won by Team 1');
+  assert.equal(semi.description, 'Semifinal - W1: Team 1 against Team 4, Completed, 2 to 0 in sets, won by Team 1');
 });
 
 test('double elimination has winners, losers and a grand final', () => {
   const view = bracketView(teams(8), [], 'double');
-  assert.deepEqual(view.sections.map((section) => section.section), ['winners', 'losers', 'final']);
+  assert.deepEqual(view.sections.map((section) => section.section), ['winners', 'losers']);
+  // The grand final ends the winners' row, joined straight to the winners final.
+  assert.deepEqual(view.rounds.filter((round) => round.section === 'winners').map((round) => [round.name, round.joins]).slice(-2), [['Winners Final', 'straight'], ['Grand final', 'none']]);
+  assert.equal(view.matches['gf-m1'].section, 'Grand final');
+  assert.equal(view.matches['lb-r1-m1'].section, 'Losers bracket');
   assert.equal(view.matches['r1-m1'].loserPath.matchId, 'lb-r1-m1');
   assert.equal(view.matches['r3-m1'].winnerPath.matchId, 'gf-m1');
   assert.equal(view.matches['gf-m1'].loserPath.destination, '2nd');
@@ -66,4 +70,17 @@ test('words', () => {
   assert.deepEqual([1, 2, 3, 4, 9, 11, 12, 13, 21, 22].map(ordinal), ['1st', '2nd', '3rd', '4th', '9th', '11th', '12th', '13th', '21st', '22nd']);
   const side = (name) => ({ name, placeholder: false, winner: false });
   assert.equal(describeMatch('Final - W7', { status: 'upcoming', team1: side('A'), team2: side('B'), location: 'Court 2', startTime: '12:00 PM' }), 'Final - W7: A against B, Upcoming, Court 2, 12:00 PM');
+});
+
+test('paths read as VolleyXP wrote them, and each team keeps the matches it won', () => {
+  const view = bracketView(teams(4), [
+    { matchId: 'r1-m1', status: 'completed', winnerId: 't1', team1Score: { setScores: [21, 21], totalSets: 2 }, team2Score: { setScores: [15, 18], totalSets: 0 } },
+  ]);
+  const before = matchPaths(view.matches['r1-m2']);
+  assert.deepEqual([before.winner.label, before.winner.tone, before.loser.label, before.loser.tone], ['Winner advances to', 'neutral', 'Loser places', 'neutral']);
+  const after = matchPaths(view.matches['r1-m1']);
+  assert.deepEqual([after.winner.label, after.winner.tone, after.loser.label, after.loser.tone], ['Team 1 advance to', 'win', 'Team 4 place', 'loss']);
+  assert.equal(matchPaths(view.matches['r2-m1']).winner.label, 'Winner places');
+  assert.deepEqual(view.wins, { t1: ['r1-m1'] });
+  assert.deepEqual([videoText('live', 'https://x'), videoText('completed', 'https://x'), videoText('upcoming', undefined)], ['Watch live', 'Watch replay', 'Video unavailable']);
 });

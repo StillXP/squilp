@@ -149,6 +149,9 @@
       "danger": {
         "$value": "{color.red.700}"
       },
+      "success": {
+        "$value": "{color.green.700}"
+      },
       "focus": {
         "$value": "{color.purple.700}"
       }
