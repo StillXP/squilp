@@ -291,6 +291,10 @@ export const figmaProps = {
     onValueChange: { figma: '(none)', figmaType: 'Not modelled', status: 'Code only', notes: 'Behavior: pressing a title.' },
     headingLevel: { figma: '(none)', figmaType: 'Write it in the handoff', status: 'Code only', notes: 'The titles\u2019 level in the outline on the web, 3 by default.' },
   },
+  List: {
+    items: { figma: 'title, description, leading, trailing', figmaType: 'One instance per row', status: 'Differs', notes: 'Figma draws one row: stack an instance per item, with Dividers between.' },
+    label: { figma: '(none)', figmaType: 'Write it in the handoff', status: 'Code only', notes: 'Names the list for screen readers.' },
+  },
   Select: {
     label: { figma: 'label', property: 'label', status: 'Aligned', notes: 'Same name. The visible label, which is also the name.' },
     options: { figma: '(none)', figmaType: 'Not modelled', status: 'Code only', notes: 'The list is the browser\u2019s or the phone\u2019s. Write the options in the handoff.' },
@@ -785,6 +789,24 @@ export function pages({ metadata, icons, lists, version }) {
         ],
       },
     },
+    {
+      ...base('List'),
+      kind: 'list',
+      variants: [
+        { pressable: false, state: 'default', disabled: false },
+        ...['default', 'hover', 'pressed', 'focus'].map((state) => ({ pressable: true, state, disabled: false })),
+        { pressable: true, state: 'default', disabled: true },
+      ],
+      width: 448,
+      sample: {
+        rows: [
+          ['Sand Sharks vs Dig Deep', 'Court 1 · 9:00', 'SS'],
+          ['Block Party vs Ace Ventura', 'Court 2 · 9:00', 'BP'],
+          ['Net Gains vs Side Out', 'Court 1 · 10:00', 'NG'],
+        ],
+        trailing: 'Final',
+      },
+    },
   ];
 }
 
@@ -938,7 +960,7 @@ async function inFigma(PAGE) {
   }
   // #end
 
-  // #kinds grid,text,heading,icon,stack,button,iconbutton,buttongroup,link,card,popover,textfield,textarea,select,combobox,checkbox,radiogroup,switch,slider,searchfield,spinner,progressbar,badge,skeleton,alert,tooltip,toast,dialog,sheet,divider,avatar,tag,emptystate,accordion
+  // #kinds grid,text,heading,icon,stack,button,iconbutton,buttongroup,link,card,popover,textfield,textarea,select,combobox,checkbox,radiogroup,switch,slider,searchfield,spinner,progressbar,badge,skeleton,alert,tooltip,toast,dialog,sheet,divider,avatar,tag,emptystate,accordion,list
   // The component pages of other components, for instances (Stack's samples).
   const setOn = async (pageName, setName) => {
     const other = figma.root.children.find((candidate) => candidate.name === pageName);
@@ -1141,7 +1163,7 @@ async function inFigma(PAGE) {
   };
   // #end
 
-  // #kinds stack,button,iconbutton,buttongroup,link,card,popover,textfield,textarea,select,combobox,checkbox,radiogroup,switch,slider,searchfield,spinner,progressbar,badge,skeleton,alert,tooltip,toast,dialog,sheet,divider,avatar,tag,emptystate,accordion
+  // #kinds stack,button,iconbutton,buttongroup,link,card,popover,textfield,textarea,select,combobox,checkbox,radiogroup,switch,slider,searchfield,spinner,progressbar,badge,skeleton,alert,tooltip,toast,dialog,sheet,divider,avatar,tag,emptystate,accordion,list
   // A grid with one row per value of the first properties (parts of them), for
   // sets whose variants differ in size so much that wrapping mixes the rows.
   const arrangeRows = (set, parts = 1) => {
@@ -2059,6 +2081,145 @@ async function inFigma(PAGE) {
         area.appendChild(row);
         row.appendChild(closed.createInstance());
         row.appendChild(opened.createInstance());
+      }),
+    );
+  }
+  // #end
+
+  // #kinds list
+  // List: one row (0116). A leading slot, a label/md title over a body/sm
+  // description in muted, and a trailing slot, at least size/target/min tall.
+  // pressable draws a row that is one link or button: hover and pressed tint
+  // it, and focus draws the ring inside its edges. Stack one instance per item,
+  // with Dividers between.
+  if (PAGE.kind === 'list') {
+    column1.push(await docs());
+    const avatars = await setOn('Avatar', 'Avatar');
+    const badges = await setOn('Badge', 'Badge');
+    const dividers = await setOn('Divider', 'Divider');
+    const [firstTitle, firstDescription, firstInitials] = PAGE.sample.rows[0];
+    const variantName = (entry) => `pressable=${entry.pressable}, state=${entry.state}, disabled=${entry.disabled}`;
+    const slotIn = (component, name) => {
+      let slot = component.findChild((node) => node.type === 'SLOT' && node.name === name);
+      if (!slot) {
+        slot = component.createSlot();
+        slot.name = name;
+      }
+      slot.layoutMode = 'HORIZONTAL';
+      slot.primaryAxisSizingMode = 'AUTO';
+      slot.counterAxisSizingMode = 'AUTO';
+      slot.counterAxisAlignItems = 'CENTER';
+      slot.fills = [];
+      clear(slot);
+      return slot;
+    };
+    const set = await upsertSet(
+      PAGE.name,
+      PAGE.variants.map((entry) => ({
+        name: variantName(entry),
+        build: async (component) => {
+          component.layoutMode = 'HORIZONTAL';
+          component.primaryAxisSizingMode = 'FIXED';
+          component.counterAxisSizingMode = 'AUTO';
+          component.resize(PAGE.width, component.height);
+          component.counterAxisAlignItems = 'CENTER';
+          bind(component, ['itemSpacing'], 'space/inline/md');
+          bind(component, ['paddingTop', 'paddingBottom'], 'space/inset/sm');
+          bind(component, ['paddingLeft', 'paddingRight'], 'space/inset/md');
+          bind(component, ['minHeight'], 'size/target/min');
+          const tint = { hover: 'color/background/subtle/hover', pressed: 'color/background/subtle/pressed' }[entry.state];
+          component.fills = tint && !entry.disabled ? [paint(tint)] : [];
+          component.strokes = [];
+          const leading = slotIn(component, 'leading');
+          const avatar = avatars.defaultVariant.createInstance();
+          avatar.setProperties({ [propertyKey(avatars, 'initials')]: firstInitials });
+          leading.appendChild(avatar);
+          for (const old of component.children.filter((node) => node.name === 'words')) old.remove();
+          const words = figma.createAutoLayout('VERTICAL', { name: 'words' });
+          words.fills = [];
+          component.appendChild(words);
+          words.layoutSizingHorizontal = 'FILL';
+          await paragraph(words, firstTitle, 'label/md', entry.disabled ? 'color/text/disabled' : 'color/text/default', 'title');
+          await paragraph(words, firstDescription, 'body/sm', entry.disabled ? 'color/text/disabled' : 'color/text/muted', 'description');
+          const trailing = slotIn(component, 'trailing');
+          const badge = badges.defaultVariant.createInstance();
+          badge.setProperties({ [propertyKey(badges, 'label')]: PAGE.sample.trailing });
+          trailing.appendChild(badge);
+          const kept = [leading, words, trailing];
+          let ring = component.findChild((node) => node.type === 'RECTANGLE' && node.name === 'focus ring');
+          if (entry.state === 'focus') {
+            if (!ring) {
+              ring = figma.createRectangle();
+              ring.name = 'focus ring';
+              component.appendChild(ring);
+            }
+            ring.layoutPositioning = 'ABSOLUTE';
+            ring.resize(component.width, component.height);
+            ring.x = 0;
+            ring.y = 0;
+            ring.constraints = { horizontal: 'STRETCH', vertical: 'STRETCH' };
+            ring.fills = [];
+            ring.strokes = [paint('color/border/focus')];
+            ring.strokeAlign = 'INSIDE';
+            bind(ring, ['strokeWeight'], 'border/width/thick');
+            kept.push(ring);
+          }
+          for (const extra of component.children.filter((node) => !kept.includes(node))) extra.remove();
+          kept.forEach((node, index) => component.insertChild(index, node));
+        },
+      })),
+      page,
+      `${PAGE.docs.summary} One instance is one row: stack an instance per item with Dividers between, write the title and description, and fill or hide the leading and trailing slots. pressable draws a row that is one link or button: write its href in the handoff. ${PAGE.docs.link}`,
+    );
+    const ensure = (name, type, defaultValue) => {
+      const key = propertyKey(set, name);
+      if (key) {
+        set.editComponentProperty(key, { defaultValue });
+        return key;
+      }
+      return set.addComponentProperty(name, type, defaultValue);
+    };
+    const keys = {
+      title: ensure('title', 'TEXT', firstTitle),
+      description: ensure('description', 'TEXT', firstDescription),
+      showDescription: ensure('showDescription', 'BOOLEAN', true),
+      showLeading: ensure('showLeading', 'BOOLEAN', true),
+      showTrailing: ensure('showTrailing', 'BOOLEAN', true),
+    };
+    for (const component of set.children) {
+      component.findOne((node) => node.name === 'title').componentPropertyReferences = { characters: keys.title };
+      component.findOne((node) => node.name === 'description').componentPropertyReferences = { characters: keys.description, visible: keys.showDescription };
+      component.findChild((node) => node.name === 'leading').componentPropertyReferences = { visible: keys.showLeading };
+      component.findChild((node) => node.name === 'trailing').componentPropertyReferences = { visible: keys.showTrailing };
+    }
+    const find = (state) => set.children.find((node) => node.name === variantName({ pressable: true, state, disabled: false }));
+    const to = (state) => ({ type: 'NODE', destinationId: find(state).id, navigation: 'CHANGE_TO', transition: null });
+    await find('default').setReactionsAsync([{ trigger: { type: 'ON_HOVER' }, actions: [to('hover')] }]);
+    await find('hover').setReactionsAsync([{ trigger: { type: 'ON_PRESS' }, actions: [to('pressed')] }]);
+    arrangeRows(set, 1);
+    componentNode = set;
+    column1.push(set);
+    propsFrame = await props(set);
+    column1.push(
+      await prototype(async (area) => {
+        const stack = figma.createAutoLayout('VERTICAL', { name: "Saturday's matches" });
+        stack.fills = [];
+        stack.counterAxisSizingMode = 'FIXED';
+        stack.resize(PAGE.width, stack.height);
+        area.appendChild(stack);
+        for (const [index, [title, description, initials]] of PAGE.sample.rows.entries()) {
+          if (index > 0) {
+            const line = dividers.children.find((node) => node.name === 'orientation=horizontal').createInstance();
+            stack.appendChild(line);
+            line.layoutSizingHorizontal = 'FILL';
+          }
+          const row = find('default').createInstance();
+          row.setProperties({ [keys.title]: title, [keys.description]: description, [keys.showTrailing]: index === 0 });
+          const avatar = row.findOne((node) => node.type === 'INSTANCE' && node.mainComponent && node.mainComponent.parent === avatars);
+          if (avatar) avatar.setProperties({ [propertyKey(avatars, 'initials')]: initials });
+          stack.appendChild(row);
+          row.layoutSizingHorizontal = 'FILL';
+        }
       }),
     );
   }
@@ -4803,7 +4964,7 @@ async function inFigma(PAGE) {
   }
   // #end
 
-  // #kinds grid,text,heading,icon,stack,button,iconbutton,buttongroup,link,card,popover,textfield,textarea,select,combobox,checkbox,radiogroup,switch,slider,searchfield,spinner,progressbar,badge,skeleton,alert,tooltip,toast,dialog,sheet,divider,avatar,tag,emptystate,accordion
+  // #kinds grid,text,heading,icon,stack,button,iconbutton,buttongroup,link,card,popover,textfield,textarea,select,combobox,checkbox,radiogroup,switch,slider,searchfield,spinner,progressbar,badge,skeleton,alert,tooltip,toast,dialog,sheet,divider,avatar,tag,emptystate,accordion,list
   let y = 0;
   for (const node of column1) {
     node.x = 0;
@@ -4878,7 +5039,7 @@ export function pageScript(page) {
 export async function loadInputs() {
   const dir = new URL('../metadata/components/', import.meta.url);
   const metadata = {};
-  for (const file of ['accordion', 'alert', 'avatar', 'badge', 'button', 'button-group', 'grid', 'heading', 'icon', 'icon-button', 'link', 'card', 'checkbox', 'combobox', 'dialog', 'divider', 'empty-state', 'popover', 'progress-bar', 'radio-group', 'search-field', 'select', 'sheet', 'skeleton', 'slider', 'spinner', 'stack', 'switch', 'tag', 'text', 'text-area', 'text-field', 'toast', 'tooltip']) {
+  for (const file of ['accordion', 'alert', 'avatar', 'badge', 'button', 'button-group', 'grid', 'heading', 'icon', 'icon-button', 'link', 'card', 'checkbox', 'combobox', 'dialog', 'divider', 'empty-state', 'list', 'popover', 'progress-bar', 'radio-group', 'search-field', 'select', 'sheet', 'skeleton', 'slider', 'spinner', 'stack', 'switch', 'tag', 'text', 'text-area', 'text-field', 'toast', 'tooltip']) {
     const entry = JSON.parse(readFileSync(new URL(`${file}.json`, dir), 'utf8'));
     metadata[entry.code] = entry;
   }

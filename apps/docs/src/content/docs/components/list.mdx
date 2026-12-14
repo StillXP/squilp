@@ -1,0 +1,70 @@
+---
+title: List
+description: Rows of one kind of thing, such as matches or teams, between lines.
+---
+
+## Overview
+
+List shows rows of one kind of thing between lines, each with a title, an optional description, and something before and after it (0116). A row can be a link or a button. Status: Alpha on web, iOS and Android.
+
+```tsx
+import { Avatar, Badge, List } from '@squilp/react'; // or '@squilp/react-native'
+
+<List
+  label="Saturday's matches"
+  items={[
+    { key: '1', title: 'Sand Sharks vs Dig Deep', description: 'Court 1 · 9:00', leading: <Avatar name="Sand Sharks" decorative />, trailing: <Badge tone="success">Final</Badge>, href: '/matches/1' },
+    { key: '2', title: 'Block Party vs Ace Ventura', description: 'Court 2 · 9:00', href: '/matches/2' },
+  ]}
+/>
+```
+
+## When to use
+
+- For a short run of things of one kind: a day's matches, a team's players.
+- When each row opens one thing, such as a match's page.
+- For rows people compare across columns, sort or select, use Data table. For things that each need a picture, use Card in a Grid.
+
+## Anatomy
+
+A row is at least `size.target.min` tall: `leading`, then the title in `label.md` over the description in `body.sm` muted, then `trailing`. Lines of `color.border.default` separate the rows.
+
+## Variants and states
+
+- **Still rows** have no `href` or `onPress`.
+- **Rows you can press:** with `href` a row is one link; with `onPress` alone, one button. Hover and pressed tint the row; focus draws the ring inside its edges.
+- **Disabled:** a row you can press with `disabled` stays still, in `color.text.disabled`.
+
+## Platform notes
+
+- **Web:** a `ul` of `li`; a row you can press is an `a` or a `button` filling the row.
+- **iOS and Android:** a View with the list role. For a long list that scrolls, put rows in a FlatList: this List draws every row.
+- Screenshots come with the Beta release.
+
+## Accessibility
+
+- **Role:** a list of list items, named by `label`. A row with `href` is one link and a row with `onPress` one button, holding the row's text.
+- **Keyboard:** Tab moves between rows you can press; Enter follows or presses, and Space presses a button row.
+- **Announced:** the list's label and its number of items, then each row's title and description.
+- **Test record:** not tested yet.
+
+## Tokens
+
+`color.border.default`, `color.border.focus`, `color.background.subtle.hover`, `color.background.subtle.pressed`, `color.text.default`, `color.text.muted`, `color.text.disabled`, `border.width.thin`, `border.width.thick`, `size.target.min`, `space.inline.md`, `space.inset.sm`, `space.inset.md`, and the `label.md` and `body.sm` text styles.
+
+## API
+
+| Prop | Values | Default | Notes |
+| --- | --- | --- | --- |
+| `items` | `{ key, title, description?, leading?, trailing?, href?, onPress?, disabled? }[]` | required | The rows, in order |
+| `label` | string | none | Names the list for screen readers |
+
+## Do and don't
+
+- **Do** keep `trailing` free of buttons and links in a row you can press: the whole row is one target.
+- **Do** make a leading Avatar `decorative` when the title already names the team.
+- **Don't** use List for columns of numbers; use Data table.
+
+## Changelog
+
+- First version, at Alpha.

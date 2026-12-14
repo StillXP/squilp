@@ -1,0 +1,85 @@
+{
+  "$schema": "../component.schema.json",
+  "name": "List",
+  "code": "List",
+  "category": "Data display",
+  "summary": "Rows of one kind of thing, such as matches or teams, between lines.",
+  "status": "alpha",
+  "platforms": {
+    "web": {
+      "supported": true
+    },
+    "ios": {
+      "supported": true
+    },
+    "android": {
+      "supported": true
+    }
+  },
+  "usage": {
+    "when": [
+      "For a short run of things of one kind: a day's matches, a team's players.",
+      "When each row opens one thing, such as a match's page."
+    ],
+    "whenNot": [
+      {
+        "situation": "Rows people compare across columns, sort or select.",
+        "instead": "Data table"
+      },
+      {
+        "situation": "Things that each need a picture and room to read.",
+        "instead": "Card in a Grid"
+      }
+    ]
+  },
+  "tokens": [
+    "color.border.default",
+    "color.border.focus",
+    "color.background.subtle.hover",
+    "color.background.subtle.pressed",
+    "color.text.default",
+    "color.text.muted",
+    "color.text.disabled",
+    "border.width.thin",
+    "border.width.thick",
+    "size.target.min",
+    "space.inline.md",
+    "space.inset.sm",
+    "space.inset.md",
+    "text.label.md",
+    "text.body.sm"
+  ],
+  "accessibility": {
+    "role": "A list of list items, named by label. A row with href is one link and a row with onPress one button, holding the row's text.",
+    "keyboard": [
+      {
+        "keys": "Tab",
+        "action": "Moves between rows you can press. Disabled rows are passed over."
+      },
+      {
+        "keys": "Enter",
+        "action": "Follows a row's link or presses its button. Space also presses a button row."
+      }
+    ],
+    "announced": [
+      "The list's label and how many items it has, then each row's title and description."
+    ],
+    "tests": []
+  },
+  "api": {
+    "props": [
+      {
+        "name": "items",
+        "type": "ListItem<Node>[]",
+        "required": true,
+        "description": "The rows, in order."
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "required": false,
+        "description": "Names the list for screen readers, such as \"Saturday's matches\"."
+      }
+    ]
+  }
+}

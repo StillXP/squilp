@@ -225,6 +225,35 @@ export default {
   metadata: { nestable: true },
 }`);
 
+  // One instance is one row: the template writes it as one item. pressable
+  // writes onPress as a placeholder; label and href are written in the handoff (0116).
+  add('List.figma.js', 'List', 'List', `
+const title = instance.getString('title')
+const description = instance.getBoolean('showDescription') ? instance.getString('description') : undefined
+const leading = instance.getBoolean('showLeading') ? instance.getSlot('leading') : undefined
+const trailing = instance.getBoolean('showTrailing') ? instance.getSlot('trailing') : undefined
+const pressable = instance.getEnum('pressable', { true: true, false: false })
+const disabled = instance.getEnum('disabled', { true: true, false: false })
+
+export default {
+  example: figma.code\`<List
+  items={[
+    {
+      key: "1",
+      title: \${JSON.stringify(title)},\${description ? \`
+      description: \${JSON.stringify(description)},\` : ''}\${leading ? figma.code\`
+      leading: <>\${leading}</>,\` : ''}\${trailing ? figma.code\`
+      trailing: <>\${trailing}</>,\` : ''}\${pressable ? \`
+      onPress: () => {},\` : ''}\${disabled ? \`
+      disabled: true,\` : ''}
+    },
+  ]}
+/>\`,
+  imports: [${JSON.stringify(IMPORT('List'))}],
+  id: 'list',
+  metadata: { nestable: false },
+}`);
+
   // One instance is one section: the template writes it as one item, and the
   // value comes from the title. headingLevel is written in the handoff (0115).
   add('Accordion.figma.js', 'Accordion', 'Accordion', `

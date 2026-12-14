@@ -119,3 +119,4 @@ Squilp's architecture decision records, numbered and never deleted. A superseded
 | 0113 | [Tag](0113-tag.md) | Accepted |
 | 0114 | [Empty state](0114-empty-state.md) | Accepted |
 | 0115 | [Accordion](0115-accordion.md) | Accepted |
+| 0116 | [List](0116-list.md) | Accepted |
