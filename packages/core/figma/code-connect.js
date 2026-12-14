@@ -225,6 +225,30 @@ export default {
   metadata: { nestable: true },
 }`);
 
+  // Each step is an exposed subtle Link, read for its text; href is written in
+  // the handoff, so the template writes a placeholder. Web only (0119).
+  add('Breadcrumbs.figma.js', 'Breadcrumbs', 'Breadcrumbs', `
+const levels = Number(instance.getEnum('levels', { 1: '1', 2: '2', 3: '3' }))
+const current = instance.getString('current')
+const quote = (words) => words.replace(/'/g, "\\\\'")
+const steps = []
+for (let index = 1; index <= levels; index += 1) {
+  const step = instance.findInstance(\`step \${index}\`)
+  if (!step || step.type !== 'INSTANCE') continue
+  steps.push(\`\\n    { label: '\${quote(String(step.getPropertyValue('children')).trim())}', href: '#' },\`)
+}
+
+export default {
+  example: figma.code\`<Breadcrumbs
+  items={[\${steps.join('')}
+    { label: '\${quote(current)}' },
+  ]}
+/>\`,
+  imports: [${JSON.stringify(IMPORT('Breadcrumbs'))}],
+  id: 'breadcrumbs',
+  metadata: { nestable: false },
+}`);
+
   // Figma draws the menu open, without its trigger, so the template writes an
   // Icon button with the more icon, the usual trigger. Each item is an exposed
   // Menu item, read for its label, icon, danger and disabled; keys are made

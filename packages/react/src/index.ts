@@ -2,6 +2,7 @@ export { Accordion, type AccordionProps } from './components/Accordion/Accordion
 export { Alert, type AlertProps } from './components/Alert/Alert.js';
 export { Avatar, type AvatarProps } from './components/Avatar/Avatar.js';
 export { Badge, type BadgeProps } from './components/Badge/Badge.js';
+export { Breadcrumbs, type BreadcrumbsProps } from './components/Breadcrumbs/Breadcrumbs.js';
 export { Button, type ButtonProps } from './components/Button/Button.js';
 export { Card, type CardProps } from './components/Card/Card.js';
 export { List, type ListProps } from './components/List/List.js';

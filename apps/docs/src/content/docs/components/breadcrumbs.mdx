@@ -1,0 +1,69 @@
+---
+title: Breadcrumbs
+description: Where a page sits in the site, as links to the pages above it.
+---
+
+## Overview
+
+Breadcrumbs show the path from the top of the site to the current page, as links to each page above it (0119). Status: Alpha on the web. Breadcrumbs are web only: apps on iOS and Android go back one screen at a time with the Top app bar.
+
+```tsx
+import { Breadcrumbs } from '@squilp/react';
+
+<Breadcrumbs
+  items={[
+    { label: 'Events', href: '/events' },
+    { label: 'Summer Sand Classic', href: '/events/summer-sand' },
+    { label: 'Pool A' },
+  ]}
+/>
+```
+
+## When to use
+
+- On a page three or more levels deep, such as a pool inside an event.
+- Above the page's heading, so people can go up a level.
+- On a flat site or a top-level page, the main navigation is enough. For steps of a task, use a progress pattern.
+
+## Anatomy
+
+Subtle Links in `body.md`, each followed by a `size.icon.sm` next arrow in `color.text.muted`, then the current page as text in `color.text.default`. The steps wrap onto more lines when they do not fit.
+
+## Variants and states
+
+- **Links** take Link's subtle look, with its hover and focus.
+- **The current page** is text, not a link.
+
+## Platform notes
+
+- **Web only.** On iOS and Android, use the Top app bar's back button.
+- The separator turns around in right-to-left text.
+- Screenshots come with the Beta release.
+
+## Accessibility
+
+- **Role:** a navigation landmark named by `label` ("Breadcrumbs" by default), holding an ordered list. The current page has `aria-current="page"`; separators are hidden.
+- **Keyboard:** Tab moves between the links.
+- **Announced:** "Breadcrumbs, navigation", the list and its number of items, then each link, and the last as the current page.
+- **Test record:** not tested yet.
+
+## Tokens
+
+`color.text.default`, `color.text.muted`, `size.icon.sm`, `space.inline.xs`, the `body.md` text style, and Link's tokens.
+
+## API
+
+| Prop | Values | Default | Notes |
+| --- | --- | --- | --- |
+| `items` | `{ label, href?, onPress? }[]` | required | From the top of the site to the current page, which comes last |
+| `label` | string | `Breadcrumbs` | Names the navigation |
+
+## Do and don't
+
+- **Do** use each page's heading as its label.
+- **Do** end with the current page, as text.
+- **Don't** use Breadcrumbs as the only way to move around the site.
+
+## Changelog
+
+- First version, at Alpha.

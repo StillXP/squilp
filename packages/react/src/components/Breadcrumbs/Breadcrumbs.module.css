@@ -1,0 +1,33 @@
+/*
+ * Steps in body.md, as Link, wrapping onto more lines when they do not fit (0119),
+ * with space.inline.xs around each size.icon.sm separator in
+ * color.text.muted. The current page is in color.text.default.
+ */
+.list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--squilp-space-inline-xs);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.item {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--squilp-space-inline-xs);
+}
+
+.current {
+  color: var(--squilp-color-text-default);
+}
+
+.separator {
+  display: inline-flex;
+  color: var(--squilp-color-text-muted);
+}
+
+.separator:dir(rtl) {
+  transform: scaleX(-1);
+}
