@@ -661,6 +661,14 @@
         "WIDTH_HEIGHT"
       ]
     },
+    "Dimensions/size/card/sm": {
+      "values": {
+        "Value": 280
+      },
+      "scopes": [
+        "WIDTH_HEIGHT"
+      ]
+    },
     "Dimensions/size/control/lg": {
       "values": {
         "Value": 48

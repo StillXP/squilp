@@ -90,6 +90,16 @@
         },
         "$description": "Dialogs, such as a match's details."
       }
+    },
+    "card": {
+      "$description": "Fixed widths for cards laid out in rows or columns, so they line up. Longer text is cut short with an ellipsis.",
+      "sm": {
+        "$value": {
+          "value": 280,
+          "unit": "px"
+        },
+        "$description": "Cards in columns, such as a bracket's matches."
+      }
     }
   }
 }

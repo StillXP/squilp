@@ -1,6 +1,7 @@
 /*
- * Rounds in columns, joined by dashed connector lines, as VolleyXP draws them
- * (0084, 0088). The lines of the matches the team under the pointer won turn
+ * Rounds in columns of fixed-width cards, joined by dashed connector lines, as
+ * VolleyXP draws them (0084, 0088, 0090). The lines meet each card at the middle
+ * of its teams: MatchCard's centered layout puts them in the middle of the card. The lines of the matches the team under the pointer won turn
  * solid and green. Every column of a
  * section stretches to the same height and splits it evenly among its slots,
  * so each match sits midway between the two that feed it, with no measuring.
@@ -66,13 +67,13 @@
   padding-inline-start: var(--squilp-space-inline-md);
 }
 
-/* A line into each match from the round before. */
+/* A line into each match from the round before, up to the card's edge. */
 .fed > .slot:not(.empty)::before {
   content: '';
   position: absolute;
   inset-block-start: 50%;
-  inset-inline-end: 100%;
-  inline-size: var(--join);
+  inset-inline-end: calc(100% - var(--squilp-space-inline-md));
+  inline-size: calc(var(--join) + var(--squilp-space-inline-md));
   border-block-start: var(--line);
 }
 
@@ -128,12 +129,12 @@
 }
 
 .bye {
-  flex: 1;
+  inline-size: var(--squilp-size-card-sm);
   visibility: hidden;
 }
 
 .item {
-  flex: 1;
+  inline-size: var(--squilp-size-card-sm);
   border-radius: var(--squilp-radius-control);
   cursor: pointer;
 }
@@ -186,6 +187,11 @@
 
   .slot {
     flex: none;
+  }
+
+  .item {
+    flex: 1;
+    inline-size: auto;
   }
 
   .slot.empty {

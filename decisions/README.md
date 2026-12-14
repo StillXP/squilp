@@ -91,4 +91,6 @@ Squilp's architecture decision records, numbered and never deleted. A superseded
 | 0085 | [The Figma property check and the design QA template](0085-figma-property-check.md) | Accepted |
 | 0086 | [The contribution forms' functions](0086-contribution-functions.md) | Accepted |
 | 0087 | [Popover in Figma](0087-popover-in-figma.md) | Accepted |
-| 0088 | [Bracket matches VolleyXP's design, with MatchView for details](0088-bracket-matches-volleyxp.md) | Accepted |
+| 0088 | [Bracket matches VolleyXP's design, with MatchView for details](0088-bracket-matches-volleyxp.md) | Accepted, card width superseded by 0090 |
+| 0089 | [Root scripts start the two Storybooks](0089-root-storybook-scripts.md) | Accepted |
+| 0090 | [Bracket cards are VolleyXP's fixed width, and lines meet their middle](0090-bracket-cards-fixed-width.md) | Accepted |

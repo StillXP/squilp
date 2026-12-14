@@ -13,7 +13,7 @@ export interface BracketProps extends SharedBracketProps {
 
 // One match: a button named by its summary, which opens its details in
 // MatchView (0084, 0088). The drawing is hidden from screen readers.
-function MatchItem({ match, onOpen }: { match: BracketMatch; onOpen: () => void }) {
+function MatchItem({ match, onOpen, fixed }: { match: BracketMatch; onOpen: () => void; fixed: boolean }) {
   const colors = useColors();
   return (
     <Pressable
@@ -21,7 +21,7 @@ function MatchItem({ match, onOpen }: { match: BracketMatch; onOpen: () => void 
       aria-label={match.description}
       accessibilityHint={matchWords.details}
       onPress={onOpen}
-      style={({ pressed }) => ({ flex: 1, borderRadius: theme.radius.control, backgroundColor: pressed ? colors.backgroundSubtlePressed : 'transparent' })}
+      style={({ pressed }) => ({ ...(fixed ? { width: theme.size.card.sm } : { flex: 1 }), borderRadius: theme.radius.control, backgroundColor: pressed ? colors.backgroundSubtlePressed : 'transparent' })}
     >
       <View importantForAccessibility="no-hide-descendants" accessibilityElementsHidden>
         <MatchCard
@@ -31,6 +31,7 @@ function MatchItem({ match, onOpen }: { match: BracketMatch; onOpen: () => void 
           team2={match.team2}
           {...(match.location && { location: match.location })}
           {...(match.startTime && { startTime: match.startTime })}
+          centered
         />
       </View>
     </Pressable>
@@ -38,6 +39,8 @@ function MatchItem({ match, onOpen }: { match: BracketMatch; onOpen: () => void 
 }
 
 // The dashed lines between rounds, drawn as borders on absolutely placed views.
+// They meet each card at the middle of its teams, MatchCard's centered layout,
+// and the line in runs past the short id's inset to the card's edge.
 function Connectors({ round, even, fed }: { round: BracketRound; even: boolean; fed: boolean }) {
   const colors = useColors();
   const join = theme.space.inset.lg;
@@ -51,7 +54,7 @@ function Connectors({ round, even, fed }: { round: BracketRound; even: boolean; 
         : undefined;
   return (
     <>
-      {fed && <View pointerEvents="none" style={{ position: 'absolute', right: '100%', width: join, top: '50%', borderTopWidth: width, ...line }} />}
+      {fed && <View pointerEvents="none" style={{ position: 'absolute', left: -join, width: join + theme.space.inline.md, top: '50%', borderTopWidth: width, ...line }} />}
       {out && <View pointerEvents="none" style={{ ...out, ...line }} />}
     </>
   );
@@ -77,7 +80,7 @@ export function Bracket({ teams, matches, format = 'single', label = matchWords.
     if (index >= 0) setShown(index);
   };
 
-  const item = (id: string): ReactNode => (view.matches[id] ? <MatchItem match={view.matches[id]} onOpen={() => setOpen(id)} /> : null);
+  const item = (id: string): ReactNode => (view.matches[id] ? <MatchItem match={view.matches[id]} onOpen={() => setOpen(id)} fixed={!compact} /> : null);
 
   const roundName = (name: string) => (
     <View style={{ paddingBottom: theme.space.stack.xs, borderBottomWidth: theme.border.width.thin, borderBottomColor: colors.borderDefault }} importantForAccessibility="no-hide-descendants" accessibilityElementsHidden>
@@ -128,8 +131,8 @@ export function Bracket({ teams, matches, format = 'single', label = matchWords.
                               </>
                             ) : (
                               // An invisible card keeps a bye's slot as tall as a match.
-                              <View style={{ opacity: 0 }} importantForAccessibility="no-hide-descendants" accessibilityElementsHidden>
-                                <MatchCard status="upcoming" team1={{ name: matchWords.tbd, placeholder: true, winner: false }} team2={{ name: matchWords.tbd, placeholder: true, winner: false }} />
+                              <View style={{ opacity: 0, width: theme.size.card.sm }} importantForAccessibility="no-hide-descendants" accessibilityElementsHidden>
+                                <MatchCard status="upcoming" team1={{ name: matchWords.tbd, placeholder: true, winner: false }} team2={{ name: matchWords.tbd, placeholder: true, winner: false }} centered />
                               </View>
                             )}
                           </View>
