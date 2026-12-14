@@ -219,6 +219,11 @@ export const figmaProps = {
     icon: { figma: '(none)', figmaType: 'Write it in the handoff', status: 'Code only', notes: 'Figma draws each status tone\u2019s own icon.' },
     showIcon: { figma: 'showIcon', property: 'showIcon', status: 'Aligned', notes: 'Same name; hides the status icon.' },
   },
+  Skeleton: {
+    shape: { figma: 'shape', property: 'shape', status: 'Aligned', notes: 'Same names and values.' },
+    lines: { figma: '(none)', figmaType: 'Write it in the handoff', status: 'Code only', notes: 'Figma draws three lines, the last shorter; resize or detach for others.' },
+    size: { figma: '(none)', figmaType: 'Write it in the handoff', status: 'Code only', notes: 'Figma draws the xl circle, the default.' },
+  },
   Select: {
     label: { figma: 'label', property: 'label', status: 'Aligned', notes: 'Same name. The visible label, which is also the name.' },
     options: { figma: '(none)', figmaType: 'Not modelled', status: 'Code only', notes: 'The list is the browser\u2019s or the phone\u2019s. Write the options in the handoff.' },
@@ -608,6 +613,14 @@ export function pages({ metadata, icons, lists, version }) {
       variants: ['neutral', 'accent', 'info', 'success', 'warning', 'danger', 'live'].flatMap((tone) => ['subtle', 'solid'].flatMap((variant) => ['md', 'sm'].map((size) => ({ tone, variant, size })))),
       glyphs: { info: 'info', success: 'success', warning: 'warning', danger: 'error' },
     },
+    {
+      ...base('Skeleton'),
+      name: 'Skeleton',
+      page: 'Skeleton',
+      kind: 'skeleton',
+      variants: prop('Skeleton', 'shape').values.map((shape) => ({ shape })),
+      width: 320,
+    },
   ];
 }
 
@@ -761,7 +774,7 @@ async function inFigma(PAGE) {
   }
   // #end
 
-  // #kinds grid,text,heading,icon,stack,button,iconbutton,buttongroup,link,card,popover,textfield,textarea,select,combobox,checkbox,radiogroup,switch,slider,searchfield,spinner,progressbar,badge
+  // #kinds grid,text,heading,icon,stack,button,iconbutton,buttongroup,link,card,popover,textfield,textarea,select,combobox,checkbox,radiogroup,switch,slider,searchfield,spinner,progressbar,badge,skeleton
   // The component pages of other components, for instances (Stack's samples).
   const setOn = async (pageName, setName) => {
     const other = figma.root.children.find((candidate) => candidate.name === pageName);
@@ -964,7 +977,7 @@ async function inFigma(PAGE) {
   };
   // #end
 
-  // #kinds stack,button,iconbutton,buttongroup,link,card,popover,textfield,textarea,select,combobox,checkbox,radiogroup,switch,slider,searchfield,spinner,progressbar,badge
+  // #kinds stack,button,iconbutton,buttongroup,link,card,popover,textfield,textarea,select,combobox,checkbox,radiogroup,switch,slider,searchfield,spinner,progressbar,badge,skeleton
   // A grid with one row per value of the first properties (parts of them), for
   // sets whose variants differ in size so much that wrapping mixes the rows.
   const arrangeRows = (set, parts = 1) => {
@@ -1882,6 +1895,96 @@ async function inFigma(PAGE) {
         area.appendChild(row);
         row.appendChild(closed.createInstance());
         row.appendChild(opened.createInstance());
+      }),
+    );
+  }
+  // #end
+
+  // #kinds skeleton
+  // Skeleton: still bones in color/background/subtle (0105). Text is three
+  // body/md lines with bars of size/icon/sm, the last at 60%; block a
+  // size/card/sm tall box; circle the size/icon/xl circle.
+  if (PAGE.kind === 'skeleton') {
+    column1.push(await docs());
+    const body = textStyle('body/md');
+    const lineHeight = body.lineHeight.unit === 'PIXELS' ? body.lineHeight.value : body.fontSize * 1.5;
+    const bone = (parent, name, width, height, radius) => {
+      let node = parent.findChild((child) => child.type === 'RECTANGLE' && child.name === name);
+      if (!node) {
+        node = figma.createRectangle();
+        node.name = name;
+      }
+      node.resize(width, height);
+      node.fills = [paint('color/background/subtle')];
+      corners(node, radius);
+      return node;
+    };
+    const variantName = (entry) => `shape=${entry.shape}`;
+    const set = await upsertSet(
+      PAGE.name,
+      PAGE.variants.map((entry) => ({
+        name: variantName(entry),
+        build: async (component) => {
+          component.fills = [];
+          component.clipsContent = false;
+          const kept = [];
+          if (entry.shape === 'text') {
+            component.layoutMode = 'VERTICAL';
+            component.resize(PAGE.width, component.height);
+            component.counterAxisSizingMode = 'FIXED';
+            component.primaryAxisSizingMode = 'AUTO';
+            component.itemSpacing = 0;
+            for (const index of [0, 1, 2]) {
+              let line = component.findChild((child) => child.type === 'FRAME' && child.name === `line ${index + 1}`);
+              if (!line) line = figma.createAutoLayout('HORIZONTAL', { name: `line ${index + 1}` });
+              line.fills = [];
+              line.counterAxisAlignItems = 'CENTER';
+              line.primaryAxisSizingMode = 'FIXED';
+              line.counterAxisSizingMode = 'FIXED';
+              line.resize(PAGE.width, lineHeight);
+              const bar = bone(line, 'bar', index === 2 ? PAGE.width * 0.6 : PAGE.width, resolved(variable('size/icon/sm')), 'radius/control');
+              line.appendChild(bar);
+              kept.push(line);
+            }
+          } else if (entry.shape === 'block') {
+            component.layoutMode = 'NONE';
+            const height = resolved(variable('size/card/sm'));
+            component.resize(PAGE.width, height);
+            const box = bone(component, 'block', PAGE.width, height, 'radius/container');
+            box.constraints = { horizontal: 'STRETCH', vertical: 'STRETCH' };
+            kept.push(box);
+          } else {
+            component.layoutMode = 'NONE';
+            const length = resolved(variable('size/icon/xl'));
+            component.resize(length, length);
+            const circle = bone(component, 'circle', length, length, 'radius/pill');
+            circle.constraints = { horizontal: 'SCALE', vertical: 'SCALE' };
+            kept.push(circle);
+          }
+          kept.forEach((node, index) => component.insertChild(index, node));
+          for (const node of kept) if (component.layoutMode === 'NONE') { node.x = 0; node.y = 0; }
+          for (const extra of component.children.filter((node) => !kept.includes(node))) extra.remove();
+        },
+      })),
+      page,
+      `${PAGE.docs.summary} Pick a shape and size it to the content it stands in for. ${PAGE.docs.link}`,
+    );
+    arrangeRows(set, 1);
+    componentNode = set;
+    column1.push(set);
+    propsFrame = await props(set);
+    const find = (shape) => set.children.find((node) => node.name === variantName({ shape }));
+    column1.push(
+      await prototype(async (area) => {
+        for (let count = 0; count < 2; count += 1) {
+          const row = figma.createAutoLayout('HORIZONTAL', { name: 'Loading match' });
+          row.counterAxisAlignItems = 'CENTER';
+          bind(row, ['itemSpacing'], 'space/inline/sm');
+          row.fills = [];
+          row.appendChild(find('circle').createInstance());
+          row.appendChild(find('text').createInstance());
+          area.appendChild(row);
+        }
       }),
     );
   }
@@ -3612,7 +3715,7 @@ async function inFigma(PAGE) {
   }
   // #end
 
-  // #kinds grid,text,heading,icon,stack,button,iconbutton,buttongroup,link,card,popover,textfield,textarea,select,combobox,checkbox,radiogroup,switch,slider,searchfield,spinner,progressbar,badge
+  // #kinds grid,text,heading,icon,stack,button,iconbutton,buttongroup,link,card,popover,textfield,textarea,select,combobox,checkbox,radiogroup,switch,slider,searchfield,spinner,progressbar,badge,skeleton
   let y = 0;
   for (const node of column1) {
     node.x = 0;
@@ -3687,7 +3790,7 @@ export function pageScript(page) {
 export async function loadInputs() {
   const dir = new URL('../metadata/components/', import.meta.url);
   const metadata = {};
-  for (const file of ['badge', 'button', 'button-group', 'grid', 'heading', 'icon', 'icon-button', 'link', 'card', 'checkbox', 'combobox', 'popover', 'progress-bar', 'radio-group', 'search-field', 'select', 'slider', 'spinner', 'stack', 'switch', 'text', 'text-area', 'text-field']) {
+  for (const file of ['badge', 'button', 'button-group', 'grid', 'heading', 'icon', 'icon-button', 'link', 'card', 'checkbox', 'combobox', 'popover', 'progress-bar', 'radio-group', 'search-field', 'select', 'skeleton', 'slider', 'spinner', 'stack', 'switch', 'text', 'text-area', 'text-field']) {
     const entry = JSON.parse(readFileSync(new URL(`${file}.json`, dir), 'utf8'));
     metadata[entry.code] = entry;
   }

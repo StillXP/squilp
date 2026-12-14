@@ -1,0 +1,75 @@
+---
+title: Skeleton
+description: A placeholder in the shape of content that is loading, such as a standings row.
+---
+
+## Overview
+
+Skeleton stands in for content whose layout is known before it arrives (0105). Status: Alpha on web, iOS and Android.
+
+```tsx
+import { Skeleton, Stack } from '@squilp/react'; // or '@squilp/react-native'
+
+<section aria-busy={loading} aria-label="Standings">
+  {loading ? (
+    <Stack direction="horizontal" gap="sm" align="center">
+      <Skeleton shape="circle" size="lg" />
+      <Skeleton lines={2} />
+    </Stack>
+  ) : (
+    <StandingsRow team={team} />
+  )}
+</section>
+```
+
+## When to use
+
+- For content whose layout is known, such as a list of matches.
+- In the shapes and sizes of the content, so nothing moves when it arrives.
+- For a wait whose layout is unknown, use Spinner. For known progress, use Progress bar.
+
+## Anatomy
+
+Bones: lines of text, a block, or a circle.
+
+## Variants and states
+
+- **text** (default): `lines` lines of `body/md`, the last of several shorter.
+- **block**: fills its box, at least one control tall.
+- **circle**: a `size.icon` size, `xl` by default.
+- **Motion:** a slow pulse that stands still when people reduce motion.
+
+## Platform notes
+
+- **Web:** the pulse stops through the motion tokens under reduced motion.
+- **iOS and Android:** the pulse stops when Reduce Motion or Remove animations is on.
+- Screenshots come with the Beta release.
+
+## Accessibility
+
+- **Hidden from screen readers.** Mark the region that is loading with `aria-busy`, and drop it when the content arrives.
+- For a long wait, say what is loading in a live region, or use Spinner with a label.
+- **Forced colors:** an outline keeps the shapes.
+- **Test record:** not tested yet.
+
+## Tokens
+
+`color.background.subtle`, `color.background.subtle-hover`, `radius.control`, `radius.container`, `radius.pill`, `size.control.md`, `size.icon.sm`, `size.icon.md`, `size.icon.lg`, `size.icon.xl`, `text.body.md`, `motion.duration.slow`, `motion.easing.standard` and `border.width.thin`.
+
+## API
+
+| Prop | Values | Default | Notes |
+| --- | --- | --- | --- |
+| `shape` | `text`, `block`, `circle` | `text` | |
+| `lines` | number | `1` | For text |
+| `size` | `sm`, `md`, `lg`, `xl` | `xl` | For a circle |
+
+## Do and don't
+
+- **Do** match the content's layout.
+- **Do** mark the loading region busy.
+- **Don't** use it for a single button or field; use Spinner or Button's `loading`.
+
+## Changelog
+
+- First version, at Alpha.

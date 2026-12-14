@@ -224,6 +224,18 @@ export default {
   metadata: { nestable: true },
 }`);
 
+  // Figma draws three lines and the xl circle; other lines and sizes are
+  // written in the handoff (0105).
+  add('Skeleton.figma.js', 'Skeleton', 'Skeleton', `
+const shape = instance.getEnum('shape', { text: 'text', block: 'block', circle: 'circle' })
+
+export default {
+  example: figma.code\`<Skeleton\${shape === 'text' ? ' lines={3}' : \` shape="\${shape}"\`} />\`,
+  imports: [${JSON.stringify(IMPORT('Skeleton'))}],
+  id: 'skeleton',
+  metadata: { nestable: true },
+}`);
+
   // Status tones draw their own icon in Figma; another icon is written in the
   // handoff (0104).
   add('Badge.figma.js', 'Badge', 'Badge', `
