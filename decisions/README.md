@@ -104,3 +104,4 @@ Squilp's architecture decision records, numbered and never deleted. A superseded
 | 0098 | [Radio group](0098-radio-group.md) | Accepted |
 | 0099 | [Switch](0099-switch.md) | Accepted |
 | 0100 | [Slider](0100-slider.md) | Accepted |
+| 0101 | [Search field](0101-search-field.md) | Accepted |

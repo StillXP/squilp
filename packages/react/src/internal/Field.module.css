@@ -15,6 +15,16 @@
   color: var(--squilp-color-text-default);
 }
 
+/* Out of sight, still read: one thin border square, clipped away (0101). */
+.hidden {
+  position: absolute;
+  inline-size: var(--squilp-border-width-thin);
+  block-size: var(--squilp-border-width-thin);
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
 .required {
   color: var(--squilp-color-text-danger);
 }

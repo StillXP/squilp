@@ -1,0 +1,164 @@
+{
+  "$schema": "../component.schema.json",
+  "name": "Search field",
+  "code": "SearchField",
+  "category": "Inputs",
+  "summary": "A box for the words to search for, with a clear button, such as finding a team.",
+  "status": "alpha",
+  "platforms": {
+    "web": {
+      "supported": true
+    },
+    "ios": {
+      "supported": true
+    },
+    "android": {
+      "supported": true
+    }
+  },
+  "usage": {
+    "when": [
+      "For finding something in a list or across the app, by typing words.",
+      "With a label that says what it searches, such as \"Search teams\", even when the label is hidden.",
+      "With hideLabel only where its purpose is plain from where it sits, such as a page header."
+    ],
+    "whenNot": [
+      {
+        "situation": "Choosing one option from a known list by typing.",
+        "instead": "Combobox"
+      },
+      {
+        "situation": "Text that is part of a form, such as a team name.",
+        "instead": "Text field"
+      }
+    ]
+  },
+  "tokens": [
+    "color.text.default",
+    "color.text.muted",
+    "color.text.disabled",
+    "color.background.raised",
+    "color.background.disabled",
+    "color.border.strong",
+    "color.border.focus",
+    "color.border.disabled",
+    "border.width.thin",
+    "border.width.thick",
+    "radius.control",
+    "size.control.sm",
+    "size.control.md",
+    "size.control.lg",
+    "space.inset.sm",
+    "space.inset.md",
+    "space.inline.xs",
+    "space.inline.sm",
+    "space.stack.xs",
+    "text.label.md",
+    "text.body.md",
+    "text.body.sm"
+  ],
+  "accessibility": {
+    "role": "A search box, named by its label even when the label is hidden: the browser's search input on the web, a text input with the searchbox role on iOS and Android.",
+    "keyboard": [
+      {
+        "keys": "Tab and Shift+Tab",
+        "action": "Move to and from the field, then to Clear search when there is text."
+      },
+      {
+        "keys": "Enter",
+        "action": "Searches."
+      },
+      {
+        "keys": "Escape",
+        "action": "Clears the text."
+      }
+    ],
+    "announced": [
+      "Its label and \"search field\", then the description.",
+      "A Clear search button while there is text."
+    ],
+    "tests": []
+  },
+  "api": {
+    "props": [
+      {
+        "name": "label",
+        "type": "string",
+        "required": true,
+        "description": "The label, which is also the field's name, such as \"Search teams\"."
+      },
+      {
+        "name": "hideLabel",
+        "type": "boolean",
+        "default": false,
+        "required": false,
+        "description": "Hides the label from sight, for a search box whose purpose is plain from where it sits, such as a page header. Screen readers still say it."
+      },
+      {
+        "name": "value",
+        "type": "string",
+        "required": false,
+        "description": "The text, when the parent controls it."
+      },
+      {
+        "name": "defaultValue",
+        "type": "string",
+        "default": "\"\"",
+        "required": false,
+        "description": "The first text, when the field keeps its own."
+      },
+      {
+        "name": "onValueChange",
+        "type": "(value: string) => void",
+        "required": false,
+        "description": "Called with the new text on each change, and with \"\" when it is cleared."
+      },
+      {
+        "name": "onSearch",
+        "type": "(value: string) => void",
+        "required": false,
+        "description": "Called with the text when people press Enter or the keyboard's search key."
+      },
+      {
+        "name": "description",
+        "type": "string",
+        "required": false,
+        "description": "Help under the label. Screen readers read it after the name."
+      },
+      {
+        "name": "size",
+        "type": "string",
+        "values": [
+          "sm",
+          "md",
+          "lg"
+        ],
+        "default": "md",
+        "required": false,
+        "description": "The field's height, from size.control."
+      },
+      {
+        "name": "placeholder",
+        "type": "string",
+        "required": false,
+        "description": "An example of what to type, shown while the field is empty."
+      },
+      {
+        "name": "disabled",
+        "type": "boolean",
+        "default": false,
+        "required": false,
+        "description": "The field cannot be changed or focused."
+      },
+      {
+        "name": "name",
+        "type": "string",
+        "required": false,
+        "description": "The field's name in a form.",
+        "platformOnly": [
+          "web"
+        ]
+      }
+    ]
+  }
+}

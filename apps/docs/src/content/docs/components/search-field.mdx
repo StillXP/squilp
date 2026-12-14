@@ -1,0 +1,80 @@
+---
+title: Search field
+description: A box for the words to search for, with a clear button, such as finding a team.
+---
+
+## Overview
+
+Search field takes the words to search for, with a search icon, a clear button and a keyboard key that says Search (0101). Status: Alpha on web, iOS and Android.
+
+```tsx
+import { SearchField } from '@squilp/react'; // or '@squilp/react-native'
+
+<SearchField
+  label="Search teams"
+  value={query}
+  onValueChange={setQuery}
+  onSearch={runSearch}
+  placeholder="Team or club"
+/>
+```
+
+## When to use
+
+- For finding something by typing words, in a list or across the app.
+- With a label that says what it searches, such as "Search teams", even when it is hidden.
+- With `hideLabel` only where the purpose is plain from where it sits, such as a page header. For choosing one option from a known list, use Combobox.
+
+## Anatomy
+
+The label (`label-md`), unless hidden, and the description (`body-sm`, muted). The box holds the `search` icon, the text or placeholder, and the Clear search button while there is text.
+
+## Variants and states
+
+- **Sizes:** `sm`, `md` (default) and `lg`, from `size.control`, as Text field.
+- **With text:** the Clear search button shows at the end of the box.
+- **Focus:** a `border.width.thick` outline in `color.border.focus` around the box.
+- **Disabled:** the disabled colors, with no clear button.
+
+## Platform notes
+
+- **Web:** the browser's search input, with Squilp's clear button in place of the browser's. A site search goes in the page's own search landmark: `<search>` or `<div role="search">` around it.
+- **iOS and Android:** the keyboard's key says Search and calls `onSearch`.
+- Screenshots come with the Beta release.
+
+## Accessibility
+
+- **Role:** a search box, named by its label even when the label is hidden.
+- **Announced:** the label and "search field", then the description; a Clear search button while there is text.
+- **Keyboard (web):** Enter searches; Escape clears; Tab moves on to Clear search when there is text. Clearing puts focus back in the field.
+- **Test record:** not tested yet.
+
+## Tokens
+
+`color.text.default`, `color.text.muted`, `color.text.disabled`, `color.background.raised`, `color.background.disabled`, `color.border.strong`, `color.border.focus`, `color.border.disabled`, `border.width.thin`, `border.width.thick`, `radius.control`, `size.control.sm`, `size.control.md`, `size.control.lg`, `space.inset.sm`, `space.inset.md`, `space.inline.xs`, `space.inline.sm`, `space.stack.xs`, `text.label.md`, `text.body.md` and `text.body.sm`.
+
+## API
+
+| Prop | Values | Default | Notes |
+| --- | --- | --- | --- |
+| `label` | string | Required | What it searches, and its name |
+| `hideLabel` | boolean | `false` | Hides the label from sight only |
+| `value` | string | None | When the parent controls it |
+| `defaultValue` | string | `""` | When it keeps its own text |
+| `onValueChange` | function | None | Called with the text, and with `""` when cleared |
+| `onSearch` | function | None | Called with the text on Enter or the search key |
+| `description` | string | None | Help under the label |
+| `size` | `sm`, `md`, `lg` | `md` | |
+| `placeholder` | string | None | An example of what to type |
+| `disabled` | boolean | `false` | |
+| `name` | string | None | Web only |
+
+## Do and don't
+
+- **Do** say what is searched in the label, even when it is hidden.
+- **Do** show results as people type when the list is short, and on `onSearch` when it is not.
+- **Don't** use a placeholder as the only label.
+
+## Changelog
+
+- First version, at Alpha.
