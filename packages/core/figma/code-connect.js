@@ -224,6 +224,20 @@ export default {
   metadata: { nestable: true },
 }`);
 
+  // announce and action are written in the handoff (0106).
+  add('Alert.figma.js', 'Alert', 'Alert', `
+const tone = instance.getEnum('tone', { info: 'info', success: 'success', warning: 'warning', danger: 'danger' })
+const title = instance.getBoolean('showTitle') ? instance.getString('title') : undefined
+const message = instance.getString('message')
+const dismiss = instance.getBoolean('showDismiss')
+
+export default {
+  example: figma.code\`<Alert\${tone === 'info' ? '' : \` tone="\${tone}"\`}\${title ? \` title="\${title}"\` : ''}\${dismiss ? ' onDismiss={() => {}}' : ''}>\${message}</Alert>\`,
+  imports: [${JSON.stringify(IMPORT('Alert'))}],
+  id: 'alert',
+  metadata: { nestable: true },
+}`);
+
   // Figma draws three lines and the xl circle; other lines and sizes are
   // written in the handoff (0105).
   add('Skeleton.figma.js', 'Skeleton', 'Skeleton', `

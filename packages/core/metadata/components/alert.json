@@ -1,0 +1,130 @@
+{
+  "$schema": "../component.schema.json",
+  "name": "Alert",
+  "code": "Alert",
+  "category": "Feedback",
+  "summary": "A message about the page or a task, such as \"Match moved to court 3\".",
+  "status": "alpha",
+  "platforms": {
+    "web": {
+      "supported": true
+    },
+    "ios": {
+      "supported": true
+    },
+    "android": {
+      "supported": true
+    }
+  },
+  "usage": {
+    "when": [
+      "For a message that stays until it is dealt with or dismissed, at the top of the page or the form it is about.",
+      "With announce when it appears after the page loads, such as after saving.",
+      "With a title of a few words and a message of a sentence or two."
+    ],
+    "whenNot": [
+      {
+        "situation": "A brief confirmation that goes away by itself.",
+        "instead": "Toast"
+      },
+      {
+        "situation": "An error on one field.",
+        "instead": "the field's own error"
+      },
+      {
+        "situation": "A decision people must make before going on.",
+        "instead": "Dialog"
+      }
+    ]
+  },
+  "tokens": [
+    "color.background.raised",
+    "color.border.default",
+    "color.text.default",
+    "color.background.info",
+    "color.text.info",
+    "color.background.success",
+    "color.text.success",
+    "color.background.warning",
+    "color.text.warning",
+    "color.background.danger",
+    "color.text.danger",
+    "border.width.thin",
+    "border.width.thick",
+    "radius.container",
+    "space.inset.md",
+    "space.inline.sm",
+    "space.inline.xs",
+    "space.stack.xs",
+    "size.icon.md",
+    "text.strong.md",
+    "text.body.md"
+  ],
+  "accessibility": {
+    "role": "A group of text: a div on the web, a view on iOS and Android. With announce, the web makes it a live region (role alert for warning and danger, status for info and success) and iOS and Android announce its title and message.",
+    "keyboard": [
+      {
+        "keys": "Tab",
+        "action": "Moves to the action and the dismiss button, in that order."
+      },
+      {
+        "keys": "Enter or Space",
+        "action": "Presses the focused one."
+      }
+    ],
+    "announced": [
+      "Its title and message, when announce is set and it appears.",
+      "Its icon says the tone, so no meaning rests on the edge color alone.",
+      "The dismiss button as \"Dismiss, button\"."
+    ],
+    "tests": []
+  },
+  "api": {
+    "props": [
+      {
+        "name": "children",
+        "type": "ReactNode",
+        "required": true,
+        "description": "The message: a sentence or two. Text, or text with a Link."
+      },
+      {
+        "name": "title",
+        "type": "string",
+        "required": false,
+        "description": "A short title before the message, such as \"Match moved\"."
+      },
+      {
+        "name": "tone",
+        "type": "string",
+        "values": [
+          "info",
+          "success",
+          "warning",
+          "danger"
+        ],
+        "default": "info",
+        "required": false,
+        "description": "The color role and icon."
+      },
+      {
+        "name": "announce",
+        "type": "boolean",
+        "default": false,
+        "required": false,
+        "description": "Announces the alert when it appears. Use it for an alert that appears after the page loads, such as after saving; leave it off for one that is there from the start."
+      },
+      {
+        "name": "action",
+        "type": "ReactNode",
+        "required": false,
+        "description": "One action under the message, such as a Button or Link."
+      },
+      {
+        "name": "onDismiss",
+        "type": "() => void",
+        "required": false,
+        "description": "Shows a dismiss button and is called when it is pressed. Move focus somewhere sensible after it."
+      }
+    ]
+  }
+}

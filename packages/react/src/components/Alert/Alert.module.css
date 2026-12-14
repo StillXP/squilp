@@ -1,0 +1,65 @@
+/*
+ * A raised surface with a thin border and a thick start edge in the tone's
+ * color (0106), so text and accent links keep their contrast. The icon sits on the title's first line; the dismiss button
+ * at the end. The edge keeps the alert visible in Windows High Contrast.
+ */
+.alert {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--squilp-space-inline-sm);
+  padding: var(--squilp-space-inset-md);
+  border: var(--squilp-border-width-thin) solid var(--squilp-color-border-default);
+  border-inline-start: var(--squilp-border-width-thick) solid;
+  border-radius: var(--squilp-radius-container);
+  background-color: var(--squilp-color-background-raised);
+  color: var(--squilp-color-text-default);
+}
+
+.icon {
+  display: flex;
+  flex-shrink: 0;
+}
+
+.body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--squilp-space-stack-xs);
+  min-inline-size: 0;
+}
+
+.title,
+.message {
+  margin: 0;
+}
+
+.message > p {
+  margin: 0;
+}
+
+.action {
+  margin-block-start: var(--squilp-space-stack-xs);
+}
+
+.dismiss {
+  display: flex;
+  flex-shrink: 0;
+  margin-block: calc(var(--squilp-space-inline-xs) * -1);
+  margin-inline-end: calc(var(--squilp-space-inline-xs) * -1);
+}
+
+.info {
+  border-inline-start-color: var(--squilp-color-background-info);
+}
+
+.success {
+  border-inline-start-color: var(--squilp-color-background-success);
+}
+
+.warning {
+  border-inline-start-color: var(--squilp-color-background-warning);
+}
+
+.danger {
+  border-inline-start-color: var(--squilp-color-background-danger);
+}

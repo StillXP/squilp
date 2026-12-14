@@ -109,3 +109,4 @@ Squilp's architecture decision records, numbered and never deleted. A superseded
 | 0103 | [Progress bar](0103-progress-bar.md) | Accepted |
 | 0104 | [Badge](0104-badge.md) | Accepted |
 | 0105 | [Skeleton](0105-skeleton.md) | Accepted |
+| 0106 | [Alert](0106-alert.md) | Accepted |
