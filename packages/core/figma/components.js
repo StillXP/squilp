@@ -241,6 +241,16 @@ export const figmaProps = {
     tone: { figma: 'tone', property: 'tone', status: 'Aligned', notes: 'Same names and values, as Alert\u2019s.' },
     action: { figma: 'showAction', property: 'showAction', status: 'Differs', notes: 'Shows the exposed action Button; write its label there.' },
   },
+  Dialog: {
+    title: { figma: 'title', property: 'title', status: 'Aligned', notes: 'Same name.' },
+    description: { figma: 'description', property: 'description', status: 'Aligned', notes: 'Same name. Turn off showDescription for none.' },
+    children: { figma: 'children', property: 'children', status: 'Aligned', notes: 'A slot: put the content in it.' },
+    actions: { figma: 'actions', property: 'actions', status: 'Aligned', notes: 'A slot: put the Buttons in it, the main one last.' },
+    open: { figma: '(none)', figmaType: 'Not modelled', status: 'Code only', notes: 'Figma draws it open. The parent owns it in code.' },
+    onOpenChange: { figma: '(none)', figmaType: 'Not modelled', status: 'Code only', notes: 'Behavior: Close, Escape, the back button and the scrim.' },
+    role: { figma: 'role', property: 'role', status: 'Aligned', notes: 'Same names and values.' },
+    size: { figma: 'size', property: 'size', status: 'Aligned', notes: 'Same names and values.' },
+  },
   Select: {
     label: { figma: 'label', property: 'label', status: 'Aligned', notes: 'Same name. The visible label, which is also the name.' },
     options: { figma: '(none)', figmaType: 'Not modelled', status: 'Code only', notes: 'The list is the browser\u2019s or the phone\u2019s. Write the options in the handoff.' },
@@ -669,6 +679,16 @@ export function pages({ metadata, icons, lists, version }) {
       width: 400,
       sample: { message: 'Scores sent', action: 'Undo' },
     },
+    {
+      ...base('Dialog'),
+      kind: 'dialog',
+      // The defaults first, so the set's default variant is code's: a dialog at md.
+      variants: ['dialog', 'alertdialog'].flatMap((role) => ['md', 'sm'].map((size) => ({ role, size }))),
+      sample: {
+        dialog: { title: 'Edit match', description: 'Change the court or the start time.', body: 'Court 2 at 10:30.', actions: ['Cancel', 'Save'] },
+        alertdialog: { title: 'Remove this match?', description: 'Its scores go too.', body: 'Quarterfinal - W1, Court 2.', actions: ['Cancel', 'Remove'] },
+      },
+    },
   ];
 }
 
@@ -822,7 +842,7 @@ async function inFigma(PAGE) {
   }
   // #end
 
-  // #kinds grid,text,heading,icon,stack,button,iconbutton,buttongroup,link,card,popover,textfield,textarea,select,combobox,checkbox,radiogroup,switch,slider,searchfield,spinner,progressbar,badge,skeleton,alert,tooltip,toast
+  // #kinds grid,text,heading,icon,stack,button,iconbutton,buttongroup,link,card,popover,textfield,textarea,select,combobox,checkbox,radiogroup,switch,slider,searchfield,spinner,progressbar,badge,skeleton,alert,tooltip,toast,dialog
   // The component pages of other components, for instances (Stack's samples).
   const setOn = async (pageName, setName) => {
     const other = figma.root.children.find((candidate) => candidate.name === pageName);
@@ -1025,7 +1045,7 @@ async function inFigma(PAGE) {
   };
   // #end
 
-  // #kinds stack,button,iconbutton,buttongroup,link,card,popover,textfield,textarea,select,combobox,checkbox,radiogroup,switch,slider,searchfield,spinner,progressbar,badge,skeleton,alert,tooltip,toast
+  // #kinds stack,button,iconbutton,buttongroup,link,card,popover,textfield,textarea,select,combobox,checkbox,radiogroup,switch,slider,searchfield,spinner,progressbar,badge,skeleton,alert,tooltip,toast,dialog
   // A grid with one row per value of the first properties (parts of them), for
   // sets whose variants differ in size so much that wrapping mixes the rows.
   const arrangeRows = (set, parts = 1) => {
@@ -1943,6 +1963,131 @@ async function inFigma(PAGE) {
         area.appendChild(row);
         row.appendChild(closed.createInstance());
         row.appendChild(opened.createInstance());
+      }),
+    );
+  }
+  // #end
+
+  // #kinds dialog
+  // Dialog: the panel is the component, bound to the modal tokens (0109): a
+  // header with the title, the description and a quiet close Icon button, then
+  // the children and actions slots. An alertdialog's main action is danger.
+  // The scrim is drawn by code.
+  if (PAGE.kind === 'dialog') {
+    column1.push(await docs());
+    const modal = (await figma.getLocalEffectStylesAsync()).find((style) => style.name === 'elevation/modal');
+    if (!modal) throw new Error('No elevation/modal effect style: run the token sync first');
+    const buttons = await setOn('Button', 'Button');
+    const iconButtons = await setOn('Icon button', 'Icon button');
+    const textSet = await setOn('Text', 'Text');
+    const cross = (await setOn('Icon', 'Icons/close')).defaultVariant;
+    const quiet = iconButtons.children.find((node) => node.name === 'variant=tertiary, size=sm, state=default, disabled=false, loading=false');
+    const buttonFor = (variant, label) => {
+      const item = buttons.children.find((node) => node.name === `variant=${variant}, size=md, state=default, disabled=false, loading=false`).createInstance();
+      item.setProperties({ [propertyKey(buttons, 'children')]: label });
+      return item;
+    };
+    const slotIn = (parent, name, direction) => {
+      let slot = parent.findChild((node) => node.type === 'SLOT' && node.name === name);
+      if (!slot) {
+        slot = parent.createSlot();
+        slot.name = name;
+      }
+      slot.layoutMode = direction;
+      slot.primaryAxisSizingMode = 'AUTO';
+      slot.counterAxisSizingMode = 'AUTO';
+      slot.fills = [];
+      clear(slot);
+      return slot;
+    };
+    const variantName = (entry) => `role=${entry.role}, size=${entry.size}`;
+    const set = await upsertSet(
+      PAGE.name,
+      PAGE.variants.map((entry) => ({
+        name: variantName(entry),
+        build: async (component) => {
+          const sample = PAGE.sample[entry.role];
+          component.layoutMode = 'VERTICAL';
+          component.primaryAxisSizingMode = 'AUTO';
+          component.counterAxisSizingMode = 'FIXED';
+          bind(component, ['width'], `size/overlay/${entry.size}`);
+          component.fills = [paint('color/background/modal')];
+          component.strokes = [paint('color/border/default')];
+          bind(component, ['strokeWeight'], 'border/width/thin');
+          component.strokeAlign = 'INSIDE';
+          corners(component, 'radius/container');
+          component.clipsContent = true;
+          await component.setEffectStyleIdAsync(modal.id);
+          for (const extra of component.children.filter((node) => node.type !== 'SLOT')) extra.remove();
+          const header = figma.createAutoLayout('HORIZONTAL', { name: 'header' });
+          header.fills = [];
+          header.counterAxisAlignItems = 'MIN';
+          bind(header, ['itemSpacing'], 'space/inline/sm');
+          bind(header, ['paddingTop', 'paddingLeft'], 'space/inset/lg');
+          bind(header, ['paddingBottom', 'paddingRight'], 'space/inset/sm');
+          component.insertChild(0, header);
+          header.layoutSizingHorizontal = 'FILL';
+          const titles = column('titles', 'space/stack/xs');
+          bind(titles, ['paddingTop'], 'space/stack/xs');
+          header.appendChild(titles);
+          titles.layoutSizingHorizontal = 'FILL';
+          await paragraph(titles, sample.title, 'heading/sm', 'color/text/default', 'title');
+          await paragraph(titles, sample.description, 'body/md', 'color/text/muted', 'description');
+          const dismiss = quiet.createInstance();
+          dismiss.name = 'close';
+          dismiss.setProperties({ [propertyKey(iconButtons, 'icon')]: cross.id });
+          header.appendChild(dismiss);
+          const body = slotIn(component, 'children', 'VERTICAL');
+          bind(body, ['paddingTop', 'paddingBottom'], 'space/inset/sm');
+          bind(body, ['paddingLeft', 'paddingRight'], 'space/inset/lg');
+          const line = textSet.defaultVariant.createInstance();
+          line.setProperties({ [propertyKey(textSet, 'children')]: sample.body });
+          body.appendChild(line);
+          const actions = slotIn(component, 'actions', 'HORIZONTAL');
+          actions.primaryAxisAlignItems = 'MAX';
+          bind(actions, ['itemSpacing'], 'space/inline/sm');
+          bind(actions, ['paddingLeft', 'paddingRight', 'paddingBottom'], 'space/inset/lg');
+          bind(actions, ['paddingTop'], 'space/inset/sm');
+          actions.appendChild(buttonFor('secondary', sample.actions[0]));
+          actions.appendChild(buttonFor(entry.role === 'alertdialog' ? 'danger' : 'primary', sample.actions[1]));
+          component.insertChild(1, body);
+          component.insertChild(2, actions);
+          body.layoutSizingHorizontal = 'FILL';
+          actions.layoutSizingHorizontal = 'FILL';
+        },
+      })),
+      page,
+      `${PAGE.docs.summary} Write the title and description, put the content in the children slot and the Buttons in the actions slot, the main one last. Code draws the scrim behind it. ${PAGE.docs.link}`,
+    );
+    const ensure = (name, type, defaultValue) => {
+      const key = propertyKey(set, name);
+      if (key) {
+        set.editComponentProperty(key, { defaultValue });
+        return key;
+      }
+      return set.addComponentProperty(name, type, defaultValue);
+    };
+    const keys = { title: ensure('title', 'TEXT', PAGE.sample.dialog.title), description: ensure('description', 'TEXT', PAGE.sample.dialog.description), showDescription: ensure('showDescription', 'BOOLEAN', true) };
+    for (const component of set.children) {
+      component.findOne((node) => node.name === 'title').componentPropertyReferences = { characters: keys.title };
+      component.findOne((node) => node.name === 'description').componentPropertyReferences = { characters: keys.description, visible: keys.showDescription };
+    }
+    arrangeRows(set, 1);
+    componentNode = set;
+    column1.push(set);
+    propsFrame = await props(set);
+    const find = (role, size) => set.children.find((node) => node.name === variantName({ role, size }));
+    column1.push(
+      await prototype(async (area) => {
+        const row = figma.createAutoLayout('HORIZONTAL', { name: 'Dialogs' });
+        row.fills = [];
+        row.counterAxisAlignItems = 'MIN';
+        bind(row, ['itemSpacing'], 'space/inline/lg');
+        area.appendChild(row);
+        row.appendChild(find('dialog', 'md').createInstance());
+        const remove = find('alertdialog', 'sm').createInstance();
+        remove.setProperties({ [keys.title]: PAGE.sample.alertdialog.title, [keys.description]: PAGE.sample.alertdialog.description });
+        row.appendChild(remove);
       }),
     );
   }
@@ -4058,7 +4203,7 @@ async function inFigma(PAGE) {
   }
   // #end
 
-  // #kinds grid,text,heading,icon,stack,button,iconbutton,buttongroup,link,card,popover,textfield,textarea,select,combobox,checkbox,radiogroup,switch,slider,searchfield,spinner,progressbar,badge,skeleton,alert,tooltip,toast
+  // #kinds grid,text,heading,icon,stack,button,iconbutton,buttongroup,link,card,popover,textfield,textarea,select,combobox,checkbox,radiogroup,switch,slider,searchfield,spinner,progressbar,badge,skeleton,alert,tooltip,toast,dialog
   let y = 0;
   for (const node of column1) {
     node.x = 0;
@@ -4133,7 +4278,7 @@ export function pageScript(page) {
 export async function loadInputs() {
   const dir = new URL('../metadata/components/', import.meta.url);
   const metadata = {};
-  for (const file of ['alert', 'badge', 'button', 'button-group', 'grid', 'heading', 'icon', 'icon-button', 'link', 'card', 'checkbox', 'combobox', 'popover', 'progress-bar', 'radio-group', 'search-field', 'select', 'skeleton', 'slider', 'spinner', 'stack', 'switch', 'text', 'text-area', 'text-field', 'toast', 'tooltip']) {
+  for (const file of ['alert', 'badge', 'button', 'button-group', 'grid', 'heading', 'icon', 'icon-button', 'link', 'card', 'checkbox', 'combobox', 'dialog', 'popover', 'progress-bar', 'radio-group', 'search-field', 'select', 'skeleton', 'slider', 'spinner', 'stack', 'switch', 'text', 'text-area', 'text-field', 'toast', 'tooltip']) {
     const entry = JSON.parse(readFileSync(new URL(`${file}.json`, dir), 'utf8'));
     metadata[entry.code] = entry;
   }

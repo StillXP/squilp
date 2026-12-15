@@ -150,6 +150,13 @@ test('the drift check ignores float rounding', () => {
   assert.equal(result.rounding, 1);
 });
 
+test('the drift check takes a color with alpha as Figma rounds it, and still catches a changed alpha', () => {
+  const shade = (stored, alpha) => ({ path: 'Primitives::color.shade.70', before: { Value: { literal: stored } }, after: { Value: { literal: { colorSpace: 'srgb', components: [0, 0, 0], alpha, hex: '#000000' } } } });
+  assert.deepEqual(checkDrift(dryRun([shade('#000000B2', 0.7)])).problems, []);
+  assert.deepEqual(checkDrift(dryRun([shade('#000000CC', 0.7)])).problems, ['toUpdate: Primitives::color.shade.70']);
+  assert.deepEqual(checkDrift(dryRun([shade('#000000', 0.7)])).problems, ['toUpdate: Primitives::color.shade.70']);
+});
+
 test('the drift check fails on a real change, a scope change or a missing variable', () => {
   assert.deepEqual(checkDrift(dryRun([update('Typography::letter-spacing.100', -0.5, -0.96)])).problems, ['toUpdate: Typography::letter-spacing.100']);
   const scope = { path: 'Color::color.text.default', before: { scopes: ['ALL_SCOPES'] }, after: { scopes: ['TEXT_FILL'] }, changes: { scopes: true } };
@@ -226,6 +233,14 @@ test('the snapshot check names a changed value, a missing variable, a scope and 
   assert.equal(problems.length, 4, problems.join('\n'));
   assert.match(problems.join('\n'), /Dimensions\/space\/4 \(Value\) is 14 in Figma, 16 in the tokens/);
   assert.match(problems.join('\n'), /layout\/width\/content is not in Figma/);
+});
+
+test('the snapshot keeps a color\'s alpha, so an opaque color in Figma is drift', () => {
+  const expected = expectedSnapshot(src);
+  assert.equal(expected.variables['Primitives/color/shade/70'].values.Value, '#000000B2');
+  const opaque = copy(expected);
+  opaque.variables['Primitives/color/shade/70'].values.Value = '#000000';
+  assert.equal(compareSnapshot(opaque, expected).length, 1);
 });
 
 test('a snapshot keeps values, modes and scopes from the export, without IDs or the file key', () => {

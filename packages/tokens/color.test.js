@@ -11,7 +11,9 @@ const read = (path) => readFileSync(new URL(path, import.meta.url), 'utf8');
 const json = (path) => JSON.parse(read(path));
 const primitives = json('src/color.tokens.json');
 const css = read('dist/css/tokens.css');
-const hexOf = new Map([...tokensIn(primitives)].map(({ path, value }) => [path.join('.'), value.hex]));
+// A primitive as CSS writes it: its hex, or rgba when it has an alpha (the shades, 0109).
+const cssOf = ({ hex, components, alpha }) => (alpha === undefined ? hex : `rgba(${components.map((part) => Math.round(part * 255)).join(', ')}, ${alpha})`);
+const hexOf = new Map([...tokensIn(primitives)].map(({ path, value }) => [path.join('.'), cssOf(value)]));
 
 // The sRGB hex of an OKLCH color.
 function toHex([l, c, h]) {
@@ -53,7 +55,7 @@ for (const mode of colorModes) {
   const selector = mode === 'light' ? `:root,\n[data-color-mode='light']` : `[data-color-mode='${mode}']`;
   const expected = [...tokensIn(json(`src/color-mode/${mode}.tokens.json`))];
 
-  test(`${mode} sets every semantic color to its primitive's hex, and nothing else`, () => {
+  test(`${mode} sets every semantic color to its primitive's value, and nothing else`, () => {
     const variables = block(selector);
     for (const { path, value } of expected) {
       const name = `--squilp-${path.join('-')}`;

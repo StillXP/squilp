@@ -1,0 +1,142 @@
+{
+  "$schema": "../component.schema.json",
+  "name": "Dialog",
+  "code": "Dialog",
+  "category": "Overlays",
+  "summary": "A modal panel in the middle of the screen for a short task or a decision, such as editing a match or confirming its removal.",
+  "status": "alpha",
+  "platforms": {
+    "web": {
+      "supported": true
+    },
+    "ios": {
+      "supported": true
+    },
+    "android": {
+      "supported": true
+    }
+  },
+  "usage": {
+    "when": [
+      "For a short task that needs the page out of the way, such as editing a match.",
+      "As an alertdialog, for a decision that interrupts, such as removing a match.",
+      "With its Buttons in actions, the main one last."
+    ],
+    "whenNot": [
+      {
+        "situation": "Details about one thing, next to it.",
+        "instead": "Popover"
+      },
+      {
+        "situation": "A long form, or a list to choose from on a phone.",
+        "instead": "Sheet"
+      },
+      {
+        "situation": "A confirmation that needs no answer.",
+        "instead": "Toast"
+      }
+    ]
+  },
+  "tokens": [
+    "color.background.modal",
+    "color.background.scrim",
+    "color.border.default",
+    "color.text.default",
+    "color.text.muted",
+    "elevation.modal",
+    "layer.modal",
+    "border.width.thin",
+    "radius.container",
+    "size.overlay.sm",
+    "size.overlay.md",
+    "space.inset.sm",
+    "space.inset.lg",
+    "space.inline.sm",
+    "space.stack.xs",
+    "layout.grid.margin.compact",
+    "motion.duration.normal",
+    "motion.easing.enter",
+    "text.heading.sm",
+    "text.body.md"
+  ],
+  "accessibility": {
+    "role": "dialog, or alertdialog, named by its title and described by its description. The page behind it is inert while it is open.",
+    "keyboard": [
+      {
+        "keys": "Tab and Shift+Tab",
+        "action": "Move through what is inside it; focus stays inside."
+      },
+      {
+        "keys": "Escape",
+        "action": "Closes it, and focus goes back to what opened it."
+      }
+    ],
+    "announced": [
+      "Its role, title and description when it opens.",
+      "On iOS and Android, the back button and the escape gesture close it."
+    ],
+    "tests": []
+  },
+  "api": {
+    "props": [
+      {
+        "name": "title",
+        "type": "string",
+        "required": true,
+        "description": "Its heading and its name for screen readers, such as \"Remove this match?\"."
+      },
+      {
+        "name": "description",
+        "type": "string",
+        "required": false,
+        "description": "A sentence under the title, read with the name."
+      },
+      {
+        "name": "children",
+        "type": "ReactNode",
+        "required": false,
+        "description": "What it holds, such as a form. It scrolls when it is long."
+      },
+      {
+        "name": "actions",
+        "type": "ReactNode",
+        "required": false,
+        "description": "Its Buttons, with the main one last."
+      },
+      {
+        "name": "open",
+        "type": "boolean",
+        "required": true,
+        "description": "Whether it is open. The parent owns it."
+      },
+      {
+        "name": "onOpenChange",
+        "type": "(open: boolean) => void",
+        "required": true,
+        "description": "Called with false on Close, Escape, the back button, or a press on the scrim unless it is an alertdialog."
+      },
+      {
+        "name": "role",
+        "type": "string",
+        "values": [
+          "alertdialog",
+          "dialog"
+        ],
+        "default": "dialog",
+        "required": false,
+        "description": "alertdialog for a decision that interrupts, such as removing a match. A press on the scrim does not close it."
+      },
+      {
+        "name": "size",
+        "type": "string",
+        "values": [
+          "sm",
+          "md"
+        ],
+        "default": "md",
+        "required": false,
+        "description": "How wide it is."
+      }
+    ]
+  }
+}

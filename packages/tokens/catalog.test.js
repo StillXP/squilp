@@ -32,7 +32,8 @@ test('a semantic color has a value and an alias chain in every mode', () => {
   for (const [name, token] of colors) {
     assert.deepEqual(Object.keys(token.modes), colorModes, name);
     for (const { value, aliases } of Object.values(token.modes)) {
-      assert.match(value, /^#[0-9a-f]{6}([0-9a-f]{2})?$/, name);
+      // A hex, or rgba for a scrim, which has an alpha (0109).
+      assert.match(value, /^(#[0-9a-f]{6}([0-9a-f]{2})?|rgba\(\d+, \d+, \d+, [\d.]+\))$/, name);
       assert.ok(aliases.length > 0, `${name} points at a primitive`);
     }
   }

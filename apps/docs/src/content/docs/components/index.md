@@ -32,7 +32,8 @@ description: The components Squilp ships, and their status on each platform.
 | [Alert](/components/alert/) | Alpha | Web, iOS, Android |
 | [Tooltip](/components/tooltip/) | Alpha | Web, iOS, Android |
 | [Toast](/components/toast/) | Alpha | Web, iOS, Android |
+| [Dialog](/components/dialog/) | Alpha | Web, iOS, Android |
 
-That completes the first wave. The second, Inputs, has begun with Text field, Text area, Select, Combobox, Checkbox, Radio group, Switch, Slider and Search field; Date picker waits on a decision about its native picker. The third, Feedback, has begun with Spinner, Progress bar, Badge, Skeleton, Alert, Tooltip and Toast.
+That completes the first wave. The second, Inputs, has begun with Text field, Text area, Select, Combobox, Checkbox, Radio group, Switch, Slider and Search field; Date picker waits on a decision about its native picker. The third, Feedback, Dialog and Sheet, has begun with Spinner, Progress bar, Badge, Skeleton, Alert, Tooltip, Toast and Dialog.
 
 Every component gets a page here before it reaches Beta. Each page follows the same template: overview, when to use, anatomy, variants and states, platform notes, accessibility, tokens, API, do and don't, and changelog.
