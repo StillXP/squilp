@@ -125,6 +125,20 @@ export const figmaProps = {
     disabled: { figma: 'disabled', property: 'disabled', status: 'Differs', notes: 'Drawn only with state=default and invalid=false. state, Figma only, draws focus.' },
     name: { figma: '(none)', figmaType: 'Not modelled', status: 'Code only', notes: 'Web only: the field\u2019s name in a form.' },
   },
+  Combobox: {
+    label: { figma: 'label', property: 'label', status: 'Aligned', notes: 'Same name. The visible label, which is also the name.' },
+    options: { figma: '(none)', figmaType: 'Not modelled', status: 'Code only', notes: 'The list is drawn in the prototype only. Write the options in the handoff.' },
+    value: { figma: 'value', property: 'value', status: 'Differs', notes: 'The chosen option\u2019s label. Code takes the option\u2019s value.' },
+    defaultValue: { figma: '(value)', figmaType: 'Use value', status: 'Differs', notes: 'Where an uncontrolled field starts. Draw it with value.' },
+    onValueChange: { figma: '(none)', figmaType: 'Not modelled', status: 'Code only', notes: 'Behavior.' },
+    description: { figma: 'description', property: 'description', status: 'Differs', notes: 'Shown when the Figma-only showDescription is on.' },
+    error: { figma: 'error', property: 'error', status: 'Differs', notes: 'Shown when invalid=true, Figma only. In code, setting error makes the field invalid.' },
+    placeholder: { figma: '(value)', figmaType: 'Write it in value, in color/text/muted', status: 'Differs', notes: 'Not a property: write it in value and set its color to color/text/muted. Defaults to "Type to search".' },
+    size: { figma: 'size', property: 'size', status: 'Aligned', notes: 'Same names, values and default.' },
+    required: { figma: 'required', property: 'required', status: 'Aligned', notes: 'Same name and default. Shows the asterisk.' },
+    disabled: { figma: 'disabled', property: 'disabled', status: 'Differs', notes: 'Drawn only with state=default and invalid=false. state, Figma only, draws focus.' },
+    name: { figma: '(none)', figmaType: 'Not modelled', status: 'Code only', notes: 'Web only: the field\u2019s name in a form.' },
+  },
   Select: {
     label: { figma: 'label', property: 'label', status: 'Aligned', notes: 'Same name. The visible label, which is also the name.' },
     options: { figma: '(none)', figmaType: 'Not modelled', status: 'Code only', notes: 'The list is the browser\u2019s or the phone\u2019s. Write the options in the handoff.' },
@@ -385,6 +399,15 @@ export function pages({ metadata, icons, lists, version }) {
       width: 320,
       sample: { label: 'Court', value: 'Court 2', description: 'Where the match is played.', error: 'Choose a court for the match.' },
     },
+    {
+      ...base('Combobox'),
+      name: 'Combobox',
+      page: 'Combobox',
+      kind: 'combobox',
+      variants: textFieldVariants(prop('Combobox', 'size')),
+      width: 320,
+      sample: { label: 'Team', value: 'Dig Deep', description: 'As on the entry form.', error: 'Choose your team.', typed: 'sp', matches: ['Spike Lee', 'Top Spin'] },
+    },
   ];
 }
 
@@ -538,7 +561,7 @@ async function inFigma(PAGE) {
   }
   // #end
 
-  // #kinds grid,text,heading,icon,stack,button,iconbutton,buttongroup,link,card,popover,textfield,textarea,select
+  // #kinds grid,text,heading,icon,stack,button,iconbutton,buttongroup,link,card,popover,textfield,textarea,select,combobox
   // The component pages of other components, for instances (Stack's samples).
   const setOn = async (pageName, setName) => {
     const other = figma.root.children.find((candidate) => candidate.name === pageName);
@@ -741,7 +764,7 @@ async function inFigma(PAGE) {
   };
   // #end
 
-  // #kinds stack,button,iconbutton,buttongroup,link,card,popover,textfield,textarea,select
+  // #kinds stack,button,iconbutton,buttongroup,link,card,popover,textfield,textarea,select,combobox
   // A grid with one row per value of the first properties (parts of them), for
   // sets whose variants differ in size so much that wrapping mixes the rows.
   const arrangeRows = (set, parts = 1) => {
@@ -1663,12 +1686,12 @@ async function inFigma(PAGE) {
   }
   // #end
 
-  // #kinds select
+  // #kinds select,combobox
   // Select: Text field's label, description, box and error, with the choice
   // and the expand icon in the box (0095). The open list is the browser's or
   // the phone's, so it is not drawn. As on Text field's page, texts are
   // unlinked while styled and linked again once every variant is built.
-  if (PAGE.kind === 'select') {
+  if (PAGE.kind === 'select' || PAGE.kind === 'combobox') {
     column1.push(await docs());
     const expand = (await setOn('Icon', 'Icons/expand')).defaultVariant;
     const errorGlyph = (await setOn('Icon', 'Icons/error')).defaultVariant;
@@ -1811,25 +1834,68 @@ async function inFigma(PAGE) {
     await find('md', 'default', false, false).setReactionsAsync([
       { trigger: { type: 'ON_CLICK' }, actions: [{ type: 'NODE', destinationId: find('md', 'focus', false, false).id, navigation: 'CHANGE_TO', transition: null }] },
     ]);
-    column1.push(
-      await prototype(async (area) => {
-        const form = figma.createAutoLayout('VERTICAL', { name: 'Schedule a match' });
-        form.fills = [];
-        bind(form, ['itemSpacing'], 'space/stack/md');
-        area.appendChild(form);
-        for (const [invalid, properties, muted] of [
-          [false, { [keys.label]: 'Division', [keys.value]: 'Open' }, false],
-          [false, { [keys.label]: 'Court', [keys.value]: 'Choose a court', [keys.required]: true, [keys.showDescription]: true }, true],
-          [true, { [keys.label]: 'Referee', [keys.value]: 'Choose a referee', [keys.required]: true, [keys.error]: 'Choose a referee for the match.' }, true],
-        ]) {
-          const field = find('md', 'default', invalid, false).createInstance();
-          field.setProperties(properties);
-          // A placeholder: value in color/text/muted, as a designer draws it.
-          if (muted) field.findOne((node) => node.name === 'value').fills = [paint('color/text/muted')];
-          form.appendChild(field);
-        }
-      }),
-    );
+    // Combobox's prototype shows the list open under a focused field, narrowed
+    // by what was typed, with the first match highlighted (0096).
+    if (PAGE.kind === 'combobox') {
+      const overlay = (await figma.getLocalEffectStylesAsync()).find((style) => style.name === 'elevation/overlay');
+      if (!overlay) throw new Error('No elevation/overlay effect style: run the token sync first');
+      column1.push(
+        await prototype(async (area) => {
+          const open = figma.createAutoLayout('VERTICAL', { name: 'Open, narrowed' });
+          open.fills = [];
+          bind(open, ['itemSpacing'], 'space/stack/xs');
+          area.appendChild(open);
+          const field = find('md', 'focus', false, false).createInstance();
+          field.setProperties({ [keys.label]: PAGE.sample.label, [keys.value]: PAGE.sample.typed });
+          open.appendChild(field);
+          const panel = figma.createAutoLayout('VERTICAL', { name: 'list' });
+          open.appendChild(panel);
+          panel.layoutSizingHorizontal = 'FILL';
+          bind(panel, ['paddingTop', 'paddingBottom'], 'space/inset/sm');
+          panel.fills = [paint('color/background/overlay')];
+          panel.strokes = [paint('color/border/default')];
+          panel.strokeAlign = 'INSIDE';
+          bind(panel, ['strokeWeight'], 'border/width/thin');
+          corners(panel, 'radius/container');
+          await panel.setEffectStyleIdAsync(overlay.id);
+          for (const [index, words] of PAGE.sample.matches.entries()) {
+            const option = figma.createAutoLayout('HORIZONTAL', { name: 'option' });
+            panel.appendChild(option);
+            option.layoutSizingHorizontal = 'FILL';
+            option.counterAxisAlignItems = 'CENTER';
+            bind(option, ['minHeight'], 'size/control/sm');
+            bind(option, ['paddingLeft', 'paddingRight'], 'space/inset/md');
+            option.fills = index === 0 ? [paint('color/background/subtle')] : [];
+            if (index === 0) {
+              option.strokes = [paint('color/border/focus')];
+              option.strokeAlign = 'INSIDE';
+              bind(option, ['strokeWeight'], 'border/width/thick');
+            }
+            option.appendChild(await text(words, 'body/md', 'color/text/default', 'label'));
+          }
+        }),
+      );
+    } else {
+      column1.push(
+        await prototype(async (area) => {
+          const form = figma.createAutoLayout('VERTICAL', { name: 'Schedule a match' });
+          form.fills = [];
+          bind(form, ['itemSpacing'], 'space/stack/md');
+          area.appendChild(form);
+          for (const [invalid, properties, muted] of [
+            [false, { [keys.label]: 'Division', [keys.value]: 'Open' }, false],
+            [false, { [keys.label]: 'Court', [keys.value]: 'Choose a court', [keys.required]: true, [keys.showDescription]: true }, true],
+            [true, { [keys.label]: 'Referee', [keys.value]: 'Choose a referee', [keys.required]: true, [keys.error]: 'Choose a referee for the match.' }, true],
+          ]) {
+            const field = find('md', 'default', invalid, false).createInstance();
+            field.setProperties(properties);
+            // A placeholder: value in color/text/muted, as a designer draws it.
+            if (muted) field.findOne((node) => node.name === 'value').fills = [paint('color/text/muted')];
+            form.appendChild(field);
+          }
+        }),
+      );
+    }
   }
   // #end
 
@@ -2204,7 +2270,7 @@ async function inFigma(PAGE) {
   }
   // #end
 
-  // #kinds grid,text,heading,icon,stack,button,iconbutton,buttongroup,link,card,popover,textfield,textarea,select
+  // #kinds grid,text,heading,icon,stack,button,iconbutton,buttongroup,link,card,popover,textfield,textarea,select,combobox
   let y = 0;
   for (const node of column1) {
     node.x = 0;
@@ -2279,7 +2345,7 @@ export function pageScript(page) {
 export async function loadInputs() {
   const dir = new URL('../metadata/components/', import.meta.url);
   const metadata = {};
-  for (const file of ['button', 'button-group', 'grid', 'heading', 'icon', 'icon-button', 'link', 'card', 'popover', 'select', 'stack', 'text', 'text-area', 'text-field']) {
+  for (const file of ['button', 'button-group', 'grid', 'heading', 'icon', 'icon-button', 'link', 'card', 'combobox', 'popover', 'select', 'stack', 'text', 'text-area', 'text-field']) {
     const entry = JSON.parse(readFileSync(new URL(`${file}.json`, dir), 'utf8'));
     metadata[entry.code] = entry;
   }

@@ -1,0 +1,80 @@
+---
+title: Combobox
+description: One choice from a long list, found by typing.
+---
+
+## Overview
+
+Combobox takes one choice from a list too long to scroll: a team, a player, a club. People type part of a name, and the list narrows to the options that contain it (0096). Status: Alpha on web, iOS and Android.
+
+```tsx
+import { Combobox } from '@squilp/react'; // or '@squilp/react-native'
+
+<Combobox
+  label="Team"
+  options={teams.map((team) => ({ value: team.id, label: team.name }))}
+  value={teamId}
+  onValueChange={setTeamId}
+  error={teamError}
+  required
+/>
+```
+
+## When to use
+
+- For one choice from a long list, when people know what they are looking for. For a short list people browse, use Select; for five or fewer options, Radio group; for free text with suggestions, Search field.
+- With options whose labels are easy to tell apart, since the label is all people see and type.
+
+## Anatomy
+
+The label (`label-md`), an asterisk when required, the description (`body-sm`, muted), then the box with the choice, what was typed or the placeholder (`body-md`) and the `expand` icon. Under the box, the error with the `error` icon. Open, the list: a panel under the box with one row per matching option, the highlighted one outlined, the chosen one marked with `confirm`. When nothing matches it says "No matches".
+
+## Variants and states
+
+- **size:** `sm`, `md` (default) or `lg`, from `size.control`. On iOS and Android it is never shorter than `size.target.min`.
+- **Open:** the list under the box on the web, at most eight options tall; on iOS and Android, a search box and the list at the bottom of the screen.
+- **Focus, error and disabled:** as Text field.
+
+## Platform notes
+
+- **Web:** a text box with the combobox role and a list box, written to the ARIA pattern. Only an option can be chosen: leaving the field puts back the last choice, unless the text was emptied, which clears it, or matches a label exactly. `name` sends the chosen value with a form.
+- **iOS and Android:** a button named by the label, whose value is the choice. It opens a search box, focused, above the list of options, shared with Select. It moves onto Sheet in wave 3.
+- Screenshots come with the Beta release.
+
+## Accessibility
+
+- **Role:** on the web, a combo box controlling a list box of options; on iOS and Android, a button, then a search box and radios.
+- **Announced:** the label and the choice or placeholder, then the description and the error; "required" when required. How many options match, as the list narrows, and on the web each highlighted option.
+- **Keyboard (web):** typing opens and narrows the list; Down and Up move the highlight, Alt+Down opens it without moving; Enter chooses; Escape closes the list, then clears the text.
+- **Test record:** not tested yet.
+
+## Tokens
+
+As Select, with `color.background.subtle.hover` for the highlighted option, `color.text.on-accent-subtle` for the chosen one and `size.control.sm` for each option's height.
+
+## API
+
+| Prop | Values | Default | Notes |
+| --- | --- | --- | --- |
+| `label` | string | Required | The visible label and the field's name |
+| `options` | `{ value, label, disabled }[]` | Required | In the order shown |
+| `value` | string | None | When the parent controls the choice; `""` is none |
+| `defaultValue` | string | `""` | When the field keeps its own |
+| `onValueChange` | function | None | Called with the chosen value |
+| `description` | string | None | Help under the label |
+| `error` | string | None | What is wrong and how to fix it |
+| `placeholder` | string | "Type to search" | |
+| `size` | `sm`, `md`, `lg` | `md` | |
+| `required` | boolean | `false` | |
+| `disabled` | boolean | `false` | |
+| `name` | string | None | Web only |
+
+## Do and don't
+
+- **Do** order options as people expect; the list keeps that order as it narrows.
+- **Don't** use Combobox for a list people need to see whole; use Select or Radio group.
+- **Don't** use it for free text; only an option can be chosen.
+
+## Changelog
+
+- First version, at Alpha.

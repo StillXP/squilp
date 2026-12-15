@@ -25,3 +25,4 @@ export { type PopoverProps } from './popover.js';
 export { textFieldAutoCompletes, textFieldSizes, textFieldTypes, textFieldWords, type TextFieldAutoComplete, type TextFieldProps, type TextFieldSize, type TextFieldType } from './text-field.js';
 export { textAreaNearLimit, textAreaWords, type TextAreaProps } from './text-area.js';
 export { selectSizes, selectWords, type SelectOption, type SelectProps, type SelectSize } from './select.js';
+export { comboboxMatches, comboboxWords, type ComboboxProps } from './combobox.js';

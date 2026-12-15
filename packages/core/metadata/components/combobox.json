@@ -1,0 +1,192 @@
+{
+  "$schema": "../component.schema.json",
+  "name": "Combobox",
+  "code": "Combobox",
+  "category": "Inputs",
+  "summary": "One choice from a long list, found by typing, such as a team or a player.",
+  "status": "alpha",
+  "platforms": {
+    "web": {
+      "supported": true
+    },
+    "ios": {
+      "supported": true
+    },
+    "android": {
+      "supported": true
+    }
+  },
+  "usage": {
+    "when": [
+      "For one choice from a list too long to scroll: teams, players, clubs, countries.",
+      "When people know what they are looking for and can type part of its name.",
+      "With a label that says what to choose, and options whose labels are easy to tell apart."
+    ],
+    "whenNot": [
+      {
+        "situation": "A short list, or one people browse rather than search.",
+        "instead": "Select"
+      },
+      {
+        "situation": "Five or fewer options that should all be seen.",
+        "instead": "Radio group"
+      },
+      {
+        "situation": "Free text with suggestions, such as a search box.",
+        "instead": "Search field"
+      }
+    ]
+  },
+  "tokens": [
+    "color.text.default",
+    "color.text.muted",
+    "color.text.danger",
+    "color.text.disabled",
+    "color.background.raised",
+    "color.background.disabled",
+    "color.border.strong",
+    "color.border.focus",
+    "color.border.danger",
+    "color.border.disabled",
+    "border.width.thin",
+    "border.width.thick",
+    "radius.control",
+    "size.control.sm",
+    "size.control.md",
+    "size.control.lg",
+    "space.inset.sm",
+    "space.inset.md",
+    "space.inline.xs",
+    "space.stack.xs",
+    "text.label.md",
+    "text.body.md",
+    "text.body.sm",
+    "color.background.overlay",
+    "color.background.accent-subtle",
+    "color.border.default",
+    "radius.container",
+    "elevation.overlay",
+    "size.target.min",
+    "size.icon.md",
+    "color.background.subtle.hover"
+  ],
+  "accessibility": {
+    "role": "On the web, a text box with the combobox role and a list box of options, named by its visible label. On iOS and Android, a button that opens a search box and a list of options, each a radio.",
+    "keyboard": [
+      {
+        "keys": "Tab and Shift+Tab",
+        "action": "Move to and from the field. Leaving it without choosing puts back the last choice."
+      },
+      {
+        "keys": "Typing",
+        "action": "Narrows the list to the options whose labels contain the words, and opens it."
+      },
+      {
+        "keys": "Down and Up arrows",
+        "action": "Open the list and move through the options. Alt+Down opens it without moving."
+      },
+      {
+        "keys": "Enter",
+        "action": "Chooses the highlighted option and closes the list."
+      },
+      {
+        "keys": "Escape",
+        "action": "Closes the list; a second Escape clears what was typed."
+      }
+    ],
+    "announced": [
+      "Its label, \"combo box\", and the choice or the placeholder.",
+      "Then the description and the error; \"required\" when required.",
+      "How many options match, as the list narrows, and each highlighted option."
+    ],
+    "tests": []
+  },
+  "api": {
+    "props": [
+      {
+        "name": "label",
+        "type": "string",
+        "required": true,
+        "description": "The visible label, which is also the field's name."
+      },
+      {
+        "name": "options",
+        "type": "SelectOption[]",
+        "required": true,
+        "description": "The choices, in the order shown. Typing narrows them to the labels that contain the words."
+      },
+      {
+        "name": "value",
+        "type": "string",
+        "required": false,
+        "description": "The chosen value, when the parent controls it. \"\" is no choice."
+      },
+      {
+        "name": "defaultValue",
+        "type": "string",
+        "default": "\"\"",
+        "required": false,
+        "description": "The first chosen value, when the field keeps its own. \"\" is no choice."
+      },
+      {
+        "name": "onValueChange",
+        "type": "(value: string) => void",
+        "required": false,
+        "description": "Called with the chosen value."
+      },
+      {
+        "name": "description",
+        "type": "string",
+        "required": false,
+        "description": "Help under the label. Screen readers read it after the name."
+      },
+      {
+        "name": "error",
+        "type": "string",
+        "required": false,
+        "description": "What is wrong and how to fix it. It turns the field red, sits under it and is announced."
+      },
+      {
+        "name": "placeholder",
+        "type": "string",
+        "required": false,
+        "description": "What the field shows before a choice. Defaults to \"Type to search\"."
+      },
+      {
+        "name": "size",
+        "type": "string",
+        "values": [
+          "sm",
+          "md",
+          "lg"
+        ],
+        "default": "md",
+        "required": false,
+        "description": "The field's height, from size.control."
+      },
+      {
+        "name": "required",
+        "type": "boolean",
+        "default": false,
+        "required": false,
+        "description": "Whether a choice must be made. It shows an asterisk, and screen readers say \"required\"."
+      },
+      {
+        "name": "disabled",
+        "type": "boolean",
+        "default": false,
+        "required": false,
+        "description": "Whether the field is turned off."
+      },
+      {
+        "name": "name",
+        "type": "string",
+        "required": false,
+        "description": "The field's name in a form. It sends the chosen value.",
+        "platformOnly": [
+          "web"
+        ]
+      }
+    ]
+  }
+}

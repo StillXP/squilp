@@ -19,7 +19,8 @@ description: The components Squilp ships, and their status on each platform.
 | [Text field](/components/text-field/) | Alpha | Web, iOS, Android |
 | [Text area](/components/text-area/) | Alpha | Web, iOS, Android |
 | [Select](/components/select/) | Alpha | Web, iOS, Android |
+| [Combobox](/components/combobox/) | Alpha | Web, iOS, Android |
 
-That completes the first wave. The second, Inputs, has begun with Text field, Text area and Select.
+That completes the first wave. The second, Inputs, has begun with Text field, Text area, Select and Combobox.
 
 Every component gets a page here before it reaches Beta. Each page follows the same template: overview, when to use, anatomy, variants and states, platform notes, accessibility, tokens, API, do and don't, and changelog.
