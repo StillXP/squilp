@@ -1,0 +1,119 @@
+{
+  "$schema": "../component.schema.json",
+  "name": "Switch",
+  "code": "Switch",
+  "category": "Inputs",
+  "summary": "A setting people turn on or off, which takes effect at once.",
+  "status": "alpha",
+  "platforms": {
+    "web": {
+      "supported": true
+    },
+    "ios": {
+      "supported": true
+    },
+    "android": {
+      "supported": true
+    }
+  },
+  "usage": {
+    "when": [
+      "For a setting that takes effect the moment it is switched, such as showing scores live.",
+      "With a label that names the setting, so that on means it is on.",
+      "In a list of settings, one switch to a row."
+    ],
+    "whenNot": [
+      {
+        "situation": "A yes or no that takes effect when a form is sent.",
+        "instead": "Checkbox"
+      },
+      {
+        "situation": "One choice from a few options.",
+        "instead": "Radio group"
+      }
+    ]
+  },
+  "tokens": [
+    "color.text.default",
+    "color.text.muted",
+    "color.text.disabled",
+    "color.background.raised",
+    "color.background.accent",
+    "color.background.disabled",
+    "color.border.strong",
+    "color.border.accent",
+    "color.border.disabled",
+    "color.border.focus",
+    "border.width.thin",
+    "border.width.thick",
+    "radius.pill",
+    "size.icon.lg",
+    "size.icon.sm",
+    "size.target.min",
+    "space.inline.md",
+    "motion.duration.fast",
+    "motion.easing.standard",
+    "text.body.md",
+    "text.body.sm"
+  ],
+  "accessibility": {
+    "role": "A switch, named by its visible label: the browser’s own checkbox with the switch role on the web, a pressable with the switch role on iOS and Android.",
+    "keyboard": [
+      {
+        "keys": "Tab and Shift+Tab",
+        "action": "Move to and from the switch."
+      },
+      {
+        "keys": "Space",
+        "action": "Turns it on or off."
+      }
+    ],
+    "announced": [
+      "Its label, \"switch\", and \"on\" or \"off\".",
+      "Then the description."
+    ],
+    "tests": []
+  },
+  "api": {
+    "props": [
+      {
+        "name": "label",
+        "type": "string",
+        "required": true,
+        "description": "The visible label before the switch, which is also its name."
+      },
+      {
+        "name": "checked",
+        "type": "boolean",
+        "required": false,
+        "description": "Whether it is on, when the parent controls it."
+      },
+      {
+        "name": "defaultChecked",
+        "type": "boolean",
+        "default": false,
+        "required": false,
+        "description": "Whether it starts on, when it keeps its own state."
+      },
+      {
+        "name": "onCheckedChange",
+        "type": "(checked: boolean) => void",
+        "required": false,
+        "description": "Called with the new state when it is pressed."
+      },
+      {
+        "name": "description",
+        "type": "string",
+        "required": false,
+        "description": "Help under the label. Screen readers read it after the name."
+      },
+      {
+        "name": "disabled",
+        "type": "boolean",
+        "default": false,
+        "required": false,
+        "description": "Whether it is turned off."
+      }
+    ]
+  }
+}

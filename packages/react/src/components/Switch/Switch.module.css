@@ -1,0 +1,98 @@
+/*
+ * The label, then the switch at the end of the row (0099). The track is
+ * size.icon.lg tall and twice as wide, a pill with a thick border; the thumb is
+ * size.icon.sm, centered, and moves by size.icon.lg when on. Off, the border
+ * and thumb are color.border.strong; on, the track fills with the accent and
+ * the thumb is raised. The invisible input covers the track, and the row is at
+ * least size.target.min tall. Motion durations are 0 when people reduce motion.
+ */
+.switch {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: var(--squilp-space-inline-md);
+  min-block-size: var(--squilp-size-target-min);
+}
+
+.label {
+  color: var(--squilp-color-text-default);
+  cursor: pointer;
+}
+
+.control {
+  position: relative;
+  display: flex;
+}
+
+.input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.track {
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  inline-size: calc(var(--squilp-size-icon-lg) * 2);
+  block-size: var(--squilp-size-icon-lg);
+  padding-inline: calc((var(--squilp-size-icon-lg) - 2 * var(--squilp-border-width-thick) - var(--squilp-size-icon-sm)) / 2);
+  border: var(--squilp-border-width-thick) solid var(--squilp-color-border-strong);
+  border-radius: var(--squilp-radius-pill);
+  background-color: var(--squilp-color-background-raised);
+  transition: background-color var(--squilp-motion-duration-fast) var(--squilp-motion-easing-standard),
+    border-color var(--squilp-motion-duration-fast) var(--squilp-motion-easing-standard);
+}
+
+.thumb {
+  inline-size: var(--squilp-size-icon-sm);
+  block-size: var(--squilp-size-icon-sm);
+  border-radius: var(--squilp-radius-pill);
+  background-color: var(--squilp-color-border-strong);
+  transition: transform var(--squilp-motion-duration-fast) var(--squilp-motion-easing-standard);
+}
+
+.input:checked + .track {
+  border-color: var(--squilp-color-border-accent);
+  background-color: var(--squilp-color-background-accent);
+}
+
+.input:checked + .track .thumb {
+  background-color: var(--squilp-color-background-raised);
+  transform: translateX(var(--squilp-size-icon-lg));
+}
+
+/* Right to left, the thumb moves the other way. */
+.switch:dir(rtl) .input:checked + .track .thumb {
+  transform: translateX(calc(-1 * var(--squilp-size-icon-lg)));
+}
+
+.input:focus-visible + .track {
+  outline: var(--squilp-border-width-thick) solid var(--squilp-color-border-focus);
+  outline-offset: var(--squilp-border-width-thin);
+}
+
+.input:disabled {
+  cursor: not-allowed;
+}
+
+.input:disabled + .track {
+  border-color: var(--squilp-color-border-disabled);
+  background-color: var(--squilp-color-background-disabled);
+}
+
+.input:disabled + .track .thumb {
+  background-color: var(--squilp-color-text-disabled);
+}
+
+.disabled .label {
+  color: var(--squilp-color-text-disabled);
+  cursor: not-allowed;
+}
+
+.description {
+  grid-column: 1;
+  color: var(--squilp-color-text-muted);
+}

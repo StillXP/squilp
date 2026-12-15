@@ -224,6 +224,20 @@ export default {
   metadata: { nestable: true },
 }`);
 
+  // state is Figma's alone (0099).
+  add('Switch.figma.js', 'Switch', 'Switch', `
+const label = instance.getString('label')
+const checked = instance.getEnum('checked', { true: true, false: false })
+const disabled = instance.getEnum('disabled', { true: true, false: false })
+const description = instance.getBoolean('showDescription') ? instance.getString('description') : undefined
+
+export default {
+  example: figma.code\`<Switch label="\${label}"\${checked ? ' defaultChecked' : ''}\${description ? \` description="\${description}"\` : ''}\${disabled ? ' disabled' : ''} />\`,
+  imports: [${JSON.stringify(IMPORT('Switch'))}],
+  id: 'switch',
+  metadata: { nestable: true },
+}`);
+
   // invalid is Figma's alone (0098): it draws the error, which code shows when
   // error is set. Each option is an exposed Radio instance, so its label and
   // checked are read from it, and values are made from the labels.
