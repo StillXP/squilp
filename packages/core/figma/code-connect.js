@@ -100,7 +100,8 @@ export default {
   example: figma.code\`<Icon name="\${name}"\${size === '${iconSize.default}' ? '' : \` size="\${size}"\`}\${filled ? ' filled' : ''} />\`,
   imports: [${JSON.stringify(IMPORT('Icon'))}],
   id: 'icon',
-  metadata: { nestable: true },
+  // name and filled, for templates that hold an Icon, such as Empty state's.
+  metadata: { nestable: true, props: { name, filled } },
 }`);
 
   // align, justify and wrap are the slot's auto layout, not properties (0072),
@@ -222,6 +223,26 @@ export default {
   imports: [${JSON.stringify(IMPORT('Link'))}],
   id: 'link',
   metadata: { nestable: true },
+}`);
+
+  // The exposed icon gives icon through its own template's name; headingLevel is written in the handoff (0114).
+  add('EmptyState.figma.js', 'Empty state', 'EmptyState', `
+const title = instance.getString('title')
+const description = instance.getBoolean('showDescription') ? instance.getString('description') : undefined
+const icon = instance.getBoolean('showIcon') ? instance.findInstance('icon') : undefined
+const glyph = icon && icon.type === 'INSTANCE' ? icon.executeTemplate().metadata.props.name : undefined
+const action = instance.getSlot('action')
+
+export default {
+  example: figma.code\`<EmptyState
+  title=\${JSON.stringify(title)}\${description ? \`
+  description=\${JSON.stringify(description)}\` : ''}\${glyph ? \`
+  icon="\${glyph}"\` : ''}
+  action={<>\${action}</>}
+/>\`,
+  imports: [${JSON.stringify(IMPORT('EmptyState'))}],
+  id: 'empty-state',
+  metadata: { nestable: false },
 }`);
 
   // showRemove writes onRemove as a placeholder; icon is written in the handoff (0113).

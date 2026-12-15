@@ -277,6 +277,13 @@ export const figmaProps = {
     icon: { figma: '(none)', figmaType: 'Write it in the handoff', status: 'Code only', notes: 'Figma draws each status tone\u2019s own icon.' },
     onRemove: { figma: 'showRemove', property: 'showRemove', status: 'Differs', notes: 'Figma shows the remove button; code shows it when onRemove is set.' },
   },
+  EmptyState: {
+    title: { figma: 'title', property: 'title', status: 'Aligned', notes: 'Same name.' },
+    description: { figma: 'description', property: 'description', status: 'Aligned', notes: 'Same name. Turn off showDescription for none.' },
+    icon: { figma: 'icon', figmaType: 'Exposed Icon instance', status: 'Differs', notes: 'Swap name on the exposed icon; turn off showIcon for none.' },
+    action: { figma: 'action', property: 'action', status: 'Aligned', notes: 'A slot: put one Button in it, or empty it.' },
+    headingLevel: { figma: '(none)', figmaType: 'Write it in the handoff', status: 'Code only', notes: 'The title\u2019s level in the outline, 2 by default.' },
+  },
   Select: {
     label: { figma: 'label', property: 'label', status: 'Aligned', notes: 'Same name. The visible label, which is also the name.' },
     options: { figma: '(none)', figmaType: 'Not modelled', status: 'Code only', notes: 'The list is the browser\u2019s or the phone\u2019s. Write the options in the handoff.' },
@@ -746,6 +753,18 @@ export function pages({ metadata, icons, lists, version }) {
       glyphs: { info: 'info', success: 'success', warning: 'warning', danger: 'error' },
       sample: { label: 'Division 1', filters: ['Division 1', 'Women', 'Saturday'] },
     },
+    {
+      ...base('EmptyState'),
+      name: 'Empty state',
+      page: 'Empty state',
+      kind: 'emptystate',
+      // Figma's own: code is centered in its region, at most size.overlay.md wide.
+      variants: [
+        { screen: 'regular', width: 'size/overlay/md' },
+        { screen: 'compact', width: 'size/overlay/sm' },
+      ],
+      sample: { title: 'No matches yet', description: 'The schedule is published on Friday.', glyph: 'date', action: 'Refresh' },
+    },
   ];
 }
 
@@ -899,7 +918,7 @@ async function inFigma(PAGE) {
   }
   // #end
 
-  // #kinds grid,text,heading,icon,stack,button,iconbutton,buttongroup,link,card,popover,textfield,textarea,select,combobox,checkbox,radiogroup,switch,slider,searchfield,spinner,progressbar,badge,skeleton,alert,tooltip,toast,dialog,sheet,divider,avatar,tag
+  // #kinds grid,text,heading,icon,stack,button,iconbutton,buttongroup,link,card,popover,textfield,textarea,select,combobox,checkbox,radiogroup,switch,slider,searchfield,spinner,progressbar,badge,skeleton,alert,tooltip,toast,dialog,sheet,divider,avatar,tag,emptystate
   // The component pages of other components, for instances (Stack's samples).
   const setOn = async (pageName, setName) => {
     const other = figma.root.children.find((candidate) => candidate.name === pageName);
@@ -1102,7 +1121,7 @@ async function inFigma(PAGE) {
   };
   // #end
 
-  // #kinds stack,button,iconbutton,buttongroup,link,card,popover,textfield,textarea,select,combobox,checkbox,radiogroup,switch,slider,searchfield,spinner,progressbar,badge,skeleton,alert,tooltip,toast,dialog,sheet,divider,avatar,tag
+  // #kinds stack,button,iconbutton,buttongroup,link,card,popover,textfield,textarea,select,combobox,checkbox,radiogroup,switch,slider,searchfield,spinner,progressbar,badge,skeleton,alert,tooltip,toast,dialog,sheet,divider,avatar,tag,emptystate
   // A grid with one row per value of the first properties (parts of them), for
   // sets whose variants differ in size so much that wrapping mixes the rows.
   const arrangeRows = (set, parts = 1) => {
@@ -2020,6 +2039,95 @@ async function inFigma(PAGE) {
         area.appendChild(row);
         row.appendChild(closed.createInstance());
         row.appendChild(opened.createInstance());
+      }),
+    );
+  }
+  // #end
+
+  // #kinds emptystate
+  // Empty state: an exposed Icon at size/icon/xl in color/text/muted, a
+  // heading/sm title, a body/md description in muted, and an action slot,
+  // centered (0114). screen is Figma's: the width it is drawn at.
+  if (PAGE.kind === 'emptystate') {
+    column1.push(await docs());
+    const iconSet = await setOn('Icon', 'Icon');
+    const glyph = (await setOn('Icon', `Icons/${PAGE.sample.glyph}`)).defaultVariant;
+    const buttons = await setOn('Button', 'Button');
+    const variantName = (entry) => `screen=${entry.screen}`;
+    const set = await upsertSet(
+      PAGE.name,
+      PAGE.variants.map((entry) => ({
+        name: variantName(entry),
+        build: async (component) => {
+          component.layoutMode = 'VERTICAL';
+          component.primaryAxisSizingMode = 'AUTO';
+          component.counterAxisSizingMode = 'FIXED';
+          component.counterAxisAlignItems = 'CENTER';
+          bind(component, ['width'], entry.width);
+          bind(component, ['itemSpacing'], 'space/stack/md');
+          pad(component, 'space/inset/lg');
+          component.fills = [];
+          component.strokes = [];
+          for (const extra of component.children.filter((node) => node.type !== 'SLOT')) extra.remove();
+          const mark = iconSet.children.find((node) => node.name === 'size=xl').createInstance();
+          mark.name = 'icon';
+          mark.setProperties({ [propertyKey(iconSet, 'name')]: glyph.id });
+          for (const shape of mark.findAll((node) => node.name === 'glyph')) shape.fills = [paint('color/text/muted')];
+          component.insertChild(0, mark);
+          mark.isExposedInstance = true;
+          const words = column('words', 'space/stack/xs');
+          words.counterAxisAlignItems = 'CENTER';
+          component.insertChild(1, words);
+          words.layoutSizingHorizontal = 'FILL';
+          const title = await paragraph(words, PAGE.sample.title, 'heading/sm', 'color/text/default', 'title');
+          title.textAlignHorizontal = 'CENTER';
+          const description = await paragraph(words, PAGE.sample.description, 'body/md', 'color/text/muted', 'description');
+          description.textAlignHorizontal = 'CENTER';
+          let action = component.findChild((node) => node.type === 'SLOT' && node.name === 'action');
+          if (!action) {
+            action = component.createSlot();
+            action.name = 'action';
+          }
+          action.layoutMode = 'HORIZONTAL';
+          action.primaryAxisSizingMode = 'AUTO';
+          action.counterAxisSizingMode = 'AUTO';
+          action.fills = [];
+          clear(action);
+          const button = buttons.children.find((node) => node.name === 'variant=secondary, size=md, state=default, disabled=false, loading=false').createInstance();
+          button.setProperties({ [propertyKey(buttons, 'children')]: PAGE.sample.action });
+          action.appendChild(button);
+          component.insertChild(2, action);
+        },
+      })),
+      page,
+      `${PAGE.docs.summary} Write the title and description, swap the icon's name, and put one Button in the action slot or empty it. Write the heading level in the handoff. screen is Figma's. ${PAGE.docs.link}`,
+    );
+    const ensure = (name, type, defaultValue) => {
+      const key = propertyKey(set, name);
+      if (key) {
+        set.editComponentProperty(key, { defaultValue });
+        return key;
+      }
+      return set.addComponentProperty(name, type, defaultValue);
+    };
+    const keys = {
+      title: ensure('title', 'TEXT', PAGE.sample.title),
+      description: ensure('description', 'TEXT', PAGE.sample.description),
+      showDescription: ensure('showDescription', 'BOOLEAN', true),
+      showIcon: ensure('showIcon', 'BOOLEAN', true),
+    };
+    for (const component of set.children) {
+      component.findOne((node) => node.name === 'title').componentPropertyReferences = { characters: keys.title };
+      component.findOne((node) => node.name === 'description').componentPropertyReferences = { characters: keys.description, visible: keys.showDescription };
+      component.findChild((node) => node.name === 'icon').componentPropertyReferences = { visible: keys.showIcon };
+    }
+    arrangeRows(set, 1);
+    componentNode = set;
+    column1.push(set);
+    propsFrame = await props(set);
+    column1.push(
+      await prototype(async (area) => {
+        area.appendChild(set.children.find((node) => node.name === variantName({ screen: 'regular' })).createInstance());
       }),
     );
   }
@@ -4587,7 +4695,7 @@ async function inFigma(PAGE) {
   }
   // #end
 
-  // #kinds grid,text,heading,icon,stack,button,iconbutton,buttongroup,link,card,popover,textfield,textarea,select,combobox,checkbox,radiogroup,switch,slider,searchfield,spinner,progressbar,badge,skeleton,alert,tooltip,toast,dialog,sheet,divider,avatar,tag
+  // #kinds grid,text,heading,icon,stack,button,iconbutton,buttongroup,link,card,popover,textfield,textarea,select,combobox,checkbox,radiogroup,switch,slider,searchfield,spinner,progressbar,badge,skeleton,alert,tooltip,toast,dialog,sheet,divider,avatar,tag,emptystate
   let y = 0;
   for (const node of column1) {
     node.x = 0;
@@ -4662,7 +4770,7 @@ export function pageScript(page) {
 export async function loadInputs() {
   const dir = new URL('../metadata/components/', import.meta.url);
   const metadata = {};
-  for (const file of ['alert', 'avatar', 'badge', 'button', 'button-group', 'grid', 'heading', 'icon', 'icon-button', 'link', 'card', 'checkbox', 'combobox', 'dialog', 'divider', 'popover', 'progress-bar', 'radio-group', 'search-field', 'select', 'sheet', 'skeleton', 'slider', 'spinner', 'stack', 'switch', 'tag', 'text', 'text-area', 'text-field', 'toast', 'tooltip']) {
+  for (const file of ['alert', 'avatar', 'badge', 'button', 'button-group', 'grid', 'heading', 'icon', 'icon-button', 'link', 'card', 'checkbox', 'combobox', 'dialog', 'divider', 'empty-state', 'popover', 'progress-bar', 'radio-group', 'search-field', 'select', 'sheet', 'skeleton', 'slider', 'spinner', 'stack', 'switch', 'tag', 'text', 'text-area', 'text-field', 'toast', 'tooltip']) {
     const entry = JSON.parse(readFileSync(new URL(`${file}.json`, dir), 'utf8'));
     metadata[entry.code] = entry;
   }

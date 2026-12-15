@@ -1,0 +1,65 @@
+---
+title: Empty state
+description: What a page or a region shows when it has nothing to show yet.
+---
+
+## Overview
+
+Empty state fills the place of a list, a table or a page that has nothing in it yet, and says why or what comes next (0114). Status: Alpha on web, iOS and Android.
+
+```tsx
+import { Button, EmptyState } from '@squilp/react'; // or '@squilp/react-native'
+
+<EmptyState title="No teams in this division" description="Add the first team to start the pool." icon="team" action={<Button>Add a team</Button>} />
+```
+
+## When to use
+
+- Where a list, a table or a page would be, before it has anything.
+- After a search or filter that found nothing, with a way to clear it.
+- When loading it failed, use Alert. While it loads, use Skeleton or Spinner.
+
+## Anatomy
+
+Centered, at most `size.overlay.md` wide: a muted icon, the title as a heading, a sentence in muted text, and one action.
+
+## Variants and states
+
+- **With or without** the icon, the description and the action.
+- **Heading level:** 2 by default; set `headingLevel` to fit the page's outline, such as 3 inside a section.
+
+## Platform notes
+
+- **Web and iOS and Android** build it from Icon, Heading, Text and the action you pass.
+- Screenshots come with the Beta release.
+
+## Accessibility
+
+- **Role:** the title is a heading at `headingLevel`; the icon is decorative.
+- **Announced:** the title as a heading, then the description.
+- **Keyboard:** Tab reaches the action, when there is one.
+- **Test record:** not tested yet.
+
+## Tokens
+
+`color.text.default`, `color.text.muted`, `size.icon.xl`, `size.overlay.md`, `space.stack.xs`, `space.stack.md`, `space.inset.lg`, and the `heading.sm` and `body.md` text styles.
+
+## API
+
+| Prop | Values | Default | Notes |
+| --- | --- | --- | --- |
+| `title` | string | required | What is empty |
+| `description` | string | none | Why, or what comes next |
+| `icon` | an icon name | none | Decorative |
+| `action` | node | none | One way forward, such as a Button |
+| `headingLevel` | 1 to 6 | 2 | The title's level in the outline |
+
+## Do and don't
+
+- **Do** say what comes next, not only that it is empty.
+- **Do** offer one action at most.
+- **Don't** use it for an error; use Alert.
+
+## Changelog
+
+- First version, at Alpha.

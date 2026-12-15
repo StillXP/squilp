@@ -1,0 +1,137 @@
+{
+  "$schema": "../component.schema.json",
+  "name": "Empty state",
+  "code": "EmptyState",
+  "category": "Data display",
+  "summary": "What a page or a region shows when it has nothing to show yet.",
+  "status": "alpha",
+  "platforms": {
+    "web": {
+      "supported": true
+    },
+    "ios": {
+      "supported": true
+    },
+    "android": {
+      "supported": true
+    }
+  },
+  "usage": {
+    "when": [
+      "Where a list, a table or a page would be, before it has anything: \"No matches yet\".",
+      "With a sentence that says why or what comes next, and one way forward when there is one.",
+      "After a search or filter that found nothing, with a way to clear it."
+    ],
+    "whenNot": [
+      {
+        "situation": "Something went wrong loading it.",
+        "instead": "Alert"
+      },
+      {
+        "situation": "It is still loading.",
+        "instead": "Skeleton or Spinner"
+      }
+    ]
+  },
+  "tokens": [
+    "color.text.default",
+    "color.text.muted",
+    "size.icon.xl",
+    "size.overlay.md",
+    "space.stack.xs",
+    "space.stack.md",
+    "space.inset.lg",
+    "text.heading.sm",
+    "text.body.md"
+  ],
+  "accessibility": {
+    "role": "A heading at headingLevel, then text; the icon is decorative.",
+    "keyboard": [
+      {
+        "keys": "Tab",
+        "action": "Moves to the action, when there is one."
+      }
+    ],
+    "announced": [
+      "The title as a heading, then the description."
+    ],
+    "tests": []
+  },
+  "api": {
+    "props": [
+      {
+        "name": "title",
+        "type": "string",
+        "required": true,
+        "description": "What is empty, as a heading: \"No matches yet\"."
+      },
+      {
+        "name": "description",
+        "type": "string",
+        "required": false,
+        "description": "Why, or what comes next, in a sentence: \"The schedule is published on Friday.\""
+      },
+      {
+        "name": "icon",
+        "type": "string",
+        "values": [
+          "add",
+          "back",
+          "close",
+          "confirm",
+          "date",
+          "download",
+          "edit",
+          "error",
+          "expand",
+          "external",
+          "favorite",
+          "filter",
+          "hide",
+          "info",
+          "location",
+          "menu",
+          "mixed",
+          "more",
+          "next",
+          "notifications",
+          "person",
+          "previous",
+          "remove",
+          "search",
+          "settings",
+          "share",
+          "show",
+          "sort",
+          "success",
+          "team",
+          "time",
+          "warning"
+        ],
+        "required": false,
+        "description": "A picture of what is missing, drawn large and muted. It is decorative."
+      },
+      {
+        "name": "action",
+        "type": "ReactNode",
+        "required": false,
+        "description": "One way forward, such as a Button: \"Add a team\"."
+      },
+      {
+        "name": "headingLevel",
+        "type": "number",
+        "values": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "default": 2,
+        "required": false,
+        "description": "The title's level in the page's outline."
+      }
+    ]
+  }
+}
