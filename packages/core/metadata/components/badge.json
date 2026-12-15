@@ -1,0 +1,185 @@
+{
+  "$schema": "../component.schema.json",
+  "name": "Badge",
+  "code": "Badge",
+  "category": "Feedback",
+  "summary": "A short status label, such as \"Final\", \"Live\" or \"Clinched\".",
+  "status": "alpha",
+  "platforms": {
+    "web": {
+      "supported": true
+    },
+    "ios": {
+      "supported": true
+    },
+    "android": {
+      "supported": true
+    }
+  },
+  "usage": {
+    "when": [
+      "For the status of a match, team or row: one or two words.",
+      "With live for a match in play, which says \"Live\" in words.",
+      "Solid for the one badge on a card that must stand out; subtle for the rest."
+    ],
+    "whenNot": [
+      {
+        "situation": "A filter people can remove, or a label people pick.",
+        "instead": "Tag"
+      },
+      {
+        "situation": "A message about the page or a form.",
+        "instead": "Alert"
+      },
+      {
+        "situation": "Anything people press.",
+        "instead": "Button"
+      }
+    ]
+  },
+  "tokens": [
+    "color.background.subtle",
+    "color.text.default",
+    "color.border.strong",
+    "color.background.accent-subtle",
+    "color.text.on-accent-subtle",
+    "color.background.accent",
+    "color.text.on-accent",
+    "color.background.info-subtle",
+    "color.text.info",
+    "color.background.info",
+    "color.text.on-info",
+    "color.background.success-subtle",
+    "color.text.success",
+    "color.background.success",
+    "color.text.on-success",
+    "color.background.warning-subtle",
+    "color.text.warning",
+    "color.background.warning",
+    "color.text.on-warning",
+    "color.background.danger-subtle",
+    "color.text.danger",
+    "color.background.danger",
+    "color.text.on-danger",
+    "color.text.live",
+    "color.background.live",
+    "color.text.on-live",
+    "border.width.thin",
+    "radius.pill",
+    "space.inline.xs",
+    "space.inline.sm",
+    "space.stack.xs",
+    "size.icon.sm",
+    "text.label.sm",
+    "text.label.md"
+  ],
+  "accessibility": {
+    "role": "Plain text: a span on the web, a view with text on iOS and Android. Its icon is decorative.",
+    "keyboard": [
+      {
+        "keys": "Tab",
+        "action": "Passes over it: it is not focusable."
+      }
+    ],
+    "announced": [
+      "Its words, as part of the text around it.",
+      "Status tones show an icon and live says \"Live\", so no meaning rests on color alone."
+    ],
+    "tests": []
+  },
+  "api": {
+    "props": [
+      {
+        "name": "children",
+        "type": "string",
+        "required": true,
+        "description": "The words, one or two, such as \"Final\" or \"Live\"."
+      },
+      {
+        "name": "tone",
+        "type": "string",
+        "values": [
+          "neutral",
+          "accent",
+          "info",
+          "success",
+          "warning",
+          "danger",
+          "live"
+        ],
+        "default": "neutral",
+        "required": false,
+        "description": "The color role."
+      },
+      {
+        "name": "variant",
+        "type": "string",
+        "values": [
+          "subtle",
+          "solid"
+        ],
+        "default": "subtle",
+        "required": false,
+        "description": "subtle is a tinted background; solid is the full color, for one badge that must stand out."
+      },
+      {
+        "name": "size",
+        "type": "string",
+        "values": [
+          "sm",
+          "md"
+        ],
+        "default": "md",
+        "required": false,
+        "description": "The size."
+      },
+      {
+        "name": "icon",
+        "type": "string",
+        "values": [
+          "add",
+          "back",
+          "close",
+          "confirm",
+          "date",
+          "download",
+          "edit",
+          "error",
+          "expand",
+          "external",
+          "favorite",
+          "filter",
+          "hide",
+          "info",
+          "location",
+          "menu",
+          "mixed",
+          "more",
+          "next",
+          "notifications",
+          "person",
+          "previous",
+          "remove",
+          "search",
+          "settings",
+          "share",
+          "show",
+          "sort",
+          "success",
+          "team",
+          "time",
+          "warning"
+        ],
+        "required": false,
+        "description": "An icon before the words, in place of the status tone's own."
+      },
+      {
+        "name": "showIcon",
+        "type": "boolean",
+        "default": true,
+        "required": false,
+        "description": "Shows the icon. Turn it off only when the words say the status alone."
+      }
+    ]
+  }
+}

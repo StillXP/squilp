@@ -1,0 +1,71 @@
+---
+title: Badge
+description: A short status label, such as "Final", "Live" or "Clinched".
+---
+
+## Overview
+
+Badge labels a status in one or two words (0104). Status: Alpha on web, iOS and Android.
+
+```tsx
+import { Badge } from '@squilp/react'; // or '@squilp/react-native'
+
+<Badge tone="live" variant="solid">Live</Badge>
+<Badge>Final</Badge>
+<Badge tone="success" size="sm">Clinched</Badge>
+```
+
+## When to use
+
+- For the status of a match, team or row, in one or two words.
+- `live` for a match in play, with the word "Live".
+- Solid for the one badge on a card that must stand out; subtle for the rest.
+- For a filter people can remove, use Tag. For a message, use Alert. For anything people press, use Button.
+
+## Anatomy
+
+A pill around an optional icon and the words.
+
+## Variants and states
+
+- **Tones:** `neutral` (default), `accent`, `info`, `success`, `warning`, `danger` and `live`.
+- **Variants:** `subtle` (default), a tinted background; `solid`, the full color. Solid neutral is outlined.
+- **Sizes:** `sm` and `md` (default).
+- **Icon:** info, success, warning and danger show their icon; `icon` picks another, and `showIcon={false}` hides it.
+
+## Platform notes
+
+- The same look on web, iOS and Android.
+- Screenshots come with the Beta release.
+
+## Accessibility
+
+- **Role:** plain text, read with the text around it. The icon is decorative.
+- **Not color alone:** status tones show an icon, and live says "Live".
+- **Keyboard:** not focusable.
+- **Test record:** not tested yet.
+
+## Tokens
+
+`color.background.subtle`, `color.text.default`, `color.border.strong`, `color.background.accent-subtle`, `color.text.on-accent-subtle`, `color.background.accent`, `color.text.on-accent`, `color.background.info-subtle`, `color.text.info`, `color.background.info`, `color.text.on-info`, `color.background.success-subtle`, `color.text.success`, `color.background.success`, `color.text.on-success`, `color.background.warning-subtle`, `color.text.warning`, `color.background.warning`, `color.text.on-warning`, `color.background.danger-subtle`, `color.text.danger`, `color.background.danger`, `color.text.on-danger`, `color.text.live`, `color.background.live`, `color.text.on-live`, `border.width.thin`, `radius.pill`, `space.inline.xs`, `space.inline.sm`, `space.stack.xs`, `size.icon.sm`, `text.label.sm` and `text.label.md`.
+
+## API
+
+| Prop | Values | Default | Notes |
+| --- | --- | --- | --- |
+| `children` | string | required | One or two words |
+| `tone` | `neutral`, `accent`, `info`, `success`, `warning`, `danger`, `live` | `neutral` | |
+| `variant` | `subtle`, `solid` | `subtle` | |
+| `size` | `sm`, `md` | `md` | |
+| `icon` | an icon name | the tone's | |
+| `showIcon` | boolean | `true` | |
+
+## Do and don't
+
+- **Do** keep it to one or two words.
+- **Do** use one solid badge per card at most.
+- **Don't** make it pressable; use Tag or Button.
+
+## Changelog
+
+- First version, at Alpha.

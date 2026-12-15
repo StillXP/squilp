@@ -33,3 +33,4 @@ export { sliderValue, type SliderProps } from './slider.js';
 export { searchFieldWords, type SearchFieldProps } from './search-field.js';
 export { spinnerColors, spinnerSizes, spinnerWords, type SpinnerProps } from './spinner.js';
 export { progressText, type ProgressBarProps } from './progress-bar.js';
+export { badgeIcons, badgeSizes, badgeTones, badgeVariants, type BadgeProps, type BadgeSize, type BadgeTone, type BadgeVariant } from './badge.js';

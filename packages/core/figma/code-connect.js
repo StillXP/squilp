@@ -224,6 +224,23 @@ export default {
   metadata: { nestable: true },
 }`);
 
+  // Status tones draw their own icon in Figma; another icon is written in the
+  // handoff (0104).
+  add('Badge.figma.js', 'Badge', 'Badge', `
+const label = instance.getString('label')
+const tone = instance.getEnum('tone', { neutral: 'neutral', accent: 'accent', info: 'info', success: 'success', warning: 'warning', danger: 'danger', live: 'live' })
+const variant = instance.getEnum('variant', { subtle: 'subtle', solid: 'solid' })
+const size = instance.getEnum('size', { sm: 'sm', md: 'md' })
+const showIcon = instance.getBoolean('showIcon')
+const status = ['info', 'success', 'warning', 'danger'].includes(tone)
+
+export default {
+  example: figma.code\`<Badge\${tone === 'neutral' ? '' : \` tone="\${tone}"\`}\${variant === 'subtle' ? '' : \` variant="\${variant}"\`}\${size === 'md' ? '' : \` size="\${size}"\`}\${status && !showIcon ? ' showIcon={false}' : ''}>\${label}</Badge>\`,
+  imports: [${JSON.stringify(IMPORT('Badge'))}],
+  id: 'badge',
+  metadata: { nestable: true },
+}`);
+
   // Figma's progress is the value out of 100; the shown words become a
   // formatValue only when they are not the percentage (0103).
   add('ProgressBar.figma.js', 'Progress bar', 'ProgressBar', `
