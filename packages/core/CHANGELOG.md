@@ -1,5 +1,53 @@
 # @squilp/core
 
+## 0.2.0
+
+### Minor Changes
+
+- d01ea61: Add Accordion's shared props and metadata (0115).
+- 4c050dc: Add Alert's shared props, tones, icons, words and metadata (0106).
+- 1bd5550: Add Avatar's shared props, sizes, shapes, initials and metadata (0112).
+- 136b540: Add Badge's shared props, tones, icons and metadata (0104).
+- a4d2a1a: Add Bottom navigation's shared props and metadata, for iOS and Android (0123).
+- 8e2ad42: Add Breadcrumbs' shared props and metadata, for the web (0119).
+- d5d99a8: Add Button group's shared props and metadata (0079).
+- 437dce5: Add Card's shared props and metadata (0081).
+- fef60ee: Add Checkbox's shared props and metadata, and the mixed icon (0097).
+- fd676e7: Add Combobox's shared props, words, matching and metadata (0096).
+- d0cd150: Add Data table's shared props, sorting and filtering helpers, and metadata (0124).
+- 518005d: Add Dialog's shared props and metadata, and the `color.background.scrim` token with its `color.shade` primitives (0109).
+- 0c1fffc: Add Divider's shared props, orientations and metadata (0111).
+- 976f62a: Add Empty state's shared props and metadata (0114).
+- 7f35a33: Add Icon button's shared props and metadata (0078).
+- 0c4c7c9: Add Link's shared props, words and metadata, and the external icon (0080).
+- 1b19ff3: Add List's shared props and metadata (0116).
+- 683553a: Add the location icon (Material Symbols location_on), for a place such as a court or venue (0088).
+- 5082a9c: Add Menu's shared props and metadata (0118).
+- 6ec54f9: Add Pagination's shared props, metadata and `paginationRange`, for the web (0120).
+- 1ddc244: Add Popover's shared props and metadata (0083).
+- 3011f50: Add Progress bar's shared props, progressText and metadata (0103).
+- da21ade: Add Radio group's shared props and metadata (0098).
+- daf7c71: Add Search field's shared props, words and metadata (0101).
+- 441e691: Add Select's shared props, words and metadata (0095).
+- 181d2d8: Add Sheet's shared props and metadata (0110).
+- e4191bc: Add Side navigation's shared props, `NavigationItem` and metadata (0122).
+- ec8efbb: Add Skeleton's shared props, shapes and metadata (0105).
+- c8ad540: Add Slider's shared props, sliderValue and metadata (0100).
+- a1841e8: Add Spinner's shared props, words and metadata (0102).
+- 910d6e6: Add Switch's shared props and metadata (0099).
+- 1bde7e9: Add Tabs' shared props and metadata (0117).
+- f2d176e: Add Tag's shared props, words and metadata (0113).
+- d0f961a: Add Text area's shared props, words and metadata (0094).
+- 9e4d84c: Add Text field's shared props, words and metadata (0093).
+- 7a0a87b: Add Toast's shared props, words, timing and metadata (0108).
+- 6ecc849: Add Tooltip's shared props and metadata (0107).
+- 2246cea: Add Top app bar's shared props and metadata (0121).
+
+### Patch Changes
+
+- fd5b27e: `DataTableValue` is exported. Toast's metadata shows how to call `useToast().show`. The component metadata lists the fields of each type a prop names, such as `ListItem` and `DataTableColumn`. `AccordionItem`, `DataTableColumn`, `ListItem` and `TabItem` default their node type to `ReactNode`, so `DataTableColumn<Row>` and `ListItem` work without it.
+- b36ed63: Move Icon button, Button group, Link, Card and Popover to Beta, with their screen reader, keyboard and text scaling test records on web, iOS and Android, their Figma components and their Code Connect templates.
+
 ## 0.1.7
 
 ### Patch Changes
