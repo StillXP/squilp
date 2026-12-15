@@ -13,8 +13,12 @@ A read-only MCP server that serves Squilp's tokens (with Tailwind class names) a
 | Tool | `search_components` | Finds components by keyword |
 | Tool | `get_component` | One component's metadata, by code or name |
 | Tool | `get_tokens` | Tokens by category, and in one color mode if given |
+| Tool | `resolve_token` | The token behind a name, CSS variable, Tailwind class or raw value |
+| Tool | `check_usage` | Raw values, classes outside Squilp's theme and components that do not exist in web code, with the tokens to use |
 
 Nothing it offers can change anything: every change goes through a pull request.
+
+`check_usage` is a quick check for an agent before it hands code over. It follows the repo's lint rules for CSS Modules and Tailwind (0030, 0066) without ESLint or the Tailwind compiler, so it can miss what they catch: the lint rules stay the gate (0131).
 
 ## Running it locally
 

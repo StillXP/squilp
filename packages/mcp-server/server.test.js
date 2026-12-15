@@ -53,7 +53,7 @@ test('loadData reads the installed tokens and component metadata', () => {
 
 test('every tool is read-only (0010)', async () => {
   const { tools } = await (await connect()).listTools();
-  assert.deepEqual(tools.map(({ name }) => name).sort(), ['get_component', 'get_tokens', 'search_components']);
+  assert.deepEqual(tools.map(({ name }) => name).sort(), ['check_usage', 'get_component', 'get_tokens', 'resolve_token', 'search_components']);
   for (const tool of tools) {
     assert.equal(tool.annotations.readOnlyHint, true, tool.name);
     assert.equal(tool.annotations.destructiveHint, false, tool.name);
@@ -132,4 +132,108 @@ test('a resource that does not exist is an error', async () => {
   const client = await connect();
   await assert.rejects(client.readResource({ uri: 'squilp://components/Nothing' }), /no component "Nothing"/);
   await assert.rejects(client.readResource({ uri: 'squilp://tokens/colour' }), /no token category "colour"/);
+});
+
+test('resolve_token finds a token by name, CSS variable or Tailwind class', async () => {
+  const client = await connect();
+  for (const [query, matchedBy] of [
+    ['color.text.muted', 'name'],
+    ['--squilp-color-text-muted', 'cssVariable'],
+    ['var(--squilp-color-text-muted)', 'cssVariable'],
+    ['text-muted', 'tailwind'],
+    ['hover:text-muted', 'tailwind'],
+  ]) {
+    const { body } = await call(client, 'resolve_token', { query });
+    assert.equal(body.matchedBy, matchedBy, query);
+    assert.deepEqual(Object.keys(body.tokens), ['color.text.muted'], query);
+  }
+  const { body } = await call(client, 'resolve_token', { query: 'px-stack-sm' });
+  assert.deepEqual(Object.keys(body.tokens), ['space.stack.sm'], 'a side form shares its base token');
+});
+
+test('resolve_token finds tokens by raw value, across units, and in one mode', async () => {
+  const client = await connect();
+  const muted = real.tokens.tokens['color.text.muted'].modes.light.value;
+  const byColor = await call(client, 'resolve_token', { query: muted.toUpperCase(), mode: 'light' });
+  assert.equal(byColor.body.matchedBy, 'value');
+  assert.ok('color.text.muted' in byColor.body.tokens);
+  assert.equal(byColor.body.tokens['color.text.muted'].value, muted, 'one value in the mode given');
+  const fast = real.tokens.tokens['motion.duration.fast'].value;
+  const inMs = `${Math.round(Number.parseFloat(fast) * (fast.endsWith('ms') ? 1 : 1000))}ms`;
+  const byDuration = await call(client, 'resolve_token', { query: inMs });
+  assert.ok('motion.duration.fast' in byDuration.body.tokens, inMs);
+});
+
+test('resolve_token refuses what matches nothing, and suggests tokens', async () => {
+  const client = await connect();
+  const { isError, body } = await call(client, 'resolve_token', { query: '--squilp-color-text-mute' });
+  assert.equal(isError, true);
+  assert.match(body, /color\.text\.muted/);
+});
+
+test('check_usage passes code that uses Squilp only', async () => {
+  const client = await connect();
+  const code = [
+    '<section className="flex flex-col gap-stack-md p-inset-md bg-raised rounded-container shadow-raised md:grid md:grid-cols-3">',
+    '  <h2 className="text-heading-md text-default">Standings</h2>',
+    '  <p className={cn("text-body-sm text-muted", open && "data-[state=open]:flex w-1/2 mx-auto text-center")}>12 teams</p>',
+    '</section>',
+    '.note { color: var(--squilp-color-text-muted); padding: var(--squilp-space-inset-sm); margin: 0; }',
+  ].join('\n');
+  const { body } = await call(client, 'check_usage', { code });
+  assert.deepEqual(body, { ok: true, findings: [] });
+});
+
+test('check_usage finds raw values and classes outside the theme, with suggestions', async () => {
+  const client = await connect();
+  const muted = real.tokens.tokens['color.text.muted'].modes.light.value;
+  const code = [
+    '<div className="p-[13px] bg-blue-500 text-sm border-2 bg-raised/50 z-13">',
+    `  <p style={{ color: "${muted}", padding: "8px", zIndex: 10, fontSize: 14 }}>Hi</p>`,
+    '</div>',
+    '.box { transition: opacity 120ms cubic-bezier(0.2, 0, 0, 1); color: var(--squilp-color-blue-500); }',
+  ].join('\n');
+  const { body } = await call(client, 'check_usage', { code });
+  assert.equal(body.ok, false);
+  const found = Object.fromEntries(body.findings.map((finding) => [finding.found, finding]));
+  for (const name of ['p-[13px]', 'bg-blue-500', 'text-sm', 'border-2', 'bg-raised/50', 'z-13', muted, '8px', 'zIndex: 10', 'fontSize', '120ms', 'cubic-bezier(0.2, 0, 0, 1)', '--squilp-color-blue-500']) {
+    assert.ok(found[name], `reports ${name}`);
+  }
+  assert.equal(found['p-[13px]'].line, 1);
+  assert.equal(found[muted].line, 2);
+  assert.ok(found[muted].suggestions.includes('color.text.muted'));
+  assert.ok(found['8px'].suggestions.every((name) => /^(space|size|radius|border)\./.test(name)), 'sizes suggest sizes');
+  assert.ok(found['bg-blue-500'].suggestions.includes('bg-raised'));
+  assert.match(found['text-sm'].suggestions[0], /^text-(display|heading)/, 'text styles first');
+  assert.equal(body.findings.filter((finding) => finding.found.includes('13px')).length, 1, 'a bracket value is reported once');
+});
+
+test('check_usage keeps the same Tailwind restrictions as the repo lint rules (0030)', async () => {
+  const lint = await readFile(new URL('../../lint/tailwind.js', import.meta.url), 'utf8');
+  const check = await readFile(new URL('dist/check.js', import.meta.url), 'utf8');
+  const lintMessages = [...lint.matchAll(/message: '([^']+)'/g)].map(([, message]) => message);
+  assert.ok(lintMessages.length > 0);
+  for (const message of lintMessages) assert.ok(check.includes(message), message);
+  for (const list of ['numeric', 'fractions']) {
+    const words = [...lint.match(new RegExp(`const ${list} = \\[([^\\]]+(?:\\][^\\]]*)*?)\\]\\.join`))[1].matchAll(/'([^']+)'/g)].map(([, word]) => word);
+    for (const word of words) assert.ok(check.includes(word), `${list}: ${word}`);
+  }
+});
+
+test('check_usage finds Squilp components that do not exist', async () => {
+  const client = await connect();
+  const code = [
+    "import { SampleAction, SampleFeild as Field, useColors } from '@squilp/react';",
+    "import { Thing } from './thing';",
+    'export const Form = () => (',
+    '  <form>',
+    '    <Field label="Team" />',
+    '    <SampleAction>Save</SampleAction>',
+    '    <Thing />',
+    '  </form>',
+    ');',
+  ].join('\n');
+  const { body } = await call(client, 'check_usage', { code });
+  assert.deepEqual(body.findings.map(({ found, line }) => [found, line]), [['SampleFeild', 5]]);
+  assert.deepEqual(body.findings[0].suggestions, ['SampleField']);
 });

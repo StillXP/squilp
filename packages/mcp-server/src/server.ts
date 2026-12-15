@@ -1,6 +1,8 @@
 import { McpServer, ResourceTemplate } from '@modelcontextprotocol/sdk/server/mcp.js';
 import { z } from 'zod';
 import type { Component, Data, Token } from './data.js';
+import { checkUsage } from './check.js';
+import { resolve, similarTokens } from './resolve.js';
 import { searchComponents } from './search.js';
 
 // The Squilp MCP server: read-only (0010). It serves tokens and component
@@ -131,6 +133,45 @@ export function createServer(data: Data): McpServer {
     ({ category, mode }) => {
       const tokens = Object.fromEntries(Object.entries(tokensIn(category)).map(([name, token]) => [name, inMode(token, mode)]));
       return text({ modes: data.tokens.modes, tokens });
+    },
+  );
+
+  server.registerTool(
+    'resolve_token',
+    {
+      title: 'Resolve token',
+      description:
+        'Finds the Squilp token behind a token name (color.text.muted), a CSS variable (--squilp-color-text-muted), a Tailwind class (text-muted, hover:px-stack-sm) or a raw value (#696969, 8px, 120ms). Returns each match with its CSS variable, Tailwind classes, value and alias chain. Give a color mode to get one value per color.',
+      inputSchema: {
+        query: z.string().trim().min(1).describe('A token name, CSS variable, Tailwind class or raw value'),
+        mode: z.enum(data.tokens.modes as [string, ...string[]]).optional().describe('A color mode. The first one is the default'),
+      },
+      annotations: readOnly,
+    },
+    ({ query, mode }) => {
+      const found = resolve(data.tokens, query);
+      if (found) {
+        const tokens = Object.fromEntries(found.names.map((name) => [name, inMode(data.tokens.tokens[name], mode)]));
+        return text({ query, matchedBy: found.matchedBy, tokens });
+      }
+      const similar = similarTokens(data.tokens, query);
+      const hint = similar.length > 0 ? ` Similar: ${similar.join(', ')}.` : ' Use get_tokens to list them.';
+      return failure(`No Squilp token matches "${query}".${hint}`);
+    },
+  );
+
+  server.registerTool(
+    'check_usage',
+    {
+      title: 'Check usage',
+      description:
+        'Checks web code (CSS, CSS Modules, or JSX with Tailwind classes and style objects) for raw colors, sizes, durations, easing, layers and opacity, font properties, unknown or primitive Squilp variables,, Tailwind classes outside Squilp’s theme, including bracket values, and components imported from @squilp/react or @squilp/react-native that do not exist. Each finding has its line, what was found, the problem and, where it can tell, the tokens or classes to use. A quick check: the repo’s lint rules stay the gate.',
+      inputSchema: { code: z.string().min(1).max(200_000).describe('The code to check') },
+      annotations: readOnly,
+    },
+    ({ code }) => {
+      const findings = checkUsage(data.tokens, code, data.components);
+      return text({ ok: findings.length === 0, findings });
     },
   );
 
