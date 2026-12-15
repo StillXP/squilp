@@ -44,3 +44,24 @@ test('the read script names every component set and no icon', () => {
   assert.doesNotMatch(script, /Icons\//);
   assert.ok(script.length < 50_000);
 });
+
+// Runs the read script on one set, standing in for Figma.
+async function readSet(definitions, layers) {
+  const AsyncFunction = Object.getPrototypeOf(async function () {}).constructor;
+  const set = { type: 'COMPONENT_SET', componentPropertyDefinitions: definitions, findAll: (match) => layers.filter(match) };
+  return new AsyncFunction('figma', propertiesScript({ List: '1:1' }))({ getNodeByIdAsync: async () => set });
+}
+
+test('the read script stops on a slot property with no slot, and on two of one name', async () => {
+  const slot = (key) => ({ type: 'SLOT', componentPropertyReferences: { slotContentId: key } });
+  assert.deepEqual(await readSet({ 'leading#1:2': { type: 'SLOT' } }, [slot('leading#1:2')]), { List: { leading: { type: 'SLOT' } } });
+  await assert.rejects(readSet({ 'leading#1:2': { type: 'SLOT' } }, [{ type: 'FRAME' }]), /List has no slot for its leading property/);
+  const two = { 'leading#1:2': { type: 'SLOT' }, 'leading#1:3': { type: 'SLOT' } };
+  await assert.rejects(readSet(two, [slot('leading#1:2'), slot('leading#1:3')]), /List has two leading properties/);
+});
+
+test('the read script uses the code name, as the metadata does', () => {
+  const script = propertiesScript(JSON.parse(readFileSync(new URL('./library-nodes.json', import.meta.url), 'utf8')));
+  const names = Object.keys(JSON.parse(script.match(/^const SETS = (.*);$/m)[1]));
+  for (const name of names) assert.ok(metadata[name], name);
+});

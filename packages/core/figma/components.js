@@ -1352,6 +1352,20 @@ async function inFigma(PAGE) {
   };
   // #end
 
+  // #kinds card,list
+  // Shows a slot with a boolean property and keeps it a slot. A layer's
+  // references are set together: visible alone drops the slot's own link, and
+  // Figma then saves it as a frame. A slot built again reuses the first
+  // property of its name, so instances keep their content, and the extra
+  // properties its rebuild made go.
+  const linkSlot = (set, name, visible) => {
+    const definitions = set.componentPropertyDefinitions;
+    const [first, ...extra] = Object.keys(definitions).filter((key) => definitions[key].type === 'SLOT' && key.split('#')[0] === name);
+    for (const component of set.children) component.findChild((node) => node.name === name).componentPropertyReferences = { slotContentId: first, visible };
+    for (const key of extra) set.deleteComponentProperty(key);
+  };
+  // #end
+
   // Docs over the component, the Prototype under it, and Props to the right,
   // as on Lock In's pages (0073).
   let componentNode = null;
@@ -2131,7 +2145,7 @@ async function inFigma(PAGE) {
       `${PAGE.docs.summary} Put content in the children slot, starting with a Heading; turn on showMedia for an image. pressable draws a card that is one link or button: write its href in the handoff. ${PAGE.docs.link}`,
     );
     const showKey = propertyKey(set, 'showMedia') ?? set.addComponentProperty('showMedia', 'BOOLEAN', false);
-    for (const component of set.children) component.findChild((node) => node.name === 'media').componentPropertyReferences = { visible: showKey };
+    linkSlot(set, 'media', showKey);
     const find = (state) => set.children.find((node) => node.name === cardName({ pressable: true, state }));
     const to = (state) => ({ type: 'NODE', destinationId: find(state).id, navigation: 'CHANGE_TO', transition: null });
     await find('default').setReactionsAsync([{ trigger: { type: 'ON_HOVER' }, actions: [to('hover')] }]);
@@ -3450,9 +3464,9 @@ async function inFigma(PAGE) {
     for (const component of set.children) {
       component.findOne((node) => node.name === 'title').componentPropertyReferences = { characters: keys.title };
       component.findOne((node) => node.name === 'description').componentPropertyReferences = { characters: keys.description, visible: keys.showDescription };
-      component.findChild((node) => node.name === 'leading').componentPropertyReferences = { visible: keys.showLeading };
-      component.findChild((node) => node.name === 'trailing').componentPropertyReferences = { visible: keys.showTrailing };
     }
+    linkSlot(set, 'leading', keys.showLeading);
+    linkSlot(set, 'trailing', keys.showTrailing);
     const find = (state) => set.children.find((node) => node.name === variantName({ pressable: true, state, disabled: false }));
     const to = (state) => ({ type: 'NODE', destinationId: find(state).id, navigation: 'CHANGE_TO', transition: null });
     await find('default').setReactionsAsync([{ trigger: { type: 'ON_HOVER' }, actions: [to('hover')] }]);
