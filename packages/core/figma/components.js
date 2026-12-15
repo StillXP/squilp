@@ -323,6 +323,13 @@ export const figmaProps = {
     href: { figma: '(none)', figmaType: 'Write it in the handoff', status: 'Code only', notes: 'Makes pages links, such as /results?page=2.' },
     label: { figma: '(none)', figmaType: 'Write it in the handoff', status: 'Code only', notes: 'Names the navigation; "Pagination" when left out.' },
   },
+  TopAppBar: {
+    title: { figma: 'title', property: 'title', status: 'Aligned', notes: 'Same name.' },
+    onBack: { figma: 'back', property: 'back', status: 'Differs', notes: 'back=true shows the back button; code shows it when onBack is given.' },
+    actions: { figma: 'action 1, action 2', figmaType: 'Exposed Icon buttons with showAction1 and showAction2', status: 'Differs', notes: 'Set each icon; write each label in the handoff.' },
+    menu: { figma: 'more', figmaType: 'Icon button with showMore', status: 'Differs', notes: 'Shows More actions; draw its items with a Menu.' },
+    headingLevel: { figma: '(none)', figmaType: 'Write it in the handoff', status: 'Code only', notes: 'The title\u2019s heading level on the web, 1 by default.' },
+  },
   Select: {
     label: { figma: 'label', property: 'label', status: 'Aligned', notes: 'Same name. The visible label, which is also the name.' },
     options: { figma: '(none)', figmaType: 'Not modelled', status: 'Code only', notes: 'The list is the browser\u2019s or the phone\u2019s. Write the options in the handoff.' },
@@ -868,6 +875,14 @@ export function pages({ metadata, icons, lists, version }) {
       variants: [{ layout: 'regular' }, { layout: 'compact' }],
       sample: { pages: ['1', 'gap', '9', '10', '11', 'gap', '20'], current: '10' },
     },
+    {
+      ...base('TopAppBar'),
+      name: 'Top app bar',
+      page: 'Top app bar',
+      kind: 'topappbar',
+      variants: [{ back: true }, { back: false }],
+      sample: { title: 'Pool A', topTitle: 'Events', actions: ['share', 'edit'] },
+    },
   ];
 }
 
@@ -1021,7 +1036,7 @@ async function inFigma(PAGE) {
   }
   // #end
 
-  // #kinds grid,text,heading,icon,stack,button,iconbutton,buttongroup,link,card,popover,textfield,textarea,select,combobox,checkbox,radiogroup,switch,slider,searchfield,spinner,progressbar,badge,skeleton,alert,tooltip,toast,dialog,sheet,divider,avatar,tag,emptystate,accordion,list,tabs,menu,breadcrumbs,pagination
+  // #kinds grid,text,heading,icon,stack,button,iconbutton,buttongroup,link,card,popover,textfield,textarea,select,combobox,checkbox,radiogroup,switch,slider,searchfield,spinner,progressbar,badge,skeleton,alert,tooltip,toast,dialog,sheet,divider,avatar,tag,emptystate,accordion,list,tabs,menu,breadcrumbs,pagination,topappbar
   // The component pages of other components, for instances (Stack's samples).
   const setOn = async (pageName, setName) => {
     const other = figma.root.children.find((candidate) => candidate.name === pageName);
@@ -1224,7 +1239,7 @@ async function inFigma(PAGE) {
   };
   // #end
 
-  // #kinds stack,button,iconbutton,buttongroup,link,card,popover,textfield,textarea,select,combobox,checkbox,radiogroup,switch,slider,searchfield,spinner,progressbar,badge,skeleton,alert,tooltip,toast,dialog,sheet,divider,avatar,tag,emptystate,accordion,list,tabs,menu,breadcrumbs,pagination
+  // #kinds stack,button,iconbutton,buttongroup,link,card,popover,textfield,textarea,select,combobox,checkbox,radiogroup,switch,slider,searchfield,spinner,progressbar,badge,skeleton,alert,tooltip,toast,dialog,sheet,divider,avatar,tag,emptystate,accordion,list,tabs,menu,breadcrumbs,pagination,topappbar
   // A grid with one row per value of the first properties (parts of them), for
   // sets whose variants differ in size so much that wrapping mixes the rows.
   const arrangeRows = (set, parts = 1) => {
@@ -2142,6 +2157,97 @@ async function inFigma(PAGE) {
         area.appendChild(row);
         row.appendChild(closed.createInstance());
         row.appendChild(opened.createInstance());
+      }),
+    );
+  }
+  // #end
+
+  // #kinds topappbar
+  // Top app bar: tertiary md Icon buttons with space/inset/sm around them on
+  // color/background/page, a border/width/thin color/border/default line
+  // below, and the title in heading/sm (0121). back is the back button;
+  // action 1, action 2 and more show with their toggles. Drawn at
+  // size/overlay/sm, a phone's width; the title fills what is left.
+  if (PAGE.kind === 'topappbar') {
+    column1.push(await docs());
+    const iconButtons = await setOn('Icon button', 'Icon button');
+    const glyph = async (name) => (await setOn('Icon', `Icons/${name}`)).defaultVariant;
+    const iconKey = propertyKey(iconButtons, 'icon');
+    const tertiary = iconButtons.children.find((node) => node.name === 'variant=tertiary, size=md, state=default, disabled=false, loading=false');
+    const ensureOn = (owner, name, type, defaultValue) => {
+      const key = propertyKey(owner, name);
+      if (key) {
+        owner.editComponentProperty(key, { defaultValue });
+        return key;
+      }
+      return owner.addComponentProperty(name, type, defaultValue);
+    };
+    const button = async (name, icon) => {
+      const node = tertiary.createInstance();
+      node.name = name;
+      node.setProperties({ [iconKey]: (await glyph(icon)).id });
+      return node;
+    };
+    const variantName = (entry) => `back=${entry.back}`;
+    const set = await upsertSet(
+      PAGE.name,
+      PAGE.variants.map((entry) => ({
+        name: variantName(entry),
+        build: async (component) => {
+          component.layoutMode = 'HORIZONTAL';
+          component.primaryAxisSizingMode = 'FIXED';
+          component.counterAxisSizingMode = 'AUTO';
+          component.counterAxisAlignItems = 'CENTER';
+          bind(component, ['itemSpacing'], 'space/inline/xs');
+          pad(component, 'space/inset/sm');
+          component.fills = [paint('color/background/page')];
+          sideStroke(component, 'color/border/default', { Bottom: 'border/width/thin' });
+          for (const extra of [...component.children]) extra.remove();
+          if (entry.back) component.appendChild(await button('back', 'back'));
+          const title = await text(entry.back ? PAGE.sample.title : PAGE.sample.topTitle, 'heading/sm', 'color/text/default', 'title');
+          component.appendChild(title);
+          title.layoutSizingHorizontal = 'FILL';
+          title.textTruncation = 'ENDING';
+          title.maxLines = 1;
+          // Without a back button, the title lines up with the page's content.
+          if (!entry.back) bind(component, ['paddingLeft'], 'space/inset/md');
+          const actions = [];
+          for (const [index, icon] of PAGE.sample.actions.entries()) {
+            const action = await button(`action ${index + 1}`, icon);
+            component.appendChild(action);
+            actions.push(action);
+          }
+          component.appendChild(await button('more', 'more'));
+          bind(component, ['width'], 'size/overlay/sm');
+          component.counterAxisSizingMode = 'AUTO';
+          for (const action of actions) action.isExposedInstance = true;
+        },
+      })),
+      page,
+      `${PAGE.docs.summary} back shows the back button. Set the title; showAction1, showAction2 and showMore show the actions. Set each action's icon and write its label in the handoff. Leave room for the status bar on iOS and Android. ${PAGE.docs.link}`,
+    );
+    const keys = {
+      title: ensureOn(set, 'title', 'TEXT', PAGE.sample.title),
+      showAction1: ensureOn(set, 'showAction1', 'BOOLEAN', true),
+      showAction2: ensureOn(set, 'showAction2', 'BOOLEAN', true),
+      showMore: ensureOn(set, 'showMore', 'BOOLEAN', true),
+    };
+    for (const component of set.children) {
+      component.findChild((node) => node.name === 'title').componentPropertyReferences = { characters: keys.title };
+      component.findChild((node) => node.name === 'action 1').componentPropertyReferences = { visible: keys.showAction1 };
+      component.findChild((node) => node.name === 'action 2').componentPropertyReferences = { visible: keys.showAction2 };
+      component.findChild((node) => node.name === 'more').componentPropertyReferences = { visible: keys.showMore };
+    }
+    arrangeRows(set, 1);
+    componentNode = set;
+    column1.push(set);
+    propsFrame = await props(set);
+    column1.push(
+      await prototype(async (area) => {
+        const top = set.children.find((node) => node.name === variantName({ back: false })).createInstance();
+        top.setProperties({ [keys.title]: PAGE.sample.topTitle, [keys.showAction1]: false, [keys.showAction2]: false });
+        area.appendChild(top);
+        area.appendChild(set.children.find((node) => node.name === variantName({ back: true })).createInstance());
       }),
     );
   }
@@ -5539,7 +5645,7 @@ async function inFigma(PAGE) {
   }
   // #end
 
-  // #kinds grid,text,heading,icon,stack,button,iconbutton,buttongroup,link,card,popover,textfield,textarea,select,combobox,checkbox,radiogroup,switch,slider,searchfield,spinner,progressbar,badge,skeleton,alert,tooltip,toast,dialog,sheet,divider,avatar,tag,emptystate,accordion,list,tabs,menu,breadcrumbs,pagination
+  // #kinds grid,text,heading,icon,stack,button,iconbutton,buttongroup,link,card,popover,textfield,textarea,select,combobox,checkbox,radiogroup,switch,slider,searchfield,spinner,progressbar,badge,skeleton,alert,tooltip,toast,dialog,sheet,divider,avatar,tag,emptystate,accordion,list,tabs,menu,breadcrumbs,pagination,topappbar
   let y = 0;
   for (const node of column1) {
     node.x = 0;
@@ -5614,7 +5720,7 @@ export function pageScript(page) {
 export async function loadInputs() {
   const dir = new URL('../metadata/components/', import.meta.url);
   const metadata = {};
-  for (const file of ['accordion', 'alert', 'avatar', 'badge', 'breadcrumbs', 'button', 'button-group', 'grid', 'heading', 'icon', 'icon-button', 'link', 'card', 'checkbox', 'combobox', 'dialog', 'divider', 'empty-state', 'list', 'menu', 'pagination', 'popover', 'progress-bar', 'radio-group', 'search-field', 'select', 'sheet', 'skeleton', 'slider', 'spinner', 'stack', 'switch', 'tabs', 'tag', 'text', 'text-area', 'text-field', 'toast', 'tooltip']) {
+  for (const file of ['accordion', 'alert', 'avatar', 'badge', 'breadcrumbs', 'button', 'button-group', 'grid', 'heading', 'icon', 'icon-button', 'link', 'card', 'checkbox', 'combobox', 'dialog', 'divider', 'empty-state', 'list', 'menu', 'pagination', 'popover', 'progress-bar', 'radio-group', 'search-field', 'select', 'sheet', 'skeleton', 'slider', 'spinner', 'stack', 'switch', 'tabs', 'tag', 'text', 'text-area', 'text-field', 'toast', 'tooltip', 'top-app-bar']) {
     const entry = JSON.parse(readFileSync(new URL(`${file}.json`, dir), 'utf8'));
     metadata[entry.code] = entry;
   }

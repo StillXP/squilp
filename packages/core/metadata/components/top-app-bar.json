@@ -1,0 +1,105 @@
+{
+  "$schema": "../component.schema.json",
+  "name": "Top app bar",
+  "code": "TopAppBar",
+  "category": "Navigation",
+  "summary": "The bar across the top of a screen: back, the screen's title and its actions.",
+  "status": "alpha",
+  "platforms": {
+    "web": {
+      "supported": true
+    },
+    "ios": {
+      "supported": true
+    },
+    "android": {
+      "supported": true
+    }
+  },
+  "usage": {
+    "when": [
+      "At the top of each screen in the app on a phone, with a back button below the top level.",
+      "For the one or two actions people take most on the screen, such as Share; the rest go in its menu."
+    ],
+    "whenNot": [
+      {
+        "situation": "Moving between the app's main places.",
+        "instead": "Bottom navigation or Side navigation"
+      },
+      {
+        "situation": "The main action of a form.",
+        "instead": "a primary Button in the form"
+      }
+    ]
+  },
+  "tokens": [
+    "color.background.page",
+    "color.border.default",
+    "color.text.default",
+    "border.width.thin",
+    "size.control.md",
+    "space.inline.xs",
+    "space.inset.sm",
+    "text.heading.sm"
+  ],
+  "accessibility": {
+    "role": "On the web, a header holding the screen's title as a heading (level 1 by default); on iOS and Android, a header. The back button, actions and More actions are Icon buttons named by their labels, each with a tooltip.",
+    "keyboard": [
+      {
+        "keys": "Tab",
+        "action": "Moves through Back, the actions and More actions."
+      },
+      {
+        "keys": "Enter or Space",
+        "action": "Presses the button; on More actions, opens the menu."
+      }
+    ],
+    "announced": [
+      "\"Back, button\", then the title as a heading, then each action by its label."
+    ],
+    "tests": []
+  },
+  "api": {
+    "props": [
+      {
+        "name": "title",
+        "type": "string",
+        "required": true,
+        "description": "The screen's title, such as \"Pool A\". It is the screen's heading."
+      },
+      {
+        "name": "onBack",
+        "type": "() => void",
+        "required": false,
+        "description": "Shows a back button before the title, which calls this. Leave it out on the app's top-level screens."
+      },
+      {
+        "name": "actions",
+        "type": "TopAppBarAction[]",
+        "required": false,
+        "description": "Up to two actions as Icon buttons after the title. Put the rest in menu."
+      },
+      {
+        "name": "menu",
+        "type": "MenuItem[]",
+        "required": false,
+        "description": "Actions in a Menu, opened from a More actions button after the others."
+      },
+      {
+        "name": "headingLevel",
+        "type": "number",
+        "values": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "default": 1,
+        "required": false,
+        "description": "The title's heading level on the web. iOS and Android have no heading levels."
+      }
+    ]
+  }
+}

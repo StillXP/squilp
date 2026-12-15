@@ -1,0 +1,37 @@
+/*
+ * A row of md Icon buttons with space.inset.sm around them, on
+ * color.background.page, with a border.width.thin color.border.default line
+ * below (0121). The title is
+ * heading.sm in color.text.default on one line, cut short with an ellipsis.
+ */
+.bar {
+  display: flex;
+  align-items: center;
+  gap: var(--squilp-space-inline-xs);
+  box-sizing: border-box;
+  min-block-size: calc(var(--squilp-size-control-md) + 2 * var(--squilp-space-inset-sm));
+  padding: var(--squilp-space-inset-sm);
+  border-block-end: var(--squilp-border-width-thin) solid var(--squilp-color-border-default);
+  background-color: var(--squilp-color-background-page);
+}
+
+.title {
+  flex: 1;
+  min-inline-size: 0;
+  margin: 0;
+  overflow: hidden;
+  color: var(--squilp-color-text-default);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Without a back button, the title lines up with the page's content. */
+.start {
+  padding-inline-start: var(--squilp-space-inset-sm);
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: var(--squilp-space-inline-xs);
+}

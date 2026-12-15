@@ -1,0 +1,72 @@
+---
+title: Top app bar
+description: The bar across the top of a screen, with back, the screen's title and its actions.
+---
+
+## Overview
+
+Top app bar holds the screen's title, a back button and the screen's actions (0121). Status: Alpha on the web, iOS and Android.
+
+```tsx
+import { TopAppBar } from '@squilp/react';
+
+<TopAppBar
+  title="Pool A"
+  onBack={goBack}
+  actions={[{ key: 'share', icon: 'share', label: 'Share pool', onPress: share }]}
+  menu={[{ key: 'delete', label: 'Delete pool', icon: 'remove', danger: true, onPress: remove }]}
+/>
+```
+
+## When to use
+
+- At the top of each screen in the app on a phone. Below the top level, give it a back button.
+- For the one or two actions people take most on the screen, such as Share. Put the rest in its menu.
+- To move between the app's main places, use Bottom navigation or Side navigation. A form's main action belongs in the form, as a primary Button.
+
+## Anatomy
+
+A back Icon button, the title in `heading.sm`, up to two action Icon buttons, and a More actions Icon button that opens a Menu. The bar is `color.background.page`, with a `border.width.thin` line in `color.border.default` below it. Long titles end in an ellipsis.
+
+## Variants and states
+
+- **Back:** shown when `onBack` is given.
+- **Actions** take Icon button's tertiary look, with a tooltip naming each one.
+- **More actions** appears when `menu` has items.
+
+## Platform notes
+
+- **Web:** a `header`. The page places it; to keep it on screen, put it outside the part that scrolls.
+- **iOS and Android:** the bar does not pad for the status bar. Place it inside the app's safe area, which Expo Router and React Navigation provide.
+- Screenshots come with the Beta release.
+
+## Accessibility
+
+- **Role:** the title is the screen's heading: level 1 by default on the web (`headingLevel` changes it) and a header on iOS and Android. Each button is named by its label.
+- **Keyboard:** Tab moves through Back, the actions and More actions. Enter or Space presses a button; on More actions, it opens the menu.
+- **Announced:** "Back, button", then the title as a heading, then each action by its label.
+- **Test record:** not tested yet.
+
+## Tokens
+
+`color.background.page`, `color.border.default`, `color.text.default`, `border.width.thin`, `size.control.md`, `space.inline.xs`, `space.inset.sm`, the `heading.sm` text style, and Icon button's and Menu's tokens.
+
+## API
+
+| Prop | Values | Default | Notes |
+| --- | --- | --- | --- |
+| `title` | string | required | The screen's title and heading |
+| `onBack` | `() => void` | none | Shows a back button that calls it |
+| `actions` | `{ key, icon, label, onPress?, disabled? }[]` | none | Up to two, as Icon buttons |
+| `menu` | Menu's items | none | Opens from a More actions button |
+| `headingLevel` | 1 to 6 | `1` | Web only |
+
+## Do and don't
+
+- **Do** use the same title as the place that led here, such as the list row's name.
+- **Do** keep to two actions, and put the rest in the menu.
+- **Don't** put a back button on the app's top-level screens.
+
+## Changelog
+
+- First version, at Alpha.
