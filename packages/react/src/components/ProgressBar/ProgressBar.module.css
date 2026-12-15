@@ -1,0 +1,47 @@
+/*
+ * The label and the value on one row, the description, then the bar (0103).
+ * The track is half of size.icon.sm tall, a color.border.strong pill, filled
+ * with the accent to --fill, set from the value. The fill grows with
+ * motion.duration.normal, which is 0 when people reduce motion.
+ */
+.progress {
+  display: flex;
+  flex-direction: column;
+  gap: var(--squilp-space-stack-xs);
+}
+
+.top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--squilp-space-inline-md);
+}
+
+.label,
+.value {
+  color: var(--squilp-color-text-default);
+}
+
+.value {
+  font-variant-numeric: tabular-nums;
+}
+
+.description {
+  margin: 0;
+  color: var(--squilp-color-text-muted);
+}
+
+.track {
+  block-size: calc(var(--squilp-size-icon-sm) / 2);
+  overflow: hidden;
+  border-radius: var(--squilp-radius-pill);
+  background-color: var(--squilp-color-border-strong);
+}
+
+.bar {
+  inline-size: var(--fill);
+  block-size: 100%;
+  border-radius: var(--squilp-radius-pill);
+  background-color: var(--squilp-color-background-accent);
+  transition: inline-size var(--squilp-motion-duration-normal) var(--squilp-motion-easing-standard);
+}

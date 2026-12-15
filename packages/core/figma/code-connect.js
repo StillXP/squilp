@@ -224,6 +224,22 @@ export default {
   metadata: { nestable: true },
 }`);
 
+  // Figma's progress is the value out of 100; the shown words become a
+  // formatValue only when they are not the percentage (0103).
+  add('ProgressBar.figma.js', 'Progress bar', 'ProgressBar', `
+const label = instance.getString('label')
+const progress = instance.getEnum('progress', { '0': '0', '25': '25', '40': '40', '50': '50', '75': '75', '100': '100' })
+const shown = instance.getString('shown')
+const description = instance.getBoolean('showDescription') ? instance.getString('description') : undefined
+const format = shown === progress + '%' ? '' : \` formatValue={() => \${JSON.stringify(shown)}}\`
+
+export default {
+  example: figma.code\`<ProgressBar label="\${label}" value={\${progress}}\${format}\${description ? \` description="\${description}"\` : ''} />\`,
+  imports: [${JSON.stringify(IMPORT('ProgressBar'))}],
+  id: 'progress-bar',
+  metadata: { nestable: true },
+}`);
+
   // Figma draws accent, the default color (0102); the label is written in the
   // handoff.
   add('Spinner.figma.js', 'Spinner', 'Spinner', `

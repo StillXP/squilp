@@ -32,3 +32,4 @@ export { type SwitchProps } from './switch.js';
 export { sliderValue, type SliderProps } from './slider.js';
 export { searchFieldWords, type SearchFieldProps } from './search-field.js';
 export { spinnerColors, spinnerSizes, spinnerWords, type SpinnerProps } from './spinner.js';
+export { progressText, type ProgressBarProps } from './progress-bar.js';
