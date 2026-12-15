@@ -15,6 +15,9 @@ import { loadInputs } from './components.js';
 
 const REPO = 'https://github.com/StillXP/squilp/blob/main/packages/react/src/components/';
 const IMPORT = (name) => `import { ${name} } from '@squilp/react'`;
+// For components on iOS and Android only, such as Bottom navigation (0123).
+const NATIVE_REPO = 'https://github.com/StillXP/squilp/blob/main/packages/react-native/src/components/';
+const NATIVE_IMPORT = (name) => `import { ${name} } from '@squilp/react-native'`;
 
 const nodes = JSON.parse(readFileSync(new URL('./library-nodes.json', import.meta.url), 'utf8'));
 const identity = (values) => Object.fromEntries(values.map((value) => [String(value), value]));
@@ -38,8 +41,8 @@ const prop = (metadata, component, name) => metadata[component].api.props.find((
 
 export function templates({ metadata, icons, lists }) {
   const files = {};
-  const add = (file, node, component, body) => {
-    files[file] = template({ node, component, source: `${REPO}${component}/${component}.tsx`, body });
+  const add = (file, node, component, body, repo = REPO) => {
+    files[file] = template({ node, component, source: `${repo}${component}/${component}.tsx`, body });
   };
 
   const textVariant = prop(metadata, 'Text', 'variant');
@@ -224,6 +227,36 @@ export default {
   id: 'link',
   metadata: { nestable: true },
 }`);
+
+  // Each place is an exposed Bottom navigation item, read for its label, icon
+  // and whether it is current. iOS and Android only, so it imports from
+  // @squilp/react-native (0123).
+  add('BottomNavigation.figma.js', 'Bottom navigation', 'BottomNavigation', `
+const count = Number(instance.getEnum('places', { 3: '3', 4: '4', 5: '5' }))
+const key = (words) => words.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
+const quote = (words) => words.replace(/'/g, "\\\\'")
+const items = []
+let value = ''
+for (let index = 1; index <= count; index += 1) {
+  const item = instance.findInstance(\`item \${index}\`)
+  if (!item || item.type !== 'INSTANCE') continue
+  const words = String(item.getPropertyValue('label')).trim()
+  if (String(item.getPropertyValue('current')) === 'true') value = key(words)
+  const mark = instance.findInstance('icon', { path: [\`item \${index}\`], traverseInstances: true })
+  const name = mark && mark.type === 'INSTANCE' ? mark.executeTemplate().metadata.props.name : ''
+  items.push(\`\\n    { key: '\${key(words)}', label: '\${quote(words)}', icon: '\${name}', onPress: () => {} },\`)
+}
+
+export default {
+  example: figma.code\`<BottomNavigation
+  value="\${value}"
+  items={[\${items.join('')}
+  ]}
+/>\`,
+  imports: [${JSON.stringify(NATIVE_IMPORT('BottomNavigation'))}],
+  id: 'bottom-navigation',
+  metadata: { nestable: false },
+}`, NATIVE_REPO);
 
   // Each place is an exposed Navigation item, read for its label, icon and
   // whether it is current; hrefs are written in the handoff (0122).
