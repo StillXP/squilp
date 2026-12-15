@@ -129,3 +129,4 @@ Squilp's architecture decision records, numbered and never deleted. A superseded
 | 0123 | [Bottom navigation](0123-bottom-navigation.md) | Accepted |
 | 0124 | [Data table](0124-data-table.md) | Accepted |
 | 0125 | [Team identity](0125-team-identity.md) | Accepted |
+| 0126 | [Stat tile](0126-stat-tile.md) | Accepted |
