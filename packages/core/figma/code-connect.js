@@ -224,6 +224,28 @@ export default {
   metadata: { nestable: true },
 }`);
 
+  // open and onOpenChange are the parent's state, written as a placeholder; screen is Figma's (0110).
+  add('Sheet.figma.js', 'Sheet', 'Sheet', `
+const title = instance.getString('title')
+const description = instance.getBoolean('showDescription') ? instance.getString('description') : undefined
+const children = instance.getSlot('children')
+const actions = instance.getSlot('actions')
+
+export default {
+  example: figma.code\`<Sheet
+  title=\${JSON.stringify(title)}\${description ? \`
+  description=\${JSON.stringify(description)}\` : ''}
+  open={open}
+  onOpenChange={setOpen}
+  actions={<>\${actions}</>}
+>
+  \${children}
+</Sheet>\`,
+  imports: [${JSON.stringify(IMPORT('Sheet'))}],
+  id: 'sheet',
+  metadata: { nestable: false },
+}`);
+
   // open and onOpenChange are the parent's state, written as a placeholder (0109).
   add('Dialog.figma.js', 'Dialog', 'Dialog', `
 const title = instance.getString('title')

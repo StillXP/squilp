@@ -97,7 +97,6 @@ export function Combobox({
               theme.text.body.md,
               {
                 minHeight: theme.size.target.min,
-                marginHorizontal: theme.space.inset.md,
                 marginBottom: theme.space.stack.sm,
                 paddingHorizontal: theme.space.inset.md,
                 borderWidth: theme.border.width.thin,
