@@ -1,6 +1,6 @@
 # 0084: VolleyXP's product layer and Bracket
 
-Status: Accepted, match details and drawing superseded by 0088 · Date: 2026-12-13
+Status: Accepted, match details and drawing superseded by 0088, where the product layer lives superseded by 0137 · Date: 2026-12-13
 
 ## Context
 

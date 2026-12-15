@@ -1,6 +1,6 @@
 # 0092: VolleyXP's Bracket page in Figma is built by hand from the library
 
-Status: Accepted · Date: 2026-12-13
+Status: Accepted, which file the pages live in superseded by 0137 · Date: 2026-12-13
 
 ## Context
 
