@@ -1,0 +1,27 @@
+/*
+ * A line of border.width.thin in color.border.default (0111). It takes no
+ * margin: the Stack or layout around it sets the space.
+ */
+.divider {
+  flex-shrink: 0;
+  margin: 0;
+  border: 0;
+  background-color: var(--squilp-color-border-default);
+}
+
+.horizontal {
+  align-self: stretch;
+  block-size: var(--squilp-border-width-thin);
+}
+
+.vertical {
+  align-self: stretch;
+  inline-size: var(--squilp-border-width-thin);
+  min-block-size: var(--squilp-size-icon-md);
+}
+
+@media (forced-colors: active) {
+  .divider {
+    background-color: CanvasText;
+  }
+}

@@ -224,6 +224,17 @@ export default {
   metadata: { nestable: true },
 }`);
 
+  // decorative is written in the handoff (0111).
+  add('Divider.figma.js', 'Divider', 'Divider', `
+const orientation = instance.getEnum('orientation', { horizontal: 'horizontal', vertical: 'vertical' })
+
+export default {
+  example: figma.code\`<Divider\${orientation === 'vertical' ? ' orientation="vertical"' : ''} />\`,
+  imports: [${JSON.stringify(IMPORT('Divider'))}],
+  id: 'divider',
+  metadata: { nestable: true },
+}`);
+
   // open and onOpenChange are the parent's state, written as a placeholder; screen is Figma's (0110).
   add('Sheet.figma.js', 'Sheet', 'Sheet', `
 const title = instance.getString('title')

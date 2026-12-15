@@ -114,3 +114,4 @@ Squilp's architecture decision records, numbered and never deleted. A superseded
 | 0108 | [Toast](0108-toast.md) | Accepted |
 | 0109 | [Dialog](0109-dialog.md) | Accepted |
 | 0110 | [Sheet](0110-sheet.md) | Accepted |
+| 0111 | [Divider](0111-divider.md) | Accepted |

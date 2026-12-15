@@ -1,0 +1,62 @@
+---
+title: Divider
+description: A thin line between groups of content.
+---
+
+## Overview
+
+Divider draws a thin line between groups of content (0111). Status: Alpha on web, iOS and Android.
+
+```tsx
+import { Divider } from '@squilp/react'; // or '@squilp/react-native'
+
+<Divider />
+```
+
+## When to use
+
+- Between groups that need a clear edge, such as a match's details and its actions.
+- Vertical, between items side by side, such as the figures in a row.
+- When space alone separates the groups well enough, use Stack's `gap` instead. For a group that is its own unit, use Card.
+
+## Anatomy
+
+One line, `border.width.thin` thick, in `color.border.default`. It has no margin of its own: the Stack around it sets the space.
+
+## Variants and states
+
+- **Horizontal** (default): as wide as its parent.
+- **Vertical:** as tall as its row, and at least `size.icon.md`.
+
+## Platform notes
+
+- **Web:** an `hr` when horizontal; a `div` with the separator role and a vertical orientation when vertical. In forced colors it draws in the text color.
+- **iOS and Android:** a view. They have no separator role, so screen readers pass over it.
+- Screenshots come with the Beta release.
+
+## Accessibility
+
+- **Role:** a separator on the web. Use `decorative` for a line that only draws, such as between the items of a list that already says how many it has; it is then hidden.
+- **Announced:** "separator" on the web, unless decorative.
+- **Keyboard:** not focusable.
+- **Test record:** not tested yet.
+
+## Tokens
+
+`color.border.default`, `border.width.thin` and `size.icon.md`.
+
+## API
+
+| Prop | Values | Default | Notes |
+| --- | --- | --- | --- |
+| `orientation` | `horizontal`, `vertical` | `horizontal` | |
+| `decorative` | boolean | `false` | Hides it from screen readers on the web |
+
+## Do and don't
+
+- **Do** put it inside a Stack, so the gap sets the space around it.
+- **Don't** stack dividers between every item when space already separates them.
+
+## Changelog
+
+- First version, at Alpha.

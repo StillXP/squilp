@@ -259,6 +259,10 @@ export const figmaProps = {
     open: { figma: '(none)', figmaType: 'Not modelled', status: 'Code only', notes: 'Figma draws it open. The parent owns it in code.' },
     onOpenChange: { figma: '(none)', figmaType: 'Not modelled', status: 'Code only', notes: 'Behavior: Close, Escape, the back button and the scrim.' },
   },
+  Divider: {
+    orientation: { figma: 'orientation', property: 'orientation', status: 'Aligned', notes: 'Same names, values and default.' },
+    decorative: { figma: '(none)', figmaType: 'Write it in the handoff', status: 'Code only', notes: 'Hides it from screen readers on the web. iOS and Android always do.' },
+  },
   Select: {
     label: { figma: 'label', property: 'label', status: 'Aligned', notes: 'Same name. The visible label, which is also the name.' },
     options: { figma: '(none)', figmaType: 'Not modelled', status: 'Code only', notes: 'The list is the browser\u2019s or the phone\u2019s. Write the options in the handoff.' },
@@ -707,6 +711,12 @@ export function pages({ metadata, icons, lists, version }) {
       ],
       sample: { title: 'Match details', description: 'Quarterfinal - W1, Court 2.', body: 'Winner advances to Semifinal - W5. Loser finishes 5th.', action: 'Done' },
     },
+    {
+      ...base('Divider'),
+      kind: 'divider',
+      variants: [{ orientation: 'horizontal' }, { orientation: 'vertical' }],
+      sample: { before: 'Pool A', after: 'Pool B' },
+    },
   ];
 }
 
@@ -860,7 +870,7 @@ async function inFigma(PAGE) {
   }
   // #end
 
-  // #kinds grid,text,heading,icon,stack,button,iconbutton,buttongroup,link,card,popover,textfield,textarea,select,combobox,checkbox,radiogroup,switch,slider,searchfield,spinner,progressbar,badge,skeleton,alert,tooltip,toast,dialog,sheet
+  // #kinds grid,text,heading,icon,stack,button,iconbutton,buttongroup,link,card,popover,textfield,textarea,select,combobox,checkbox,radiogroup,switch,slider,searchfield,spinner,progressbar,badge,skeleton,alert,tooltip,toast,dialog,sheet,divider
   // The component pages of other components, for instances (Stack's samples).
   const setOn = async (pageName, setName) => {
     const other = figma.root.children.find((candidate) => candidate.name === pageName);
@@ -1063,7 +1073,7 @@ async function inFigma(PAGE) {
   };
   // #end
 
-  // #kinds stack,button,iconbutton,buttongroup,link,card,popover,textfield,textarea,select,combobox,checkbox,radiogroup,switch,slider,searchfield,spinner,progressbar,badge,skeleton,alert,tooltip,toast,dialog,sheet
+  // #kinds stack,button,iconbutton,buttongroup,link,card,popover,textfield,textarea,select,combobox,checkbox,radiogroup,switch,slider,searchfield,spinner,progressbar,badge,skeleton,alert,tooltip,toast,dialog,sheet,divider
   // A grid with one row per value of the first properties (parts of them), for
   // sets whose variants differ in size so much that wrapping mixes the rows.
   const arrangeRows = (set, parts = 1) => {
@@ -1981,6 +1991,65 @@ async function inFigma(PAGE) {
         area.appendChild(row);
         row.appendChild(closed.createInstance());
         row.appendChild(opened.createInstance());
+      }),
+    );
+  }
+  // #end
+
+  // #kinds divider
+  // Divider: a line of border/width/thin in color/border/default (0111).
+  // Horizontal, it fills the width of its parent; vertical, the height, at
+  // least size/icon/md, as in code.
+  if (PAGE.kind === 'divider') {
+    column1.push(await docs());
+    const textSet = await setOn('Text', 'Text');
+    const variantName = (entry) => `orientation=${entry.orientation}`;
+    const set = await upsertSet(
+      PAGE.name,
+      PAGE.variants.map((entry) => ({
+        name: variantName(entry),
+        build: async (component) => {
+          for (const extra of [...component.children]) extra.remove();
+          component.layoutMode = 'NONE';
+          component.fills = [paint('color/border/default')];
+          component.strokes = [];
+          if (entry.orientation === 'horizontal') {
+            component.resize(240, resolved(variable('border/width/thin')));
+            bind(component, ['height'], 'border/width/thin');
+          } else {
+            component.resize(resolved(variable('border/width/thin')), resolved(variable('size/icon/md')));
+            bind(component, ['width'], 'border/width/thin');
+            bind(component, ['height'], 'size/icon/md');
+          }
+        },
+      })),
+      page,
+      `${PAGE.docs.summary} Pick an orientation and set it to fill its parent: the width when horizontal, the height when vertical. Write decorative in the handoff when the line only draws. ${PAGE.docs.link}`,
+    );
+    arrangeRows(set, 1);
+    componentNode = set;
+    column1.push(set);
+    propsFrame = await props(set);
+    column1.push(
+      await prototype(async (area) => {
+        for (const entry of PAGE.variants) {
+          const vertical = entry.orientation === 'vertical';
+          const group = figma.createAutoLayout(vertical ? 'HORIZONTAL' : 'VERTICAL', { name: vertical ? 'Side by side' : 'Stacked' });
+          group.fills = [];
+          bind(group, ['itemSpacing'], 'space/stack/md');
+          area.appendChild(group);
+          const words = (characters) => {
+            const line = textSet.defaultVariant.createInstance();
+            line.setProperties({ [propertyKey(textSet, 'children')]: characters });
+            group.appendChild(line);
+          };
+          words(PAGE.sample.before);
+          const line = set.children.find((node) => node.name === variantName(entry)).createInstance();
+          group.appendChild(line);
+          if (vertical) line.layoutSizingVertical = 'FILL';
+          else line.layoutSizingHorizontal = 'FILL';
+          words(PAGE.sample.after);
+        }
       }),
     );
   }
@@ -4344,7 +4413,7 @@ async function inFigma(PAGE) {
   }
   // #end
 
-  // #kinds grid,text,heading,icon,stack,button,iconbutton,buttongroup,link,card,popover,textfield,textarea,select,combobox,checkbox,radiogroup,switch,slider,searchfield,spinner,progressbar,badge,skeleton,alert,tooltip,toast,dialog,sheet
+  // #kinds grid,text,heading,icon,stack,button,iconbutton,buttongroup,link,card,popover,textfield,textarea,select,combobox,checkbox,radiogroup,switch,slider,searchfield,spinner,progressbar,badge,skeleton,alert,tooltip,toast,dialog,sheet,divider
   let y = 0;
   for (const node of column1) {
     node.x = 0;
@@ -4419,7 +4488,7 @@ export function pageScript(page) {
 export async function loadInputs() {
   const dir = new URL('../metadata/components/', import.meta.url);
   const metadata = {};
-  for (const file of ['alert', 'badge', 'button', 'button-group', 'grid', 'heading', 'icon', 'icon-button', 'link', 'card', 'checkbox', 'combobox', 'dialog', 'popover', 'progress-bar', 'radio-group', 'search-field', 'select', 'sheet', 'skeleton', 'slider', 'spinner', 'stack', 'switch', 'text', 'text-area', 'text-field', 'toast', 'tooltip']) {
+  for (const file of ['alert', 'badge', 'button', 'button-group', 'grid', 'heading', 'icon', 'icon-button', 'link', 'card', 'checkbox', 'combobox', 'dialog', 'divider', 'popover', 'progress-bar', 'radio-group', 'search-field', 'select', 'sheet', 'skeleton', 'slider', 'spinner', 'stack', 'switch', 'text', 'text-area', 'text-field', 'toast', 'tooltip']) {
     const entry = JSON.parse(readFileSync(new URL(`${file}.json`, dir), 'utf8'));
     metadata[entry.code] = entry;
   }
