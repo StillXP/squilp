@@ -132,3 +132,5 @@ Squilp's architecture decision records, numbered and never deleted. A superseded
 | 0126 | [Stat tile](0126-stat-tile.md) | Accepted |
 | 0127 | [Standings table](0127-standings-table.md) | Accepted |
 | 0128 | [Schedule list](0128-schedule-list.md) | Accepted |
+| 0129 | [Filter bar](0129-filter-bar.md) | Accepted |
+| 0130 | [The product layer's Figma pages](0130-product-layer-figma-pages.md) | Accepted |
