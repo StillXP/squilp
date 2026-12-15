@@ -1,0 +1,32 @@
+/*
+ * The remove button (0113): a close icon in the tag's color, with a target of
+ * size.target.min that reaches past the icon into the tag's padding.
+ */
+.removable {
+  padding-inline-end: 0;
+}
+
+.remove {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  min-inline-size: var(--squilp-size-target-min);
+  min-block-size: var(--squilp-size-target-min);
+  margin-block: calc(var(--squilp-space-stack-xs) * -1);
+  padding: 0;
+  border: 0;
+  border-radius: var(--squilp-radius-pill);
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+
+.remove:hover {
+  background-color: var(--squilp-color-background-subtle);
+}
+
+.remove:focus-visible {
+  outline: var(--squilp-border-width-thick) solid var(--squilp-color-border-focus);
+  outline-offset: calc(var(--squilp-border-width-thick) * -1);
+}

@@ -224,6 +224,20 @@ export default {
   metadata: { nestable: true },
 }`);
 
+  // showRemove writes onRemove as a placeholder; icon is written in the handoff (0113).
+  add('Tag.figma.js', 'Tag', 'Tag', `
+const label = instance.getString('label')
+const tone = instance.getEnum('tone', { neutral: 'neutral', accent: 'accent', info: 'info', success: 'success', warning: 'warning', danger: 'danger', live: 'live' })
+const size = instance.getEnum('size', { md: 'md', sm: 'sm' })
+const removable = instance.getBoolean('showRemove')
+
+export default {
+  example: figma.code\`<Tag\${tone === 'neutral' ? '' : \` tone="\${tone}"\`}\${size === 'md' ? '' : \` size="\${size}"\`}\${removable ? ' onRemove={remove}' : ''}>\${label}</Tag>\`,
+  imports: [${JSON.stringify(IMPORT('Tag'))}],
+  id: 'tag',
+  metadata: { nestable: true },
+}`);
+
   // Figma takes the initials and code the name: the template writes the initials as the name for the designer to replace; src and decorative are written in the handoff (0112).
   add('Avatar.figma.js', 'Avatar', 'Avatar', `
 const initials = instance.getString('initials')

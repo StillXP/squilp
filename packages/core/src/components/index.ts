@@ -42,3 +42,4 @@ export { dialogSizes, dialogWords, type DialogProps, type DialogSize } from './d
 export { type SheetProps } from './sheet.js';
 export { dividerOrientations, type DividerOrientation, type DividerProps } from './divider.js';
 export { avatarInitials, avatarShapes, avatarSizes, type AvatarProps, type AvatarShape, type AvatarSize } from './avatar.js';
+export { tagWords, type TagProps } from './tag.js';

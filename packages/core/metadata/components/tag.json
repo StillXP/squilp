@@ -1,0 +1,161 @@
+{
+  "$schema": "../component.schema.json",
+  "name": "Tag",
+  "code": "Tag",
+  "category": "Data display",
+  "summary": "A label people pick or remove, such as a filter.",
+  "status": "alpha",
+  "platforms": {
+    "web": {
+      "supported": true
+    },
+    "ios": {
+      "supported": true
+    },
+    "android": {
+      "supported": true
+    }
+  },
+  "usage": {
+    "when": [
+      "For the filters chosen on a page, each with a remove button, such as \"Division 1\" and \"Women\".",
+      "For labels on an item that people set, such as a team's pools."
+    ],
+    "whenNot": [
+      {
+        "situation": "A status that people do not change, such as \"Final\".",
+        "instead": "Badge"
+      },
+      {
+        "situation": "Choosing among options.",
+        "instead": "Checkbox, Radio group or Select"
+      }
+    ]
+  },
+  "tokens": [
+    "color.background.subtle",
+    "color.background.accent-subtle",
+    "color.background.info-subtle",
+    "color.background.success-subtle",
+    "color.background.warning-subtle",
+    "color.background.danger-subtle",
+    "color.text.default",
+    "color.text.on-accent-subtle",
+    "color.text.info",
+    "color.text.success",
+    "color.text.warning",
+    "color.text.danger",
+    "color.text.live",
+    "color.border.focus",
+    "radius.pill",
+    "border.width.thin",
+    "border.width.thick",
+    "space.inline.xs",
+    "space.inline.sm",
+    "space.stack.xs",
+    "size.icon.sm",
+    "size.target.min",
+    "text.label.sm",
+    "text.label.md"
+  ],
+  "accessibility": {
+    "role": "Text, with a button named \"Remove\" and the words when it is removable.",
+    "keyboard": [
+      {
+        "keys": "Tab",
+        "action": "Moves to the remove button, when there is one."
+      },
+      {
+        "keys": "Enter or Space",
+        "action": "Removes it. The page then moves focus somewhere sensible, such as the next tag."
+      }
+    ],
+    "announced": [
+      "The words; the remove button as \"Remove Division 1, button\"."
+    ],
+    "tests": []
+  },
+  "api": {
+    "props": [
+      {
+        "name": "children",
+        "type": "string",
+        "required": true,
+        "description": "The words, such as a filter's value: \"Division 1\"."
+      },
+      {
+        "name": "tone",
+        "type": "string",
+        "values": [
+          "neutral",
+          "accent",
+          "info",
+          "success",
+          "warning",
+          "danger",
+          "live"
+        ],
+        "default": "neutral",
+        "required": false,
+        "description": "The color role, as Badge's. Status tones show their icon."
+      },
+      {
+        "name": "size",
+        "type": "string",
+        "values": [
+          "sm",
+          "md"
+        ],
+        "default": "md",
+        "required": false,
+        "description": "The size."
+      },
+      {
+        "name": "icon",
+        "type": "string",
+        "values": [
+          "add",
+          "back",
+          "close",
+          "confirm",
+          "date",
+          "download",
+          "edit",
+          "error",
+          "expand",
+          "external",
+          "favorite",
+          "filter",
+          "hide",
+          "info",
+          "location",
+          "menu",
+          "mixed",
+          "more",
+          "next",
+          "notifications",
+          "person",
+          "previous",
+          "remove",
+          "search",
+          "settings",
+          "share",
+          "show",
+          "sort",
+          "success",
+          "team",
+          "time",
+          "warning"
+        ],
+        "required": false,
+        "description": "An icon before the words, in place of the status tone's own."
+      },
+      {
+        "name": "onRemove",
+        "type": "() => void",
+        "required": false,
+        "description": "Shows a remove button, named \"Remove\" and the words, and is called when it is pressed. Move focus somewhere sensible after it."
+      }
+    ]
+  }
+}

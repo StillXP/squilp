@@ -270,6 +270,13 @@ export const figmaProps = {
     shape: { figma: 'shape', property: 'shape', status: 'Aligned', notes: 'Same names, values and default.' },
     decorative: { figma: '(none)', figmaType: 'Write it in the handoff', status: 'Code only', notes: 'Hides it from screen readers when the name is written next to it.' },
   },
+  Tag: {
+    children: { figma: 'label', property: 'label', status: 'Differs', notes: 'Figma calls the words label, as Badge does.' },
+    tone: { figma: 'tone', property: 'tone', status: 'Aligned', notes: 'Same names and values as Badge.' },
+    size: { figma: 'size', property: 'size', status: 'Aligned', notes: 'Same names and values.' },
+    icon: { figma: '(none)', figmaType: 'Write it in the handoff', status: 'Code only', notes: 'Figma draws each status tone\u2019s own icon.' },
+    onRemove: { figma: 'showRemove', property: 'showRemove', status: 'Differs', notes: 'Figma shows the remove button; code shows it when onRemove is set.' },
+  },
   Select: {
     label: { figma: 'label', property: 'label', status: 'Aligned', notes: 'Same name. The visible label, which is also the name.' },
     options: { figma: '(none)', figmaType: 'Not modelled', status: 'Code only', notes: 'The list is the browser\u2019s or the phone\u2019s. Write the options in the handoff.' },
@@ -731,6 +738,14 @@ export function pages({ metadata, icons, lists, version }) {
       variants: ['circle', 'square'].flatMap((shape) => ['md', 'sm', 'lg'].map((size) => ({ shape, size }))),
       sample: { initials: 'NG', name: 'Net Gains VC', crest: 'SP', team: 'Spikers' },
     },
+    {
+      ...base('Tag'),
+      kind: 'tag',
+      // tone by size, the defaults first: 14 variants, Badge's subtle look.
+      variants: ['neutral', 'accent', 'info', 'success', 'warning', 'danger', 'live'].flatMap((tone) => ['md', 'sm'].map((size) => ({ tone, size }))),
+      glyphs: { info: 'info', success: 'success', warning: 'warning', danger: 'error' },
+      sample: { label: 'Division 1', filters: ['Division 1', 'Women', 'Saturday'] },
+    },
   ];
 }
 
@@ -884,7 +899,7 @@ async function inFigma(PAGE) {
   }
   // #end
 
-  // #kinds grid,text,heading,icon,stack,button,iconbutton,buttongroup,link,card,popover,textfield,textarea,select,combobox,checkbox,radiogroup,switch,slider,searchfield,spinner,progressbar,badge,skeleton,alert,tooltip,toast,dialog,sheet,divider,avatar
+  // #kinds grid,text,heading,icon,stack,button,iconbutton,buttongroup,link,card,popover,textfield,textarea,select,combobox,checkbox,radiogroup,switch,slider,searchfield,spinner,progressbar,badge,skeleton,alert,tooltip,toast,dialog,sheet,divider,avatar,tag
   // The component pages of other components, for instances (Stack's samples).
   const setOn = async (pageName, setName) => {
     const other = figma.root.children.find((candidate) => candidate.name === pageName);
@@ -1087,7 +1102,7 @@ async function inFigma(PAGE) {
   };
   // #end
 
-  // #kinds stack,button,iconbutton,buttongroup,link,card,popover,textfield,textarea,select,combobox,checkbox,radiogroup,switch,slider,searchfield,spinner,progressbar,badge,skeleton,alert,tooltip,toast,dialog,sheet,divider,avatar
+  // #kinds stack,button,iconbutton,buttongroup,link,card,popover,textfield,textarea,select,combobox,checkbox,radiogroup,switch,slider,searchfield,spinner,progressbar,badge,skeleton,alert,tooltip,toast,dialog,sheet,divider,avatar,tag
   // A grid with one row per value of the first properties (parts of them), for
   // sets whose variants differ in size so much that wrapping mixes the rows.
   const arrangeRows = (set, parts = 1) => {
@@ -2005,6 +2020,92 @@ async function inFigma(PAGE) {
         area.appendChild(row);
         row.appendChild(closed.createInstance());
         row.appendChild(opened.createInstance());
+      }),
+    );
+  }
+  // #end
+
+  // #kinds tag
+  // Tag: Badge's subtle pill (0104) with the words, then a close icon for the
+  // remove button (0113), shown by showRemove. Status tones draw their icon
+  // first. Code's remove target reaches size/target/min past the icon.
+  if (PAGE.kind === 'tag') {
+    column1.push(await docs());
+    const looks = { neutral: ['subtle', 'default'], accent: ['accent-subtle', 'on-accent-subtle'], live: ['subtle', 'live'] };
+    const look = (entry) => looks[entry.tone] ?? [`${entry.tone}-subtle`, entry.tone];
+    const glyphs = {};
+    for (const [tone, name] of Object.entries(PAGE.glyphs)) glyphs[tone] = (await setOn('Icon', `Icons/${name}`)).defaultVariant;
+    const cross = (await setOn('Icon', 'Icons/close')).defaultVariant;
+    const variantName = (entry) => `tone=${entry.tone}, size=${entry.size}`;
+    const set = await upsertSet(
+      PAGE.name,
+      PAGE.variants.map((entry) => ({
+        name: variantName(entry),
+        build: async (component) => {
+          const [background, words] = look(entry);
+          component.layoutMode = 'HORIZONTAL';
+          component.primaryAxisSizingMode = 'AUTO';
+          component.counterAxisSizingMode = 'AUTO';
+          component.counterAxisAlignItems = 'CENTER';
+          bind(component, ['itemSpacing'], 'space/inline/xs');
+          bind(component, ['paddingLeft', 'paddingRight'], 'space/inline/sm');
+          if (entry.size === 'md') bind(component, ['paddingTop', 'paddingBottom'], 'space/stack/xs');
+          else {
+            for (const field of ['paddingTop', 'paddingBottom']) component.setBoundVariable(field, null);
+            component.paddingTop = 0;
+            component.paddingBottom = 0;
+          }
+          corners(component, 'radius/pill');
+          component.fills = [paint(`color/background/${background}`)];
+          component.strokes = [];
+          for (const extra of [...component.children]) extra.remove();
+          if (glyphs[entry.tone]) {
+            const mark = glyphs[entry.tone].createInstance();
+            mark.name = 'icon';
+            bind(mark, ['width', 'height'], 'size/icon/sm');
+            mark.findOne((node) => node.name === 'glyph').fills = [paint(`color/text/${words}`)];
+            component.appendChild(mark);
+          }
+          component.appendChild(await text(PAGE.sample.label, entry.size === 'sm' ? 'label/sm' : 'label/md', `color/text/${words}`, 'label'));
+          const remove = cross.createInstance();
+          remove.name = 'remove';
+          bind(remove, ['width', 'height'], 'size/icon/sm');
+          remove.findOne((node) => node.name === 'glyph').fills = [paint(`color/text/${words}`)];
+          component.appendChild(remove);
+        },
+      })),
+      page,
+      `${PAGE.docs.summary} Pick a tone and size, write the label and turn on showRemove for a filter. ${PAGE.docs.link}`,
+    );
+    const ensure = (name, type, defaultValue) => {
+      const key = propertyKey(set, name);
+      if (key) {
+        set.editComponentProperty(key, { defaultValue });
+        return key;
+      }
+      return set.addComponentProperty(name, type, defaultValue);
+    };
+    const keys = { label: ensure('label', 'TEXT', PAGE.sample.label), showRemove: ensure('showRemove', 'BOOLEAN', true) };
+    for (const component of set.children) {
+      component.findChild((node) => node.name === 'label').componentPropertyReferences = { characters: keys.label };
+      component.findChild((node) => node.name === 'remove').componentPropertyReferences = { visible: keys.showRemove };
+    }
+    arrangeRows(set, 1);
+    componentNode = set;
+    column1.push(set);
+    propsFrame = await props(set);
+    column1.push(
+      await prototype(async (area) => {
+        const row = figma.createAutoLayout('HORIZONTAL', { name: 'Filters' });
+        row.counterAxisAlignItems = 'CENTER';
+        bind(row, ['itemSpacing'], 'space/inline/sm');
+        row.fills = [];
+        for (const words of PAGE.sample.filters) {
+          const tag = set.children.find((node) => node.name === variantName({ tone: 'neutral', size: 'md' })).createInstance();
+          tag.setProperties({ [keys.label]: words });
+          row.appendChild(tag);
+        }
+        area.appendChild(row);
       }),
     );
   }
@@ -4486,7 +4587,7 @@ async function inFigma(PAGE) {
   }
   // #end
 
-  // #kinds grid,text,heading,icon,stack,button,iconbutton,buttongroup,link,card,popover,textfield,textarea,select,combobox,checkbox,radiogroup,switch,slider,searchfield,spinner,progressbar,badge,skeleton,alert,tooltip,toast,dialog,sheet,divider,avatar
+  // #kinds grid,text,heading,icon,stack,button,iconbutton,buttongroup,link,card,popover,textfield,textarea,select,combobox,checkbox,radiogroup,switch,slider,searchfield,spinner,progressbar,badge,skeleton,alert,tooltip,toast,dialog,sheet,divider,avatar,tag
   let y = 0;
   for (const node of column1) {
     node.x = 0;
@@ -4561,7 +4662,7 @@ export function pageScript(page) {
 export async function loadInputs() {
   const dir = new URL('../metadata/components/', import.meta.url);
   const metadata = {};
-  for (const file of ['alert', 'avatar', 'badge', 'button', 'button-group', 'grid', 'heading', 'icon', 'icon-button', 'link', 'card', 'checkbox', 'combobox', 'dialog', 'divider', 'popover', 'progress-bar', 'radio-group', 'search-field', 'select', 'sheet', 'skeleton', 'slider', 'spinner', 'stack', 'switch', 'text', 'text-area', 'text-field', 'toast', 'tooltip']) {
+  for (const file of ['alert', 'avatar', 'badge', 'button', 'button-group', 'grid', 'heading', 'icon', 'icon-button', 'link', 'card', 'checkbox', 'combobox', 'dialog', 'divider', 'popover', 'progress-bar', 'radio-group', 'search-field', 'select', 'sheet', 'skeleton', 'slider', 'spinner', 'stack', 'switch', 'tag', 'text', 'text-area', 'text-field', 'toast', 'tooltip']) {
     const entry = JSON.parse(readFileSync(new URL(`${file}.json`, dir), 'utf8'));
     metadata[entry.code] = entry;
   }
