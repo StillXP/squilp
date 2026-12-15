@@ -224,6 +224,20 @@ export default {
   metadata: { nestable: true },
 }`);
 
+  // The trigger is the exposed Icon button, rendered by its own template (0107).
+  add('Tooltip.figma.js', 'Tooltip', 'Tooltip', `
+const content = instance.getString('content')
+const trigger = instance.findInstance('trigger')
+let triggerCode
+if (trigger && trigger.type === 'INSTANCE') triggerCode = trigger.executeTemplate().example
+
+export default {
+  example: figma.code\`<Tooltip content="\${content}">\${triggerCode}</Tooltip>\`,
+  imports: [${JSON.stringify(IMPORT('Tooltip'))}],
+  id: 'tooltip',
+  metadata: { nestable: true },
+}`);
+
   // announce and action are written in the handoff (0106).
   add('Alert.figma.js', 'Alert', 'Alert', `
 const tone = instance.getEnum('tone', { info: 'info', success: 'success', warning: 'warning', danger: 'danger' })

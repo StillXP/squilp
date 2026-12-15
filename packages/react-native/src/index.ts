@@ -16,6 +16,7 @@ export { IconButton, type IconButtonProps } from './components/IconButton/IconBu
 export { Link, type LinkProps } from './components/Link/Link.js';
 export { TextArea, type TextAreaProps } from './components/TextArea/TextArea.js';
 export { TextField, type TextFieldProps } from './components/TextField/TextField.js';
+export { Tooltip, type TooltipProps } from './components/Tooltip/Tooltip.js';
 export { ProgressBar, type ProgressBarProps } from './components/ProgressBar/ProgressBar.js';
 export { RadioGroup, type RadioGroupProps } from './components/RadioGroup/RadioGroup.js';
 export { Skeleton, type SkeletonProps } from './components/Skeleton/Skeleton.js';

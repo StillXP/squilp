@@ -232,6 +232,10 @@ export const figmaProps = {
     action: { figma: '(none)', figmaType: 'Write it in the handoff', status: 'Code only', notes: 'Place a Button or Link under the message in the design.' },
     onDismiss: { figma: 'showDismiss', property: 'showDismiss', status: 'Differs', notes: 'Figma shows the dismiss button; code shows it when onDismiss is given.' },
   },
+  Tooltip: {
+    children: { figma: 'trigger', figmaType: 'Exposed Icon button instance', status: 'Differs', notes: 'The trigger is an exposed Icon button; swap its icon and label there.' },
+    content: { figma: 'content', property: 'content', status: 'Aligned', notes: 'Same name.' },
+  },
   Select: {
     label: { figma: 'label', property: 'label', status: 'Aligned', notes: 'Same name. The visible label, which is also the name.' },
     options: { figma: '(none)', figmaType: 'Not modelled', status: 'Code only', notes: 'The list is the browser\u2019s or the phone\u2019s. Write the options in the handoff.' },
@@ -639,6 +643,15 @@ export function pages({ metadata, icons, lists, version }) {
       width: 480,
       sample: { title: 'Match moved', message: 'Hawks against Owls now plays on court 3 at 7 pm.' },
     },
+    {
+      ...base('Tooltip'),
+      name: 'Tooltip',
+      page: 'Tooltip',
+      kind: 'tooltip',
+      // Figma's side shows both places; code picks above, or below when there is no room.
+      variants: [{ side: 'above' }, { side: 'below' }],
+      sample: { content: 'Edit match', icon: 'edit', label: 'Edit' },
+    },
   ];
 }
 
@@ -792,7 +805,7 @@ async function inFigma(PAGE) {
   }
   // #end
 
-  // #kinds grid,text,heading,icon,stack,button,iconbutton,buttongroup,link,card,popover,textfield,textarea,select,combobox,checkbox,radiogroup,switch,slider,searchfield,spinner,progressbar,badge,skeleton,alert
+  // #kinds grid,text,heading,icon,stack,button,iconbutton,buttongroup,link,card,popover,textfield,textarea,select,combobox,checkbox,radiogroup,switch,slider,searchfield,spinner,progressbar,badge,skeleton,alert,tooltip
   // The component pages of other components, for instances (Stack's samples).
   const setOn = async (pageName, setName) => {
     const other = figma.root.children.find((candidate) => candidate.name === pageName);
@@ -995,7 +1008,7 @@ async function inFigma(PAGE) {
   };
   // #end
 
-  // #kinds stack,button,iconbutton,buttongroup,link,card,popover,textfield,textarea,select,combobox,checkbox,radiogroup,switch,slider,searchfield,spinner,progressbar,badge,skeleton,alert
+  // #kinds stack,button,iconbutton,buttongroup,link,card,popover,textfield,textarea,select,combobox,checkbox,radiogroup,switch,slider,searchfield,spinner,progressbar,badge,skeleton,alert,tooltip
   // A grid with one row per value of the first properties (parts of them), for
   // sets whose variants differ in size so much that wrapping mixes the rows.
   const arrangeRows = (set, parts = 1) => {
@@ -1913,6 +1926,82 @@ async function inFigma(PAGE) {
         area.appendChild(row);
         row.appendChild(closed.createInstance());
         row.appendChild(opened.createInstance());
+      }),
+    );
+  }
+  // #end
+
+  // #kinds tooltip
+  // Tooltip: its trigger, an exposed quiet Icon button, and a bubble of
+  // body/sm on color/background/overlay above or below it (0107).
+  if (PAGE.kind === 'tooltip') {
+    column1.push(await docs());
+    const overlay = (await figma.getLocalEffectStylesAsync()).find((style) => style.name === 'elevation/overlay');
+    if (!overlay) throw new Error('No elevation/overlay effect style: run the token sync first');
+    const iconButtons = await setOn('Icon button', 'Icon button');
+    const quiet = iconButtons.children.find((node) => node.name === 'variant=tertiary, size=md, state=default, disabled=false, loading=false');
+    const glyph = (await setOn('Icon', `Icons/${PAGE.sample.icon}`)).defaultVariant;
+    const variantName = (entry) => `side=${entry.side}`;
+    const set = await upsertSet(
+      PAGE.name,
+      PAGE.variants.map((entry) => ({
+        name: variantName(entry),
+        build: async (component) => {
+          component.layoutMode = 'VERTICAL';
+          component.primaryAxisSizingMode = 'AUTO';
+          component.counterAxisSizingMode = 'AUTO';
+          component.counterAxisAlignItems = 'MIN';
+          bind(component, ['itemSpacing'], 'space/stack/xs');
+          component.fills = [];
+          component.clipsContent = false;
+          let bubble = component.findChild((child) => child.type === 'FRAME' && child.name === 'bubble');
+          if (!bubble) bubble = figma.createAutoLayout('HORIZONTAL', { name: 'bubble' });
+          pad(bubble, 'space/inset/sm');
+          bubble.fills = [paint('color/background/overlay')];
+          bubble.strokes = [paint('color/border/default')];
+          bind(bubble, ['strokeWeight'], 'border/width/thin');
+          bubble.strokeAlign = 'INSIDE';
+          corners(bubble, 'radius/control');
+          await bubble.setEffectStyleIdAsync(overlay.id);
+          let words = bubble.findChild((child) => child.type === 'TEXT' && child.name === 'content');
+          if (!words) {
+            words = await text(PAGE.sample.content, 'body/sm', 'color/text/default', 'content');
+            bubble.appendChild(words);
+          } else words.componentPropertyReferences = {};
+          let trigger = component.findChild((child) => child.type === 'INSTANCE' && child.name === 'trigger');
+          if (!trigger) {
+            trigger = quiet.createInstance();
+            trigger.name = 'trigger';
+          }
+          trigger.setProperties({ [propertyKey(iconButtons, 'icon')]: glyph.id });
+          const kept = entry.side === 'above' ? [bubble, trigger] : [trigger, bubble];
+          kept.forEach((node, index) => component.insertChild(index, node));
+          for (const extra of component.children.filter((node) => !kept.includes(node))) extra.remove();
+          trigger.isExposedInstance = true;
+        },
+      })),
+      page,
+      `${PAGE.docs.summary} Swap the trigger's icon and write the content. Code places it above, or below when there is no room. ${PAGE.docs.link}`,
+    );
+    const key = propertyKey(set, 'content') ?? set.addComponentProperty('content', 'TEXT', PAGE.sample.content);
+    set.editComponentProperty(key, { defaultValue: PAGE.sample.content });
+    for (const component of set.children) component.findOne((node) => node.name === 'content').componentPropertyReferences = { characters: key };
+    arrangeRows(set, 1);
+    componentNode = set;
+    column1.push(set);
+    propsFrame = await props(set);
+    column1.push(
+      await prototype(async (area) => {
+        const row = figma.createAutoLayout('HORIZONTAL', { name: 'Match toolbar' });
+        row.counterAxisAlignItems = 'MAX';
+        bind(row, ['itemSpacing'], 'space/inline/sm');
+        row.fills = [];
+        const shown = set.children.find((node) => node.name === variantName({ side: 'above' })).createInstance();
+        shown.setProperties({ [key]: 'Share the score' });
+        const share = (await setOn('Icon', 'Icons/share')).defaultVariant;
+        shown.findOne((node) => node.name === 'trigger').setProperties({ [propertyKey(iconButtons, 'icon')]: share.id });
+        row.appendChild(shown);
+        area.appendChild(row);
       }),
     );
   }
@@ -3853,7 +3942,7 @@ async function inFigma(PAGE) {
   }
   // #end
 
-  // #kinds grid,text,heading,icon,stack,button,iconbutton,buttongroup,link,card,popover,textfield,textarea,select,combobox,checkbox,radiogroup,switch,slider,searchfield,spinner,progressbar,badge,skeleton,alert
+  // #kinds grid,text,heading,icon,stack,button,iconbutton,buttongroup,link,card,popover,textfield,textarea,select,combobox,checkbox,radiogroup,switch,slider,searchfield,spinner,progressbar,badge,skeleton,alert,tooltip
   let y = 0;
   for (const node of column1) {
     node.x = 0;
@@ -3928,7 +4017,7 @@ export function pageScript(page) {
 export async function loadInputs() {
   const dir = new URL('../metadata/components/', import.meta.url);
   const metadata = {};
-  for (const file of ['alert', 'badge', 'button', 'button-group', 'grid', 'heading', 'icon', 'icon-button', 'link', 'card', 'checkbox', 'combobox', 'popover', 'progress-bar', 'radio-group', 'search-field', 'select', 'skeleton', 'slider', 'spinner', 'stack', 'switch', 'text', 'text-area', 'text-field']) {
+  for (const file of ['alert', 'badge', 'button', 'button-group', 'grid', 'heading', 'icon', 'icon-button', 'link', 'card', 'checkbox', 'combobox', 'popover', 'progress-bar', 'radio-group', 'search-field', 'select', 'skeleton', 'slider', 'spinner', 'stack', 'switch', 'text', 'text-area', 'text-field', 'tooltip']) {
     const entry = JSON.parse(readFileSync(new URL(`${file}.json`, dir), 'utf8'));
     metadata[entry.code] = entry;
   }

@@ -3,6 +3,7 @@ import { ActivityIndicator, Pressable, View } from 'react-native';
 import { buttonColors, slopFor } from '../../internal/button-look.js';
 import { CurrentColorContext, useColors } from '../../internal/color.js';
 import { usePopoverTrigger } from '../../internal/popover-trigger.js';
+import { useTooltipTrigger } from '../../internal/tooltip-trigger.js';
 import { theme } from '../../internal/theme.js';
 import { Icon } from '../Icon/Icon.js';
 
@@ -15,10 +16,13 @@ export function IconButton({ icon, label, variant = 'tertiary', size = 'md', loa
   const colors = useColors();
   // Popover, when this button opens one, measures it and opens on its press (0083).
   const trigger = usePopoverTrigger();
+  // Tooltip, when it explains this button, adds a hint and a long press (0107).
+  const tooltip = useTooltipTrigger(label);
   const side = theme.size.control[size];
   const slop = slopFor(size);
   return (
     <Pressable
+      {...tooltip}
       ref={trigger?.ref}
       role="button"
       aria-expanded={trigger?.expanded}

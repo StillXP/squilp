@@ -1,0 +1,65 @@
+---
+title: Tooltip
+description: A few words about a Button or Icon button, shown on hover, focus or a long press.
+---
+
+## Overview
+
+Tooltip shows a few words about the Button or Icon button it wraps (0107). Status: Alpha on web, iOS and Android.
+
+```tsx
+import { IconButton, Tooltip } from '@squilp/react'; // or '@squilp/react-native'
+
+<Tooltip content="Edit match">
+  <IconButton icon="edit" label="Edit" />
+</Tooltip>
+```
+
+## When to use
+
+- To name or explain an Icon button whose icon may not be clear.
+- For words that help but are not needed: tooltips are easy to miss.
+- For links, buttons or longer content, use Popover. For a field's help, use its `description`.
+
+## Anatomy
+
+The trigger, a Button or Icon button, and a small bubble above it.
+
+## Variants and states
+
+- **Placement:** above the button, or below when there is no room.
+- **Shown:** on hover after a short wait, on focus, or on a long press on touch screens.
+
+## Platform notes
+
+- **Web:** hover and focus show it; it stays while the pointer is on it; Escape hides it.
+- **iOS and Android:** a long press shows it until the next press, and screen readers hear it as the button's hint.
+- Screenshots come with the Beta release.
+
+## Accessibility
+
+- **Announced:** the button's name and role, then the tooltip's words as its description or hint. Words that are the button's own name are not repeated.
+- **WCAG 1.4.13:** dismissible with Escape, hoverable, and it stays until the pointer or focus leaves.
+- **Keyboard:** Tab to the button shows it.
+- **Test record:** not tested yet.
+
+## Tokens
+
+`color.background.overlay`, `color.border.default`, `color.text.default`, `elevation.overlay`, `border.width.thin`, `radius.control`, `space.inset.sm`, `space.stack.xs`, `size.overlay.sm`, `layout.grid.margin.compact`, `text.body.sm`, `motion.duration.slow` and `motion.duration.fast`.
+
+## API
+
+| Prop | Values | Default | Notes |
+| --- | --- | --- | --- |
+| `children` | a Button or Icon button | required | The trigger |
+| `content` | string | required | A few words |
+
+## Do and don't
+
+- **Do** keep it to a few words.
+- **Do** give an Icon button its own `label` too.
+- **Don't** put anything people must read in a tooltip.
+
+## Changelog
+
+- First version, at Alpha.

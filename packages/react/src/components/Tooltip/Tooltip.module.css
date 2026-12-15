@@ -1,0 +1,24 @@
+/*
+ * A small overlay above its button, placed by CSS anchor positioning and
+ * flipped below when there is no room (0107). Popover's surface, with
+ * space.inset.sm and body/sm.
+ */
+.anchor {
+  display: inline-flex;
+}
+
+.tooltip {
+  position-area: block-start;
+  position-try-fallbacks: flip-block;
+  box-sizing: border-box;
+  inset: auto;
+  margin: var(--squilp-space-stack-xs) 0;
+  inline-size: max-content;
+  max-inline-size: min(var(--squilp-size-overlay-sm), calc(100vw - 2 * var(--squilp-layout-grid-margin-compact)));
+  padding: var(--squilp-space-inset-sm);
+  border: var(--squilp-border-width-thin) solid var(--squilp-color-border-default);
+  border-radius: var(--squilp-radius-control);
+  background-color: var(--squilp-color-background-overlay);
+  box-shadow: var(--squilp-elevation-overlay);
+  color: var(--squilp-color-text-default);
+}
