@@ -94,9 +94,60 @@
     "props": [
       {
         "name": "columns",
-        "type": "DataTableColumn<Row, Node>[]",
+        "type": "DataTableColumn<Row>[]",
         "required": true,
-        "description": "The columns, in order."
+        "description": "The columns, in order. Type a list kept in a variable, as in `const columns: DataTableColumn<Row>[] = […]`, so align keeps its exact value.",
+        "fields": [
+          {
+            "name": "key",
+            "type": "string",
+            "required": true,
+            "description": "Tells columns apart, and reads row[key] when value is left out."
+          },
+          {
+            "name": "header",
+            "type": "string",
+            "required": true,
+            "description": "The column's header, and each cell's label in the stacked layout."
+          },
+          {
+            "name": "cell",
+            "type": "(row: Row) => ReactNode",
+            "required": false,
+            "description": "What the cell shows. Without it, the cell shows the value."
+          },
+          {
+            "name": "value",
+            "type": "(row: Row) => DataTableValue",
+            "required": false,
+            "description": "The cell's plain value, for sorting and filtering. Without it, row[key]."
+          },
+          {
+            "name": "sortable",
+            "type": "boolean",
+            "default": false,
+            "required": false,
+            "description": "Lets people sort by this column."
+          },
+          {
+            "name": "align",
+            "type": "string",
+            "values": [
+              "start",
+              "end"
+            ],
+            "default": "start",
+            "required": false,
+            "description": "Where the cell's content sits. Use end for numbers, so the digits line up."
+          },
+          {
+            "name": "rowHeader",
+            "type": "boolean",
+            "default": false,
+            "required": false,
+            "description": "Makes this column's cells name their rows, such as a team's name. Give one column it."
+          }
+        ]
       },
       {
         "name": "rows",
@@ -127,14 +178,50 @@
         "name": "sort",
         "type": "DataTableSort",
         "required": false,
-        "description": "The sort, when the parent controls it."
+        "description": "The sort, when the parent controls it.",
+        "fields": [
+          {
+            "name": "key",
+            "type": "string",
+            "required": true,
+            "description": "The key of the column the rows are sorted by."
+          },
+          {
+            "name": "direction",
+            "type": "string",
+            "values": [
+              "ascending",
+              "descending"
+            ],
+            "required": true,
+            "description": "Which way the rows are sorted."
+          }
+        ]
       },
       {
         "name": "defaultSort",
         "type": "DataTableSort",
         "default": "null",
         "required": false,
-        "description": "The sort it starts with, when Data table keeps its own."
+        "description": "The sort it starts with, when Data table keeps its own.",
+        "fields": [
+          {
+            "name": "key",
+            "type": "string",
+            "required": true,
+            "description": "The key of the column the rows are sorted by."
+          },
+          {
+            "name": "direction",
+            "type": "string",
+            "values": [
+              "ascending",
+              "descending"
+            ],
+            "required": true,
+            "description": "Which way the rows are sorted."
+          }
+        ]
       },
       {
         "name": "onSortChange",

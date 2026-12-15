@@ -69,9 +69,35 @@
     "props": [
       {
         "name": "items",
-        "type": "AccordionItem<Node>[]",
+        "type": "AccordionItem[]",
         "required": true,
-        "description": "The sections, in order."
+        "description": "The sections, in order.",
+        "fields": [
+          {
+            "name": "value",
+            "type": "string",
+            "required": true,
+            "description": "Names the section in value and onValueChange."
+          },
+          {
+            "name": "title",
+            "type": "string",
+            "required": true,
+            "description": "The section's title, on the button that opens it."
+          },
+          {
+            "name": "content",
+            "type": "ReactNode",
+            "required": true,
+            "description": "What the section holds when it is open."
+          },
+          {
+            "name": "disabled",
+            "type": "boolean",
+            "required": false,
+            "description": "Keeps it as it is: closed or open."
+          }
+        ]
       },
       {
         "name": "value",

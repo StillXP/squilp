@@ -45,16 +45,14 @@ export { ButtonGroup, type ButtonGroupProps } from './components/ButtonGroup/But
 
 // Types named in the components' props, from @squilp/core, so code imports them from here.
 export type {
-  AccordionItem,
   BottomNavigationItem,
   BreadcrumbItem,
-  DataTableColumn,
   DataTableSort,
-  ListItem,
+  DataTableValue,
   MenuItem,
   NavigationItem,
   RadioOption,
   SelectOption,
-  TabItem,
   TopAppBarAction,
 } from '@squilp/core';
+export type { AccordionItem, DataTableColumn, ListItem, TabItem } from './internal/item-types.js';

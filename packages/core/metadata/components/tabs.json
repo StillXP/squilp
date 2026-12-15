@@ -72,9 +72,35 @@
     "props": [
       {
         "name": "items",
-        "type": "TabItem<Node>[]",
+        "type": "TabItem[]",
         "required": true,
-        "description": "The tabs, in order."
+        "description": "The tabs, in order.",
+        "fields": [
+          {
+            "name": "value",
+            "type": "string",
+            "required": true,
+            "description": "Names the tab in value and onValueChange."
+          },
+          {
+            "name": "label",
+            "type": "string",
+            "required": true,
+            "description": "The tab's text. Keep it to a word or two."
+          },
+          {
+            "name": "content",
+            "type": "ReactNode",
+            "required": true,
+            "description": "What the panel shows when the tab is selected."
+          },
+          {
+            "name": "disabled",
+            "type": "boolean",
+            "required": false,
+            "description": "Keeps the tab from being selected."
+          }
+        ]
       },
       {
         "name": "value",

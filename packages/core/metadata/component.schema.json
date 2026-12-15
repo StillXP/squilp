@@ -158,6 +158,12 @@
           "maxItems": 2,
           "uniqueItems": true,
           "items": { "$ref": "#/$defs/platform" }
+        },
+        "fields": {
+          "description": "The fields of the named type the prop takes, alone or in a list, such as ListItem (0139).",
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/prop" }
         }
       },
       "if": { "properties": { "required": { "const": true } } },

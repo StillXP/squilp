@@ -109,7 +109,27 @@
         "name": "options",
         "type": "SelectOption[]",
         "required": true,
-        "description": "The choices, in the order shown. Use Radio group for five or fewer that should all be seen."
+        "description": "The choices, in the order shown. Use Radio group for five or fewer that should all be seen.",
+        "fields": [
+          {
+            "name": "value",
+            "type": "string",
+            "required": true,
+            "description": "What onValueChange returns, and a form sends. Unique in the list."
+          },
+          {
+            "name": "label",
+            "type": "string",
+            "required": true,
+            "description": "What people read."
+          },
+          {
+            "name": "disabled",
+            "type": "boolean",
+            "required": false,
+            "description": "Shown but not choosable. Prefer leaving an option out."
+          }
+        ]
       },
       {
         "name": "value",

@@ -20,7 +20,7 @@
     "when": [
       "To confirm an action that finished, such as saving or sending, without interrupting.",
       "With one action, such as Undo, when people may want to reverse it.",
-      "Through useToast, under one ToastProvider near the root of the app."
+      "Through the useToast hook, as in `const toast = useToast()` then `toast.show({ message })`, under one ToastProvider near the root of the app. show returns an id, which `toast.dismiss(id)` takes."
     ],
     "whenNot": [
       {

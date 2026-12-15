@@ -60,7 +60,27 @@
         "name": "items",
         "type": "BreadcrumbItem[]",
         "required": true,
-        "description": "The path from the top of the site to the current page, which comes last."
+        "description": "The path from the top of the site to the current page, which comes last.",
+        "fields": [
+          {
+            "name": "label",
+            "type": "string",
+            "required": true,
+            "description": "The page's name, as its heading says it."
+          },
+          {
+            "name": "href",
+            "type": "string",
+            "required": false,
+            "description": "Where the step goes. Leave it out on the last step, the current page."
+          },
+          {
+            "name": "onPress",
+            "type": "() => void",
+            "required": false,
+            "description": "Called in place of following href, for an app's own routing, as on Link."
+          }
+        ]
       },
       {
         "name": "label",

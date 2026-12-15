@@ -103,7 +103,86 @@
         "name": "items",
         "type": "MenuItem[]",
         "required": true,
-        "description": "The actions, in order."
+        "description": "The actions, in order.",
+        "fields": [
+          {
+            "name": "key",
+            "type": "string",
+            "required": true,
+            "description": "Tells items apart; it is not shown."
+          },
+          {
+            "name": "label",
+            "type": "string",
+            "required": true,
+            "description": "The action's name, such as \"Edit match\"."
+          },
+          {
+            "name": "icon",
+            "type": "string",
+            "values": [
+              "add",
+              "back",
+              "close",
+              "confirm",
+              "date",
+              "download",
+              "edit",
+              "error",
+              "expand",
+              "external",
+              "favorite",
+              "filter",
+              "hide",
+              "info",
+              "location",
+              "menu",
+              "mixed",
+              "more",
+              "next",
+              "notifications",
+              "person",
+              "previous",
+              "remove",
+              "search",
+              "settings",
+              "share",
+              "show",
+              "sort",
+              "success",
+              "team",
+              "time",
+              "warning"
+            ],
+            "required": false,
+            "description": "An icon before the label. Give all items one, or none."
+          },
+          {
+            "name": "onPress",
+            "type": "() => void",
+            "required": false,
+            "description": "Called when the item is chosen; the menu then closes."
+          },
+          {
+            "name": "href",
+            "type": "string",
+            "required": false,
+            "description": "Makes the item a link to this address."
+          },
+          {
+            "name": "danger",
+            "type": "boolean",
+            "default": false,
+            "required": false,
+            "description": "Draws an action that cannot be undone, such as \"Delete match\", in danger red."
+          },
+          {
+            "name": "disabled",
+            "type": "boolean",
+            "required": false,
+            "description": "Keeps the item from being chosen."
+          }
+        ]
       },
       {
         "name": "open",
