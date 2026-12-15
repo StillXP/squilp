@@ -125,6 +125,20 @@ export const figmaProps = {
     disabled: { figma: 'disabled', property: 'disabled', status: 'Differs', notes: 'Drawn only with state=default and invalid=false. state, Figma only, draws focus.' },
     name: { figma: '(none)', figmaType: 'Not modelled', status: 'Code only', notes: 'Web only: the field\u2019s name in a form.' },
   },
+  Select: {
+    label: { figma: 'label', property: 'label', status: 'Aligned', notes: 'Same name. The visible label, which is also the name.' },
+    options: { figma: '(none)', figmaType: 'Not modelled', status: 'Code only', notes: 'The list is the browser\u2019s or the phone\u2019s. Write the options in the handoff.' },
+    value: { figma: 'value', property: 'value', status: 'Differs', notes: 'The chosen option\u2019s label. Code takes the option\u2019s value.' },
+    defaultValue: { figma: '(value)', figmaType: 'Use value', status: 'Differs', notes: 'Where an uncontrolled field starts. Draw it with value.' },
+    onValueChange: { figma: '(none)', figmaType: 'Not modelled', status: 'Code only', notes: 'Behavior.' },
+    description: { figma: 'description', property: 'description', status: 'Differs', notes: 'Shown when the Figma-only showDescription is on.' },
+    error: { figma: 'error', property: 'error', status: 'Differs', notes: 'Shown when invalid=true, Figma only. In code, setting error makes the field invalid.' },
+    placeholder: { figma: '(value)', figmaType: 'Write it in value, in color/text/muted', status: 'Differs', notes: 'Not a property: write it in value and set its color to color/text/muted.' },
+    size: { figma: 'size', property: 'size', status: 'Aligned', notes: 'Same names, values and default.' },
+    required: { figma: 'required', property: 'required', status: 'Aligned', notes: 'Same name and default. Shows the asterisk.' },
+    disabled: { figma: 'disabled', property: 'disabled', status: 'Differs', notes: 'Drawn only with state=default and invalid=false. state, Figma only, draws focus.' },
+    name: { figma: '(none)', figmaType: 'Not modelled', status: 'Code only', notes: 'Web only: the field\u2019s name in a form.' },
+  },
   IconButton: {
     icon: { figma: 'icon', property: 'icon', status: 'Differs', notes: 'Code takes an icon name; Figma swaps in an Icons/<name> component.' },
     label: { figma: '(none)', figmaType: 'Not modelled', status: 'Code only', notes: 'Required in code: the name screen readers read. Write it in the handoff for every instance.' },
@@ -362,6 +376,15 @@ export function pages({ metadata, icons, lists, version }) {
       rows: Number(prop('TextArea', 'rows').default),
       sample: { label: 'Match notes', value: 'Wind from the east all afternoon.\nCourt 2 lights flicker after dark.', description: 'Anything the next team should know.', error: 'Write a note for the scorekeeper.', count: '68 of 500 characters' },
     },
+    {
+      ...base('Select'),
+      name: 'Select',
+      page: 'Select',
+      kind: 'select',
+      variants: textFieldVariants(prop('Select', 'size')),
+      width: 320,
+      sample: { label: 'Court', value: 'Court 2', description: 'Where the match is played.', error: 'Choose a court for the match.' },
+    },
   ];
 }
 
@@ -515,7 +538,7 @@ async function inFigma(PAGE) {
   }
   // #end
 
-  // #kinds grid,text,heading,icon,stack,button,iconbutton,buttongroup,link,card,popover,textfield,textarea
+  // #kinds grid,text,heading,icon,stack,button,iconbutton,buttongroup,link,card,popover,textfield,textarea,select
   // The component pages of other components, for instances (Stack's samples).
   const setOn = async (pageName, setName) => {
     const other = figma.root.children.find((candidate) => candidate.name === pageName);
@@ -718,7 +741,7 @@ async function inFigma(PAGE) {
   };
   // #end
 
-  // #kinds stack,button,iconbutton,buttongroup,link,card,popover,textfield,textarea
+  // #kinds stack,button,iconbutton,buttongroup,link,card,popover,textfield,textarea,select
   // A grid with one row per value of the first properties (parts of them), for
   // sets whose variants differ in size so much that wrapping mixes the rows.
   const arrangeRows = (set, parts = 1) => {
@@ -1640,6 +1663,176 @@ async function inFigma(PAGE) {
   }
   // #end
 
+  // #kinds select
+  // Select: Text field's label, description, box and error, with the choice
+  // and the expand icon in the box (0095). The open list is the browser's or
+  // the phone's, so it is not drawn. As on Text field's page, texts are
+  // unlinked while styled and linked again once every variant is built.
+  if (PAGE.kind === 'select') {
+    column1.push(await docs());
+    const expand = (await setOn('Icon', 'Icons/expand')).defaultVariant;
+    const errorGlyph = (await setOn('Icon', 'Icons/error')).defaultVariant;
+    const thin = resolved(variable('border/width/thin'));
+    const thick = resolved(variable('border/width/thick'));
+    const fieldName = (entry) => `size=${entry.size}, state=${entry.state}, invalid=${entry.invalid}, disabled=${entry.disabled}`;
+    const words = async (parent, name, characters, style, color) => {
+      let node = parent.findChild((child) => child.type === 'TEXT' && child.name === name);
+      if (!node) node = await text(characters, style, color, name);
+      else node.componentPropertyReferences = {};
+      await node.setTextStyleIdAsync(textStyle(style).id);
+      node.fills = [paint(color)];
+      return node;
+    };
+    const row = (parent, name) => {
+      let frame = parent.findChild((child) => child.type === 'FRAME' && child.name === name);
+      if (!frame) frame = figma.createAutoLayout('HORIZONTAL', { name });
+      frame.fills = [];
+      return frame;
+    };
+    const glyph = (parent, name, main, size, color) => {
+      let mark = parent.findChild((child) => child.type === 'INSTANCE' && child.name === name);
+      if (!mark) {
+        mark = main.createInstance();
+        mark.name = name;
+      }
+      bind(mark, ['width', 'height'], `size/icon/${size}`);
+      mark.findOne((node) => node.name === 'glyph').fills = [paint(color)];
+      return mark;
+    };
+    const set = await upsertSet(
+      PAGE.name,
+      PAGE.variants.map((entry) => ({
+        name: fieldName(entry),
+        build: async (component) => {
+          component.layoutMode = 'VERTICAL';
+          component.primaryAxisSizingMode = 'AUTO';
+          component.counterAxisSizingMode = 'FIXED';
+          component.resize(PAGE.width, component.height);
+          bind(component, ['itemSpacing'], 'space/stack/xs');
+          component.fills = [];
+          component.clipsContent = false;
+          const top = row(component, 'label');
+          top.itemSpacing = 0;
+          const label = await words(top, 'label', PAGE.sample.label, 'label/md', 'color/text/default');
+          const star = await words(top, 'required', ' *', 'label/md', 'color/text/danger');
+          [label, star].forEach((node, index) => top.insertChild(index, node));
+          const description = await words(component, 'description', PAGE.sample.description, 'body/sm', 'color/text/muted');
+          const box = row(component, 'box');
+          box.counterAxisAlignItems = 'CENTER';
+          box.clipsContent = false;
+          bind(box, ['minHeight'], `size/control/${entry.size}`);
+          bind(box, ['itemSpacing'], 'space/inline/sm');
+          bind(box, ['paddingLeft', 'paddingRight'], entry.size === 'sm' ? 'space/inset/sm' : 'space/inset/md');
+          box.paddingTop = 0;
+          box.paddingBottom = 0;
+          corners(box, 'radius/control');
+          box.fills = [paint(entry.disabled ? 'color/background/disabled' : 'color/background/raised')];
+          box.strokes = [paint(entry.disabled ? 'color/border/disabled' : entry.invalid ? 'color/border/danger' : 'color/border/strong')];
+          box.strokeAlign = 'INSIDE';
+          bind(box, ['strokeWeight'], entry.invalid ? 'border/width/thick' : 'border/width/thin');
+          const value = await words(box, 'value', PAGE.sample.value, 'body/md', entry.disabled ? 'color/text/disabled' : 'color/text/default');
+          const chevron = glyph(box, 'expand', expand, 'md', entry.disabled ? 'color/text/disabled' : 'color/text/muted');
+          const boxKept = [value, chevron];
+          boxKept.forEach((node, index) => box.insertChild(index, node));
+          value.layoutGrow = 1;
+          value.textAutoResize = 'HEIGHT';
+          value.textTruncation = 'ENDING';
+          value.maxLines = 1;
+          for (const extra of box.children.filter((node) => !boxKept.includes(node) && node.name !== 'focus ring')) extra.remove();
+          const kept = [top, description, box];
+          if (entry.invalid) {
+            const error = row(component, 'error');
+            bind(error, ['itemSpacing'], 'space/inline/xs');
+            const mark = glyph(error, 'icon', errorGlyph, 'sm', 'color/text/danger');
+            const message = await words(error, 'message', PAGE.sample.error, 'body/sm', 'color/text/danger');
+            [mark, message].forEach((node, index) => error.insertChild(index, node));
+            for (const extra of error.children.filter((node) => node !== mark && node !== message)) extra.remove();
+            kept.push(error);
+          }
+          kept.forEach((node, index) => component.insertChild(index, node));
+          for (const node of kept.slice(1)) node.layoutSizingHorizontal = 'FILL';
+          description.textAutoResize = 'HEIGHT';
+          const message = component.findOne((node) => node.name === 'message');
+          if (message) {
+            message.layoutSizingHorizontal = 'FILL';
+            message.textAutoResize = 'HEIGHT';
+          }
+          let ring = box.findChild((child) => child.type === 'RECTANGLE' && child.name === 'focus ring');
+          if (entry.state === 'focus') {
+            if (!ring) {
+              ring = figma.createRectangle();
+              ring.name = 'focus ring';
+              box.appendChild(ring);
+            }
+            ring.layoutPositioning = 'ABSOLUTE';
+            const out = thin + thick;
+            ring.resize(box.width + 2 * out, box.height + 2 * out);
+            ring.x = -out;
+            ring.y = -out;
+            ring.constraints = { horizontal: 'STRETCH', vertical: 'STRETCH' };
+            ring.fills = [];
+            ring.strokes = [paint('color/border/focus')];
+            ring.strokeAlign = 'INSIDE';
+            bind(ring, ['strokeWeight'], 'border/width/thick');
+            ring.cornerRadius = resolved(variable('radius/control')) + out;
+          }
+          if (entry.state !== 'focus' && ring) ring.remove();
+          for (const extra of component.children.filter((node) => !kept.includes(node))) extra.remove();
+        },
+      })),
+      page,
+      `${PAGE.docs.summary} Set the label and the choice in value, turn on what the field shows, and write the options in the handoff. A placeholder is value in color/text/muted. state draws focus; invalid draws an error. ${PAGE.docs.link}`,
+    );
+    const ensure = (name, type, defaultValue) => {
+      const key = propertyKey(set, name);
+      if (key) {
+        set.editComponentProperty(key, { defaultValue });
+        return key;
+      }
+      return set.addComponentProperty(name, type, defaultValue);
+    };
+    const keys = {};
+    for (const name of ['label', 'value', 'description', 'error']) keys[name] = ensure(name, 'TEXT', PAGE.sample[name]);
+    for (const name of ['required', 'showDescription']) keys[name] = ensure(name, 'BOOLEAN', false);
+    for (const component of set.children) {
+      const at = (name) => component.findOne((node) => node.name === name);
+      at('label').findChild((node) => node.name === 'label').componentPropertyReferences = { characters: keys.label };
+      at('required').componentPropertyReferences = { visible: keys.required };
+      component.findChild((node) => node.name === 'description').componentPropertyReferences = { characters: keys.description, visible: keys.showDescription };
+      at('value').componentPropertyReferences = { characters: keys.value };
+      const message = at('message');
+      if (message) message.componentPropertyReferences = { characters: keys.error };
+    }
+    arrangeRows(set, 1);
+    componentNode = set;
+    column1.push(set);
+    propsFrame = await props(set);
+    const find = (size, state, invalid, disabled) => set.children.find((node) => node.name === fieldName({ size, state, invalid, disabled }));
+    await find('md', 'default', false, false).setReactionsAsync([
+      { trigger: { type: 'ON_CLICK' }, actions: [{ type: 'NODE', destinationId: find('md', 'focus', false, false).id, navigation: 'CHANGE_TO', transition: null }] },
+    ]);
+    column1.push(
+      await prototype(async (area) => {
+        const form = figma.createAutoLayout('VERTICAL', { name: 'Schedule a match' });
+        form.fills = [];
+        bind(form, ['itemSpacing'], 'space/stack/md');
+        area.appendChild(form);
+        for (const [invalid, properties, muted] of [
+          [false, { [keys.label]: 'Division', [keys.value]: 'Open' }, false],
+          [false, { [keys.label]: 'Court', [keys.value]: 'Choose a court', [keys.required]: true, [keys.showDescription]: true }, true],
+          [true, { [keys.label]: 'Referee', [keys.value]: 'Choose a referee', [keys.required]: true, [keys.error]: 'Choose a referee for the match.' }, true],
+        ]) {
+          const field = find('md', 'default', invalid, false).createInstance();
+          field.setProperties(properties);
+          // A placeholder: value in color/text/muted, as a designer draws it.
+          if (muted) field.findOne((node) => node.name === 'value').fills = [paint('color/text/muted')];
+          form.appendChild(field);
+        }
+      }),
+    );
+  }
+  // #end
+
   // #kinds textarea
   // Text area: the label with its asterisk, the description, the box with its
   // lines of text, and the line under it with the error and the count (0094).
@@ -2011,7 +2204,7 @@ async function inFigma(PAGE) {
   }
   // #end
 
-  // #kinds grid,text,heading,icon,stack,button,iconbutton,buttongroup,link,card,popover,textfield,textarea
+  // #kinds grid,text,heading,icon,stack,button,iconbutton,buttongroup,link,card,popover,textfield,textarea,select
   let y = 0;
   for (const node of column1) {
     node.x = 0;
@@ -2086,7 +2279,7 @@ export function pageScript(page) {
 export async function loadInputs() {
   const dir = new URL('../metadata/components/', import.meta.url);
   const metadata = {};
-  for (const file of ['button', 'button-group', 'grid', 'heading', 'icon', 'icon-button', 'link', 'card', 'popover', 'stack', 'text', 'text-area', 'text-field']) {
+  for (const file of ['button', 'button-group', 'grid', 'heading', 'icon', 'icon-button', 'link', 'card', 'popover', 'select', 'stack', 'text', 'text-area', 'text-field']) {
     const entry = JSON.parse(readFileSync(new URL(`${file}.json`, dir), 'utf8'));
     metadata[entry.code] = entry;
   }

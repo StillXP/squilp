@@ -1,0 +1,88 @@
+---
+title: Select
+description: One choice from a list, with its label, help and error.
+---
+
+## Overview
+
+Select takes one choice from a list: a court, a division, a country. On the web it is the browser's own select, so phones show their picker; on iOS and Android it opens the options at the bottom of the screen (0095). Status: Alpha on web, iOS and Android.
+
+```tsx
+import { Select } from '@squilp/react'; // or '@squilp/react-native'
+
+<Select
+  label="Court"
+  placeholder="Choose a court"
+  options={[
+    { value: 'c1', label: 'Court 1' },
+    { value: 'c2', label: 'Court 2' },
+  ]}
+  value={court}
+  onValueChange={setCourt}
+  error={courtError}
+  required
+/>
+```
+
+## When to use
+
+- For one choice from six or more options, or a list too long to show at once. For five or fewer that should all be seen, use Radio group; for a long list people search, Combobox; for several choices, checkboxes or Combobox.
+- With a label that says what to choose, and a placeholder that names the choice, such as "Choose a court".
+- With options in an order people expect: alphabetical, numerical or by how often they are used.
+
+## Anatomy
+
+The label (`label-md`), an asterisk when required, the description (`body-sm`, muted), then the box with the choice or the placeholder (`body-md`) and the `expand` icon. Under the box, the error with the `error` icon. On iOS and Android, the list: a panel titled with the label, each option a row, the chosen one marked with `confirm`.
+
+## Variants and states
+
+- **size:** `sm`, `md` (default) or `lg`, from `size.control`. On iOS and Android it is never shorter than `size.target.min`.
+- **No choice:** the placeholder in `color.text.muted`. A required field cannot go back to it.
+- **Focus:** a `border.width.thick` outline in `color.border.focus` on the web.
+- **Error:** a thick `color.border.danger` border and the message in `color.text.danger`.
+- **Disabled:** the disabled colors. A disabled option shows but cannot be chosen.
+
+## Platform notes
+
+- **Web:** a `label` and the browser's `select`. Its open list keeps the browser's look. `name` sends the value with a form.
+- **iOS and Android:** a button named by the label, whose value is the choice. It opens a list in a `Modal`; choosing, a press outside, the back button or the escape gesture closes it. It moves onto Sheet in wave 3.
+- Screenshots come with the Beta release.
+
+## Accessibility
+
+- **Role:** on the web, a select ("popup button" or "combo box"); on iOS and Android, a button, and in the list, radios.
+- **Announced:** the label and the choice or placeholder, then the description and the error; "required" when required. On iOS and Android the list is titled with the label and each option says whether it is selected.
+- **Keyboard:** on the web, Space, Enter or Alt+Down open the list; arrow keys and typing choose; Escape closes it.
+- **Test record:** not tested yet.
+
+## Tokens
+
+`color.text.default`, `color.text.muted`, `color.text.danger`, `color.text.disabled`, `color.background.raised`, `color.background.disabled`, `color.background.overlay`, `color.background.accent-subtle`, `color.border.default`, `color.border.strong`, `color.border.focus`, `color.border.danger`, `color.border.disabled`, `border.width.thin`, `border.width.thick`, `radius.control`, `radius.container`, `elevation.overlay`, `size.control.*`, `size.target.min`, `size.icon.md`, `space.inset.*`, `space.inline.xs`, `space.stack.xs`, `text.label.md`, `text.body.md` and `text.body.sm`.
+
+## API
+
+| Prop | Values | Default | Notes |
+| --- | --- | --- | --- |
+| `label` | string | Required | The visible label and the field's name |
+| `options` | `{ value, label, disabled }[]` | Required | In the order shown |
+| `value` | string | None | When the parent controls the choice; `""` is none |
+| `defaultValue` | string | `""` | When the field keeps its own |
+| `onValueChange` | function | None | Called with the chosen value |
+| `description` | string | None | Help under the label |
+| `error` | string | None | What is wrong and how to fix it |
+| `placeholder` | string | "Choose one" | Names the choice |
+| `size` | `sm`, `md`, `lg` | `md` | |
+| `required` | boolean | `false` | |
+| `disabled` | boolean | `false` | |
+| `name` | string | None | Web only |
+
+## Do and don't
+
+- **Do** name the choice in the placeholder: "Choose a court", not "Select".
+- **Do** leave out options people cannot choose, rather than disabling them, unless knowing they exist helps.
+- **Don't** use Select for actions; use a Popover with Buttons.
+- **Don't** use Select for two or three options; Radio group shows them all.
+
+## Changelog
+
+- First version, at Alpha.

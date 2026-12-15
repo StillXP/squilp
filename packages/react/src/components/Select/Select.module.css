@@ -1,0 +1,90 @@
+/*
+ * The box, inside Field's label, description and error (0095): Text field's
+ * border, radius, focus ring and error shadow around the browser's select,
+ * whose own arrow is replaced by the expand icon. The select fills the box, so
+ * a press anywhere opens it.
+ */
+.control {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-block-size: var(--squilp-size-control-md);
+  border: var(--squilp-border-width-thin) solid var(--squilp-color-border-strong);
+  border-radius: var(--squilp-radius-control);
+  background-color: var(--squilp-color-background-raised);
+  color: var(--squilp-color-text-muted);
+}
+
+.sm {
+  min-block-size: var(--squilp-size-control-sm);
+}
+
+.lg {
+  min-block-size: var(--squilp-size-control-lg);
+}
+
+.control:focus-within {
+  outline: var(--squilp-border-width-thick) solid var(--squilp-color-border-focus);
+  outline-offset: var(--squilp-border-width-thin);
+}
+
+.invalid {
+  border-color: var(--squilp-color-border-danger);
+  box-shadow: inset 0 0 0 var(--squilp-border-width-thin) var(--squilp-color-border-danger);
+}
+
+.disabled {
+  border-color: var(--squilp-color-border-disabled);
+  background-color: var(--squilp-color-background-disabled);
+  color: var(--squilp-color-text-disabled);
+}
+
+.select {
+  flex: 1;
+  align-self: stretch;
+  min-inline-size: 0;
+  margin: 0;
+  /* Room at the end for the icon: its size and the gap before it. */
+  padding-block: 0;
+  padding-inline: var(--squilp-space-inset-md) calc(var(--squilp-space-inset-md) + var(--squilp-size-icon-md) + var(--squilp-space-inline-sm));
+  border: 0;
+  background: transparent;
+  color: var(--squilp-color-text-default);
+  appearance: none;
+  cursor: pointer;
+}
+
+.sm .select {
+  padding-inline-start: var(--squilp-space-inset-sm);
+}
+
+.select:focus {
+  outline: none;
+}
+
+.select:disabled {
+  color: var(--squilp-color-text-disabled);
+  cursor: not-allowed;
+}
+
+/* No choice yet: the placeholder reads as a hint, not a value. */
+.empty {
+  color: var(--squilp-color-text-muted);
+}
+
+/* The options keep the page's colors in the browser's own list. */
+.select option {
+  color: var(--squilp-color-text-default);
+  background-color: var(--squilp-color-background-raised);
+}
+
+.chevron {
+  position: absolute;
+  inset-inline-end: var(--squilp-space-inset-md);
+  display: flex;
+  pointer-events: none;
+}
+
+.sm .chevron {
+  inset-inline-end: var(--squilp-space-inset-sm);
+}
