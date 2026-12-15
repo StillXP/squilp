@@ -41,3 +41,4 @@ export { toastLimit, toastTimeout, toastWords, type ToastProps, type Toaster, ty
 export { dialogSizes, dialogWords, type DialogProps, type DialogSize } from './dialog.js';
 export { type SheetProps } from './sheet.js';
 export { dividerOrientations, type DividerOrientation, type DividerProps } from './divider.js';
+export { avatarInitials, avatarShapes, avatarSizes, type AvatarProps, type AvatarShape, type AvatarSize } from './avatar.js';

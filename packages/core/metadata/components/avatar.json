@@ -1,0 +1,108 @@
+{
+  "$schema": "../component.schema.json",
+  "name": "Avatar",
+  "code": "Avatar",
+  "category": "Data display",
+  "summary": "A person's or a team's picture, or their initials when there is none.",
+  "status": "alpha",
+  "platforms": {
+    "web": {
+      "supported": true
+    },
+    "ios": {
+      "supported": true
+    },
+    "android": {
+      "supported": true
+    }
+  },
+  "usage": {
+    "when": [
+      "Next to a person's or a team's name, in lists, match cards and standings.",
+      "Square, for a team's crest; a circle, for a person.",
+      "Decorative, when the name is written next to it."
+    ],
+    "whenNot": [
+      {
+        "situation": "An icon for a kind of thing, not someone in particular.",
+        "instead": "Icon"
+      },
+      {
+        "situation": "A count or a status on someone.",
+        "instead": "Badge"
+      }
+    ]
+  },
+  "tokens": [
+    "size.control.sm",
+    "size.control.md",
+    "size.control.lg",
+    "radius.pill",
+    "radius.control",
+    "color.background.subtle",
+    "color.background.accent-subtle",
+    "color.text.on-accent-subtle",
+    "text.label.sm",
+    "text.label.md",
+    "text.label.lg"
+  ],
+  "accessibility": {
+    "role": "An image named by name: an img with alt text, or the initials in an element with the image role. Decorative, hidden.",
+    "keyboard": [
+      {
+        "keys": "Tab",
+        "action": "Passes over it: it is not focusable."
+      }
+    ],
+    "announced": [
+      "The name and \"image\", unless decorative."
+    ],
+    "tests": []
+  },
+  "api": {
+    "props": [
+      {
+        "name": "name",
+        "type": "string",
+        "required": true,
+        "description": "Whose picture it is: a person or a team. It names the image and gives the initials."
+      },
+      {
+        "name": "src",
+        "type": "string",
+        "required": false,
+        "description": "The image's address. Without it, or when it fails to load, Avatar shows the initials."
+      },
+      {
+        "name": "size",
+        "type": "string",
+        "values": [
+          "sm",
+          "md",
+          "lg"
+        ],
+        "default": "md",
+        "required": false,
+        "description": "The size, from the size.control tokens, so it lines up with controls in a row."
+      },
+      {
+        "name": "shape",
+        "type": "string",
+        "values": [
+          "circle",
+          "square"
+        ],
+        "default": "circle",
+        "required": false,
+        "description": "circle for people; square, with the control radius, for team crests."
+      },
+      {
+        "name": "decorative",
+        "type": "boolean",
+        "default": false,
+        "required": false,
+        "description": "Hides it from screen readers, when the name is written next to it."
+      }
+    ]
+  }
+}

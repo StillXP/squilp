@@ -263,6 +263,13 @@ export const figmaProps = {
     orientation: { figma: 'orientation', property: 'orientation', status: 'Aligned', notes: 'Same names, values and default.' },
     decorative: { figma: '(none)', figmaType: 'Write it in the handoff', status: 'Code only', notes: 'Hides it from screen readers on the web. iOS and Android always do.' },
   },
+  Avatar: {
+    name: { figma: 'initials', property: 'initials', status: 'Differs', notes: 'Figma takes the initials; code takes the name and writes them from it.' },
+    src: { figma: '(image fill)', figmaType: 'Add an image fill', status: 'Differs', notes: 'Fill the avatar with the picture; code shows the initials when there is none.' },
+    size: { figma: 'size', property: 'size', status: 'Aligned', notes: 'Same names, values and default, from size.control.' },
+    shape: { figma: 'shape', property: 'shape', status: 'Aligned', notes: 'Same names, values and default.' },
+    decorative: { figma: '(none)', figmaType: 'Write it in the handoff', status: 'Code only', notes: 'Hides it from screen readers when the name is written next to it.' },
+  },
   Select: {
     label: { figma: 'label', property: 'label', status: 'Aligned', notes: 'Same name. The visible label, which is also the name.' },
     options: { figma: '(none)', figmaType: 'Not modelled', status: 'Code only', notes: 'The list is the browser\u2019s or the phone\u2019s. Write the options in the handoff.' },
@@ -717,6 +724,13 @@ export function pages({ metadata, icons, lists, version }) {
       variants: [{ orientation: 'horizontal' }, { orientation: 'vertical' }],
       sample: { before: 'Pool A', after: 'Pool B' },
     },
+    {
+      ...base('Avatar'),
+      kind: 'avatar',
+      // The defaults first: a circle at md.
+      variants: ['circle', 'square'].flatMap((shape) => ['md', 'sm', 'lg'].map((size) => ({ shape, size }))),
+      sample: { initials: 'NG', name: 'Net Gains VC', crest: 'SP', team: 'Spikers' },
+    },
   ];
 }
 
@@ -870,7 +884,7 @@ async function inFigma(PAGE) {
   }
   // #end
 
-  // #kinds grid,text,heading,icon,stack,button,iconbutton,buttongroup,link,card,popover,textfield,textarea,select,combobox,checkbox,radiogroup,switch,slider,searchfield,spinner,progressbar,badge,skeleton,alert,tooltip,toast,dialog,sheet,divider
+  // #kinds grid,text,heading,icon,stack,button,iconbutton,buttongroup,link,card,popover,textfield,textarea,select,combobox,checkbox,radiogroup,switch,slider,searchfield,spinner,progressbar,badge,skeleton,alert,tooltip,toast,dialog,sheet,divider,avatar
   // The component pages of other components, for instances (Stack's samples).
   const setOn = async (pageName, setName) => {
     const other = figma.root.children.find((candidate) => candidate.name === pageName);
@@ -1073,7 +1087,7 @@ async function inFigma(PAGE) {
   };
   // #end
 
-  // #kinds stack,button,iconbutton,buttongroup,link,card,popover,textfield,textarea,select,combobox,checkbox,radiogroup,switch,slider,searchfield,spinner,progressbar,badge,skeleton,alert,tooltip,toast,dialog,sheet,divider
+  // #kinds stack,button,iconbutton,buttongroup,link,card,popover,textfield,textarea,select,combobox,checkbox,radiogroup,switch,slider,searchfield,spinner,progressbar,badge,skeleton,alert,tooltip,toast,dialog,sheet,divider,avatar
   // A grid with one row per value of the first properties (parts of them), for
   // sets whose variants differ in size so much that wrapping mixes the rows.
   const arrangeRows = (set, parts = 1) => {
@@ -1991,6 +2005,65 @@ async function inFigma(PAGE) {
         area.appendChild(row);
         row.appendChild(closed.createInstance());
         row.appendChild(opened.createInstance());
+      }),
+    );
+  }
+  // #end
+
+  // #kinds avatar
+  // Avatar: a square of size/control, cut to radius/pill for people or
+  // radius/control for crests (0112), with the initials in label text on
+  // accent-subtle. A picture goes in as an image fill.
+  if (PAGE.kind === 'avatar') {
+    column1.push(await docs());
+    const textSet = await setOn('Text', 'Text');
+    const variantName = (entry) => `shape=${entry.shape}, size=${entry.size}`;
+    const set = await upsertSet(
+      PAGE.name,
+      PAGE.variants.map((entry) => ({
+        name: variantName(entry),
+        build: async (component) => {
+          component.layoutMode = 'HORIZONTAL';
+          component.primaryAxisSizingMode = 'FIXED';
+          component.counterAxisSizingMode = 'FIXED';
+          component.primaryAxisAlignItems = 'CENTER';
+          component.counterAxisAlignItems = 'CENTER';
+          const length = resolved(variable(`size/control/${entry.size}`));
+          component.resize(length, length);
+          bind(component, ['width', 'height'], `size/control/${entry.size}`);
+          corners(component, entry.shape === 'circle' ? 'radius/pill' : 'radius/control');
+          component.clipsContent = true;
+          component.fills = [paint('color/background/accent-subtle')];
+          component.strokes = [];
+          for (const extra of [...component.children]) extra.remove();
+          component.appendChild(await text(PAGE.sample.initials, `label/${entry.size}`, 'color/text/on-accent-subtle', 'initials'));
+        },
+      })),
+      page,
+      `${PAGE.docs.summary} Pick a shape and size and write the initials; for a picture, add an image fill and turn off the initials. Write the name in the handoff. ${PAGE.docs.link}`,
+    );
+    const key = propertyKey(set, 'initials') ?? set.addComponentProperty('initials', 'TEXT', PAGE.sample.initials);
+    set.editComponentProperty(key, { defaultValue: PAGE.sample.initials });
+    for (const component of set.children) component.findOne((node) => node.name === 'initials').componentPropertyReferences = { characters: key };
+    arrangeRows(set, 1);
+    componentNode = set;
+    column1.push(set);
+    propsFrame = await props(set);
+    column1.push(
+      await prototype(async (area) => {
+        for (const [shape, initials, name] of [['circle', PAGE.sample.initials, PAGE.sample.name], ['square', PAGE.sample.crest, PAGE.sample.team]]) {
+          const row = figma.createAutoLayout('HORIZONTAL', { name });
+          row.fills = [];
+          row.counterAxisAlignItems = 'CENTER';
+          bind(row, ['itemSpacing'], 'space/inline/sm');
+          area.appendChild(row);
+          const avatar = set.children.find((node) => node.name === variantName({ shape, size: 'md' })).createInstance();
+          avatar.setProperties({ [key]: initials });
+          row.appendChild(avatar);
+          const words = textSet.defaultVariant.createInstance();
+          words.setProperties({ [propertyKey(textSet, 'children')]: name });
+          row.appendChild(words);
+        }
       }),
     );
   }
@@ -4413,7 +4486,7 @@ async function inFigma(PAGE) {
   }
   // #end
 
-  // #kinds grid,text,heading,icon,stack,button,iconbutton,buttongroup,link,card,popover,textfield,textarea,select,combobox,checkbox,radiogroup,switch,slider,searchfield,spinner,progressbar,badge,skeleton,alert,tooltip,toast,dialog,sheet,divider
+  // #kinds grid,text,heading,icon,stack,button,iconbutton,buttongroup,link,card,popover,textfield,textarea,select,combobox,checkbox,radiogroup,switch,slider,searchfield,spinner,progressbar,badge,skeleton,alert,tooltip,toast,dialog,sheet,divider,avatar
   let y = 0;
   for (const node of column1) {
     node.x = 0;
@@ -4488,7 +4561,7 @@ export function pageScript(page) {
 export async function loadInputs() {
   const dir = new URL('../metadata/components/', import.meta.url);
   const metadata = {};
-  for (const file of ['alert', 'badge', 'button', 'button-group', 'grid', 'heading', 'icon', 'icon-button', 'link', 'card', 'checkbox', 'combobox', 'dialog', 'divider', 'popover', 'progress-bar', 'radio-group', 'search-field', 'select', 'sheet', 'skeleton', 'slider', 'spinner', 'stack', 'switch', 'text', 'text-area', 'text-field', 'toast', 'tooltip']) {
+  for (const file of ['alert', 'avatar', 'badge', 'button', 'button-group', 'grid', 'heading', 'icon', 'icon-button', 'link', 'card', 'checkbox', 'combobox', 'dialog', 'divider', 'popover', 'progress-bar', 'radio-group', 'search-field', 'select', 'sheet', 'skeleton', 'slider', 'spinner', 'stack', 'switch', 'text', 'text-area', 'text-field', 'toast', 'tooltip']) {
     const entry = JSON.parse(readFileSync(new URL(`${file}.json`, dir), 'utf8'));
     metadata[entry.code] = entry;
   }

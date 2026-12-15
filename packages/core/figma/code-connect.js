@@ -224,6 +224,19 @@ export default {
   metadata: { nestable: true },
 }`);
 
+  // Figma takes the initials and code the name: the template writes the initials as the name for the designer to replace; src and decorative are written in the handoff (0112).
+  add('Avatar.figma.js', 'Avatar', 'Avatar', `
+const initials = instance.getString('initials')
+const size = instance.getEnum('size', { sm: 'sm', md: 'md', lg: 'lg' })
+const shape = instance.getEnum('shape', { circle: 'circle', square: 'square' })
+
+export default {
+  example: figma.code\`<Avatar name=\${JSON.stringify(initials)}\${size === 'md' ? '' : \` size="\${size}"\`}\${shape === 'circle' ? '' : \` shape="\${shape}"\`} />\`,
+  imports: [${JSON.stringify(IMPORT('Avatar'))}],
+  id: 'avatar',
+  metadata: { nestable: true },
+}`);
+
   // decorative is written in the handoff (0111).
   add('Divider.figma.js', 'Divider', 'Divider', `
 const orientation = instance.getEnum('orientation', { horizontal: 'horizontal', vertical: 'vertical' })
