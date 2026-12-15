@@ -1,0 +1,11 @@
+{
+  "expo": {
+    "name": "Squilp Scorekeeper",
+    "slug": "squilp-scorekeeper",
+    "scheme": "squilp-scorekeeper",
+    "version": "0.0.0",
+    "orientation": "default",
+    "userInterfaceStyle": "automatic",
+    "plugins": ["expo-router"]
+  }
+}
