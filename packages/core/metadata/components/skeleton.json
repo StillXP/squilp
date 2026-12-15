@@ -1,0 +1,102 @@
+{
+  "$schema": "../component.schema.json",
+  "name": "Skeleton",
+  "code": "Skeleton",
+  "category": "Feedback",
+  "summary": "A placeholder in the shape of content that is loading, such as a standings row.",
+  "status": "alpha",
+  "platforms": {
+    "web": {
+      "supported": true
+    },
+    "ios": {
+      "supported": true
+    },
+    "android": {
+      "supported": true
+    }
+  },
+  "usage": {
+    "when": [
+      "For content whose layout is known before it arrives, such as a list of matches.",
+      "In the same shapes and sizes as the content, so nothing moves when it arrives.",
+      "With aria-busy on the region that is loading, which says so to screen readers."
+    ],
+    "whenNot": [
+      {
+        "situation": "A wait whose layout is unknown, or a single control.",
+        "instead": "Spinner"
+      },
+      {
+        "situation": "A wait whose progress is known.",
+        "instead": "Progress bar"
+      }
+    ]
+  },
+  "tokens": [
+    "color.background.subtle",
+    "color.background.subtle.hover",
+    "radius.control",
+    "radius.container",
+    "radius.pill",
+    "size.control.md",
+    "size.icon.sm",
+    "size.icon.md",
+    "size.icon.lg",
+    "size.icon.xl",
+    "text.body.md",
+    "motion.duration.slow",
+    "motion.easing.standard",
+    "border.width.thin"
+  ],
+  "accessibility": {
+    "role": "None: hidden from screen readers on every platform. The region that is loading carries aria-busy, or the screen says it is loading.",
+    "keyboard": [
+      {
+        "keys": "Tab",
+        "action": "Passes over it: it is not focusable."
+      }
+    ],
+    "announced": [
+      "Nothing itself.",
+      "When the content arrives, the region drops aria-busy; for a long wait, say so in a live region."
+    ],
+    "tests": []
+  },
+  "api": {
+    "props": [
+      {
+        "name": "shape",
+        "type": "string",
+        "values": [
+          "text",
+          "block",
+          "circle"
+        ],
+        "default": "text",
+        "required": false,
+        "description": "text stands in for lines of body text, block for a picture or a card, circle for an avatar or icon."
+      },
+      {
+        "name": "lines",
+        "type": "number",
+        "default": "1",
+        "required": false,
+        "description": "How many lines a text skeleton has. The last of several is shorter, as a paragraph's is."
+      },
+      {
+        "name": "size",
+        "type": "string",
+        "values": [
+          "sm",
+          "md",
+          "lg",
+          "xl"
+        ],
+        "default": "xl",
+        "required": false,
+        "description": "A circle's size, from the size.icon tokens."
+      }
+    ]
+  }
+}

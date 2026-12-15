@@ -1,0 +1,81 @@
+/*
+ * Bones pulse between color.background.subtle and subtle-hover, once every
+ * four motion.duration.slow, there and back (0105). The duration is 0 when
+ * people reduce motion, so they stand still. A text line is one body/md line
+ * tall, held open by a zero-width space, with a bar of size.icon.sm, the
+ * body/md font size; the last of several lines is shorter.
+ */
+.bone {
+  display: block;
+  background-color: var(--squilp-color-background-subtle);
+  animation: pulse calc(var(--squilp-motion-duration-slow) * 4) var(--squilp-motion-easing-standard) infinite alternate;
+}
+
+.text {
+  display: block;
+}
+
+.line {
+  display: flex;
+  align-items: center;
+}
+
+.line::before {
+  content: '\200b';
+}
+
+.bar {
+  inline-size: 100%;
+  block-size: var(--squilp-size-icon-sm);
+  border-radius: var(--squilp-radius-control);
+}
+
+.last {
+  inline-size: 60%;
+}
+
+.block {
+  inline-size: 100%;
+  block-size: 100%;
+  min-block-size: var(--squilp-size-control-md);
+  border-radius: var(--squilp-radius-container);
+}
+
+.circle {
+  display: inline-block;
+  flex-shrink: 0;
+  border-radius: var(--squilp-radius-pill);
+}
+
+.size-sm {
+  inline-size: var(--squilp-size-icon-sm);
+  block-size: var(--squilp-size-icon-sm);
+}
+
+.size-md {
+  inline-size: var(--squilp-size-icon-md);
+  block-size: var(--squilp-size-icon-md);
+}
+
+.size-lg {
+  inline-size: var(--squilp-size-icon-lg);
+  block-size: var(--squilp-size-icon-lg);
+}
+
+.size-xl {
+  inline-size: var(--squilp-size-icon-xl);
+  block-size: var(--squilp-size-icon-xl);
+}
+
+/* Forced colors drop backgrounds: an outline keeps the shape. */
+@media (forced-colors: active) {
+  .bone {
+    outline: var(--squilp-border-width-thin) solid GrayText;
+  }
+}
+
+@keyframes pulse {
+  to {
+    background-color: var(--squilp-color-background-subtle-hover);
+  }
+}
