@@ -70,9 +70,59 @@
     "props": [
       {
         "name": "items",
-        "type": "ListItem<Node>[]",
+        "type": "ListItem[]",
         "required": true,
-        "description": "The rows, in order."
+        "description": "The rows, in order.",
+        "fields": [
+          {
+            "name": "key",
+            "type": "string",
+            "required": true,
+            "description": "Tells rows apart; it is not shown."
+          },
+          {
+            "name": "title",
+            "type": "string",
+            "required": true,
+            "description": "The row's main text."
+          },
+          {
+            "name": "description",
+            "type": "string",
+            "required": false,
+            "description": "A second line, in muted text."
+          },
+          {
+            "name": "leading",
+            "type": "ReactNode",
+            "required": false,
+            "description": "Shown before the text, such as an Avatar or an Icon."
+          },
+          {
+            "name": "trailing",
+            "type": "ReactNode",
+            "required": false,
+            "description": "Shown after the text, such as a Badge, a time or a score. In a row you can press, keep it free of buttons and links."
+          },
+          {
+            "name": "href",
+            "type": "string",
+            "required": false,
+            "description": "Makes the whole row a link to this address."
+          },
+          {
+            "name": "onPress",
+            "type": "() => void",
+            "required": false,
+            "description": "Called when the row is pressed. With href, it replaces following href, as on Link; without href, the row is a button."
+          },
+          {
+            "name": "disabled",
+            "type": "boolean",
+            "required": false,
+            "description": "Keeps a row you can press from being pressed."
+          }
+        ]
       },
       {
         "name": "label",

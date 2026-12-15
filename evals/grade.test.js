@@ -69,3 +69,27 @@ export default function Logo() {
   const { results } = await grade(unlabeled, []);
   assert.ok(results.axe.some((problem) => problem.startsWith('image-alt')));
 });
+
+test('item types work without a node type argument (0139)', async () => {
+  const typed = `import { DataTable, List, type DataTableColumn, type ListItem } from '@squilp/react';
+
+type Row = { team: string; won: number };
+
+const columns: DataTableColumn<Row>[] = [
+  { key: 'team', header: 'Team', rowHeader: true },
+  { key: 'won', header: 'Won', align: 'end', cell: (row) => <strong>{row.won}</strong> },
+];
+const items: ListItem[] = [{ key: 'a', title: 'Dig Deep', trailing: <span>21</span> }];
+
+export default function Standings() {
+  return (
+    <>
+      <DataTable caption="Standings" columns={columns} rows={[{ team: 'Dig Deep', won: 3 }]} rowKey={(row) => row.team} />
+      <List label="Teams" items={items} />
+    </>
+  );
+}
+`;
+  const { results } = await grade(typed, ['DataTable', 'List']);
+  assert.deepEqual(results.build, []);
+});

@@ -18,7 +18,9 @@ export type DataTableSortDirection = 'ascending' | 'descending';
 
 // Which column the rows are sorted by, and which way.
 export interface DataTableSort {
+  /** The key of the column the rows are sorted by. */
   key: string;
+  /** Which way the rows are sorted. */
   direction: DataTableSortDirection;
 }
 
@@ -55,7 +57,7 @@ export interface DataTableColumn<Row, Node> {
 
 // The props Data table has on every platform (decision record 0124).
 export interface DataTableProps<Row, Node> {
-  /** The columns, in order. */
+  /** The columns, in order. Type a list kept in a variable, as in `const columns: DataTableColumn<Row>[] = […]`, so align keeps its exact value. */
   columns: DataTableColumn<Row, Node>[];
   /** The rows. */
   rows: Row[];
