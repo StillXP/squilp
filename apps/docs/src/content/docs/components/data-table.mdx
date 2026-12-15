@@ -1,0 +1,91 @@
+---
+title: Data table
+description: Rows of records in columns, which people can sort, filter and select.
+---
+
+## Overview
+
+Data table shows records in columns that people compare, sort, filter and select, such as a pool's standings (0124). On a phone, each row becomes a card of labeled values. Status: Alpha on web, iOS and Android.
+
+```tsx
+import { DataTable, SearchField } from '@squilp/react'; // or '@squilp/react-native'
+
+const [query, setQuery] = useState('');
+
+<SearchField label="Find a team" value={query} onValueChange={setQuery} />
+<DataTable
+  caption="Pool A standings"
+  query={query}
+  defaultSort={{ key: 'won', direction: 'descending' }}
+  columns={[
+    { key: 'team', header: 'Team', rowHeader: true, sortable: true },
+    { key: 'played', header: 'Played', align: 'end' },
+    { key: 'won', header: 'Won', align: 'end', sortable: true },
+  ]}
+  rows={standings}
+  rowKey={(row) => row.id}
+/>
+```
+
+## When to use
+
+- For records people compare across the same fields, such as standings, rosters or lists of players.
+- When people sort, filter or act on several records at once.
+- For rows with one or two fields, or that people open one at a time, use List. For a layout of boxes, use Grid with Cards.
+
+## Anatomy
+
+A caption in `heading.xs` names the table. The header row is `label.md` in `color.text.muted` on `color.background.subtle`; a sortable header has an arrow, in `color.text.accent` when the table is sorted by it. Cells are `body.md`, padded `space.inset.sm` and `space.inset.md`, over a `border.width.thin` line. Numbers align to the end in tabular figures.
+
+## Variants and states
+
+- **Sorting:** pressing a sortable header sorts by it ascending, then descending. Rows with no value come last. Pass `sort` and `onSortChange` to control it, or `manual` when a server sorts and filters the rows.
+- **Filtering:** `query` keeps the rows with a value that contains it. Put a Search field above the table and pass its value.
+- **Selection:** `selectable` adds a checkbox to each row and one for all rows. Selected rows are `color.background.accent-subtle`.
+- **Loading and empty:** `loading` shows a Spinner in place of the rows; with no rows the table says "No rows", or "No rows match" when the query hides them all. Pass `empty`, such as an Empty state, to say more.
+- **Phones:** below 40rem of its container on the web, and in the compact size class on iOS and Android, each row is a card of labeled values under the sort buttons. `compactLayout="scroll"` keeps the table and scrolls it sideways instead.
+
+## Platform notes
+
+- **Web:** a `table` in a focusable region that scrolls both ways, so the header sticks to its top. The stacked layout uses a container query.
+- **iOS and Android:** Views, by size class. For a long table, page it with your own controls: this table draws every row.
+- Screenshots come with the Beta release.
+
+## Accessibility
+
+- **Role:** on the web, a table named by its caption. Sortable headers are buttons, and their column headers say the order with `aria-sort`. The row header column names each row and its checkbox. On iOS and Android, the caption names the group, sort buttons say their order, and row checkboxes are checkboxes.
+- **Keyboard:** Tab moves to the table's region, then through the sort buttons and checkboxes. Arrow keys scroll the focused region. Enter or Space sorts; Space selects a row.
+- **Announced:** the caption and the table's size, then each cell with its headers; after a sort, "Sorted by Won, descending".
+- **Test record:** not tested yet.
+
+## Tokens
+
+`color.background.accent`, `color.background.accent-subtle`, `color.background.raised`, `color.background.subtle`, `color.border.accent`, `color.border.default`, `color.border.focus`, `color.border.strong`, `color.text.accent`, `color.text.default`, `color.text.muted`, `color.text.on-accent`, `border.width.thin`, `border.width.thick`, `radius.container`, `radius.control`, `size.icon.md`, `size.icon.sm`, `size.target.min`, `space.inline.xs`, `space.inline.sm`, `space.inline.md`, `space.inset.sm`, `space.inset.md`, `space.inset.lg`, `space.stack.xs`, `space.stack.sm`, and the `heading.xs`, `label.md` and `body.md` text styles.
+
+## API
+
+| Prop | Values | Default | Notes |
+| --- | --- | --- | --- |
+| `columns` | `{ key, header, cell?, value?, sortable?, align?, rowHeader? }[]` | required | `value` reads the value to sort and filter by; `cell` draws it |
+| `rows` | array | required | The records |
+| `rowKey` | `(row) => string` | required | Each row's ID |
+| `caption` | string | required | Names the table |
+| `hideCaption` | boolean | `false` | Keeps the caption for screen readers only |
+| `sort`, `defaultSort`, `onSortChange` | `{ key, direction }` | `null` | `direction` is `ascending` or `descending` |
+| `query` | string | none | Keeps the rows that contain it |
+| `manual` | boolean | `false` | Draws the rows as given, for a server that sorts and filters |
+| `selectable` | boolean | `false` | Adds row checkboxes |
+| `selected`, `defaultSelected`, `onSelectedChange` | string[] | `[]` | The selected rows' keys |
+| `loading` | boolean | `false` | Shows a Spinner in place of the rows |
+| `empty` | node | none | Shown when there are no rows |
+| `compactLayout` | `stack`, `scroll` | `stack` | The layout on phones |
+
+## Do and don't
+
+- **Do** mark the column that names each row `rowHeader`: it labels the row's checkbox and the card's title.
+- **Do** align numbers to the end.
+- **Don't** put buttons in every row for actions on many rows; select rows and act on them from above the table.
+
+## Changelog
+
+- First version, at Alpha.

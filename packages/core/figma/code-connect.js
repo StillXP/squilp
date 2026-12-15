@@ -228,6 +228,35 @@ export default {
   metadata: { nestable: true },
 }`);
 
+  // The columns are read from the header cells' text, or on a stacked
+  // table from the first card's labels under a row header column; the
+  // rows come from the app's data, so the handoff writes them (0124).
+  add('DataTable.figma.js', 'Data table', 'DataTable', `
+const caption = instance.getString('caption')
+const hidden = !instance.getBoolean('showCaption')
+const selectable = instance.getEnum('selectable', { true: true, false: false })
+const stacked = instance.getEnum('layout', { table: false, stacked: true })
+const key = (words) => words.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'name'
+const quote = (words) => words.replace(/'/g, "\\\\'")
+const words = instance
+  .findLayers((node) => node.type === 'TEXT' && node.name === (stacked ? 'label' : 'header'), { traverseInstances: true, path: stacked ? ['row 1'] : ['header row'] })
+  .map((node) => String(node.textContent).trim())
+const headers = stacked ? ['Name', ...words] : words
+const columns = headers.map((header, index) => \`\\n    { key: '\${key(header)}', header: '\${quote(header)}'\${index === 0 ? ', rowHeader: true' : ', align: \\'end\\', sortable: true'} },\`)
+
+export default {
+  example: figma.code\`<DataTable
+  caption="\${caption}"\${hidden ? '\\n  hideCaption' : ''}
+  columns={[\${columns.join('')}
+  ]}
+  rows={rows}
+  rowKey={(row) => row.id}\${selectable ? '\\n  selectable\\n  onSelectedChange={setSelected}' : ''}
+/>\`,
+  imports: [${JSON.stringify(IMPORT('DataTable'))}],
+  id: 'data-table',
+  metadata: { nestable: false },
+}`);
+
   // Each place is an exposed Bottom navigation item, read for its label, icon
   // and whether it is current. iOS and Android only, so it imports from
   // @squilp/react-native (0123).

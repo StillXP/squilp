@@ -13,6 +13,7 @@ export { useControllableState, type ControllableStateOptions } from './hooks/use
 export { usePopoverTrigger, type PopoverTrigger } from './internal/popover-trigger.js';
 export { Checkbox, type CheckboxProps } from './components/Checkbox/Checkbox.js';
 export { Combobox, type ComboboxProps } from './components/Combobox/Combobox.js';
+export { DataTable, type DataTableProps } from './components/DataTable/DataTable.js';
 export { Dialog, type DialogProps } from './components/Dialog/Dialog.js';
 export { Divider, type DividerProps } from './components/Divider/Divider.js';
 export { EmptyState, type EmptyStateProps } from './components/EmptyState/EmptyState.js';

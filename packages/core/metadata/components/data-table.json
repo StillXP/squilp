@@ -1,0 +1,210 @@
+{
+  "$schema": "../component.schema.json",
+  "name": "Data table",
+  "code": "DataTable",
+  "category": "Data display",
+  "summary": "Rows of records in columns, which people can sort, filter and select.",
+  "status": "alpha",
+  "platforms": {
+    "web": {
+      "supported": true
+    },
+    "ios": {
+      "supported": true
+    },
+    "android": {
+      "supported": true
+    }
+  },
+  "usage": {
+    "when": [
+      "Records people compare across the same fields, such as a pool's standings or a team's players.",
+      "When people sort, filter or act on several records at once."
+    ],
+    "whenNot": [
+      {
+        "situation": "Records with one or two fields, or that people open one at a time.",
+        "instead": "List"
+      },
+      {
+        "situation": "A layout of boxes, such as match cards.",
+        "instead": "Grid with Cards"
+      }
+    ]
+  },
+  "tokens": [
+    "color.background.accent",
+    "color.background.accent-subtle",
+    "color.background.raised",
+    "color.background.subtle",
+    "color.border.accent",
+    "color.border.default",
+    "color.border.focus",
+    "color.border.strong",
+    "color.text.accent",
+    "color.text.default",
+    "color.text.muted",
+    "color.text.on-accent",
+    "border.width.thin",
+    "border.width.thick",
+    "radius.container",
+    "radius.control",
+    "size.icon.md",
+    "size.icon.sm",
+    "size.target.min",
+    "space.inline.xs",
+    "space.inline.sm",
+    "space.inline.md",
+    "space.inset.sm",
+    "space.inset.md",
+    "space.inset.lg",
+    "space.stack.xs",
+    "space.stack.sm",
+    "text.body.md",
+    "text.heading.xs",
+    "text.label.md"
+  ],
+  "accessibility": {
+    "role": "On the web, a table named by its caption, in a focusable scrolling region. Sortable headers are buttons, and their column headers say the order with aria-sort. The row header column names each row, and each row checkbox. On iOS and Android, the caption names the group, sort buttons say their order, and row checkboxes are checkboxes.",
+    "keyboard": [
+      {
+        "keys": "Tab",
+        "action": "Moves to the table's region, then through the sort buttons and checkboxes."
+      },
+      {
+        "keys": "Arrow keys",
+        "action": "Scroll the region when it is focused and the table is wider or taller than it."
+      },
+      {
+        "keys": "Enter or Space on a sort button",
+        "action": "Sorts by that column, ascending, then descending."
+      },
+      {
+        "keys": "Space on a checkbox",
+        "action": "Selects or clears the row, or all rows."
+      }
+    ],
+    "announced": [
+      "The caption and the table's size, then each cell with its row and column headers.",
+      "\"Sorted by Won, descending\", after a sort."
+    ],
+    "tests": []
+  },
+  "api": {
+    "props": [
+      {
+        "name": "columns",
+        "type": "DataTableColumn<Row, Node>[]",
+        "required": true,
+        "description": "The columns, in order."
+      },
+      {
+        "name": "rows",
+        "type": "Row[]",
+        "required": true,
+        "description": "The rows."
+      },
+      {
+        "name": "rowKey",
+        "type": "(row: Row) => string",
+        "required": true,
+        "description": "A unique, lasting key for each row, such as its ID."
+      },
+      {
+        "name": "caption",
+        "type": "string",
+        "required": true,
+        "description": "Names the table, such as \"Pool A standings\". It is shown above the table unless hideCaption."
+      },
+      {
+        "name": "hideCaption",
+        "type": "boolean",
+        "default": false,
+        "required": false,
+        "description": "Hides the caption, which screen readers still read. Use it when a heading just above says the same."
+      },
+      {
+        "name": "sort",
+        "type": "DataTableSort",
+        "required": false,
+        "description": "The sort, when the parent controls it."
+      },
+      {
+        "name": "defaultSort",
+        "type": "DataTableSort",
+        "default": "null",
+        "required": false,
+        "description": "The sort it starts with, when Data table keeps its own."
+      },
+      {
+        "name": "onSortChange",
+        "type": "(sort: DataTableSort) => void",
+        "required": false,
+        "description": "Called with the new sort after a header is pressed."
+      },
+      {
+        "name": "query",
+        "type": "string",
+        "required": false,
+        "description": "Shows only rows with a value containing this text, ignoring case. Pair it with a Search field."
+      },
+      {
+        "name": "manual",
+        "type": "boolean",
+        "default": false,
+        "required": false,
+        "description": "Shows rows as given, for rows sorted and filtered elsewhere, such as on a server."
+      },
+      {
+        "name": "selectable",
+        "type": "boolean",
+        "default": false,
+        "required": false,
+        "description": "Adds a checkbox to each row, and one to select them all."
+      },
+      {
+        "name": "selected",
+        "type": "string[]",
+        "required": false,
+        "description": "The keys of the selected rows, when the parent controls them."
+      },
+      {
+        "name": "defaultSelected",
+        "type": "string[]",
+        "default": "[]",
+        "required": false,
+        "description": "The rows selected at first, when Data table keeps its own."
+      },
+      {
+        "name": "onSelectedChange",
+        "type": "(selected: string[]) => void",
+        "required": false,
+        "description": "Called with the selected rows' keys after a checkbox changes."
+      },
+      {
+        "name": "loading",
+        "type": "boolean",
+        "default": false,
+        "required": false,
+        "description": "Shows a spinner in place of the rows."
+      },
+      {
+        "name": "empty",
+        "type": "ReactNode",
+        "required": false,
+        "description": "Shown when there are no rows. Without it, \"No rows\", or \"No rows match\" when query leaves none."
+      },
+      {
+        "name": "compactLayout",
+        "type": "string",
+        "values": [
+          "scroll",
+          "stack"
+        ],
+        "default": "stack",
+        "required": false,
+        "description": "How it fits a compact screen, such as a phone: each row as a card of labeled values, or the table scrolling sideways."
+      }
+    ]
+  }
+}

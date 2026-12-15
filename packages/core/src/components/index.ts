@@ -53,3 +53,4 @@ export { paginationRange, paginationWords, type PaginationProps } from './pagina
 export { topAppBarWords, type TopAppBarAction, type TopAppBarProps } from './top-app-bar.js';
 export { sideNavigationWords, type NavigationItem, type SideNavigationProps } from './side-navigation.js';
 export { type BottomNavigationItem, type BottomNavigationProps } from './bottom-navigation.js';
+export { dataTableRows, dataTableValue, dataTableWords, nextDataTableSort, type DataTableColumn, type DataTableProps, type DataTableSort, type DataTableSortDirection, type DataTableValue } from './data-table.js';

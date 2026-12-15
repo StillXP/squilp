@@ -340,6 +340,25 @@ export const figmaProps = {
     value: { figma: 'current', figmaType: 'On each Bottom navigation item', status: 'Differs', notes: 'Figma marks one place current; code takes its key.' },
     label: { figma: '(none)', figmaType: 'Write it in the handoff', status: 'Code only', notes: 'Names the tab bar; "Main" when left out.' },
   },
+  DataTable: {
+    columns: { figma: 'Table header cell', figmaType: 'Instances: text header, sort, align', status: 'Differs', notes: 'Set each header\u2019s text, and sort=off for a column that does not sort.' },
+    rows: { figma: 'Table cell', figmaType: 'Instances: text value, align, selected', status: 'Differs', notes: 'Edit each cell\u2019s value; the first column names the rows.' },
+    rowKey: { figma: '(none)', figmaType: 'Not modelled', status: 'Code only', notes: 'Each row\u2019s ID, from the data.' },
+    caption: { figma: 'caption', property: 'caption', status: 'Aligned', notes: 'Same name.' },
+    hideCaption: { figma: 'showCaption', property: 'showCaption', status: 'Differs', notes: 'The other way round: showCaption=false is hideCaption.' },
+    sort: { figma: 'sort', figmaType: 'On each Table header cell', status: 'Differs', notes: 'Mark one header ascending or descending.' },
+    defaultSort: { figma: 'sort', figmaType: 'On each Table header cell', status: 'Differs', notes: 'As sort.' },
+    onSortChange: { figma: '(none)', figmaType: 'Not modelled', status: 'Code only', notes: 'Behavior: pressing a sortable header.' },
+    query: { figma: '(none)', figmaType: 'Not modelled', status: 'Code only', notes: 'Draw a Search field above, and only the rows that match.' },
+    manual: { figma: '(none)', figmaType: 'Not modelled', status: 'Code only', notes: 'For rows sorted and filtered on a server.' },
+    selectable: { figma: 'selectable', property: 'selectable', status: 'Aligned', notes: 'Same name and values.' },
+    selected: { figma: 'selected', figmaType: 'On each Table cell, and checked on its Table checkbox', status: 'Differs', notes: 'Mark a selected row\u2019s cells selected=true.' },
+    defaultSelected: { figma: 'selected', figmaType: 'On each Table cell', status: 'Differs', notes: 'As selected.' },
+    onSelectedChange: { figma: '(none)', figmaType: 'Not modelled', status: 'Code only', notes: 'Behavior: pressing a checkbox.' },
+    loading: { figma: '(none)', figmaType: 'Not modelled', status: 'Code only', notes: 'Draw a Spinner in place of the rows.' },
+    empty: { figma: '(none)', figmaType: 'Not modelled', status: 'Code only', notes: 'Draw an Empty state, or "No rows", in place of the rows.' },
+    compactLayout: { figma: 'layout', property: 'layout', status: 'Differs', notes: 'layout=stacked draws stack below the medium size class; layout=table draws wider screens, or scroll.' },
+  },
   Select: {
     label: { figma: 'label', property: 'label', status: 'Aligned', notes: 'Same name. The visible label, which is also the name.' },
     options: { figma: '(none)', figmaType: 'Not modelled', status: 'Code only', notes: 'The list is the browser\u2019s or the phone\u2019s. Write the options in the handoff.' },
@@ -926,6 +945,34 @@ export function pages({ metadata, icons, lists, version }) {
         ],
       },
     },
+    {
+      ...base('DataTable'),
+      name: 'Data table',
+      page: 'Data table',
+      kind: 'datatable',
+      variants: [
+        { layout: 'table', selectable: false },
+        { layout: 'table', selectable: true },
+        { layout: 'stacked', selectable: false },
+        { layout: 'stacked', selectable: true },
+      ],
+      sample: {
+        caption: 'Pool A standings',
+        selected: 1,
+        columns: [
+          { header: 'Team', align: 'start', sort: 'off' },
+          { header: 'Played', align: 'end', sort: 'off' },
+          { header: 'Won', align: 'end', sort: 'descending' },
+          { header: 'Set ratio', align: 'end', sort: 'none' },
+        ],
+        rows: [
+          ['Dig Deep', '4', '4', '4.00'],
+          ['Sandstorm', '4', '3', '2.50'],
+          ['Block Party', '4', '1', '0.60'],
+          ['Net Gains', '4', '0', '0.20'],
+        ],
+      },
+    },
   ];
 }
 
@@ -1079,7 +1126,7 @@ async function inFigma(PAGE) {
   }
   // #end
 
-  // #kinds grid,text,heading,icon,stack,button,iconbutton,buttongroup,link,card,popover,textfield,textarea,select,combobox,checkbox,radiogroup,switch,slider,searchfield,spinner,progressbar,badge,skeleton,alert,tooltip,toast,dialog,sheet,divider,avatar,tag,emptystate,accordion,list,tabs,menu,breadcrumbs,pagination,topappbar,sidenavigation,bottomnavigation
+  // #kinds grid,text,heading,icon,stack,button,iconbutton,buttongroup,link,card,popover,textfield,textarea,select,combobox,checkbox,radiogroup,switch,slider,searchfield,spinner,progressbar,badge,skeleton,alert,tooltip,toast,dialog,sheet,divider,avatar,tag,emptystate,accordion,list,tabs,menu,breadcrumbs,pagination,topappbar,sidenavigation,bottomnavigation,datatable
   // The component pages of other components, for instances (Stack's samples).
   const setOn = async (pageName, setName) => {
     const other = figma.root.children.find((candidate) => candidate.name === pageName);
@@ -1282,7 +1329,7 @@ async function inFigma(PAGE) {
   };
   // #end
 
-  // #kinds stack,button,iconbutton,buttongroup,link,card,popover,textfield,textarea,select,combobox,checkbox,radiogroup,switch,slider,searchfield,spinner,progressbar,badge,skeleton,alert,tooltip,toast,dialog,sheet,divider,avatar,tag,emptystate,accordion,list,tabs,menu,breadcrumbs,pagination,topappbar,sidenavigation,bottomnavigation
+  // #kinds stack,button,iconbutton,buttongroup,link,card,popover,textfield,textarea,select,combobox,checkbox,radiogroup,switch,slider,searchfield,spinner,progressbar,badge,skeleton,alert,tooltip,toast,dialog,sheet,divider,avatar,tag,emptystate,accordion,list,tabs,menu,breadcrumbs,pagination,topappbar,sidenavigation,bottomnavigation,datatable
   // A grid with one row per value of the first properties (parts of them), for
   // sets whose variants differ in size so much that wrapping mixes the rows.
   const arrangeRows = (set, parts = 1) => {
@@ -2200,6 +2247,262 @@ async function inFigma(PAGE) {
         area.appendChild(row);
         row.appendChild(closed.createInstance());
         row.appendChild(opened.createInstance());
+      }),
+    );
+  }
+  // #end
+
+  // #kinds datatable
+  // Data table: a Table checkbox, a Table header cell and a Table cell, and
+  // the table built from them (0124). Cells are padded by space/inset/sm and
+  // space/inset/md over a border/width/thin color/border/default line; headers
+  // are label/md in color/text/muted on color/background/subtle, with a
+  // size/icon/sm arrow, color/text/accent when sorted; values are body/md.
+  // Selected cells are color/background/accent-subtle. The table sits in a
+  // radius/container border at size/overlay/md; layout=stacked draws the
+  // compact cards at size/overlay/sm, under sort buttons.
+  if (PAGE.kind === 'datatable') {
+    column1.push(await docs());
+    const iconSet = await setOn('Icon', 'Icon');
+    const iconName = propertyKey(iconSet, 'name');
+    const glyph = async (name) => (await setOn('Icon', `Icons/${name}`)).defaultVariant;
+    const ensureOn = (owner, name, type, defaultValue) => {
+      const key = propertyKey(owner, name);
+      if (key) {
+        owner.editComponentProperty(key, { defaultValue });
+        return key;
+      }
+      return owner.addComponentProperty(name, type, defaultValue);
+    };
+    const icon = async (name, color, size = 'sm') => {
+      const mark = iconSet.children.find((node) => node.name === `size=${size}`).createInstance();
+      mark.setProperties({ [iconName]: (await glyph(name)).id });
+      for (const shape of mark.findAll((node) => node.name === 'glyph')) shape.fills = [paint(color)];
+      return mark;
+    };
+    const row = (name, gap = 'space/inline/sm') => {
+      const frame = figma.createAutoLayout('HORIZONTAL', { name });
+      frame.fills = [];
+      frame.counterAxisAlignItems = 'CENTER';
+      // A row of cells has no gap, and there is no space/0 variable.
+      if (gap) bind(frame, ['itemSpacing'], gap);
+      else frame.itemSpacing = 0;
+      return frame;
+    };
+    const cellShape = (component) => {
+      component.layoutMode = 'HORIZONTAL';
+      component.primaryAxisSizingMode = 'AUTO';
+      component.counterAxisSizingMode = 'AUTO';
+      component.counterAxisAlignItems = 'CENTER';
+      bind(component, ['itemSpacing'], 'space/inline/xs');
+      bind(component, ['paddingTop', 'paddingBottom'], 'space/inset/sm');
+      bind(component, ['paddingLeft', 'paddingRight'], 'space/inset/md');
+      bind(component, ['minHeight'], 'size/target/min');
+      sideStroke(component, 'color/border/default', { Bottom: 'border/width/thin' });
+      for (const extra of [...component.children]) extra.remove();
+    };
+
+    const boxSet = await upsertSet(
+      'Table checkbox',
+      ['false', 'true', 'mixed'].map((checked) => ({
+        name: `checked=${checked}`,
+        build: async (component) => {
+          component.layoutMode = 'HORIZONTAL';
+          component.primaryAxisSizingMode = 'FIXED';
+          component.counterAxisSizingMode = 'FIXED';
+          component.primaryAxisAlignItems = 'CENTER';
+          component.counterAxisAlignItems = 'CENTER';
+          bind(component, ['width', 'height'], 'size/icon/md');
+          const on = checked !== 'false';
+          component.fills = [paint(on ? 'color/background/accent' : 'color/background/raised')];
+          component.strokes = [paint(on ? 'color/border/accent' : 'color/border/strong')];
+          component.strokeAlign = 'INSIDE';
+          bind(component, ['strokeWeight'], 'border/width/thick');
+          component.cornerRadius = resolved(variable('radius/control')) / 2;
+          for (const extra of [...component.children]) extra.remove();
+          if (on) component.appendChild(await icon(checked === 'mixed' ? 'mixed' : 'confirm', 'color/text/on-accent'));
+        },
+      })),
+      page,
+      `A row's checkbox in Data table, or the one for all rows: Checkbox's box, named for screen readers only. ${PAGE.docs.link}`,
+    );
+    arrangeRows(boxSet, 1);
+    const box = (checked) => boxSet.children.find((node) => node.name === `checked=${checked}`).createInstance();
+
+    const headName = (entry) => `sort=${entry.sort}, align=${entry.align}`;
+    const headVariants = [];
+    for (const sort of ['off', 'none', 'ascending', 'descending']) for (const align of ['start', 'end']) headVariants.push({ sort, align });
+    const headSet = await upsertSet(
+      'Table header cell',
+      headVariants.map((entry) => ({
+        name: headName(entry),
+        build: async (component) => {
+          cellShape(component);
+          component.fills = [paint('color/background/subtle')];
+          component.primaryAxisAlignItems = entry.align === 'end' ? 'MAX' : 'MIN';
+          const words = await text('Won', 'label/md', entry.sort === 'ascending' || entry.sort === 'descending' ? 'color/text/default' : 'color/text/muted', 'header');
+          const parts = [words];
+          if (entry.sort !== 'off') {
+            const sorted = entry.sort !== 'none';
+            const mark = await icon(sorted ? 'expand' : 'sort', sorted ? 'color/text/accent' : 'color/text/muted');
+            mark.name = 'arrow';
+            if (entry.sort === 'ascending') mark.rotation = 180;
+            parts.push(mark);
+          }
+          for (const part of entry.align === 'end' ? parts.reverse() : parts) component.appendChild(part);
+        },
+      })),
+      page,
+      `A column header of Data table: set its text, align end for numbers, and sort: off for a column that does not sort, none, ascending or descending. ${PAGE.docs.link}`,
+    );
+    const headKey = ensureOn(headSet, 'header', 'TEXT', 'Won');
+    for (const component of headSet.children) component.findChild((node) => node.name === 'header').componentPropertyReferences = { characters: headKey };
+    arrangeRows(headSet, 1);
+
+    const cellName = (entry) => `align=${entry.align}, selected=${entry.selected}`;
+    const cellVariants = [];
+    for (const selected of [false, true]) for (const align of ['start', 'end']) cellVariants.push({ align, selected });
+    const cellSet = await upsertSet(
+      'Table cell',
+      cellVariants.map((entry) => ({
+        name: cellName(entry),
+        build: async (component) => {
+          cellShape(component);
+          component.fills = entry.selected ? [paint('color/background/accent-subtle')] : [];
+          component.primaryAxisAlignItems = entry.align === 'end' ? 'MAX' : 'MIN';
+          component.appendChild(await text('4', 'body/md', 'color/text/default', 'value'));
+        },
+      })),
+      page,
+      `A cell of Data table: set its value, align end for numbers, and selected for a selected row. ${PAGE.docs.link}`,
+    );
+    const valueKey = ensureOn(cellSet, 'value', 'TEXT', '4');
+    for (const component of cellSet.children) component.findChild((node) => node.name === 'value').componentPropertyReferences = { characters: valueKey };
+    arrangeRows(cellSet, 1);
+
+    const { columns, rows: sampleRows } = PAGE.sample;
+    const selectCell = (frame, checked, selected, head) => {
+      const holder = row('select');
+      frame.appendChild(holder);
+      bind(holder, ['paddingTop', 'paddingBottom'], 'space/inset/sm');
+      bind(holder, ['paddingLeft', 'paddingRight'], 'space/inset/md');
+      holder.fills = head ? [paint('color/background/subtle')] : selected ? [paint('color/background/accent-subtle')] : [];
+      sideStroke(holder, 'color/border/default', { Bottom: 'border/width/thin' });
+      holder.appendChild(box(checked));
+      holder.layoutSizingVertical = 'FILL';
+    };
+    const variantName = (entry) => `layout=${entry.layout}, selectable=${entry.selectable}`;
+    const set = await upsertSet(
+      PAGE.name,
+      PAGE.variants.map((entry) => ({
+        name: variantName(entry),
+        build: async (component) => {
+          component.layoutMode = 'VERTICAL';
+          component.primaryAxisSizingMode = 'AUTO';
+          component.counterAxisSizingMode = 'FIXED';
+          bind(component, ['itemSpacing'], 'space/stack/sm');
+          component.fills = [];
+          component.strokes = [];
+          for (const extra of [...component.children]) extra.remove();
+          const caption = await text(PAGE.sample.caption, 'heading/xs', 'color/text/default', 'caption');
+          component.appendChild(caption);
+          const chosen = (index) => entry.selectable && index === PAGE.sample.selected;
+          if (entry.layout === 'table') {
+            bind(component, ['width'], 'size/overlay/md');
+            const table = figma.createAutoLayout('VERTICAL', { name: 'table' });
+            component.appendChild(table);
+            table.layoutSizingHorizontal = 'FILL';
+            table.fills = [];
+            table.strokes = [paint('color/border/default')];
+            table.strokeAlign = 'INSIDE';
+            bind(table, ['strokeWeight'], 'border/width/thin');
+            corners(table, 'radius/container');
+            table.clipsContent = true;
+            const head = row('header row', null);
+            table.appendChild(head);
+            head.layoutSizingHorizontal = 'FILL';
+            head.counterAxisAlignItems = 'MIN';
+            if (entry.selectable) selectCell(head, 'mixed', false, true);
+            for (const column of columns) {
+              const cell = headSet.children.find((node) => node.name === headName(column)).createInstance();
+              cell.setProperties({ [headKey]: column.header });
+              head.appendChild(cell);
+              cell.layoutGrow = 1;
+            }
+            for (const [index, values] of sampleRows.entries()) {
+              const line = row(`row ${index + 1}`, null);
+              table.appendChild(line);
+              line.layoutSizingHorizontal = 'FILL';
+              line.counterAxisAlignItems = 'MIN';
+              if (entry.selectable) selectCell(line, String(chosen(index)), chosen(index), false);
+              for (const [column, words] of values.entries()) {
+                const cell = cellSet.children.find((node) => node.name === cellName({ align: columns[column].align, selected: chosen(index) })).createInstance();
+                cell.setProperties({ [valueKey]: words });
+                line.appendChild(cell);
+                cell.layoutGrow = 1;
+              }
+            }
+          } else {
+            bind(component, ['width'], 'size/overlay/sm');
+            const strip = row('sort buttons', 'space/inline/md');
+            component.appendChild(strip);
+            if (entry.selectable) strip.appendChild(box('mixed'));
+            for (const column of columns.filter((entry) => entry.sort !== 'off')) {
+              const button = row(column.header, 'space/inline/xs');
+              bind(button, ['minHeight'], 'size/target/min');
+              const sorted = column.sort !== 'none';
+              button.appendChild(await text(column.header, 'label/md', sorted ? 'color/text/default' : 'color/text/muted', 'header'));
+              const mark = await icon(sorted ? 'expand' : 'sort', sorted ? 'color/text/accent' : 'color/text/muted');
+              if (column.sort === 'ascending') mark.rotation = 180;
+              button.appendChild(mark);
+              strip.appendChild(button);
+            }
+            for (const [index, values] of sampleRows.entries()) {
+              const card = column(`row ${index + 1}`, 'space/stack/xs');
+              component.appendChild(card);
+              card.layoutSizingHorizontal = 'FILL';
+              pad(card, 'space/inset/md');
+              card.strokes = [paint('color/border/default')];
+              card.strokeAlign = 'INSIDE';
+              bind(card, ['strokeWeight'], 'border/width/thin');
+              corners(card, 'radius/container');
+              card.fills = chosen(index) ? [paint('color/background/accent-subtle')] : [];
+              const title = row('title');
+              card.appendChild(title);
+              title.layoutSizingHorizontal = 'FILL';
+              const name = await text(values[0], 'label/md', 'color/text/default', 'value');
+              title.appendChild(name);
+              name.layoutSizingHorizontal = 'FILL';
+              if (entry.selectable) title.appendChild(box(String(chosen(index))));
+              for (const [column, words] of values.entries()) {
+                if (column === 0) continue;
+                const pair = row(columns[column].header, 'space/inline/md');
+                card.appendChild(pair);
+                pair.layoutSizingHorizontal = 'FILL';
+                pair.primaryAxisAlignItems = 'SPACE_BETWEEN';
+                pair.appendChild(await text(columns[column].header, 'body/md', 'color/text/muted', 'label'));
+                pair.appendChild(await text(words, 'body/md', 'color/text/default', 'value'));
+              }
+            }
+          }
+        },
+      })),
+      page,
+      `${PAGE.docs.summary} layout=table for wider screens, or compactLayout scroll; layout=stacked for the cards below the medium size class. Set the caption, each header's text and sort, and each cell's value; mark a selected row's cells selected. Draw a Spinner or an Empty state in place of the rows while loading or when there are none. ${PAGE.docs.link}`,
+    );
+    const keys = { caption: ensureOn(set, 'caption', 'TEXT', PAGE.sample.caption), showCaption: ensureOn(set, 'showCaption', 'BOOLEAN', true) };
+    for (const component of set.children) component.findChild((node) => node.name === 'caption').componentPropertyReferences = { characters: keys.caption, visible: keys.showCaption };
+    arrangeRows(set, 1);
+    componentNode = set;
+    column1.push(set, headSet, cellSet, boxSet);
+    propsFrame = await props(set);
+    column1.push(
+      await prototype(async (area) => {
+        const both = row('Wide and phone', 'space/8');
+        both.counterAxisAlignItems = 'MIN';
+        area.appendChild(both);
+        both.appendChild(set.children.find((node) => node.name === variantName({ layout: 'table', selectable: true })).createInstance());
+        both.appendChild(set.children.find((node) => node.name === variantName({ layout: 'stacked', selectable: false })).createInstance());
       }),
     );
   }
@@ -5922,7 +6225,7 @@ async function inFigma(PAGE) {
   }
   // #end
 
-  // #kinds grid,text,heading,icon,stack,button,iconbutton,buttongroup,link,card,popover,textfield,textarea,select,combobox,checkbox,radiogroup,switch,slider,searchfield,spinner,progressbar,badge,skeleton,alert,tooltip,toast,dialog,sheet,divider,avatar,tag,emptystate,accordion,list,tabs,menu,breadcrumbs,pagination,topappbar,sidenavigation,bottomnavigation
+  // #kinds grid,text,heading,icon,stack,button,iconbutton,buttongroup,link,card,popover,textfield,textarea,select,combobox,checkbox,radiogroup,switch,slider,searchfield,spinner,progressbar,badge,skeleton,alert,tooltip,toast,dialog,sheet,divider,avatar,tag,emptystate,accordion,list,tabs,menu,breadcrumbs,pagination,topappbar,sidenavigation,bottomnavigation,datatable
   let y = 0;
   for (const node of column1) {
     node.x = 0;
@@ -5997,7 +6300,7 @@ export function pageScript(page) {
 export async function loadInputs() {
   const dir = new URL('../metadata/components/', import.meta.url);
   const metadata = {};
-  for (const file of ['accordion', 'alert', 'avatar', 'badge', 'bottom-navigation', 'breadcrumbs', 'button', 'button-group', 'grid', 'heading', 'icon', 'icon-button', 'link', 'card', 'checkbox', 'combobox', 'dialog', 'divider', 'empty-state', 'list', 'menu', 'pagination', 'popover', 'progress-bar', 'radio-group', 'search-field', 'select', 'sheet', 'side-navigation', 'skeleton', 'slider', 'spinner', 'stack', 'switch', 'tabs', 'tag', 'text', 'text-area', 'text-field', 'toast', 'tooltip', 'top-app-bar']) {
+  for (const file of ['accordion', 'alert', 'avatar', 'badge', 'bottom-navigation', 'breadcrumbs', 'button', 'button-group', 'grid', 'heading', 'icon', 'icon-button', 'link', 'card', 'checkbox', 'combobox', 'data-table', 'dialog', 'divider', 'empty-state', 'list', 'menu', 'pagination', 'popover', 'progress-bar', 'radio-group', 'search-field', 'select', 'sheet', 'side-navigation', 'skeleton', 'slider', 'spinner', 'stack', 'switch', 'tabs', 'tag', 'text', 'text-area', 'text-field', 'toast', 'tooltip', 'top-app-bar']) {
     const entry = JSON.parse(readFileSync(new URL(`${file}.json`, dir), 'utf8'));
     metadata[entry.code] = entry;
   }
