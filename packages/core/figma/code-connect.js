@@ -225,6 +225,44 @@ export default {
   metadata: { nestable: true },
 }`);
 
+  // Figma draws the menu open, without its trigger, so the template writes an
+  // Icon button with the more icon, the usual trigger. Each item is an exposed
+  // Menu item, read for its label, icon, danger and disabled; keys are made
+  // from the labels. label is written in the handoff (0118).
+  add('Menu.figma.js', 'Menu', 'Menu', `
+const icons = instance.getEnum('icons', { true: true, false: false })
+const shown = [true, true, instance.getBoolean('showItem3'), instance.getBoolean('showItem4')]
+const key = (words) => words.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
+const quote = (words) => words.replace(/'/g, "\\\\'")
+const items = []
+for (let index = 1; index <= 4; index += 1) {
+  if (!shown[index - 1]) continue
+  const item = instance.findInstance(\`item \${index}\`)
+  if (!item || item.type !== 'INSTANCE') continue
+  const words = String(item.getPropertyValue('label')).trim()
+  let icon = ''
+  if (icons) {
+    const mark = instance.findInstance('icon', { path: [\`item \${index}\`], traverseInstances: true })
+    const name = mark && mark.type === 'INSTANCE' ? mark.executeTemplate().metadata.props.name : undefined
+    if (name) icon = \`, icon: '\${name}'\`
+  }
+  const danger = String(item.getPropertyValue('danger')) === 'true' ? ', danger: true' : ''
+  const disabled = String(item.getPropertyValue('disabled')) === 'true' ? ', disabled: true' : ''
+  items.push(\`\\n    { key: '\${key(words)}', label: '\${quote(words)}'\${icon}, onPress: () => {}\${danger}\${disabled} },\`)
+}
+
+export default {
+  example: figma.code\`<Menu
+  label="Actions"
+  trigger={<IconButton icon="more" label="Actions" />}
+  items={[\${items.join('')}
+  ]}
+/>\`,
+  imports: [${JSON.stringify(IMPORT('Menu'))}, ${JSON.stringify(IMPORT('IconButton'))}],
+  id: 'menu',
+  metadata: { nestable: false },
+}`);
+
   // Each tab is an exposed Tab instance, so its label, selected and disabled
   // are read from it, and values are made from the labels. The content slot
   // is the selected tab's; the others get null. label is written in the handoff (0117).

@@ -1,0 +1,129 @@
+{
+  "$schema": "../component.schema.json",
+  "name": "Menu",
+  "code": "Menu",
+  "category": "Navigation",
+  "summary": "A list of actions that opens from a Button or Icon button.",
+  "status": "alpha",
+  "platforms": {
+    "web": {
+      "supported": true
+    },
+    "ios": {
+      "supported": true
+    },
+    "android": {
+      "supported": true
+    }
+  },
+  "usage": {
+    "when": [
+      "For actions on one thing that do not fit beside it, such as a match's edit, share and delete.",
+      "Behind an Icon button with the more icon, in a row or a Top app bar."
+    ],
+    "whenNot": [
+      {
+        "situation": "Choosing a value for a form.",
+        "instead": "Select"
+      },
+      {
+        "situation": "Content or a form that opens from a button.",
+        "instead": "Popover"
+      },
+      {
+        "situation": "One or two actions with room for them.",
+        "instead": "Button group"
+      }
+    ]
+  },
+  "tokens": [
+    "color.background.overlay",
+    "color.background.subtle.hover",
+    "color.background.subtle.pressed",
+    "color.border.default",
+    "color.border.focus",
+    "color.text.default",
+    "color.text.danger",
+    "color.text.disabled",
+    "border.width.thin",
+    "border.width.thick",
+    "radius.container",
+    "elevation.overlay",
+    "size.target.min",
+    "size.icon.sm",
+    "space.inline.sm",
+    "space.inset.sm",
+    "space.inset.md",
+    "text.label.md"
+  ],
+  "accessibility": {
+    "role": "On the web, a menu button: the trigger has aria-haspopup menu and aria-expanded, and opens a menu named by label, of menu items. On iOS and Android, Popover's dialog holding a menu of menu items.",
+    "keyboard": [
+      {
+        "keys": "Enter or Space on the trigger",
+        "action": "Opens the menu and moves focus to the first item."
+      },
+      {
+        "keys": "Up and Down arrows",
+        "action": "Move between items, wrapping at the ends. Disabled items are passed over."
+      },
+      {
+        "keys": "Home and End",
+        "action": "Move to the first or last item."
+      },
+      {
+        "keys": "Enter",
+        "action": "Chooses the item and closes the menu."
+      },
+      {
+        "keys": "Escape or Tab",
+        "action": "Closes the menu; Escape returns focus to the trigger."
+      }
+    ],
+    "announced": [
+      "The trigger's label, \"menu button\" and \"collapsed\" or \"expanded\"; then each item's label, \"menu item\" and its place."
+    ],
+    "tests": []
+  },
+  "api": {
+    "props": [
+      {
+        "name": "trigger",
+        "type": "ReactNode",
+        "required": true,
+        "description": "The Button or Icon button that opens and closes it. Menu tells it how."
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "required": true,
+        "description": "The menu's name for screen readers, such as \"Match actions\"."
+      },
+      {
+        "name": "items",
+        "type": "MenuItem[]",
+        "required": true,
+        "description": "The actions, in order."
+      },
+      {
+        "name": "open",
+        "type": "boolean",
+        "required": false,
+        "description": "Whether it is open, when the parent controls it. Pair it with onOpenChange."
+      },
+      {
+        "name": "defaultOpen",
+        "type": "boolean",
+        "default": false,
+        "required": false,
+        "description": "Whether it starts open, when Menu keeps its own state."
+      },
+      {
+        "name": "onOpenChange",
+        "type": "(open: boolean) => void",
+        "required": false,
+        "description": "Called when it opens or closes: from the trigger, choosing an item, Escape, the back button or a press outside it."
+      }
+    ]
+  }
+}
