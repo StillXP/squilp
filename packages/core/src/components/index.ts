@@ -22,3 +22,4 @@ export { buttonGroupAligns, type ButtonGroupAlign, type ButtonGroupProps } from 
 export { linkExternalHint, linkExternalText, linkVariants, type LinkProps, type LinkVariant } from './link.js';
 export { type CardProps } from './card.js';
 export { type PopoverProps } from './popover.js';
+export { textFieldAutoCompletes, textFieldSizes, textFieldTypes, textFieldWords, type TextFieldAutoComplete, type TextFieldProps, type TextFieldSize, type TextFieldType } from './text-field.js';

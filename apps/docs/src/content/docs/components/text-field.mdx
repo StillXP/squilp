@@ -1,0 +1,92 @@
+---
+title: Text field
+description: One line of text people type, with its label, help and error.
+---
+
+## Overview
+
+Text field takes one line of text: a name, an email address, a phone number, a score or an amount. It always shows its label, can show help under it and an error under the field, and sets the right keyboard on phones (0093). Status: Alpha on web, iOS and Android.
+
+```tsx
+import { TextField } from '@squilp/react'; // or '@squilp/react-native'
+
+<TextField
+  label="Email"
+  type="email"
+  autoComplete="email"
+  description="We send the schedule here."
+  value={email}
+  onValueChange={setEmail}
+  onBlur={check}
+  error={emailError}
+  required
+/>
+```
+
+## When to use
+
+- For one line of free text. For several lines, use Text area; to choose from a list, Select, Radio group or Combobox; to search, Search field; for a date, Date picker.
+- With a label that says what to type. Put format help in `description`, not in the placeholder, which disappears as people type.
+- With `type`, so phones show the right keyboard, and `autoComplete` for anything about the person.
+- With an `error` that says what is wrong and how to fix it, shown after people leave the field or submit, not while they type.
+
+## Anatomy
+
+The label (`label-md`), an asterisk when required, the description (`body-sm`, muted), then the box: an optional icon and prefix, the text (`body-md`), an optional suffix and, for a password, Show password. Under the box, the error with the `error` icon.
+
+## Variants and states
+
+- **type:** `text` (default), `email`, `password`, `number`, `tel` or `url`. `number` keeps a string and brings a decimal keyboard.
+- **size:** `sm`, `md` (default) or `lg`, from `size.control`. The text stays `body-md`.
+- **Focus:** a `border.width.thick` outline in `color.border.focus` on the web; a thick `color.border.focus` border on iOS and Android.
+- **Error:** a thick `color.border.danger` border and the message in `color.text.danger`.
+- **Disabled:** the disabled background, border and text colors.
+
+## Platform notes
+
+- **Web:** a `label` and an `input`. The description, prefix, suffix and error describe the input. `name` sends the value with a form. The error sits in a polite live region.
+- **iOS and Android:** a `TextInput` named by `label`. Its hint holds the error, the description, the prefix and suffix and "Required", and an error is announced when it appears. Email, url and password fields turn off capitals and autocorrect.
+- Screenshots come with the Beta release.
+
+## Accessibility
+
+- **Role:** a text field, named by its visible label.
+- **Announced:** the label, "required" when required and the value, then the description, prefix and suffix and the error. On the web the field is "invalid" when it has an error. A password field has a Show password button, which becomes Hide password.
+- **Keyboard:** Tab reaches the field, then Show password.
+- **Test record:** not tested yet.
+
+## Tokens
+
+`color.text.default`, `color.text.muted`, `color.text.danger`, `color.text.disabled`, `color.background.raised`, `color.background.disabled`, `color.border.strong`, `color.border.focus`, `color.border.danger`, `color.border.disabled`, `border.width.thin`, `border.width.thick`, `radius.control`, `size.control.*`, `space.inset.sm`, `space.inset.md`, `space.inline.xs`, `space.inline.sm`, `space.stack.xs`, `text.label.md`, `text.body.md` and `text.body.sm`.
+
+## API
+
+| Prop | Values | Default | Notes |
+| --- | --- | --- | --- |
+| `label` | string | Required | The visible label and the field's name |
+| `value` | string | None | When the parent controls the text |
+| `defaultValue` | string | `""` | When the field keeps its own |
+| `onValueChange` | function | None | Called with the new text |
+| `onBlur` | function | None | When the field loses focus |
+| `description` | string | None | Help under the label |
+| `error` | string | None | What is wrong and how to fix it |
+| `type` | `text`, `email`, `password`, `number`, `tel`, `url` | `text` | Sets the keyboard |
+| `size` | `sm`, `md`, `lg` | `md` | |
+| `iconStart` | icon name | None | Decorative |
+| `prefix`, `suffix` | string | None | Short text, such as "$" or "pts" |
+| `placeholder` | string | None | An example, never the label |
+| `required` | boolean | `false` | |
+| `disabled` | boolean | `false` | |
+| `autoComplete` | `name`, `email`, `tel`, `new-password` and others | None | For anything about the person |
+| `name` | string | None | Web only |
+
+## Do and don't
+
+- **Do** write errors that say how to fix the problem: "Enter an email address like name@example.com", not "Invalid".
+- **Do** check what was typed on blur or submit, not on every keystroke.
+- **Don't** use the placeholder for the label or for help people need while typing.
+- **Don't** disable a field to show a value people cannot change; show it as text.
+
+## Changelog
+
+- First version, at Alpha.

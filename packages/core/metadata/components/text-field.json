@@ -1,0 +1,265 @@
+{
+  "$schema": "../component.schema.json",
+  "name": "Text field",
+  "code": "TextField",
+  "category": "Inputs",
+  "summary": "One line of text people type, such as a name, an email address or a score, with its label, help and error.",
+  "status": "alpha",
+  "platforms": {
+    "web": {
+      "supported": true
+    },
+    "ios": {
+      "supported": true
+    },
+    "android": {
+      "supported": true
+    }
+  },
+  "usage": {
+    "when": [
+      "For one line of free text: a name, an email address, a phone number, a score or an amount.",
+      "With a label that says what to type, always visible. Put format help in description, not in the placeholder.",
+      "With type set, so phones show the right keyboard, and autoComplete for anything about the person.",
+      "With an error that says what is wrong and how to fix it, shown after people leave the field or submit."
+    ],
+    "whenNot": [
+      {
+        "situation": "Several lines, such as notes or a message.",
+        "instead": "Text area"
+      },
+      {
+        "situation": "Choosing from a known list.",
+        "instead": "Select, Radio group or Combobox"
+      },
+      {
+        "situation": "Searching a list or a site.",
+        "instead": "Search field"
+      },
+      {
+        "situation": "A date.",
+        "instead": "Date picker"
+      }
+    ]
+  },
+  "tokens": [
+    "color.text.default",
+    "color.text.muted",
+    "color.text.danger",
+    "color.text.disabled",
+    "color.background.raised",
+    "color.background.disabled",
+    "color.border.strong",
+    "color.border.focus",
+    "color.border.danger",
+    "color.border.disabled",
+    "border.width.thin",
+    "border.width.thick",
+    "radius.control",
+    "size.control.sm",
+    "size.control.md",
+    "size.control.lg",
+    "space.inset.sm",
+    "space.inset.md",
+    "space.inline.xs",
+    "space.inline.sm",
+    "space.stack.xs",
+    "text.label.md",
+    "text.body.md",
+    "text.body.sm"
+  ],
+  "accessibility": {
+    "role": "A text field, named by its visible label. The description, prefix, suffix and error describe it.",
+    "keyboard": [
+      {
+        "keys": "Tab and Shift+Tab",
+        "action": "Move to and from the field, then to Show password when it has one."
+      },
+      {
+        "keys": "Typing",
+        "action": "Change the text."
+      }
+    ],
+    "announced": [
+      "Its label, \"edit text\" or \"text field\", \"required\" when required, and its value.",
+      "Then the description, the prefix and suffix, and the error.",
+      "On the web, \"invalid\" when it has an error, and the error when it appears; on iOS and Android, the error when it appears, and \"Required\" in the hint.",
+      "Show password and Hide password, as a button, on a password field."
+    ],
+    "tests": []
+  },
+  "api": {
+    "props": [
+      {
+        "name": "label",
+        "type": "string",
+        "required": true,
+        "description": "The visible label, which is also the field's name. A placeholder is never a label."
+      },
+      {
+        "name": "value",
+        "type": "string",
+        "required": false,
+        "description": "The text, when the parent controls it."
+      },
+      {
+        "name": "defaultValue",
+        "type": "string",
+        "default": "\"\"",
+        "required": false,
+        "description": "The first text, when the field keeps its own."
+      },
+      {
+        "name": "onValueChange",
+        "type": "(value: string) => void",
+        "required": false,
+        "description": "Called with the new text on each change."
+      },
+      {
+        "name": "onBlur",
+        "type": "() => void",
+        "required": false,
+        "description": "Called when the field loses focus: a good moment to check what was typed."
+      },
+      {
+        "name": "description",
+        "type": "string",
+        "required": false,
+        "description": "Help under the label, such as the format to use. Screen readers read it after the name."
+      },
+      {
+        "name": "error",
+        "type": "string",
+        "required": false,
+        "description": "What is wrong and how to fix it. It turns the field red, sits under it and is announced."
+      },
+      {
+        "name": "type",
+        "type": "string",
+        "values": [
+          "text",
+          "email",
+          "password",
+          "number",
+          "tel",
+          "url"
+        ],
+        "default": "text",
+        "required": false,
+        "description": "The kind of text. It sets the keyboard on phones, and password hides the text with a button to show it."
+      },
+      {
+        "name": "size",
+        "type": "string",
+        "values": [
+          "sm",
+          "md",
+          "lg"
+        ],
+        "default": "md",
+        "required": false,
+        "description": "The field's height, from size.control."
+      },
+      {
+        "name": "iconStart",
+        "type": "string",
+        "values": [
+          "add",
+          "back",
+          "close",
+          "confirm",
+          "date",
+          "download",
+          "edit",
+          "error",
+          "expand",
+          "external",
+          "favorite",
+          "filter",
+          "hide",
+          "info",
+          "location",
+          "menu",
+          "more",
+          "next",
+          "notifications",
+          "person",
+          "previous",
+          "remove",
+          "search",
+          "settings",
+          "share",
+          "show",
+          "sort",
+          "success",
+          "team",
+          "time",
+          "warning"
+        ],
+        "required": false,
+        "description": "A decorative icon at the start of the field."
+      },
+      {
+        "name": "prefix",
+        "type": "string",
+        "required": false,
+        "description": "Short text before the value, such as \"$\"."
+      },
+      {
+        "name": "suffix",
+        "type": "string",
+        "required": false,
+        "description": "Short text after the value, such as a unit: \"pts\" or \"kg\"."
+      },
+      {
+        "name": "placeholder",
+        "type": "string",
+        "required": false,
+        "description": "An example of what to type, shown while the field is empty. It disappears as people type, so it never replaces the label or description."
+      },
+      {
+        "name": "required",
+        "type": "boolean",
+        "default": false,
+        "required": false,
+        "description": "The field must be filled. It adds an asterisk after the label and tells screen readers."
+      },
+      {
+        "name": "disabled",
+        "type": "boolean",
+        "default": false,
+        "required": false,
+        "description": "The field cannot be changed or focused."
+      },
+      {
+        "name": "autoComplete",
+        "type": "string",
+        "values": [
+          "off",
+          "name",
+          "given-name",
+          "family-name",
+          "email",
+          "username",
+          "current-password",
+          "new-password",
+          "one-time-code",
+          "tel",
+          "postal-code",
+          "street-address"
+        ],
+        "required": false,
+        "description": "What the browser or phone can fill in, such as email or new-password. Set it for anything about the person (WCAG 1.3.5)."
+      },
+      {
+        "name": "name",
+        "type": "string",
+        "required": false,
+        "description": "The field's name in a form, sent with its value.",
+        "platformOnly": [
+          "web"
+        ]
+      }
+    ]
+  }
+}

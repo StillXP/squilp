@@ -33,7 +33,7 @@ test('every Figma row has a status the Props table knows, and a source for its F
 test('the scripts come in an order that lets Icon, Button and Icon button use Icons, and Stack use Text, Heading and Icon', () => {
   assert.deepEqual(
     all.map((page) => page.name),
-    ['Grid', 'Text', 'Heading', 'Icons', 'Icon', 'Stack', 'Button', 'Icon button', 'Button group', 'Card', 'Link', 'Popover'],
+    ['Grid', 'Text', 'Heading', 'Icons', 'Icon', 'Stack', 'Button', 'Icon button', 'Button group', 'Card', 'Link', 'Popover', 'Text field'],
   );
   assert.equal(byName.Icons.page, 'Icon');
 });

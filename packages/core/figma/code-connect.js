@@ -224,6 +224,33 @@ export default {
   metadata: { nestable: true },
 }`);
 
+  // state and invalid are Figma's alone (0093): invalid draws the error, which
+  // code shows when error is set. Only password looks different among the
+  // types, so showPasswordButton stands for type="password".
+  const fieldSize = prop(metadata, 'TextField', 'size');
+  add('TextField.figma.js', 'TextField', 'TextField', `
+const label = instance.getString('label')
+const value = instance.getString('value')
+const size = instance.getEnum('size', ${JSON.stringify(identity(fieldSize.values))})
+const invalid = instance.getEnum('invalid', { true: true, false: false })
+const disabled = instance.getEnum('disabled', { true: true, false: false })
+const required = instance.getBoolean('required')
+const description = instance.getBoolean('showDescription') ? instance.getString('description') : undefined
+const error = invalid ? instance.getString('error') : undefined
+const prefix = instance.getBoolean('showPrefix') ? instance.getString('prefix') : undefined
+const suffix = instance.getBoolean('showSuffix') ? instance.getString('suffix') : undefined
+const password = instance.getBoolean('showPasswordButton')
+const glyph = instance.getBoolean('showIconStart') ? instance.getInstanceSwap('iconStart') : undefined
+const iconStart = glyph && glyph.type === 'INSTANCE' ? glyph.executeTemplate().metadata.props.name : undefined
+const text = (name, words) => (words ? \` \${name}="\${words}"\` : '')
+
+export default {
+  example: figma.code\`<TextField label="\${label}"\${password ? ' type="password"' : ''}\${size === '${fieldSize.default}' ? '' : \` size="\${size}"\`}\${text('defaultValue', value)}\${text('description', description)}\${text('error', error)}\${text('iconStart', iconStart)}\${text('prefix', prefix)}\${text('suffix', suffix)}\${required ? ' required' : ''}\${disabled ? ' disabled' : ''} />\`,
+  imports: [${JSON.stringify(IMPORT('TextField'))}],
+  id: 'text-field',
+  metadata: { nestable: true },
+}`);
+
   return files;
 }
 
