@@ -12,15 +12,21 @@
     "storybook:native": "pnpm --filter @squilp/storybook-native dev",
     "lint": "eslint . --max-warnings 0",
     "version": "changeset version && pnpm install --lockfile-only",
-    "test": "turbo run test && node --test \"lint/*.test.js\""
+    "test": "turbo run test && node --test \"lint/*.test.js\" \"evals/*.test.js\"",
+    "evals": "node evals/run.js"
   },
   "devDependencies": {
+    "@anthropic-ai/sdk": "1.14.0",
     "@changesets/cli": "3.0.3",
     "@eslint-community/eslint-plugin-eslint-comments": "4.8.1",
     "@eslint/css": "2.0.1",
     "@eslint/js": "10.0.1",
+    "axe-core": "4.14.1",
     "eslint": "10.15.0",
     "eslint-plugin-better-tailwindcss": "4.11.0",
+    "playwright": "1.65.2",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
     "tailwindcss": "4.3.5",
     "turbo": "2.11.13",
     "typescript": "6.0.3",
