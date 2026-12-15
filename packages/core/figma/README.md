@@ -2,7 +2,7 @@
 
 Builds the component pages of the Figma library from `@squilp/core` (decision records 0072 and 0073). Code is the source of truth: never edit these components or their Docs, Props and Prototype frames by hand. A script rebuilds them on its next run.
 
-Today it builds the primitives, Grid, Text, Heading, Icon and Stack, and the Actions: Button, Icon button, Button group and Link, Card and Popover, and the first of the Inputs, Text field, Text area, Select, Combobox and Checkbox.
+Today it builds the primitives, Grid, Text, Heading, Icon and Stack, and the Actions: Button, Icon button, Button group and Link, Card and Popover, and the first of the Inputs, Text field, Text area, Select, Combobox, Checkbox and Radio group.
 
 ## What it uses
 
@@ -13,7 +13,7 @@ Today it builds the primitives, Grid, Text, Heading, Icon and Stack, and the Act
 ## Steps
 
 1. **Build** the package and the scripts: `pnpm turbo run build --filter=@squilp/core`, then `pnpm --filter @squilp/core figma`. This writes one script per page to `figma/dist/`, and two for Icon: `Icons.js` builds the icon sets, `Icon.js` the component.
-2. **Run the scripts** through the official Figma MCP, unchanged, in this order: Grid, Text, Heading, Icons, Icon, Stack, Button, Icon button, Button group, Card, Link, Popover, Text field, Text area, Select, Combobox, Checkbox. Icon, Button and Icon button swap between the sets Icons builds, Stack's samples use Text, Heading and Icon, Button group's use Button and Icon button, Card's use Heading and Text, Link uses Icons and Text, Popover uses Button, Heading and Text, Text field uses Icons and Icon button, and Text area, Select, Combobox and Checkbox use Icons, so they come first. Try a change on the draft file before the library.
+2. **Run the scripts** through the official Figma MCP, unchanged, in this order: Grid, Text, Heading, Icons, Icon, Stack, Button, Icon button, Button group, Card, Link, Popover, Text field, Text area, Select, Combobox, Checkbox, Radio group. Icon, Button and Icon button swap between the sets Icons builds, Stack's samples use Text, Heading and Icon, Button group's use Button and Icon button, Card's use Heading and Text, Link uses Icons and Text, Popover uses Button, Heading and Text, Text field uses Icons and Icon button, and Text area, Select, Combobox, Checkbox and Radio group use Icons, so they come first. Try a change on the draft file before the library.
 3. **Check the result.** Each script returns the components and frames it created, updated and removed, and the component's properties. Take a screenshot of the component set, the Props frame and the Prototype frame.
 
 ## What each page holds
@@ -41,6 +41,7 @@ Every page follows Lock In's format, on Squilp variables and text styles (0029, 
 | Select | Select, 15 variants: `size` × `state` (`default`, `focus`) × `invalid`, with `disabled` only at the default state. The label with its asterisk, the description, the box with the choice and the `expand` icon, and the error, all 320 wide (0095) | `label`, `value`, `description`, `error` (text), `required`, `showDescription`. `value` holds the chosen option's label; a placeholder is `value` in `color/text/muted`. `options`, `placeholder`, `name` and the handler are code only |
 | Combobox | Combobox, built as Select: the same 15 variants and properties. Its prototype draws the list open under a focused field, narrowed by what was typed, with the first match highlighted (0096) | As Select. `value` holds the chosen option's label, or what was typed while the list is open |
 | Checkbox | Checkbox, 15 variants: `checked` (`false`, `true`, `mixed`) × `state` (`default`, `focus`) × `invalid`, with `disabled` only at the default state. The box and the label on one row, the description and the error under the label, 320 wide (0097) | `label`, `description`, `error` (text), `required`, `showDescription`. `checked=mixed` stands for `indeterminate`; `name`, `value` and the handler are code only |
+| Radio group | Radio, 10 variants: `checked` × `state` (`default`, `focus`) × `invalid`, with `disabled` only at the default state, one option. Radio group, 6 variants: `direction` × `invalid` or `disabled`, holding three exposed Radio instances, 320 wide (0098) | Group: `label`, `description`, `error` (text), `required`, `showDescription`, `showOption3`. Radio: `label`, `description` (text), `showDescription`. Each option's label and `checked` stand for `options` and `value`; `name` and the handler are code only |
 
 ## Updating
 

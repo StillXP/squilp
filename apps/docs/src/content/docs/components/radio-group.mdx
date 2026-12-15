@@ -1,0 +1,86 @@
+---
+title: Radio group
+description: One choice from two to five options, all shown, such as a division or who serves first.
+---
+
+## Overview
+
+Radio group asks one question and shows every answer, so people can compare them before choosing one (0098). Status: Alpha on web, iOS and Android.
+
+```tsx
+import { RadioGroup } from '@squilp/react'; // or '@squilp/react-native'
+
+<RadioGroup
+  label="Division"
+  options={[
+    { value: 'open', label: 'Open', description: 'Any level.' },
+    { value: 'aa', label: 'AA' },
+    { value: 'a', label: 'A' },
+  ]}
+  value={division}
+  onValueChange={setDivision}
+  error={divisionError}
+  required
+/>
+```
+
+## When to use
+
+- For one choice from two to five options that people should see side by side. For six or more, use Select or Combobox.
+- For any number of choices, use Checkbox. For a setting that takes effect at once, use Switch.
+- With a sensible option chosen first when there is one, so people can move on.
+
+## Anatomy
+
+The label (`label-md`) and an asterisk when required, the description (`body-sm`, muted), then the options. Each option is a circle and its label (`body-md`), with an optional description under the label. The error, with the `error` icon, sits under the options.
+
+## Variants and states
+
+- **Direction:** `vertical` (default) stacks the options; `horizontal` sets them in a row that wraps, for two or three short ones.
+- **Chosen:** the circle's border turns accent, with a dot inside.
+- **Focus:** a `border.width.thick` outline in `color.border.focus` around the circle on the web.
+- **Error:** every circle's border turns `color.border.danger`, and the message sits under the options.
+- **Disabled:** the whole group, or one option with `disabled` on it.
+
+## Platform notes
+
+- **Web:** a `fieldset` of the browser's radios, each invisible over a drawn circle with a real `<label>`. `name` sends the choice with a form.
+- **iOS and Android:** each option is one pressable holding the circle and the label, at least `size.target.min` tall.
+- Screenshots come with the Beta release.
+
+## Accessibility
+
+- **Role:** a radio group named by its label, holding radios named by their labels.
+- **Announced:** the group's label, "radio group", and "required" when required, with its description and error; then each option's label, "radio button", whether it is selected and its place, such as "2 of 3". An option's description is read after it. An error that appears is announced.
+- **Keyboard (web):** Tab moves into the group, onto the chosen option or the first; arrow keys move between options and choose; Tab leaves the group.
+- **Test record:** not tested yet.
+
+## Tokens
+
+`color.text.default`, `color.text.muted`, `color.text.danger`, `color.text.disabled`, `color.background.raised`, `color.background.accent`, `color.background.disabled`, `color.border.strong`, `color.border.accent`, `color.border.danger`, `color.border.disabled`, `color.border.focus`, `border.width.thin`, `border.width.thick`, `size.icon.md`, `size.icon.sm`, `size.target.min`, `space.inline.sm`, `space.inline.lg`, `space.inline.xs`, `space.stack.xs`, `text.body.md`, `text.body.sm`, `radius.pill` and `text.label.md`.
+
+## API
+
+| Prop | Values | Default | Notes |
+| --- | --- | --- | --- |
+| `label` | string | Required | The question the group answers, and its name |
+| `options` | `{ value, label, description?, disabled? }[]` | Required | Two to five |
+| `value` | string | None | When the parent controls it |
+| `defaultValue` | string | `""` | When it keeps its own state; empty chooses none |
+| `onValueChange` | function | None | Called with the chosen value |
+| `description` | string | None | Help under the label |
+| `error` | string | None | What is wrong and how to fix it |
+| `direction` | `vertical`, `horizontal` | `vertical` | |
+| `required` | boolean | `false` | |
+| `disabled` | boolean | `false` | Turns off every option |
+| `name` | string | None | Web only |
+
+## Do and don't
+
+- **Do** write the label as the question and the options as short answers.
+- **Do** put the options in a sensible order, such as from most to least common.
+- **Don't** use a radio group for a single yes or no; use Checkbox.
+
+## Changelog
+
+- First version, at Alpha.

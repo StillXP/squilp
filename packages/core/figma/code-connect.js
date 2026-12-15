@@ -224,6 +224,38 @@ export default {
   metadata: { nestable: true },
 }`);
 
+  // invalid is Figma's alone (0098): it draws the error, which code shows when
+  // error is set. Each option is an exposed Radio instance, so its label and
+  // checked are read from it, and values are made from the labels.
+  add('RadioGroup.figma.js', 'Radio group', 'RadioGroup', `
+const label = instance.getString('label')
+const direction = instance.getEnum('direction', { vertical: 'vertical', horizontal: 'horizontal' })
+const invalid = instance.getEnum('invalid', { true: true, false: false })
+const disabled = instance.getEnum('disabled', { true: true, false: false })
+const required = instance.getBoolean('required')
+const description = instance.getBoolean('showDescription') ? instance.getString('description') : undefined
+const error = invalid ? instance.getString('error') : undefined
+const count = instance.getBoolean('showOption3') ? 3 : 2
+const key = (words) => words.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
+const quote = (words) => words.replace(/'/g, "\\\\'")
+const options = []
+let chosen
+for (let index = 1; index <= count; index += 1) {
+  const option = instance.findInstance(\`option \${index}\`)
+  if (!option || option.type !== 'INSTANCE') continue
+  const words = String(option.getPropertyValue('label')).trim()
+  options.push(\`{ value: '\${key(words)}', label: '\${quote(words)}' }\`)
+  if (String(option.getPropertyValue('checked')) === 'true' && !chosen) chosen = key(words)
+}
+const text = (name, words) => (words ? \` \${name}="\${words}"\` : '')
+
+export default {
+  example: figma.code\`<RadioGroup label="\${label}" options={[\${options.join(', ')}]}\${chosen ? \` defaultValue="\${chosen}"\` : ''}\${direction === 'vertical' ? '' : ' direction="horizontal"'}\${text('description', description)}\${text('error', error)}\${required ? ' required' : ''}\${disabled ? ' disabled' : ''} />\`,
+  imports: [${JSON.stringify(IMPORT('RadioGroup'))}],
+  id: 'radio-group',
+  metadata: { nestable: true },
+}`);
+
   // state and invalid are Figma's alone (0097): invalid draws the error, which
   // code shows when error is set. checked=mixed is indeterminate.
   add('Checkbox.figma.js', 'Checkbox', 'Checkbox', `

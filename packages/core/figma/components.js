@@ -152,6 +152,19 @@ export const figmaProps = {
     name: { figma: '(none)', figmaType: 'Not modelled', status: 'Code only', notes: 'Web only: the field\u2019s name in a form.' },
     value: { figma: '(none)', figmaType: 'Not modelled', status: 'Code only', notes: 'Web only: what a form sends when it is checked.' },
   },
+  RadioGroup: {
+    label: { figma: 'label', property: 'label', status: 'Aligned', notes: 'Same name. The question the group answers.' },
+    options: { figma: 'option 1, 2, 3', figmaType: 'Nested Radio instances: label, description, checked', status: 'Differs', notes: 'Each option is a Radio instance; set its label in the layer. showOption3 shows the third. Write more in the handoff.' },
+    value: { figma: '(checked option)', figmaType: 'Use checked on an option', status: 'Differs', notes: 'Code takes the chosen option\u2019s value. Check one option.' },
+    defaultValue: { figma: '(checked option)', figmaType: 'Use checked on an option', status: 'Differs', notes: 'Where an uncontrolled group starts. Check one option.' },
+    onValueChange: { figma: '(none)', figmaType: 'Not modelled', status: 'Code only', notes: 'Behavior.' },
+    description: { figma: 'description', property: 'description', status: 'Differs', notes: 'Shown when the Figma-only showDescription is on.' },
+    error: { figma: 'error', property: 'error', status: 'Differs', notes: 'Shown when invalid=true, Figma only. In code, setting error makes the circles red.' },
+    direction: { figma: 'direction', property: 'direction', status: 'Aligned', notes: 'Same names, values and default.' },
+    required: { figma: 'required', property: 'required', status: 'Aligned', notes: 'Same name and default. Shows the asterisk.' },
+    disabled: { figma: 'disabled', property: 'disabled', status: 'Differs', notes: 'Drawn only with invalid=false. Focus is drawn on an option: state on the Radio.' },
+    name: { figma: '(none)', figmaType: 'Not modelled', status: 'Code only', notes: 'Web only: the group\u2019s name in a form.' },
+  },
   Select: {
     label: { figma: 'label', property: 'label', status: 'Aligned', notes: 'Same name. The visible label, which is also the name.' },
     options: { figma: '(none)', figmaType: 'Not modelled', status: 'Code only', notes: 'The list is the browser\u2019s or the phone\u2019s. Write the options in the handoff.' },
@@ -246,6 +259,16 @@ function checkboxVariants() {
     for (const [state, invalid, disabled] of [['default', false, false], ['focus', false, false], ['default', true, false], ['focus', true, false], ['default', false, true]]) {
       list.push({ checked, state, invalid, disabled });
     }
+  }
+  return list;
+}
+
+// Every Radio group variant: each direction, with invalid and disabled drawn
+// as Figma-only states (0098). Focus is drawn on an option. Vertical first.
+function radioGroupVariants(directions) {
+  const list = [];
+  for (const direction of [directions.default, ...directions.values.filter((value) => value !== directions.default)]) {
+    for (const [invalid, disabled] of [[false, false], [true, false], [false, true]]) list.push({ direction, invalid, disabled });
   }
   return list;
 }
@@ -443,6 +466,15 @@ export function pages({ metadata, icons, lists, version }) {
       width: 320,
       sample: { label: 'Email me the schedule', description: 'Sent the evening before each match day.', error: 'Agree to the rules to enter.' },
     },
+    {
+      ...base('RadioGroup'),
+      name: 'Radio group',
+      page: 'Radio group',
+      kind: 'radiogroup',
+      variants: radioGroupVariants(prop('RadioGroup', 'direction')),
+      width: 320,
+      sample: { label: 'Division', description: 'As on the entry form.', error: 'Choose a division.', options: ['Open', 'AA', 'A'], option: 'Open', optionDescription: 'Any level.' },
+    },
   ];
 }
 
@@ -596,7 +628,7 @@ async function inFigma(PAGE) {
   }
   // #end
 
-  // #kinds grid,text,heading,icon,stack,button,iconbutton,buttongroup,link,card,popover,textfield,textarea,select,combobox,checkbox
+  // #kinds grid,text,heading,icon,stack,button,iconbutton,buttongroup,link,card,popover,textfield,textarea,select,combobox,checkbox,radiogroup
   // The component pages of other components, for instances (Stack's samples).
   const setOn = async (pageName, setName) => {
     const other = figma.root.children.find((candidate) => candidate.name === pageName);
@@ -799,7 +831,7 @@ async function inFigma(PAGE) {
   };
   // #end
 
-  // #kinds stack,button,iconbutton,buttongroup,link,card,popover,textfield,textarea,select,combobox,checkbox
+  // #kinds stack,button,iconbutton,buttongroup,link,card,popover,textfield,textarea,select,combobox,checkbox,radiogroup
   // A grid with one row per value of the first properties (parts of them), for
   // sets whose variants differ in size so much that wrapping mixes the rows.
   const arrangeRows = (set, parts = 1) => {
@@ -1721,6 +1753,238 @@ async function inFigma(PAGE) {
   }
   // #end
 
+  // #kinds radiogroup
+  // Radio group: a Radio set for one option, the circle and its label, and the
+  // group around three exposed Radio instances, so a designer sets each
+  // option's label and checked from the group (0098). The circle is
+  // size/icon/md with a thick border; checked, an accent dot half its size.
+  if (PAGE.kind === 'radiogroup') {
+    column1.push(await docs());
+    const errorGlyph = (await setOn('Icon', 'Icons/error')).defaultVariant;
+    const thin = resolved(variable('border/width/thin'));
+    const thick = resolved(variable('border/width/thick'));
+    const square = resolved(variable('size/icon/md'));
+    const line = textStyle('body/md').lineHeight;
+    const lineHeight = line.unit === 'PIXELS' ? line.value : square;
+    const words = async (parent, name, characters, style, color) => {
+      let node = parent.findChild((child) => child.type === 'TEXT' && child.name === name);
+      if (!node) node = await text(characters, style, color, name);
+      else node.componentPropertyReferences = {};
+      await node.setTextStyleIdAsync(textStyle(style).id);
+      node.fills = [paint(color)];
+      return node;
+    };
+    const frameIn = (parent, name, direction) => {
+      let frame = parent.findChild((child) => child.type === 'FRAME' && child.name === name);
+      if (!frame) frame = figma.createAutoLayout(direction, { name });
+      frame.fills = [];
+      return frame;
+    };
+    const errorRow = async (parent) => {
+      const error = frameIn(parent, 'error', 'HORIZONTAL');
+      bind(error, ['itemSpacing'], 'space/inline/xs');
+      let mark = error.findChild((child) => child.type === 'INSTANCE' && child.name === 'icon');
+      if (!mark) {
+        mark = errorGlyph.createInstance();
+        mark.name = 'icon';
+      }
+      bind(mark, ['width', 'height'], 'size/icon/sm');
+      mark.findOne((node) => node.name === 'glyph').fills = [paint('color/text/danger')];
+      const message = await words(error, 'message', PAGE.sample.error, 'body/sm', 'color/text/danger');
+      [mark, message].forEach((node, index) => error.insertChild(index, node));
+      return error;
+    };
+
+    // One option.
+    const radioName = (entry) => `checked=${entry.checked}, state=${entry.state}, invalid=${entry.invalid}, disabled=${entry.disabled}`;
+    const radioVariants = [];
+    for (const checked of [false, true]) {
+      for (const [state, invalid, disabled] of [['default', false, false], ['focus', false, false], ['default', true, false], ['focus', true, false], ['default', false, true]]) {
+        radioVariants.push({ checked, state, invalid, disabled });
+      }
+    }
+    const radio = await upsertSet(
+      'Radio',
+      radioVariants.map((entry) => ({
+        name: radioName(entry),
+        build: async (component) => {
+          component.layoutMode = 'HORIZONTAL';
+          component.primaryAxisSizingMode = 'AUTO';
+          component.counterAxisSizingMode = 'AUTO';
+          component.counterAxisAlignItems = 'MIN';
+          bind(component, ['itemSpacing'], 'space/inline/sm');
+          bind(component, ['minHeight'], 'size/target/min');
+          component.fills = [];
+          component.clipsContent = false;
+          const control = frameIn(component, 'control', 'VERTICAL');
+          control.clipsContent = false;
+          control.paddingTop = (lineHeight - square) / 2;
+          const circle = frameIn(control, 'circle', 'VERTICAL');
+          circle.primaryAxisAlignItems = 'CENTER';
+          circle.counterAxisAlignItems = 'CENTER';
+          circle.primaryAxisSizingMode = 'FIXED';
+          circle.counterAxisSizingMode = 'FIXED';
+          bind(circle, ['width', 'height'], 'size/icon/md');
+          circle.clipsContent = false;
+          corners(circle, 'radius/pill');
+          circle.fills = [paint(entry.disabled ? 'color/background/disabled' : 'color/background/raised')];
+          circle.strokes = [paint(entry.disabled ? 'color/border/disabled' : entry.invalid ? 'color/border/danger' : entry.checked ? 'color/border/accent' : 'color/border/strong')];
+          circle.strokeAlign = 'INSIDE';
+          bind(circle, ['strokeWeight'], 'border/width/thick');
+          let dot = circle.findChild((child) => child.type === 'ELLIPSE' && child.name === 'dot');
+          if (entry.checked) {
+            if (!dot) {
+              dot = figma.createEllipse();
+              dot.name = 'dot';
+              circle.appendChild(dot);
+            }
+            dot.resize(square / 2, square / 2);
+            dot.fills = [paint(entry.disabled ? 'color/text/disabled' : 'color/background/accent')];
+          } else if (dot) dot.remove();
+          let ring = circle.findChild((child) => child.type === 'ELLIPSE' && child.name === 'focus ring');
+          if (entry.state === 'focus') {
+            if (!ring) {
+              ring = figma.createEllipse();
+              ring.name = 'focus ring';
+              circle.appendChild(ring);
+            }
+            ring.layoutPositioning = 'ABSOLUTE';
+            const out = thin + thick;
+            ring.resize(square + 2 * out, square + 2 * out);
+            ring.x = -out;
+            ring.y = -out;
+            ring.fills = [];
+            ring.strokes = [paint('color/border/focus')];
+            ring.strokeAlign = 'INSIDE';
+            bind(ring, ['strokeWeight'], 'border/width/thick');
+          } else if (ring) ring.remove();
+          for (const extra of circle.children.filter((node) => node !== dot && node !== ring)) extra.remove();
+          control.insertChild(0, circle);
+          const column = frameIn(component, 'text', 'VERTICAL');
+          column.itemSpacing = 0;
+          const label = await words(column, 'label', PAGE.sample.option, 'body/md', entry.disabled ? 'color/text/disabled' : 'color/text/default');
+          const description = await words(column, 'description', PAGE.sample.optionDescription, 'body/sm', 'color/text/muted');
+          [label, description].forEach((node, index) => column.insertChild(index, node));
+          for (const extra of column.children.filter((node) => node !== label && node !== description)) extra.remove();
+          [control, column].forEach((node, index) => component.insertChild(index, node));
+          for (const extra of component.children.filter((node) => node !== control && node !== column)) extra.remove();
+        },
+      })),
+      page,
+      `One option of a Radio group: set label, check one per group. state draws focus. ${PAGE.docs.link}`,
+    );
+    const radioKeys = {};
+    const ensureOn = (set, name, type, defaultValue) => {
+      const key = propertyKey(set, name);
+      if (key) {
+        set.editComponentProperty(key, { defaultValue });
+        return key;
+      }
+      return set.addComponentProperty(name, type, defaultValue);
+    };
+    radioKeys.label = ensureOn(radio, 'label', 'TEXT', PAGE.sample.option);
+    radioKeys.description = ensureOn(radio, 'description', 'TEXT', PAGE.sample.optionDescription);
+    radioKeys.showDescription = ensureOn(radio, 'showDescription', 'BOOLEAN', false);
+    for (const component of radio.children) {
+      component.findOne((node) => node.name === 'label').componentPropertyReferences = { characters: radioKeys.label };
+      component.findOne((node) => node.name === 'description').componentPropertyReferences = { characters: radioKeys.description, visible: radioKeys.showDescription };
+    }
+    arrangeRows(radio, 1);
+    const option = (entry) => radio.children.find((node) => node.name === radioName(entry));
+
+    // The group.
+    const groupName = (entry) => `direction=${entry.direction}, invalid=${entry.invalid}, disabled=${entry.disabled}`;
+    const set = await upsertSet(
+      PAGE.name,
+      PAGE.variants.map((entry) => ({
+        name: groupName(entry),
+        build: async (component) => {
+          component.layoutMode = 'VERTICAL';
+          component.primaryAxisSizingMode = 'AUTO';
+          component.counterAxisSizingMode = 'FIXED';
+          component.resize(PAGE.width, component.height);
+          bind(component, ['itemSpacing'], 'space/stack/xs');
+          component.fills = [];
+          component.clipsContent = false;
+          const top = frameIn(component, 'label', 'HORIZONTAL');
+          top.itemSpacing = 0;
+          const label = await words(top, 'label', PAGE.sample.label, 'label/md', 'color/text/default');
+          const star = await words(top, 'required', ' *', 'label/md', 'color/text/danger');
+          [label, star].forEach((node, index) => top.insertChild(index, node));
+          const description = await words(component, 'description', PAGE.sample.description, 'body/sm', 'color/text/muted');
+          const list = frameIn(component, 'options', entry.direction === 'horizontal' ? 'HORIZONTAL' : 'VERTICAL');
+          list.layoutMode = entry.direction === 'horizontal' ? 'HORIZONTAL' : 'VERTICAL';
+          list.layoutWrap = entry.direction === 'horizontal' ? 'WRAP' : 'NO_WRAP';
+          bind(list, ['itemSpacing'], entry.direction === 'horizontal' ? 'space/inline/lg' : 'space/stack/xs');
+          const items = [];
+          for (const [index, words] of PAGE.sample.options.entries()) {
+            const name = `option ${index + 1}`;
+            const main = option({ checked: index === 0, state: 'default', invalid: entry.invalid, disabled: entry.disabled });
+            let item = list.findChild((child) => child.type === 'INSTANCE' && child.name === name);
+            if (item) {
+              item.visible = true;
+              item.swapComponent(main);
+            } else {
+              item = main.createInstance();
+              item.name = name;
+            }
+            item.setProperties({ [radioKeys.label]: words });
+            items.push(item);
+          }
+          items.forEach((node, index) => list.insertChild(index, node));
+          for (const extra of list.children.filter((node) => !items.includes(node))) extra.remove();
+          const kept = [top, description, list];
+          if (entry.invalid) kept.push(await errorRow(component));
+          kept.forEach((node, index) => component.insertChild(index, node));
+          for (const extra of component.children.filter((node) => !kept.includes(node))) extra.remove();
+          // Exposed, so a designer sets each option from the group; only once inside it.
+          for (const item of items) item.isExposedInstance = true;
+          for (const node of kept.slice(1)) node.layoutSizingHorizontal = 'FILL';
+          description.textAutoResize = 'HEIGHT';
+          const message = component.findOne((node) => node.name === 'message');
+          if (message) {
+            message.layoutSizingHorizontal = 'FILL';
+            message.textAutoResize = 'HEIGHT';
+          }
+        },
+      })),
+      page,
+      `${PAGE.docs.summary} Set the label, then each option's label and which one is checked; showOption3 shows the third. invalid draws an error. ${PAGE.docs.link}`,
+    );
+    const keys = {};
+    for (const name of ['label', 'description', 'error']) keys[name] = ensureOn(set, name, 'TEXT', PAGE.sample[name]);
+    for (const name of ['required', 'showDescription']) keys[name] = ensureOn(set, name, 'BOOLEAN', false);
+    keys.showOption3 = ensureOn(set, 'showOption3', 'BOOLEAN', true);
+    for (const component of set.children) {
+      const at = (name) => component.findOne((node) => node.name === name);
+      at('label').findChild((node) => node.name === 'label').componentPropertyReferences = { characters: keys.label };
+      at('required').componentPropertyReferences = { visible: keys.required };
+      component.findChild((node) => node.name === 'description').componentPropertyReferences = { characters: keys.description, visible: keys.showDescription };
+      at('options').findChild((node) => node.name === 'option 3').componentPropertyReferences = { visible: keys.showOption3 };
+      const message = at('message');
+      if (message) message.componentPropertyReferences = { characters: keys.error };
+    }
+    arrangeRows(set, 1);
+    componentNode = set;
+    column1.push(set, radio);
+    propsFrame = await props(set);
+    const find = (direction, invalid, disabled) => set.children.find((node) => node.name === groupName({ direction, invalid, disabled }));
+    column1.push(
+      await prototype(async (area) => {
+        const division = find('vertical', false, false).createInstance();
+        division.setProperties({ [keys.showDescription]: true });
+        area.appendChild(division);
+        const serve = find('horizontal', false, false).createInstance();
+        serve.setProperties({ [keys.label]: 'Serves first', [keys.showOption3]: false });
+        serve.findOne((node) => node.name === 'option 1').setProperties({ [radioKeys.label]: 'Home' });
+        const away = serve.findOne((node) => node.name === 'option 2');
+        away.setProperties({ [radioKeys.label]: 'Away' });
+        area.appendChild(serve);
+      }),
+    );
+  }
+  // #end
+
   // #kinds checkbox
   // Checkbox: the box and the label on one row, the description and the error
   // under the label (0097). The box is size/icon/md square with a thick
@@ -2491,7 +2755,7 @@ async function inFigma(PAGE) {
   }
   // #end
 
-  // #kinds grid,text,heading,icon,stack,button,iconbutton,buttongroup,link,card,popover,textfield,textarea,select,combobox,checkbox
+  // #kinds grid,text,heading,icon,stack,button,iconbutton,buttongroup,link,card,popover,textfield,textarea,select,combobox,checkbox,radiogroup
   let y = 0;
   for (const node of column1) {
     node.x = 0;
@@ -2566,7 +2830,7 @@ export function pageScript(page) {
 export async function loadInputs() {
   const dir = new URL('../metadata/components/', import.meta.url);
   const metadata = {};
-  for (const file of ['button', 'button-group', 'grid', 'heading', 'icon', 'icon-button', 'link', 'card', 'checkbox', 'combobox', 'popover', 'select', 'stack', 'text', 'text-area', 'text-field']) {
+  for (const file of ['button', 'button-group', 'grid', 'heading', 'icon', 'icon-button', 'link', 'card', 'checkbox', 'combobox', 'popover', 'radio-group', 'select', 'stack', 'text', 'text-area', 'text-field']) {
     const entry = JSON.parse(readFileSync(new URL(`${file}.json`, dir), 'utf8'));
     metadata[entry.code] = entry;
   }
