@@ -47,3 +47,19 @@ export { SquilpProvider, type ColorMode, type SquilpProviderProps } from './Squi
 // tokens as the web reads them from CSS variables (0084).
 export { theme, type ColorRole, type Colors } from './internal/theme.js';
 export { useColors } from './internal/color.js';
+
+// Types named in the components' props, from @squilp/core, so code imports them from here.
+export type {
+  AccordionItem,
+  BottomNavigationItem,
+  BreadcrumbItem,
+  DataTableColumn,
+  DataTableSort,
+  ListItem,
+  MenuItem,
+  NavigationItem,
+  RadioOption,
+  SelectOption,
+  TabItem,
+  TopAppBarAction,
+} from '@squilp/core';
