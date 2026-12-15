@@ -1,0 +1,74 @@
+{
+  "$schema": "../component.schema.json",
+  "name": "Breadcrumbs",
+  "code": "Breadcrumbs",
+  "category": "Navigation",
+  "summary": "Where a page sits in the site, as links to the pages above it.",
+  "status": "alpha",
+  "platforms": {
+    "web": {
+      "supported": true
+    },
+    "ios": {
+      "supported": false,
+      "reason": "Apps on iOS go back one screen at a time, with the Top app bar's back button."
+    },
+    "android": {
+      "supported": false,
+      "reason": "Apps on Android go back one screen at a time, with the Top app bar's back button or the system back."
+    }
+  },
+  "usage": {
+    "when": [
+      "On a page three or more levels deep, such as a pool inside an event inside the events list.",
+      "Above the page's heading, so people can go up a level."
+    ],
+    "whenNot": [
+      {
+        "situation": "A flat site, or a page at the top level.",
+        "instead": "the main navigation, such as Side navigation"
+      },
+      {
+        "situation": "Steps of a task done in order.",
+        "instead": "a progress pattern, such as Progress bar with a step count"
+      }
+    ]
+  },
+  "tokens": [
+    "color.text.default",
+    "color.text.muted",
+    "size.icon.sm",
+    "space.inline.xs",
+    "text.body.md"
+  ],
+  "accessibility": {
+    "role": "A navigation landmark named by label (\"Breadcrumbs\" by default), holding an ordered list of links; the current page is text with aria-current page. The separators are hidden.",
+    "keyboard": [
+      {
+        "keys": "Tab",
+        "action": "Moves between the links. The current page is not a link."
+      }
+    ],
+    "announced": [
+      "\"Breadcrumbs, navigation\", the list and its number of items, then each link; the last as the current page."
+    ],
+    "tests": []
+  },
+  "api": {
+    "props": [
+      {
+        "name": "items",
+        "type": "BreadcrumbItem[]",
+        "required": true,
+        "description": "The path from the top of the site to the current page, which comes last."
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "default": "Breadcrumbs",
+        "required": false,
+        "description": "Names the navigation for screen readers."
+      }
+    ]
+  }
+}

@@ -311,6 +311,10 @@ export const figmaProps = {
     defaultOpen: { figma: '(none)', figmaType: 'Not modelled', status: 'Code only', notes: 'Whether it starts open.' },
     onOpenChange: { figma: '(none)', figmaType: 'Not modelled', status: 'Code only', notes: 'Behavior: the trigger, choosing an item, Escape or a press outside.' },
   },
+  Breadcrumbs: {
+    items: { figma: 'step 1 to step 3, current', figmaType: 'Exposed Link instances and a text', status: 'Differs', notes: 'Set each step\u2019s link text and the current page; levels picks how many steps come before it. Write each href in the handoff.' },
+    label: { figma: '(none)', figmaType: 'Write it in the handoff', status: 'Code only', notes: 'Names the navigation; "Breadcrumbs" when left out.' },
+  },
   Select: {
     label: { figma: 'label', property: 'label', status: 'Aligned', notes: 'Same name. The visible label, which is also the name.' },
     options: { figma: '(none)', figmaType: 'Not modelled', status: 'Code only', notes: 'The list is the browser\u2019s or the phone\u2019s. Write the options in the handoff.' },
@@ -844,6 +848,12 @@ export function pages({ metadata, icons, lists, version }) {
         ],
       },
     },
+    {
+      ...base('Breadcrumbs'),
+      kind: 'breadcrumbs',
+      variants: [{ levels: 3 }, { levels: 2 }, { levels: 1 }],
+      sample: { steps: ['Events', 'Summer Sand Classic', 'Pools'], current: 'Pool A' },
+    },
   ];
 }
 
@@ -997,7 +1007,7 @@ async function inFigma(PAGE) {
   }
   // #end
 
-  // #kinds grid,text,heading,icon,stack,button,iconbutton,buttongroup,link,card,popover,textfield,textarea,select,combobox,checkbox,radiogroup,switch,slider,searchfield,spinner,progressbar,badge,skeleton,alert,tooltip,toast,dialog,sheet,divider,avatar,tag,emptystate,accordion,list,tabs,menu
+  // #kinds grid,text,heading,icon,stack,button,iconbutton,buttongroup,link,card,popover,textfield,textarea,select,combobox,checkbox,radiogroup,switch,slider,searchfield,spinner,progressbar,badge,skeleton,alert,tooltip,toast,dialog,sheet,divider,avatar,tag,emptystate,accordion,list,tabs,menu,breadcrumbs
   // The component pages of other components, for instances (Stack's samples).
   const setOn = async (pageName, setName) => {
     const other = figma.root.children.find((candidate) => candidate.name === pageName);
@@ -1200,7 +1210,7 @@ async function inFigma(PAGE) {
   };
   // #end
 
-  // #kinds stack,button,iconbutton,buttongroup,link,card,popover,textfield,textarea,select,combobox,checkbox,radiogroup,switch,slider,searchfield,spinner,progressbar,badge,skeleton,alert,tooltip,toast,dialog,sheet,divider,avatar,tag,emptystate,accordion,list,tabs,menu
+  // #kinds stack,button,iconbutton,buttongroup,link,card,popover,textfield,textarea,select,combobox,checkbox,radiogroup,switch,slider,searchfield,spinner,progressbar,badge,skeleton,alert,tooltip,toast,dialog,sheet,divider,avatar,tag,emptystate,accordion,list,tabs,menu,breadcrumbs
   // A grid with one row per value of the first properties (parts of them), for
   // sets whose variants differ in size so much that wrapping mixes the rows.
   const arrangeRows = (set, parts = 1) => {
@@ -2118,6 +2128,75 @@ async function inFigma(PAGE) {
         area.appendChild(row);
         row.appendChild(closed.createInstance());
         row.appendChild(opened.createInstance());
+      }),
+    );
+  }
+  // #end
+
+  // #kinds breadcrumbs
+  // Breadcrumbs: exposed subtle Link instances, one per step above the page,
+  // each followed by a size/icon/sm next Icon in color/text/muted, then the
+  // current page in body/md and color/text/default (0119). levels is how many
+  // steps come before the current page. Web only.
+  if (PAGE.kind === 'breadcrumbs') {
+    column1.push(await docs());
+    const links = await setOn('Link', 'Link');
+    const iconSet = await setOn('Icon', 'Icon');
+    const next = (await setOn('Icon', 'Icons/next')).defaultVariant;
+    const subtle = links.children.find((node) => node.name === 'variant=subtle, external=false, state=default');
+    const linkText = propertyKey(links, 'children');
+    const variantName = (entry) => `levels=${entry.levels}`;
+    const set = await upsertSet(
+      PAGE.name,
+      PAGE.variants.map((entry) => ({
+        name: variantName(entry),
+        build: async (component) => {
+          component.layoutMode = 'HORIZONTAL';
+          component.primaryAxisSizingMode = 'AUTO';
+          component.counterAxisSizingMode = 'AUTO';
+          component.counterAxisAlignItems = 'CENTER';
+          bind(component, ['itemSpacing'], 'space/inline/xs');
+          component.fills = [];
+          component.strokes = [];
+          for (const extra of [...component.children]) extra.remove();
+          const steps = [];
+          for (const [index, words] of PAGE.sample.steps.slice(PAGE.sample.steps.length - entry.levels).entries()) {
+            const step = subtle.createInstance();
+            step.name = `step ${index + 1}`;
+            step.setProperties({ [linkText]: words });
+            component.appendChild(step);
+            steps.push(step);
+            const mark = iconSet.children.find((node) => node.name === 'size=sm').createInstance();
+            mark.name = 'separator';
+            mark.setProperties({ [propertyKey(iconSet, 'name')]: next.id });
+            for (const shape of mark.findAll((node) => node.name === 'glyph')) shape.fills = [paint('color/text/muted')];
+            component.appendChild(mark);
+          }
+          component.appendChild(await text(PAGE.sample.current, 'body/md', 'color/text/default', 'current'));
+          for (const step of steps) step.isExposedInstance = true;
+        },
+      })),
+      page,
+      `${PAGE.docs.summary} Pick how many levels come before the current page, then set each step's link text and the current page. Write each href in the handoff. Web only. ${PAGE.docs.link}`,
+    );
+    const currentKey = propertyKey(set, 'current') ?? set.addComponentProperty('current', 'TEXT', PAGE.sample.current);
+    set.editComponentProperty(currentKey, { defaultValue: PAGE.sample.current });
+    for (const component of set.children) component.findChild((node) => node.name === 'current').componentPropertyReferences = { characters: currentKey };
+    arrangeRows(set, 1);
+    componentNode = set;
+    column1.push(set);
+    propsFrame = await props(set);
+    const headings = await setOn('Heading', 'Heading');
+    column1.push(
+      await prototype(async (area) => {
+        const top = figma.createAutoLayout('VERTICAL', { name: 'Page top' });
+        top.fills = [];
+        bind(top, ['itemSpacing'], 'space/stack/sm');
+        area.appendChild(top);
+        top.appendChild(set.defaultVariant.createInstance());
+        const title = headings.children.find((node) => node.name === 'size=xl').createInstance();
+        title.setProperties({ [propertyKey(headings, 'children')]: PAGE.sample.current });
+        top.appendChild(title);
       }),
     );
   }
@@ -5299,7 +5378,7 @@ async function inFigma(PAGE) {
   }
   // #end
 
-  // #kinds grid,text,heading,icon,stack,button,iconbutton,buttongroup,link,card,popover,textfield,textarea,select,combobox,checkbox,radiogroup,switch,slider,searchfield,spinner,progressbar,badge,skeleton,alert,tooltip,toast,dialog,sheet,divider,avatar,tag,emptystate,accordion,list,tabs,menu
+  // #kinds grid,text,heading,icon,stack,button,iconbutton,buttongroup,link,card,popover,textfield,textarea,select,combobox,checkbox,radiogroup,switch,slider,searchfield,spinner,progressbar,badge,skeleton,alert,tooltip,toast,dialog,sheet,divider,avatar,tag,emptystate,accordion,list,tabs,menu,breadcrumbs
   let y = 0;
   for (const node of column1) {
     node.x = 0;
@@ -5374,7 +5453,7 @@ export function pageScript(page) {
 export async function loadInputs() {
   const dir = new URL('../metadata/components/', import.meta.url);
   const metadata = {};
-  for (const file of ['accordion', 'alert', 'avatar', 'badge', 'button', 'button-group', 'grid', 'heading', 'icon', 'icon-button', 'link', 'card', 'checkbox', 'combobox', 'dialog', 'divider', 'empty-state', 'list', 'menu', 'popover', 'progress-bar', 'radio-group', 'search-field', 'select', 'sheet', 'skeleton', 'slider', 'spinner', 'stack', 'switch', 'tabs', 'tag', 'text', 'text-area', 'text-field', 'toast', 'tooltip']) {
+  for (const file of ['accordion', 'alert', 'avatar', 'badge', 'breadcrumbs', 'button', 'button-group', 'grid', 'heading', 'icon', 'icon-button', 'link', 'card', 'checkbox', 'combobox', 'dialog', 'divider', 'empty-state', 'list', 'menu', 'popover', 'progress-bar', 'radio-group', 'search-field', 'select', 'sheet', 'skeleton', 'slider', 'spinner', 'stack', 'switch', 'tabs', 'tag', 'text', 'text-area', 'text-field', 'toast', 'tooltip']) {
     const entry = JSON.parse(readFileSync(new URL(`${file}.json`, dir), 'utf8'));
     metadata[entry.code] = entry;
   }

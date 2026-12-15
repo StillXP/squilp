@@ -122,3 +122,4 @@ Squilp's architecture decision records, numbered and never deleted. A superseded
 | 0116 | [List](0116-list.md) | Accepted |
 | 0117 | [Tabs](0117-tabs.md) | Accepted |
 | 0118 | [Menu](0118-menu.md) | Accepted |
+| 0119 | [Breadcrumbs](0119-breadcrumbs.md) | Accepted |
