@@ -236,6 +236,11 @@ export const figmaProps = {
     children: { figma: 'trigger', figmaType: 'Exposed Icon button instance', status: 'Differs', notes: 'The trigger is an exposed Icon button; swap its icon and label there.' },
     content: { figma: 'content', property: 'content', status: 'Aligned', notes: 'Same name.' },
   },
+  Toast: {
+    message: { figma: 'message', property: 'message', status: 'Aligned', notes: 'Same name.' },
+    tone: { figma: 'tone', property: 'tone', status: 'Aligned', notes: 'Same names and values, as Alert\u2019s.' },
+    action: { figma: 'showAction', property: 'showAction', status: 'Differs', notes: 'Shows the exposed action Button; write its label there.' },
+  },
   Select: {
     label: { figma: 'label', property: 'label', status: 'Aligned', notes: 'Same name. The visible label, which is also the name.' },
     options: { figma: '(none)', figmaType: 'Not modelled', status: 'Code only', notes: 'The list is the browser\u2019s or the phone\u2019s. Write the options in the handoff.' },
@@ -652,6 +657,18 @@ export function pages({ metadata, icons, lists, version }) {
       variants: [{ side: 'above' }, { side: 'below' }],
       sample: { content: 'Edit match', icon: 'edit', label: 'Edit' },
     },
+    {
+      ...base('Toast'),
+      // Toasts come from useToast, under one ToastProvider.
+      docs: { ...base('Toast').docs, imports: ["import { ToastProvider, useToast } from '@squilp/react';", "import { ToastProvider, useToast } from '@squilp/react-native';"] },
+      name: 'Toast',
+      page: 'Toast',
+      kind: 'toast',
+      variants: prop('Toast', 'tone').values.map((tone) => ({ tone })),
+      glyphs: { info: 'info', success: 'success', warning: 'warning', danger: 'error' },
+      width: 400,
+      sample: { message: 'Scores sent', action: 'Undo' },
+    },
   ];
 }
 
@@ -805,7 +822,7 @@ async function inFigma(PAGE) {
   }
   // #end
 
-  // #kinds grid,text,heading,icon,stack,button,iconbutton,buttongroup,link,card,popover,textfield,textarea,select,combobox,checkbox,radiogroup,switch,slider,searchfield,spinner,progressbar,badge,skeleton,alert,tooltip
+  // #kinds grid,text,heading,icon,stack,button,iconbutton,buttongroup,link,card,popover,textfield,textarea,select,combobox,checkbox,radiogroup,switch,slider,searchfield,spinner,progressbar,badge,skeleton,alert,tooltip,toast
   // The component pages of other components, for instances (Stack's samples).
   const setOn = async (pageName, setName) => {
     const other = figma.root.children.find((candidate) => candidate.name === pageName);
@@ -1008,7 +1025,7 @@ async function inFigma(PAGE) {
   };
   // #end
 
-  // #kinds stack,button,iconbutton,buttongroup,link,card,popover,textfield,textarea,select,combobox,checkbox,radiogroup,switch,slider,searchfield,spinner,progressbar,badge,skeleton,alert,tooltip
+  // #kinds stack,button,iconbutton,buttongroup,link,card,popover,textfield,textarea,select,combobox,checkbox,radiogroup,switch,slider,searchfield,spinner,progressbar,badge,skeleton,alert,tooltip,toast
   // A grid with one row per value of the first properties (parts of them), for
   // sets whose variants differ in size so much that wrapping mixes the rows.
   const arrangeRows = (set, parts = 1) => {
@@ -1926,6 +1943,105 @@ async function inFigma(PAGE) {
         area.appendChild(row);
         row.appendChild(closed.createInstance());
         row.appendChild(opened.createInstance());
+      }),
+    );
+  }
+  // #end
+
+  // #kinds toast
+  // Toast: Alert's raised surface with elevation/overlay (0108): the tone's
+  // icon, the message, an exposed tertiary Button for the action and a quiet
+  // close Icon button.
+  if (PAGE.kind === 'toast') {
+    column1.push(await docs());
+    const overlay = (await figma.getLocalEffectStylesAsync()).find((style) => style.name === 'elevation/overlay');
+    if (!overlay) throw new Error('No elevation/overlay effect style: run the token sync first');
+    const glyphs = {};
+    for (const [tone, name] of Object.entries(PAGE.glyphs)) glyphs[tone] = (await setOn('Icon', `Icons/${name}`)).defaultVariant;
+    const cross = (await setOn('Icon', 'Icons/close')).defaultVariant;
+    const iconButtons = await setOn('Icon button', 'Icon button');
+    const quiet = iconButtons.children.find((node) => node.name === 'variant=tertiary, size=sm, state=default, disabled=false, loading=false');
+    const buttons = await setOn('Button', 'Button');
+    const tertiary = buttons.children.find((node) => node.name === 'variant=tertiary, size=sm, state=default, disabled=false, loading=false');
+    const variantName = (entry) => `tone=${entry.tone}`;
+    const set = await upsertSet(
+      PAGE.name,
+      PAGE.variants.map((entry) => ({
+        name: variantName(entry),
+        build: async (component) => {
+          component.layoutMode = 'HORIZONTAL';
+          component.resize(PAGE.width, component.height);
+          component.primaryAxisSizingMode = 'FIXED';
+          component.counterAxisSizingMode = 'AUTO';
+          component.counterAxisAlignItems = 'CENTER';
+          bind(component, ['paddingTop', 'paddingBottom', 'paddingRight'], 'space/inset/sm');
+          bind(component, ['paddingLeft'], 'space/inset/md');
+          bind(component, ['itemSpacing'], 'space/inline/sm');
+          component.fills = [paint('color/background/raised')];
+          component.strokes = [paint('color/border/default')];
+          bind(component, ['strokeWeight'], 'border/width/thin');
+          component.strokeAlign = 'INSIDE';
+          corners(component, 'radius/container');
+          await component.setEffectStyleIdAsync(overlay.id);
+          let mark = component.findChild((child) => child.type === 'INSTANCE' && child.name === 'icon');
+          if (!mark) {
+            mark = glyphs[entry.tone].createInstance();
+            mark.name = 'icon';
+          }
+          bind(mark, ['width', 'height'], 'size/icon/md');
+          mark.findOne((node) => node.name === 'glyph').fills = [paint(`color/text/${entry.tone}`)];
+          let message = component.findChild((child) => child.type === 'TEXT' && child.name === 'message');
+          if (!message) message = await text(PAGE.sample.message, 'body/md', 'color/text/default', 'message');
+          else message.componentPropertyReferences = {};
+          let action = component.findChild((child) => child.type === 'INSTANCE' && child.name === 'action');
+          if (!action) {
+            action = tertiary.createInstance();
+            action.name = 'action';
+          }
+          action.setProperties({ [propertyKey(buttons, 'children')]: PAGE.sample.action });
+          let dismiss = component.findChild((child) => child.type === 'INSTANCE' && child.name === 'dismiss');
+          if (!dismiss) {
+            dismiss = quiet.createInstance();
+            dismiss.name = 'dismiss';
+          }
+          dismiss.setProperties({ [propertyKey(iconButtons, 'icon')]: cross.id });
+          const kept = [mark, message, action, dismiss];
+          kept.forEach((node, index) => component.insertChild(index, node));
+          for (const extra of component.children.filter((node) => !kept.includes(node))) extra.remove();
+          message.layoutSizingHorizontal = 'FILL';
+          message.textAutoResize = 'HEIGHT';
+          action.isExposedInstance = true;
+        },
+      })),
+      page,
+      `${PAGE.docs.summary} Pick a tone, write the message, and turn on showAction for an action such as Undo. ${PAGE.docs.link}`,
+    );
+    const ensure = (name, type, defaultValue) => {
+      const key = propertyKey(set, name);
+      if (key) {
+        set.editComponentProperty(key, { defaultValue });
+        return key;
+      }
+      return set.addComponentProperty(name, type, defaultValue);
+    };
+    const keys = { message: ensure('message', 'TEXT', PAGE.sample.message), showAction: ensure('showAction', 'BOOLEAN', false) };
+    for (const component of set.children) {
+      component.findChild((node) => node.name === 'message').componentPropertyReferences = { characters: keys.message };
+      component.findChild((node) => node.name === 'action').componentPropertyReferences = { visible: keys.showAction };
+    }
+    arrangeRows(set, 1);
+    componentNode = set;
+    column1.push(set);
+    propsFrame = await props(set);
+    const find = (tone) => set.children.find((node) => node.name === variantName({ tone }));
+    column1.push(
+      await prototype(async (area) => {
+        const sent = find('success').createInstance();
+        sent.setProperties({ [keys.message]: 'Scores sent' });
+        area.appendChild(sent);
+        const removed = find('info').createInstance();
+        removed.setProperties({ [keys.message]: 'Match removed', [keys.showAction]: true });
+        area.appendChild(removed);
       }),
     );
   }
@@ -3942,7 +4058,7 @@ async function inFigma(PAGE) {
   }
   // #end
 
-  // #kinds grid,text,heading,icon,stack,button,iconbutton,buttongroup,link,card,popover,textfield,textarea,select,combobox,checkbox,radiogroup,switch,slider,searchfield,spinner,progressbar,badge,skeleton,alert,tooltip
+  // #kinds grid,text,heading,icon,stack,button,iconbutton,buttongroup,link,card,popover,textfield,textarea,select,combobox,checkbox,radiogroup,switch,slider,searchfield,spinner,progressbar,badge,skeleton,alert,tooltip,toast
   let y = 0;
   for (const node of column1) {
     node.x = 0;
@@ -4017,7 +4133,7 @@ export function pageScript(page) {
 export async function loadInputs() {
   const dir = new URL('../metadata/components/', import.meta.url);
   const metadata = {};
-  for (const file of ['alert', 'badge', 'button', 'button-group', 'grid', 'heading', 'icon', 'icon-button', 'link', 'card', 'checkbox', 'combobox', 'popover', 'progress-bar', 'radio-group', 'search-field', 'select', 'skeleton', 'slider', 'spinner', 'stack', 'switch', 'text', 'text-area', 'text-field', 'tooltip']) {
+  for (const file of ['alert', 'badge', 'button', 'button-group', 'grid', 'heading', 'icon', 'icon-button', 'link', 'card', 'checkbox', 'combobox', 'popover', 'progress-bar', 'radio-group', 'search-field', 'select', 'skeleton', 'slider', 'spinner', 'stack', 'switch', 'text', 'text-area', 'text-field', 'toast', 'tooltip']) {
     const entry = JSON.parse(readFileSync(new URL(`${file}.json`, dir), 'utf8'));
     metadata[entry.code] = entry;
   }

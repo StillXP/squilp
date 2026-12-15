@@ -37,3 +37,4 @@ export { badgeIcons, badgeSizes, badgeTones, badgeVariants, type BadgeProps, typ
 export { skeletonShapes, type SkeletonProps, type SkeletonShape } from './skeleton.js';
 export { alertIcons, alertInterrupts, alertTones, alertWords, type AlertProps, type AlertTone } from './alert.js';
 export { type TooltipProps } from './tooltip.js';
+export { toastLimit, toastTimeout, toastWords, type ToastProps, type Toaster, type ToastProviderProps } from './toast.js';
