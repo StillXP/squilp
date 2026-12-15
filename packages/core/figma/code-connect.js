@@ -225,6 +225,27 @@ export default {
   metadata: { nestable: true },
 }`);
 
+  // Each page is an exposed Page instance: the last one's number is the count
+  // and the current one's is the value. href and label are written in the
+  // handoff. Web only (0120).
+  add('Pagination.figma.js', 'Pagination', 'Pagination', `
+let count = 1
+let value = 1
+for (let index = 1; index <= 5; index += 1) {
+  const page = instance.findInstance(\`page \${index}\`)
+  if (!page || page.type !== 'INSTANCE') continue
+  const number = Number(String(page.getPropertyValue('label')).trim()) || 1
+  count = number
+  if (String(page.getPropertyValue('current')) === 'true') value = number
+}
+
+export default {
+  example: figma.code\`<Pagination count={\${count}} value={\${value}} onValueChange={setPage} />\`,
+  imports: [${JSON.stringify(IMPORT('Pagination'))}],
+  id: 'pagination',
+  metadata: { nestable: false },
+}`);
+
   // Each step is an exposed subtle Link, read for its text; href is written in
   // the handoff, so the template writes a placeholder. Web only (0119).
   add('Breadcrumbs.figma.js', 'Breadcrumbs', 'Breadcrumbs', `

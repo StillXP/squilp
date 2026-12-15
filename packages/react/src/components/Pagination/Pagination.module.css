@@ -1,0 +1,84 @@
+/*
+ * A row of pages at least size.target.min square, radius.control, in
+ * label.md (0120). The current page is color.background.accent with
+ * color.text.on-accent; the others show color.background.subtle.hover on
+ * hover. Below the medium size class, 40rem, which a query cannot read as a
+ * variable (0066), Previous and Next keep only their arrows.
+ */
+.pagination {
+  container-type: inline-size;
+}
+
+.list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--squilp-space-inline-xs);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.page {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--squilp-space-inline-xs);
+  box-sizing: border-box;
+  min-inline-size: var(--squilp-size-target-min);
+  min-block-size: var(--squilp-size-target-min);
+  margin: 0;
+  padding-inline: var(--squilp-space-inset-sm);
+  border: 0;
+  border-radius: var(--squilp-radius-control);
+  background: none;
+  color: var(--squilp-color-text-default);
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.page:hover {
+  background-color: var(--squilp-color-background-subtle-hover);
+}
+
+.page:focus-visible {
+  outline: var(--squilp-border-width-thick) solid var(--squilp-color-border-focus);
+  outline-offset: var(--squilp-border-width-thin);
+}
+
+.current,
+.current:hover {
+  background-color: var(--squilp-color-background-accent);
+  color: var(--squilp-color-text-on-accent);
+}
+
+.page:disabled {
+  background: none;
+  color: var(--squilp-color-text-disabled);
+  cursor: not-allowed;
+}
+
+.gap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-inline-size: var(--squilp-size-target-min);
+  color: var(--squilp-color-text-muted);
+}
+
+@container (width < 40rem) {
+  .step span {
+    position: absolute;
+    overflow: hidden;
+    clip-path: inset(50%);
+    inline-size: var(--squilp-border-width-thin);
+    block-size: var(--squilp-border-width-thin);
+    white-space: nowrap;
+  }
+}
+
+@media (forced-colors: active) {
+  .current {
+    border: var(--squilp-border-width-thick) solid Highlight;
+  }
+}

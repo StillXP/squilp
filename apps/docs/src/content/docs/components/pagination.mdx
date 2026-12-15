@@ -1,0 +1,74 @@
+---
+title: Pagination
+description: Pages of results, one at a time, with Previous, Next and the pages between.
+---
+
+## Overview
+
+Pagination moves through a long list or table one page at a time (0120). Status: Alpha on the web. Pagination is web only: apps on iOS and Android load more results as people scroll.
+
+```tsx
+import { Pagination } from '@squilp/react';
+
+<Pagination count={20} value={page} onValueChange={setPage} />
+
+// Each page a link, so its address says which page it is
+<Pagination count={20} value={page} href={(page) => `/matches?page=${page}`} />
+```
+
+## When to use
+
+- Below a long list or table split into pages, such as all past matches.
+- When people come back to a page, give each page an address with `href`.
+- For a short list, show it whole. For a feed, use a Load more Button.
+
+## Anatomy
+
+Previous, the pages and Next, each at least `size.target.min` square with `radius.control`, in `label.md`. It always shows the first page, the last page, and the current page with one on each side. Gaps (…) in `color.text.muted` stand for the pages left out, so there are seven entries at most.
+
+## Variants and states
+
+- **Current page:** `color.background.accent` with `color.text.on-accent`.
+- **Hover:** `color.background.subtle.hover`. **Focus:** a `color.border.focus` ring.
+- **Previous on the first page and Next on the last** are disabled, in `color.text.disabled`.
+- **Narrow:** below the medium size class, 40rem, Previous and Next show only their arrows. Screen readers still hear their names.
+
+## Platform notes
+
+- **Web only.** On iOS and Android, load more as people scroll, in a FlatList.
+- With `href`, pages are links that work without JavaScript and can open in a new tab. With `onValueChange` as well, a plain click stays on the page and calls it.
+- Screenshots come with the Beta release.
+
+## Accessibility
+
+- **Role:** a navigation landmark named by `label` ("Pagination" by default), holding a list. Each page is named "Page 3", and the current one has `aria-current="page"`. Gaps are hidden.
+- **Keyboard:** Tab moves through Previous, the pages and Next. Enter goes to a page; Space does too, on a button.
+- **Announced:** "Pagination, navigation", then each page as "Page 3", the current one as the current page.
+- **Test record:** not tested yet.
+
+## Tokens
+
+`color.background.accent`, `color.background.subtle.hover`, `color.border.focus`, `color.text.default`, `color.text.muted`, `color.text.on-accent`, `color.text.disabled`, `border.width.thin`, `border.width.thick`, `radius.control`, `size.target.min`, `size.icon.sm`, `space.inline.xs`, `space.inset.sm`, and the `label.md` text style.
+
+## API
+
+| Prop | Values | Default | Notes |
+| --- | --- | --- | --- |
+| `count` | number | required | How many pages there are |
+| `value` | number | none | The current page, from 1, when the parent controls it |
+| `defaultValue` | number | `1` | The page it starts on, when Pagination keeps its own |
+| `onValueChange` | `(value) => void` | none | Called with the new page |
+| `href` | `(page) => string` | none | Makes each page a link to this address |
+| `label` | string | `Pagination` | Names the navigation |
+
+`paginationRange(value, count)` from `@squilp/core` returns the pages shown, with `'gap'` where pages are left out.
+
+## Do and don't
+
+- **Do** give pages an address with `href` when people share or come back to them.
+- **Do** keep the list's sort and filters when the page changes.
+- **Don't** use Pagination for steps of a task.
+
+## Changelog
+
+- First version, at Alpha.
