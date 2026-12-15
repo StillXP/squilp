@@ -1,4 +1,137 @@
 {
+  "Accordion": {
+    "content": {
+      "type": "SLOT"
+    },
+    "expanded": {
+      "type": "VARIANT",
+      "options": [
+        "false",
+        "true"
+      ],
+      "default": "false"
+    },
+    "title": {
+      "type": "TEXT",
+      "default": "Format"
+    }
+  },
+  "Alert": {
+    "message": {
+      "type": "TEXT",
+      "default": "Hawks against Owls now plays on court 3 at 7 pm."
+    },
+    "showDismiss": {
+      "type": "BOOLEAN",
+      "default": false
+    },
+    "showTitle": {
+      "type": "BOOLEAN",
+      "default": true
+    },
+    "title": {
+      "type": "TEXT",
+      "default": "Match moved"
+    },
+    "tone": {
+      "type": "VARIANT",
+      "options": [
+        "info",
+        "success",
+        "warning",
+        "danger"
+      ],
+      "default": "info"
+    }
+  },
+  "Avatar": {
+    "initials": {
+      "type": "TEXT",
+      "default": "NG"
+    },
+    "shape": {
+      "type": "VARIANT",
+      "options": [
+        "circle",
+        "square"
+      ],
+      "default": "circle"
+    },
+    "size": {
+      "type": "VARIANT",
+      "options": [
+        "md",
+        "sm",
+        "lg"
+      ],
+      "default": "md"
+    }
+  },
+  "Badge": {
+    "label": {
+      "type": "TEXT",
+      "default": "Final"
+    },
+    "showIcon": {
+      "type": "BOOLEAN",
+      "default": true
+    },
+    "size": {
+      "type": "VARIANT",
+      "options": [
+        "md",
+        "sm"
+      ],
+      "default": "md"
+    },
+    "tone": {
+      "type": "VARIANT",
+      "options": [
+        "neutral",
+        "accent",
+        "info",
+        "success",
+        "warning",
+        "danger",
+        "live"
+      ],
+      "default": "neutral"
+    },
+    "variant": {
+      "type": "VARIANT",
+      "options": [
+        "subtle",
+        "solid"
+      ],
+      "default": "subtle"
+    }
+  },
+  "BottomNavigation": {
+    "places": {
+      "type": "VARIANT",
+      "options": [
+        "3",
+        "4",
+        "5"
+      ],
+      "default": "3"
+    }
+  },
+  "Breadcrumbs": {
+    "current": {
+      "type": "TEXT",
+      "default": "Pool A"
+    },
+    "levels": {
+      "type": "VARIANT",
+      "options": [
+        "3",
+        "2",
+        "1"
+      ],
+      "default": "3"
+    }
+  },
   "Button": {
     "children": {
       "type": "TEXT",
@@ -105,6 +238,221 @@
         "focus"
       ],
       "default": "default"
+    }
+  },
+  "Checkbox": {
+    "checked": {
+      "type": "VARIANT",
+      "options": [
+        "false",
+        "true",
+        "mixed"
+      ],
+      "default": "false"
+    },
+    "description": {
+      "type": "TEXT",
+      "default": "Sent the evening before each match day."
+    },
+    "disabled": {
+      "type": "VARIANT",
+      "options": [
+        "false",
+        "true"
+      ],
+      "default": "false"
+    },
+    "error": {
+      "type": "TEXT",
+      "default": "Agree to the rules to enter."
+    },
+    "invalid": {
+      "type": "VARIANT",
+      "options": [
+        "false",
+        "true"
+      ],
+      "default": "false"
+    },
+    "label": {
+      "type": "TEXT",
+      "default": "Email me the schedule"
+    },
+    "required": {
+      "type": "BOOLEAN",
+      "default": false
+    },
+    "showDescription": {
+      "type": "BOOLEAN",
+      "default": false
+    },
+    "state": {
+      "type": "VARIANT",
+      "options": [
+        "default",
+        "focus"
+      ],
+      "default": "default"
+    }
+  },
+  "Combobox": {
+    "description": {
+      "type": "TEXT",
+      "default": "As on the entry form."
+    },
+    "disabled": {
+      "type": "VARIANT",
+      "options": [
+        "false",
+        "true"
+      ],
+      "default": "false"
+    },
+    "error": {
+      "type": "TEXT",
+      "default": "Choose your team."
+    },
+    "invalid": {
+      "type": "VARIANT",
+      "options": [
+        "false",
+        "true"
+      ],
+      "default": "false"
+    },
+    "label": {
+      "type": "TEXT",
+      "default": "Team"
+    },
+    "required": {
+      "type": "BOOLEAN",
+      "default": false
+    },
+    "showDescription": {
+      "type": "BOOLEAN",
+      "default": false
+    },
+    "size": {
+      "type": "VARIANT",
+      "options": [
+        "md",
+        "sm",
+        "lg"
+      ],
+      "default": "md"
+    },
+    "state": {
+      "type": "VARIANT",
+      "options": [
+        "default",
+        "focus"
+      ],
+      "default": "default"
+    },
+    "value": {
+      "type": "TEXT",
+      "default": "Dig Deep"
+    }
+  },
+  "DataTable": {
+    "caption": {
+      "type": "TEXT",
+      "default": "Pool A standings"
+    },
+    "layout": {
+      "type": "VARIANT",
+      "options": [
+        "table",
+        "stacked"
+      ],
+      "default": "table"
+    },
+    "selectable": {
+      "type": "VARIANT",
+      "options": [
+        "false",
+        "true"
+      ],
+      "default": "false"
+    },
+    "showCaption": {
+      "type": "BOOLEAN",
+      "default": true
+    }
+  },
+  "Dialog": {
+    "actions": {
+      "type": "SLOT"
+    },
+    "children": {
+      "type": "SLOT"
+    },
+    "description": {
+      "type": "TEXT",
+      "default": "Change the court or the start time."
+    },
+    "role": {
+      "type": "VARIANT",
+      "options": [
+        "dialog",
+        "alertdialog"
+      ],
+      "default": "dialog"
+    },
+    "showDescription": {
+      "type": "BOOLEAN",
+      "default": true
+    },
+    "size": {
+      "type": "VARIANT",
+      "options": [
+        "md",
+        "sm"
+      ],
+      "default": "md"
+    },
+    "title": {
+      "type": "TEXT",
+      "default": "Edit match"
+    }
+  },
+  "Divider": {
+    "orientation": {
+      "type": "VARIANT",
+      "options": [
+        "horizontal",
+        "vertical"
+      ],
+      "default": "horizontal"
+    }
+  },
+  "EmptyState": {
+    "action": {
+      "type": "SLOT"
+    },
+    "description": {
+      "type": "TEXT",
+      "default": "The schedule is published on Friday."
+    },
+    "screen": {
+      "type": "VARIANT",
+      "options": [
+        "regular",
+        "compact"
+      ],
+      "default": "regular"
+    },
+    "showDescription": {
+      "type": "BOOLEAN",
+      "default": true
+    },
+    "showIcon": {
+      "type": "BOOLEAN",
+      "default": true
+    },
+    "title": {
+      "type": "TEXT",
+      "default": "No matches yet"
     }
   },
   "Heading": {
@@ -222,6 +570,88 @@
       "default": "inline"
     }
   },
+  "List": {
+    "description": {
+      "type": "TEXT",
+      "default": "Court 1 · 9:00"
+    },
+    "disabled": {
+      "type": "VARIANT",
+      "options": [
+        "false",
+        "true"
+      ],
+      "default": "false"
+    },
+    "leading": {
+      "type": "SLOT"
+    },
+    "pressable": {
+      "type": "VARIANT",
+      "options": [
+        "false",
+        "true"
+      ],
+      "default": "false"
+    },
+    "showDescription": {
+      "type": "BOOLEAN",
+      "default": true
+    },
+    "showLeading": {
+      "type": "BOOLEAN",
+      "default": true
+    },
+    "showTrailing": {
+      "type": "BOOLEAN",
+      "default": true
+    },
+    "state": {
+      "type": "VARIANT",
+      "options": [
+        "default",
+        "hover",
+        "pressed",
+        "focus"
+      ],
+      "default": "default"
+    },
+    "title": {
+      "type": "TEXT",
+      "default": "Sand Sharks vs Dig Deep"
+    },
+    "trailing": {
+      "type": "SLOT"
+    }
+  },
+  "Menu": {
+    "icons": {
+      "type": "VARIANT",
+      "options": [
+        "true",
+        "false"
+      ],
+      "default": "true"
+    },
+    "showItem3": {
+      "type": "BOOLEAN",
+      "default": true
+    },
+    "showItem4": {
+      "type": "BOOLEAN",
+      "default": true
+    }
+  },
+  "Pagination": {
+    "layout": {
+      "type": "VARIANT",
+      "options": [
+        "regular",
+        "compact"
+      ],
+      "default": "regular"
+    }
+  },
   "Popover": {
     "children": {
       "type": "SLOT"
@@ -236,6 +666,303 @@
     },
     "trigger": {
       "type": "SLOT"
+    }
+  },
+  "ProgressBar": {
+    "description": {
+      "type": "TEXT",
+      "default": "Pool play, Saturday."
+    },
+    "label": {
+      "type": "TEXT",
+      "default": "Uploading roster"
+    },
+    "progress": {
+      "type": "VARIANT",
+      "options": [
+        "40",
+        "0",
+        "25",
+        "50",
+        "75",
+        "100"
+      ],
+      "default": "40"
+    },
+    "showDescription": {
+      "type": "BOOLEAN",
+      "default": false
+    },
+    "shown": {
+      "type": "TEXT",
+      "default": "40%"
+    }
+  },
+  "RadioGroup": {
+    "description": {
+      "type": "TEXT",
+      "default": "As on the entry form."
+    },
+    "direction": {
+      "type": "VARIANT",
+      "options": [
+        "vertical",
+        "horizontal"
+      ],
+      "default": "vertical"
+    },
+    "disabled": {
+      "type": "VARIANT",
+      "options": [
+        "false",
+        "true"
+      ],
+      "default": "false"
+    },
+    "error": {
+      "type": "TEXT",
+      "default": "Choose a division."
+    },
+    "invalid": {
+      "type": "VARIANT",
+      "options": [
+        "false",
+        "true"
+      ],
+      "default": "false"
+    },
+    "label": {
+      "type": "TEXT",
+      "default": "Division"
+    },
+    "required": {
+      "type": "BOOLEAN",
+      "default": false
+    },
+    "showDescription": {
+      "type": "BOOLEAN",
+      "default": false
+    },
+    "showOption3": {
+      "type": "BOOLEAN",
+      "default": true
+    }
+  },
+  "SearchField": {
+    "description": {
+      "type": "TEXT",
+      "default": "Searches every division."
+    },
+    "disabled": {
+      "type": "VARIANT",
+      "options": [
+        "false",
+        "true"
+      ],
+      "default": "false"
+    },
+    "filled": {
+      "type": "VARIANT",
+      "options": [
+        "false",
+        "true"
+      ],
+      "default": "false"
+    },
+    "label": {
+      "type": "TEXT",
+      "default": "Search teams"
+    },
+    "placeholder": {
+      "type": "TEXT",
+      "default": "Team or club"
+    },
+    "showDescription": {
+      "type": "BOOLEAN",
+      "default": false
+    },
+    "showLabel": {
+      "type": "BOOLEAN",
+      "default": true
+    },
+    "size": {
+      "type": "VARIANT",
+      "options": [
+        "md",
+        "sm",
+        "lg"
+      ],
+      "default": "md"
+    },
+    "state": {
+      "type": "VARIANT",
+      "options": [
+        "default",
+        "focus"
+      ],
+      "default": "default"
+    },
+    "value": {
+      "type": "TEXT",
+      "default": "Spikers"
+    }
+  },
+  "Select": {
+    "description": {
+      "type": "TEXT",
+      "default": "Where the match is played."
+    },
+    "disabled": {
+      "type": "VARIANT",
+      "options": [
+        "false",
+        "true"
+      ],
+      "default": "false"
+    },
+    "error": {
+      "type": "TEXT",
+      "default": "Choose a court for the match."
+    },
+    "invalid": {
+      "type": "VARIANT",
+      "options": [
+        "false",
+        "true"
+      ],
+      "default": "false"
+    },
+    "label": {
+      "type": "TEXT",
+      "default": "Court"
+    },
+    "required": {
+      "type": "BOOLEAN",
+      "default": false
+    },
+    "showDescription": {
+      "type": "BOOLEAN",
+      "default": false
+    },
+    "size": {
+      "type": "VARIANT",
+      "options": [
+        "md",
+        "sm",
+        "lg"
+      ],
+      "default": "md"
+    },
+    "state": {
+      "type": "VARIANT",
+      "options": [
+        "default",
+        "focus"
+      ],
+      "default": "default"
+    },
+    "value": {
+      "type": "TEXT",
+      "default": "Court 2"
+    }
+  },
+  "Sheet": {
+    "actions": {
+      "type": "SLOT"
+    },
+    "children": {
+      "type": "SLOT"
+    },
+    "description": {
+      "type": "TEXT",
+      "default": "Quarterfinal - W1, Court 2."
+    },
+    "screen": {
+      "type": "VARIANT",
+      "options": [
+        "compact",
+        "regular"
+      ],
+      "default": "compact"
+    },
+    "showDescription": {
+      "type": "BOOLEAN",
+      "default": true
+    },
+    "title": {
+      "type": "TEXT",
+      "default": "Match details"
+    }
+  },
+  "SideNavigation": {
+    "icons": {
+      "type": "VARIANT",
+      "options": [
+        "true",
+        "false"
+      ],
+      "default": "true"
+    },
+    "showItem4": {
+      "type": "BOOLEAN",
+      "default": true
+    }
+  },
+  "Skeleton": {
+    "shape": {
+      "type": "VARIANT",
+      "options": [
+        "text",
+        "block",
+        "circle"
+      ],
+      "default": "text"
+    }
+  },
+  "Slider": {
+    "description": {
+      "type": "TEXT",
+      "default": "Teams warm up during the break."
+    },
+    "disabled": {
+      "type": "VARIANT",
+      "options": [
+        "false",
+        "true"
+      ],
+      "default": "false"
+    },
+    "label": {
+      "type": "TEXT",
+      "default": "Break between matches"
+    },
+    "showDescription": {
+      "type": "BOOLEAN",
+      "default": false
+    },
+    "state": {
+      "type": "VARIANT",
+      "options": [
+        "default",
+        "focus"
+      ],
+      "default": "default"
+    },
+    "value": {
+      "type": "TEXT",
+      "default": "15 minutes"
+    }
+  },
+  "Spinner": {
+    "size": {
+      "type": "VARIANT",
+      "options": [
+        "md",
+        "sm",
+        "lg",
+        "xl"
+      ],
+      "default": "md"
     }
   },
   "Stack": {
@@ -263,6 +990,96 @@
       "default": "none"
     }
   },
+  "Switch": {
+    "checked": {
+      "type": "VARIANT",
+      "options": [
+        "false",
+        "true"
+      ],
+      "default": "false"
+    },
+    "description": {
+      "type": "TEXT",
+      "default": "Scores update as each rally ends."
+    },
+    "disabled": {
+      "type": "VARIANT",
+      "options": [
+        "false",
+        "true"
+      ],
+      "default": "false"
+    },
+    "label": {
+      "type": "TEXT",
+      "default": "Show scores live"
+    },
+    "showDescription": {
+      "type": "BOOLEAN",
+      "default": false
+    },
+    "state": {
+      "type": "VARIANT",
+      "options": [
+        "default",
+        "focus"
+      ],
+      "default": "default"
+    }
+  },
+  "Tabs": {
+    "content": {
+      "type": "SLOT"
+    },
+    "fitted": {
+      "type": "VARIANT",
+      "options": [
+        "false",
+        "true"
+      ],
+      "default": "false"
+    },
+    "showTab3": {
+      "type": "BOOLEAN",
+      "default": true
+    },
+    "showTab4": {
+      "type": "BOOLEAN",
+      "default": true
+    }
+  },
+  "Tag": {
+    "label": {
+      "type": "TEXT",
+      "default": "Division 1"
+    },
+    "showRemove": {
+      "type": "BOOLEAN",
+      "default": true
+    },
+    "size": {
+      "type": "VARIANT",
+      "options": [
+        "md",
+        "sm"
+      ],
+      "default": "md"
+    },
+    "tone": {
+      "type": "VARIANT",
+      "options": [
+        "neutral",
+        "accent",
+        "info",
+        "success",
+        "warning",
+        "danger",
+        "live"
+      ],
+      "default": "neutral"
+    }
+  },
   "Text": {
     "children": {
       "type": "TEXT",
@@ -282,6 +1099,210 @@
         "code"
       ],
       "default": "body-md"
+    }
+  },
+  "TextArea": {
+    "count": {
+      "type": "TEXT",
+      "default": "68 of 500 characters"
+    },
+    "description": {
+      "type": "TEXT",
+      "default": "Anything the next team should know."
+    },
+    "disabled": {
+      "type": "VARIANT",
+      "options": [
+        "false",
+        "true"
+      ],
+      "default": "false"
+    },
+    "error": {
+      "type": "TEXT",
+      "default": "Write a note for the scorekeeper."
+    },
+    "invalid": {
+      "type": "VARIANT",
+      "options": [
+        "false",
+        "true"
+      ],
+      "default": "false"
+    },
+    "label": {
+      "type": "TEXT",
+      "default": "Match notes"
+    },
+    "required": {
+      "type": "BOOLEAN",
+      "default": false
+    },
+    "showCount": {
+      "type": "BOOLEAN",
+      "default": false
+    },
+    "showDescription": {
+      "type": "BOOLEAN",
+      "default": false
+    },
+    "state": {
+      "type": "VARIANT",
+      "options": [
+        "default",
+        "focus"
+      ],
+      "default": "default"
+    },
+    "value": {
+      "type": "TEXT",
+      "default": "Wind from the east all afternoon.\nCourt 2 lights flicker after dark."
+    }
+  },
+  "TextField": {
+    "description": {
+      "type": "TEXT",
+      "default": "As it appears on the bracket."
+    },
+    "disabled": {
+      "type": "VARIANT",
+      "options": [
+        "false",
+        "true"
+      ],
+      "default": "false"
+    },
+    "error": {
+      "type": "TEXT",
+      "default": "Enter a team name."
+    },
+    "iconStart": {
+      "type": "INSTANCE_SWAP"
+    },
+    "invalid": {
+      "type": "VARIANT",
+      "options": [
+        "false",
+        "true"
+      ],
+      "default": "false"
+    },
+    "label": {
+      "type": "TEXT",
+      "default": "Team name"
+    },
+    "prefix": {
+      "type": "TEXT",
+      "default": "$"
+    },
+    "required": {
+      "type": "BOOLEAN",
+      "default": false
+    },
+    "showDescription": {
+      "type": "BOOLEAN",
+      "default": false
+    },
+    "showIconStart": {
+      "type": "BOOLEAN",
+      "default": false
+    },
+    "showPasswordButton": {
+      "type": "BOOLEAN",
+      "default": false
+    },
+    "showPrefix": {
+      "type": "BOOLEAN",
+      "default": false
+    },
+    "showSuffix": {
+      "type": "BOOLEAN",
+      "default": false
+    },
+    "size": {
+      "type": "VARIANT",
+      "options": [
+        "md",
+        "sm",
+        "lg"
+      ],
+      "default": "md"
+    },
+    "state": {
+      "type": "VARIANT",
+      "options": [
+        "default",
+        "focus"
+      ],
+      "default": "default"
+    },
+    "suffix": {
+      "type": "TEXT",
+      "default": "pts"
+    },
+    "value": {
+      "type": "TEXT",
+      "default": "Lopez/Reyes"
+    }
+  },
+  "Toast": {
+    "message": {
+      "type": "TEXT",
+      "default": "Scores sent"
+    },
+    "showAction": {
+      "type": "BOOLEAN",
+      "default": false
+    },
+    "tone": {
+      "type": "VARIANT",
+      "options": [
+        "info",
+        "success",
+        "warning",
+        "danger"
+      ],
+      "default": "info"
+    }
+  },
+  "Tooltip": {
+    "content": {
+      "type": "TEXT",
+      "default": "Edit match"
+    },
+    "side": {
+      "type": "VARIANT",
+      "options": [
+        "above",
+        "below"
+      ],
+      "default": "above"
+    }
+  },
+  "TopAppBar": {
+    "back": {
+      "type": "VARIANT",
+      "options": [
+        "true",
+        "false"
+      ],
+      "default": "true"
+    },
+    "showAction1": {
+      "type": "BOOLEAN",
+      "default": true
+    },
+    "showAction2": {
+      "type": "BOOLEAN",
+      "default": true
+    },
+    "showMore": {
+      "type": "BOOLEAN",
+      "default": true
+    },
+    "title": {
+      "type": "TEXT",
+      "default": "Pool A"
     }
   }
 }

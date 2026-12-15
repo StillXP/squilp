@@ -143,3 +143,4 @@ Squilp's architecture decision records, numbered and never deleted. A superseded
 | 0137 | [VolleyXP's product layer and the scorekeeper move to VolleyXP's repo](0137-volleyxp-code-moves-to-its-own-repo.md) | Accepted |
 | 0138 | [Run the eval set through Claude Code on a Claude plan](0138-evals-through-claude-code.md) | Accepted |
 | 0139 | [The metadata lists the fields of the types props name](0139-prop-type-shapes.md) | Accepted |
+| 0140 | [Figma-only properties are listed, with a reason](0140-figma-only-properties.md) | Accepted |

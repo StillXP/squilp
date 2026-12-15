@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { loadInputs } from './components.js';
-import { compareProperties, propertiesScript } from './properties.js';
+import { compareProperties, figmaOnlyProps, propertiesScript } from './properties.js';
 
 const { metadata } = await loadInputs();
 const snapshot = JSON.parse(readFileSync(new URL('./properties.json', import.meta.url), 'utf8'));
@@ -29,7 +29,7 @@ test('finds a Figma property with no code prop, but allows state and show<Name>'
   const figma = copy();
   figma.Link.tone = { type: 'VARIANT', options: ['a', 'b'], default: 'a' };
   figma.Link.showChildren = { type: 'BOOLEAN', default: true };
-  assert.deepEqual(compareProperties(figma, metadata), ["Link: Figma's tone property has no code prop; add a row to figmaProps"]);
+  assert.deepEqual(compareProperties(figma, metadata), ["Link: Figma's tone property has no code prop; add a row to figmaProps, or list it in figmaOnlyProps"]);
 });
 
 test('finds a property Figma no longer has', () => {
@@ -64,4 +64,30 @@ test('the read script uses the code name, as the metadata does', () => {
   const script = propertiesScript(JSON.parse(readFileSync(new URL('./library-nodes.json', import.meta.url), 'utf8')));
   const names = Object.keys(JSON.parse(script.match(/^const SETS = (.*);$/m)[1]));
   for (const name of names) assert.ok(metadata[name], name);
+});
+
+test('the snapshot covers every component set in the library', () => {
+  const nodes = JSON.parse(readFileSync(new URL('./library-nodes.json', import.meta.url), 'utf8'));
+  const sets = Object.keys(nodes).filter((name) => !name.startsWith('$') && !name.includes('/'));
+  assert.equal(Object.keys(snapshot).length, sets.length);
+  assert.deepEqual(compareProperties(snapshot, metadata), []);
+});
+
+test('a listed Figma-only property passes, and the list cannot go stale', () => {
+  for (const [name, listed] of Object.entries(figmaOnlyProps)) {
+    for (const [property, reason] of Object.entries(listed)) assert.ok(snapshot[name]?.[property] && reason, `${name}.${property}`);
+  }
+  const figma = copy();
+  delete figma.Sheet.screen;
+  figma.Sheet.edge = { type: 'VARIANT', options: ['a', 'b'], default: 'a' };
+  assert.deepEqual(compareProperties(figma, metadata), [
+    'Sheet: Figma has no screen property; remove it from figmaOnlyProps',
+    "Sheet: Figma's edge property has no code prop; add a row to figmaProps, or list it in figmaOnlyProps",
+  ]);
+});
+
+test('a variant that names code values its own way is checked through figmaOptions', () => {
+  const figma = copy();
+  figma.DataTable.layout.options = ['table'];
+  assert.deepEqual(compareProperties(figma, metadata), ['DataTable.compactLayout: Figma lacks stacked']);
 });

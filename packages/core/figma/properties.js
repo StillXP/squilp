@@ -23,6 +23,38 @@ const here = (path) => fileURLToPath(new URL(path, import.meta.url));
 // pointer and keyboard (0031), and show<Name> shows the <name> property.
 const figmaOnly = (name, properties) => name === 'state' || (/^show[A-Z]/.test(name) && `${name[4].toLowerCase()}${name.slice(5)}` in properties);
 
+// The other properties Figma has and code does not, each with its reason
+// (0140). A property that is not listed fails the check, and so does an entry
+// Figma no longer has.
+const invalid = 'Draws the error look; in code, setting error does it.';
+const oneItem = 'Figma draws one item; code takes it in items.';
+export const figmaOnlyProps = {
+  Accordion: { title: oneItem, content: oneItem },
+  BottomNavigation: { places: 'How many places are drawn; in code, the length of items.' },
+  Breadcrumbs: { current: "The last step's label, from items.", levels: 'How many steps come before it; in code, the length of items.' },
+  Checkbox: { invalid },
+  Combobox: { invalid },
+  EmptyState: { screen: 'Draws the compact or regular layout; code follows the screen.', showIcon: 'Shows the icon; in code, setting icon does it.' },
+  List: { title: oneItem, description: oneItem, leading: oneItem, trailing: oneItem, disabled: oneItem, pressable: 'Draws a row that is a link or button; in code, href or onPress on the item.' },
+  Menu: { icons: 'Draws the items with icons; in code, icon on each item.', showItem3: 'Shows a third item, from items.', showItem4: 'Shows a fourth item, from items.' },
+  Pagination: { layout: 'Draws the compact or regular layout; code follows the screen.' },
+  RadioGroup: { invalid, showOption3: 'Shows a third option, from options.' },
+  SearchField: { filled: 'Draws the field with text in it; code has value.' },
+  Select: { invalid },
+  Sheet: { screen: 'Draws the compact or regular layout; code follows the screen.' },
+  SideNavigation: { icons: 'Draws the items with icons; in code, icon on each item.', showItem4: 'Shows a fourth item, from items.' },
+  Tabs: { content: "The selected tab's content, from items.", showTab3: 'Shows a third tab, from items.', showTab4: 'Shows a fourth tab, from items.' },
+  TextArea: { invalid },
+  TextField: { invalid },
+  Tooltip: { side: 'Draws it above or below; code picks the side with room.' },
+  TopAppBar: { showAction1: 'Shows the first action, from actions.', showAction2: 'Shows the second action, from actions.', showMore: 'Shows the More actions button; in code, setting menu does it.' },
+};
+
+// Where a variant names a code value its own way: code value to Figma option.
+export const figmaOptions = {
+  DataTable: { layout: { scroll: 'table', stack: 'stacked' } },
+};
+
 // A code prop's values as Figma variant options, which are always strings.
 function codeOptions(prop) {
   if (prop.values) return prop.values.map(String);
@@ -55,7 +87,8 @@ export function compareProperties(snapshot, metadata) {
       }
       // An aligned prop has the code's name (0031).
       if (row.status === 'Aligned' && row.property !== prop.name) problems.push(`${name}.${prop.name} is aligned but named ${row.property} in Figma`);
-      const options = codeOptions(prop);
+      const named = figmaOptions[name]?.[row.property];
+      const options = codeOptions(prop)?.map((value) => named?.[value] ?? value);
       if (figma.type !== 'VARIANT' || !options) continue;
       const missing = options.filter((value) => !figma.options.includes(value));
       const extra = figma.options.filter((value) => !options.includes(value));
@@ -66,8 +99,13 @@ export function compareProperties(snapshot, metadata) {
         if (fallback !== undefined && figma.default !== fallback) problems.push(`${name}.${prop.name}: the default is ${figma.default} in Figma, ${fallback} in code`);
       }
     }
+    const listed = figmaOnlyProps[name] ?? {};
+    for (const property of Object.keys(listed)) {
+      if (!(property in properties)) problems.push(`${name}: Figma has no ${property} property; remove it from figmaOnlyProps`);
+      else if (claimed.has(property)) problems.push(`${name}.${property} has a code prop; remove it from figmaOnlyProps`);
+    }
     for (const property of Object.keys(properties)) {
-      if (!claimed.has(property) && !figmaOnly(property, properties)) problems.push(`${name}: Figma's ${property} property has no code prop; add a row to figmaProps`);
+      if (!claimed.has(property) && !figmaOnly(property, properties) && !(property in listed)) problems.push(`${name}: Figma's ${property} property has no code prop; add a row to figmaProps, or list it in figmaOnlyProps`);
     }
   }
   return problems;

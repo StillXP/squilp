@@ -112,6 +112,7 @@ CI cannot read the library (0051), so `properties.json` records each component s
 
 - Every row with a Figma `property` names a property the set has.
 - An Aligned row has the code prop's name, the same variant options and the same default. A row that Differs may add options, such as Stack's `none` gap, but not lack any.
-- Every Figma property has a row, except `state` and `show<Name>`, which shows the `<name>` property (0031).
+- Every Figma property has a row, except `state` and `show<Name>`, which shows the `<name>` property (0031), and the ones listed in `figmaOnlyProps` in `properties.js`, each with its reason (0140). A listed property the set no longer has also fails.
+- Where a variant names a code value its own way, such as Data table's `layout`, `figmaOptions` maps the two.
 
 A difference is a notice on a pull request and fails the release pull request, as the token snapshot check does.
