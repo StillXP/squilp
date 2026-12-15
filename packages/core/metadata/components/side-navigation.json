@@ -1,0 +1,92 @@
+{
+  "$schema": "../component.schema.json",
+  "name": "Side navigation",
+  "code": "SideNavigation",
+  "category": "Navigation",
+  "summary": "The app's main places in a column, with the current one marked.",
+  "status": "alpha",
+  "platforms": {
+    "web": {
+      "supported": true
+    },
+    "ios": {
+      "supported": true
+    },
+    "android": {
+      "supported": true
+    }
+  },
+  "usage": {
+    "when": [
+      "Beside the content on wide screens, such as the web on a laptop or the app on a tablet.",
+      "For three to seven main places, such as Events, Teams and Players."
+    ],
+    "whenNot": [
+      {
+        "situation": "The app on a phone.",
+        "instead": "Bottom navigation"
+      },
+      {
+        "situation": "Views of the same thing on one screen.",
+        "instead": "Tabs"
+      }
+    ]
+  },
+  "tokens": [
+    "color.background.accent-subtle",
+    "color.background.subtle.hover",
+    "color.background.subtle.pressed",
+    "color.border.focus",
+    "color.text.default",
+    "color.text.on-accent-subtle",
+    "border.width.thick",
+    "radius.control",
+    "size.control.md",
+    "size.icon.md",
+    "space.inline.sm",
+    "space.inset.sm",
+    "space.inset.md",
+    "space.stack.xs",
+    "text.label.md"
+  ],
+  "accessibility": {
+    "role": "On the web, a navigation landmark named by label (\"Main\" by default) holding a list of links, or buttons without href; the current place has aria-current page. On iOS and Android, buttons, the current one selected.",
+    "keyboard": [
+      {
+        "keys": "Tab",
+        "action": "Moves through the places."
+      },
+      {
+        "keys": "Enter",
+        "action": "Goes to the place. Space also does, on a button."
+      }
+    ],
+    "announced": [
+      "\"Main, navigation\", the list and its number of items, then each place; the current one as the current page, or selected on iOS and Android."
+    ],
+    "tests": []
+  },
+  "api": {
+    "props": [
+      {
+        "name": "items",
+        "type": "NavigationItem[]",
+        "required": true,
+        "description": "The places, in order."
+      },
+      {
+        "name": "value",
+        "type": "string",
+        "required": false,
+        "description": "The key of the current place."
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "default": "Main",
+        "required": false,
+        "description": "Names the navigation for screen readers."
+      }
+    ]
+  }
+}

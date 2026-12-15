@@ -51,3 +51,4 @@ export { type MenuItem, type MenuProps } from './menu.js';
 export { breadcrumbsWords, type BreadcrumbItem, type BreadcrumbsProps } from './breadcrumbs.js';
 export { paginationRange, paginationWords, type PaginationProps } from './pagination.js';
 export { topAppBarWords, type TopAppBarAction, type TopAppBarProps } from './top-app-bar.js';
+export { sideNavigationWords, type NavigationItem, type SideNavigationProps } from './side-navigation.js';

@@ -330,6 +330,11 @@ export const figmaProps = {
     menu: { figma: 'more', figmaType: 'Icon button with showMore', status: 'Differs', notes: 'Shows More actions; draw its items with a Menu.' },
     headingLevel: { figma: '(none)', figmaType: 'Write it in the handoff', status: 'Code only', notes: 'The title\u2019s heading level on the web, 1 by default.' },
   },
+  SideNavigation: {
+    items: { figma: 'item 1 to item 4', figmaType: 'Exposed Navigation items with showItem4', status: 'Differs', notes: 'Set each place\u2019s label and icon; write each href in the handoff.' },
+    value: { figma: 'current', figmaType: 'On each Navigation item', status: 'Differs', notes: 'Figma marks one place current; code takes its key.' },
+    label: { figma: '(none)', figmaType: 'Write it in the handoff', status: 'Code only', notes: 'Names the navigation; "Main" when left out.' },
+  },
   Select: {
     label: { figma: 'label', property: 'label', status: 'Aligned', notes: 'Same name. The visible label, which is also the name.' },
     options: { figma: '(none)', figmaType: 'Not modelled', status: 'Code only', notes: 'The list is the browser\u2019s or the phone\u2019s. Write the options in the handoff.' },
@@ -883,6 +888,22 @@ export function pages({ metadata, icons, lists, version }) {
       variants: [{ back: true }, { back: false }],
       sample: { title: 'Pool A', topTitle: 'Events', actions: ['share', 'edit'] },
     },
+    {
+      ...base('SideNavigation'),
+      name: 'Side navigation',
+      page: 'Side navigation',
+      kind: 'sidenavigation',
+      variants: [{ icons: true }, { icons: false }],
+      sample: {
+        current: 1,
+        items: [
+          { label: 'Events', glyph: 'date' },
+          { label: 'Teams', glyph: 'team' },
+          { label: 'Players', glyph: 'person' },
+          { label: 'Settings', glyph: 'settings' },
+        ],
+      },
+    },
   ];
 }
 
@@ -1036,7 +1057,7 @@ async function inFigma(PAGE) {
   }
   // #end
 
-  // #kinds grid,text,heading,icon,stack,button,iconbutton,buttongroup,link,card,popover,textfield,textarea,select,combobox,checkbox,radiogroup,switch,slider,searchfield,spinner,progressbar,badge,skeleton,alert,tooltip,toast,dialog,sheet,divider,avatar,tag,emptystate,accordion,list,tabs,menu,breadcrumbs,pagination,topappbar
+  // #kinds grid,text,heading,icon,stack,button,iconbutton,buttongroup,link,card,popover,textfield,textarea,select,combobox,checkbox,radiogroup,switch,slider,searchfield,spinner,progressbar,badge,skeleton,alert,tooltip,toast,dialog,sheet,divider,avatar,tag,emptystate,accordion,list,tabs,menu,breadcrumbs,pagination,topappbar,sidenavigation
   // The component pages of other components, for instances (Stack's samples).
   const setOn = async (pageName, setName) => {
     const other = figma.root.children.find((candidate) => candidate.name === pageName);
@@ -1239,7 +1260,7 @@ async function inFigma(PAGE) {
   };
   // #end
 
-  // #kinds stack,button,iconbutton,buttongroup,link,card,popover,textfield,textarea,select,combobox,checkbox,radiogroup,switch,slider,searchfield,spinner,progressbar,badge,skeleton,alert,tooltip,toast,dialog,sheet,divider,avatar,tag,emptystate,accordion,list,tabs,menu,breadcrumbs,pagination,topappbar
+  // #kinds stack,button,iconbutton,buttongroup,link,card,popover,textfield,textarea,select,combobox,checkbox,radiogroup,switch,slider,searchfield,spinner,progressbar,badge,skeleton,alert,tooltip,toast,dialog,sheet,divider,avatar,tag,emptystate,accordion,list,tabs,menu,breadcrumbs,pagination,topappbar,sidenavigation
   // A grid with one row per value of the first properties (parts of them), for
   // sets whose variants differ in size so much that wrapping mixes the rows.
   const arrangeRows = (set, parts = 1) => {
@@ -2157,6 +2178,135 @@ async function inFigma(PAGE) {
         area.appendChild(row);
         row.appendChild(closed.createInstance());
         row.appendChild(opened.createInstance());
+      }),
+    );
+  }
+  // #end
+
+  // #kinds sidenavigation
+  // Side navigation: a Navigation item set for one place, and the column of
+  // four exposed items (0122). A place is at least size/control/md tall with
+  // radius/control, a size/icon/md Icon and a label/md label; current, it is
+  // color/background/accent-subtle with color/text/on-accent-subtle and the
+  // filled icon. state is Figma's.
+  if (PAGE.kind === 'sidenavigation') {
+    column1.push(await docs());
+    const iconSet = await setOn('Icon', 'Icon');
+    const iconName = propertyKey(iconSet, 'name');
+    const glyph = async (name, filled = false) => (await setOn('Icon', `Icons/${name}`)).children.find((node) => node.name === `filled=${filled}`);
+    const ensureOn = (owner, name, type, defaultValue) => {
+      const key = propertyKey(owner, name);
+      if (key) {
+        owner.editComponentProperty(key, { defaultValue });
+        return key;
+      }
+      return owner.addComponentProperty(name, type, defaultValue);
+    };
+    const itemName = (entry) => `current=${entry.current}, state=${entry.state}`;
+    const itemVariants = [
+      { current: false, state: 'default' },
+      { current: false, state: 'hover' },
+      { current: false, state: 'focus' },
+      { current: true, state: 'default' },
+      { current: true, state: 'focus' },
+    ];
+    const first = PAGE.sample.items[0];
+    const navItem = await upsertSet(
+      'Navigation item',
+      itemVariants.map((entry) => ({
+        name: itemName(entry),
+        build: async (component) => {
+          component.layoutMode = 'HORIZONTAL';
+          component.primaryAxisSizingMode = 'FIXED';
+          component.counterAxisSizingMode = 'AUTO';
+          component.resize(240, component.height);
+          component.counterAxisAlignItems = 'CENTER';
+          bind(component, ['itemSpacing'], 'space/inline/sm');
+          bind(component, ['paddingTop', 'paddingBottom'], 'space/inset/sm');
+          bind(component, ['paddingLeft', 'paddingRight'], 'space/inset/md');
+          bind(component, ['minHeight'], 'size/control/md');
+          corners(component, 'radius/control');
+          component.fills = entry.current ? [paint('color/background/accent-subtle')] : entry.state === 'hover' ? [paint('color/background/subtle/hover')] : [];
+          component.strokes = [];
+          for (const extra of [...component.children]) extra.remove();
+          const color = entry.current ? 'color/text/on-accent-subtle' : 'color/text/default';
+          const mark = iconSet.children.find((node) => node.name === 'size=md').createInstance();
+          mark.name = 'icon';
+          mark.setProperties({ [iconName]: (await glyph(first.glyph, entry.current)).id });
+          for (const shape of mark.findAll((node) => node.name === 'glyph')) shape.fills = [paint(color)];
+          component.appendChild(mark);
+          mark.isExposedInstance = true;
+          const words = await text(first.label, 'label/md', color, 'label');
+          component.appendChild(words);
+          words.layoutSizingHorizontal = 'FILL';
+          if (entry.state === 'focus') {
+            const ring = figma.createRectangle();
+            ring.name = 'focus ring';
+            component.appendChild(ring);
+            ring.layoutPositioning = 'ABSOLUTE';
+            ring.resize(component.width, component.height);
+            ring.x = 0;
+            ring.y = 0;
+            ring.constraints = { horizontal: 'STRETCH', vertical: 'STRETCH' };
+            ring.fills = [];
+            ring.strokes = [paint('color/border/focus')];
+            ring.strokeAlign = 'INSIDE';
+            bind(ring, ['strokeWeight'], 'border/width/thick');
+            corners(ring, 'radius/control');
+          }
+        },
+      })),
+      page,
+      `One place of Side navigation: set its label, icon and whether it is current from the Side navigation instance. Current places use the filled icon. state is Figma's. ${PAGE.docs.link}`,
+    );
+    const itemKeys = { label: ensureOn(navItem, 'label', 'TEXT', first.label), showIcon: ensureOn(navItem, 'showIcon', 'BOOLEAN', true) };
+    for (const component of navItem.children) {
+      component.findChild((node) => node.name === 'label').componentPropertyReferences = { characters: itemKeys.label };
+      component.findChild((node) => node.name === 'icon').componentPropertyReferences = { visible: itemKeys.showIcon };
+    }
+    const find = (current, state = 'default') => navItem.children.find((node) => node.name === itemName({ current, state }));
+    await find(false).setReactionsAsync([{ trigger: { type: 'ON_HOVER' }, actions: [{ type: 'NODE', destinationId: find(false, 'hover').id, navigation: 'CHANGE_TO', transition: null }] }]);
+    arrangeRows(navItem, 1);
+
+    const variantName = (entry) => `icons=${entry.icons}`;
+    const set = await upsertSet(
+      PAGE.name,
+      PAGE.variants.map((entry) => ({
+        name: variantName(entry),
+        build: async (component) => {
+          component.layoutMode = 'VERTICAL';
+          component.primaryAxisSizingMode = 'AUTO';
+          component.counterAxisSizingMode = 'AUTO';
+          bind(component, ['itemSpacing'], 'space/stack/xs');
+          component.fills = [];
+          component.strokes = [];
+          for (const extra of [...component.children]) extra.remove();
+          const items = [];
+          for (const [index, sample] of PAGE.sample.items.entries()) {
+            const current = index === PAGE.sample.current;
+            const item = find(current).createInstance();
+            item.name = `item ${index + 1}`;
+            item.setProperties({ [itemKeys.label]: sample.label, [itemKeys.showIcon]: entry.icons });
+            const mark = item.findOne((node) => node.type === 'INSTANCE' && node.name === 'icon');
+            if (mark) mark.setProperties({ [iconName]: (await glyph(sample.glyph, current)).id });
+            component.appendChild(item);
+            items.push(item);
+          }
+          for (const item of items) item.isExposedInstance = true;
+        },
+      })),
+      page,
+      `${PAGE.docs.summary} Set each place's label and icon, and which one is current; showItem4 shows the fourth. Write each href and the label in the handoff. ${PAGE.docs.link}`,
+    );
+    const keys = { showItem4: ensureOn(set, 'showItem4', 'BOOLEAN', true) };
+    for (const component of set.children) component.findChild((node) => node.name === 'item 4').componentPropertyReferences = { visible: keys.showItem4 };
+    arrangeRows(set, 1);
+    componentNode = set;
+    column1.push(set, navItem);
+    propsFrame = await props(set);
+    column1.push(
+      await prototype(async (area) => {
+        area.appendChild(set.defaultVariant.createInstance());
       }),
     );
   }
@@ -5645,7 +5795,7 @@ async function inFigma(PAGE) {
   }
   // #end
 
-  // #kinds grid,text,heading,icon,stack,button,iconbutton,buttongroup,link,card,popover,textfield,textarea,select,combobox,checkbox,radiogroup,switch,slider,searchfield,spinner,progressbar,badge,skeleton,alert,tooltip,toast,dialog,sheet,divider,avatar,tag,emptystate,accordion,list,tabs,menu,breadcrumbs,pagination,topappbar
+  // #kinds grid,text,heading,icon,stack,button,iconbutton,buttongroup,link,card,popover,textfield,textarea,select,combobox,checkbox,radiogroup,switch,slider,searchfield,spinner,progressbar,badge,skeleton,alert,tooltip,toast,dialog,sheet,divider,avatar,tag,emptystate,accordion,list,tabs,menu,breadcrumbs,pagination,topappbar,sidenavigation
   let y = 0;
   for (const node of column1) {
     node.x = 0;
@@ -5720,7 +5870,7 @@ export function pageScript(page) {
 export async function loadInputs() {
   const dir = new URL('../metadata/components/', import.meta.url);
   const metadata = {};
-  for (const file of ['accordion', 'alert', 'avatar', 'badge', 'breadcrumbs', 'button', 'button-group', 'grid', 'heading', 'icon', 'icon-button', 'link', 'card', 'checkbox', 'combobox', 'dialog', 'divider', 'empty-state', 'list', 'menu', 'pagination', 'popover', 'progress-bar', 'radio-group', 'search-field', 'select', 'sheet', 'skeleton', 'slider', 'spinner', 'stack', 'switch', 'tabs', 'tag', 'text', 'text-area', 'text-field', 'toast', 'tooltip', 'top-app-bar']) {
+  for (const file of ['accordion', 'alert', 'avatar', 'badge', 'breadcrumbs', 'button', 'button-group', 'grid', 'heading', 'icon', 'icon-button', 'link', 'card', 'checkbox', 'combobox', 'dialog', 'divider', 'empty-state', 'list', 'menu', 'pagination', 'popover', 'progress-bar', 'radio-group', 'search-field', 'select', 'sheet', 'side-navigation', 'skeleton', 'slider', 'spinner', 'stack', 'switch', 'tabs', 'tag', 'text', 'text-area', 'text-field', 'toast', 'tooltip', 'top-app-bar']) {
     const entry = JSON.parse(readFileSync(new URL(`${file}.json`, dir), 'utf8'));
     metadata[entry.code] = entry;
   }
