@@ -1,0 +1,80 @@
+---
+title: Checkbox
+description: A box people check to say yes to one thing, or to choose several from a list.
+---
+
+## Overview
+
+Checkbox says yes to one thing, such as agreeing to the rules, or chooses any number from a short list (0097). Status: Alpha on web, iOS and Android.
+
+```tsx
+import { Checkbox } from '@squilp/react'; // or '@squilp/react-native'
+
+<Checkbox
+  label="I agree to the tournament rules"
+  checked={agreed}
+  onCheckedChange={setAgreed}
+  error={agreedError}
+  required
+/>
+```
+
+## When to use
+
+- For a yes or no that takes effect when a form is sent. For a setting that takes effect at once, use Switch.
+- For choosing any number from a short list, each a checkbox, under a heading or a fieldset's legend. For one choice, use Radio group; for a long list, Combobox.
+- With a label that says what checking means, so that checked is yes: "Email me the schedule", not "Don't email me".
+
+## Anatomy
+
+The box, then the label (`body-md`) and an asterisk when required. Under the label, the description (`body-sm`, muted) and the error with the `error` icon. Checked shows `confirm` in the box; mixed shows `mixed`, a dash.
+
+## Variants and states
+
+- **Not checked, checked and mixed.** Mixed, set with `indeterminate`, is for a parent whose list is partly checked; pressing it checks it.
+- **Focus:** a `border.width.thick` outline in `color.border.focus` around the box on the web.
+- **Error:** the box's border turns `color.border.danger`, and the message sits under the label.
+- **Disabled:** the disabled colors; it cannot be pressed.
+
+## Platform notes
+
+- **Web:** the browser's checkbox, invisible over the drawn box, with a real `<label>`, so a click on the label checks it. `name` and `value` send it with a form.
+- **iOS and Android:** one pressable holding the box and the label, at least `size.target.min` tall, so the whole row presses.
+- Screenshots come with the Beta release.
+
+## Accessibility
+
+- **Role:** a checkbox, named by its label.
+- **Announced:** the label, "checkbox", and "checked", "not checked" or "mixed"; then the description and the error, and "required" when required. An error that appears is announced.
+- **Keyboard (web):** Tab moves to it; Space checks or unchecks it.
+- **Test record:** not tested yet.
+
+## Tokens
+
+`color.text.default`, `color.text.muted`, `color.text.danger`, `color.text.disabled`, `color.text.on-accent`, `color.background.raised`, `color.background.accent`, `color.background.disabled`, `color.border.strong`, `color.border.accent`, `color.border.danger`, `color.border.disabled`, `color.border.focus`, `border.width.thin`, `border.width.thick`, `radius.control`, `size.icon.md`, `size.icon.sm`, `size.target.min`, `space.inline.sm`, `space.inline.xs`, `space.stack.xs`, `text.body.md` and `text.body.sm`.
+
+## API
+
+| Prop | Values | Default | Notes |
+| --- | --- | --- | --- |
+| `label` | string | Required | The text beside the box and its name |
+| `checked` | boolean | None | When the parent controls it |
+| `defaultChecked` | boolean | `false` | When it keeps its own state |
+| `onCheckedChange` | function | None | Called with the new state |
+| `indeterminate` | boolean | `false` | Shows mixed |
+| `description` | string | None | Help under the label |
+| `error` | string | None | What is wrong and how to fix it |
+| `required` | boolean | `false` | |
+| `disabled` | boolean | `false` | |
+| `name` | string | None | Web only |
+| `value` | string | `on` | Web only: what a form sends when checked |
+
+## Do and don't
+
+- **Do** write the label so that checked means yes.
+- **Do** group several checkboxes under a heading or a legend that says what they choose.
+- **Don't** use a checkbox for a setting that applies at once; use Switch.
+
+## Changelog
+
+- First version, at Alpha.

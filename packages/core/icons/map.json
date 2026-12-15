@@ -31,6 +31,7 @@
     "person": { "symbol": "person", "description": "A person or an account." },
     "team": { "symbol": "group", "description": "A team or a group of people." },
     "notifications": { "symbol": "notifications", "description": "Notifications." },
-    "favorite": { "symbol": "star", "description": "Marks something as a favorite." }
+    "favorite": { "symbol": "star", "description": "Marks something as a favorite." },
+    "mixed": { "symbol": "remove", "description": "Some but not all, such as a checkbox whose list is partly checked." }
   }
 }

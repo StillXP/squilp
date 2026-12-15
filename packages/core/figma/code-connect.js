@@ -224,6 +224,25 @@ export default {
   metadata: { nestable: true },
 }`);
 
+  // state and invalid are Figma's alone (0097): invalid draws the error, which
+  // code shows when error is set. checked=mixed is indeterminate.
+  add('Checkbox.figma.js', 'Checkbox', 'Checkbox', `
+const label = instance.getString('label')
+const checked = instance.getEnum('checked', { false: 'false', true: 'true', mixed: 'mixed' })
+const invalid = instance.getEnum('invalid', { true: true, false: false })
+const disabled = instance.getEnum('disabled', { true: true, false: false })
+const required = instance.getBoolean('required')
+const description = instance.getBoolean('showDescription') ? instance.getString('description') : undefined
+const error = invalid ? instance.getString('error') : undefined
+const text = (name, words) => (words ? \` \${name}="\${words}"\` : '')
+
+export default {
+  example: figma.code\`<Checkbox label="\${label}"\${checked === 'true' ? ' defaultChecked' : ''}\${checked === 'mixed' ? ' indeterminate' : ''}\${text('description', description)}\${text('error', error)}\${required ? ' required' : ''}\${disabled ? ' disabled' : ''} />\`,
+  imports: [${JSON.stringify(IMPORT('Checkbox'))}],
+  id: 'checkbox',
+  metadata: { nestable: true },
+}`);
+
   // state and invalid are Figma's alone (0096): invalid draws the error, which
   // code shows when error is set. Figma draws the chosen option's label in
   // value; the options are written in the handoff, so the snippet lists that

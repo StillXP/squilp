@@ -26,3 +26,4 @@ export { textFieldAutoCompletes, textFieldSizes, textFieldTypes, textFieldWords,
 export { textAreaNearLimit, textAreaWords, type TextAreaProps } from './text-area.js';
 export { selectSizes, selectWords, type SelectOption, type SelectProps, type SelectSize } from './select.js';
 export { comboboxMatches, comboboxWords, type ComboboxProps } from './combobox.js';
+export { checkboxWords, type CheckboxProps } from './checkbox.js';

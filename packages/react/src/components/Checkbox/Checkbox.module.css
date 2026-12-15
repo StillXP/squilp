@@ -1,0 +1,106 @@
+/*
+ * The box and its text side by side (0097). The box is size.icon.md square,
+ * a thick strong border that fills with the accent when checked or mixed.
+ * The invisible input covers the box and the first row is at
+ * least size.target.min tall. The live region stays in the page while empty,
+ * so an error that appears is announced.
+ */
+.checkbox {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  column-gap: var(--squilp-space-inline-sm);
+  min-block-size: var(--squilp-size-target-min);
+}
+
+/* The box and the label share the first row, so the box centers on it; the
+   description and the error sit under the label. */
+.control {
+  position: relative;
+  display: flex;
+}
+
+.description,
+.message {
+  grid-column: 2;
+}
+
+.input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.box {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  inline-size: var(--squilp-size-icon-md);
+  block-size: var(--squilp-size-icon-md);
+  border: var(--squilp-border-width-thick) solid var(--squilp-color-border-strong);
+  border-radius: calc(var(--squilp-radius-control) / 2);
+  background-color: var(--squilp-color-background-raised);
+  color: var(--squilp-color-text-on-accent);
+}
+
+.input:checked + .box,
+.input:indeterminate + .box {
+  border-color: var(--squilp-color-border-accent);
+  background-color: var(--squilp-color-background-accent);
+}
+
+.input:focus-visible + .box {
+  outline: var(--squilp-border-width-thick) solid var(--squilp-color-border-focus);
+  outline-offset: var(--squilp-border-width-thin);
+}
+
+.invalid .box,
+.invalid .input:checked + .box {
+  border-color: var(--squilp-color-border-danger);
+}
+
+.input:disabled {
+  cursor: not-allowed;
+}
+
+.input:disabled + .box {
+  border-color: var(--squilp-color-border-disabled);
+  background-color: var(--squilp-color-background-disabled);
+  color: var(--squilp-color-text-disabled);
+}
+
+
+.label {
+  color: var(--squilp-color-text-default);
+  cursor: pointer;
+}
+
+.disabled .label {
+  color: var(--squilp-color-text-disabled);
+  cursor: not-allowed;
+}
+
+.required {
+  color: var(--squilp-color-text-danger);
+}
+
+.description {
+  margin-block-start: var(--squilp-space-stack-xs);
+  color: var(--squilp-color-text-muted);
+}
+
+.error {
+  display: flex;
+  margin-block-start: var(--squilp-space-stack-xs);
+  align-items: flex-start;
+  gap: var(--squilp-space-inline-xs);
+  color: var(--squilp-color-text-danger);
+}
+
+.error > :first-child {
+  flex-shrink: 0;
+  margin-block-start: var(--squilp-border-width-thick);
+}
