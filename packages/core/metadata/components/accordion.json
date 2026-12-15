@@ -1,0 +1,112 @@
+{
+  "$schema": "../component.schema.json",
+  "name": "Accordion",
+  "code": "Accordion",
+  "category": "Data display",
+  "summary": "Sections that open and close under their titles.",
+  "status": "alpha",
+  "platforms": {
+    "web": {
+      "supported": true
+    },
+    "ios": {
+      "supported": true
+    },
+    "android": {
+      "supported": true
+    }
+  },
+  "usage": {
+    "when": [
+      "For details most people skip, such as an event's rules or refund policy.",
+      "On a phone, to keep a long page of sections short."
+    ],
+    "whenNot": [
+      {
+        "situation": "Views people switch between, one at a time.",
+        "instead": "Tabs"
+      },
+      {
+        "situation": "Content everyone needs to read.",
+        "instead": "Heading and Text, shown"
+      }
+    ]
+  },
+  "tokens": [
+    "color.border.default",
+    "color.border.focus",
+    "color.text.default",
+    "color.text.muted",
+    "color.text.disabled",
+    "border.width.thin",
+    "border.width.thick",
+    "size.target.min",
+    "space.inline.sm",
+    "space.inset.sm",
+    "space.inset.md",
+    "motion.duration.fast",
+    "motion.easing.standard",
+    "text.heading.xs"
+  ],
+  "accessibility": {
+    "role": "On the web, each title is a heading holding a button with aria-expanded, which controls a region named by the title. On iOS and Android, each title is a button with its expanded state.",
+    "keyboard": [
+      {
+        "keys": "Tab",
+        "action": "Moves between the titles and into an open section's content. Disabled titles are passed over."
+      },
+      {
+        "keys": "Enter or Space",
+        "action": "Opens or closes the section."
+      }
+    ],
+    "announced": [
+      "The title, \"button\" and \"collapsed\" or \"expanded\"; on the web, also as a heading."
+    ],
+    "tests": []
+  },
+  "api": {
+    "props": [
+      {
+        "name": "items",
+        "type": "AccordionItem<Node>[]",
+        "required": true,
+        "description": "The sections, in order."
+      },
+      {
+        "name": "value",
+        "type": "string[]",
+        "required": false,
+        "description": "The values of the open sections, when the parent controls them. Any number can be open."
+      },
+      {
+        "name": "defaultValue",
+        "type": "string[]",
+        "default": "[]",
+        "required": false,
+        "description": "The open sections when it first shows, when the component keeps its own."
+      },
+      {
+        "name": "onValueChange",
+        "type": "(value: string[]) => void",
+        "required": false,
+        "description": "Called with the values of the open sections after one opens or closes."
+      },
+      {
+        "name": "headingLevel",
+        "type": "number",
+        "values": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "default": 3,
+        "required": false,
+        "description": "The titles' level in the page's outline, on the web."
+      }
+    ]
+  }
+}

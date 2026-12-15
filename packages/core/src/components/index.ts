@@ -44,3 +44,4 @@ export { dividerOrientations, type DividerOrientation, type DividerProps } from 
 export { avatarInitials, avatarShapes, avatarSizes, type AvatarProps, type AvatarShape, type AvatarSize } from './avatar.js';
 export { tagWords, type TagProps } from './tag.js';
 export { type EmptyStateProps } from './empty-state.js';
+export { type AccordionItem, type AccordionProps } from './accordion.js';

@@ -1,3 +1,4 @@
+export { Accordion, type AccordionProps } from './components/Accordion/Accordion.js';
 export { Alert, type AlertProps } from './components/Alert/Alert.js';
 export { Avatar, type AvatarProps } from './components/Avatar/Avatar.js';
 export { Badge, type BadgeProps } from './components/Badge/Badge.js';

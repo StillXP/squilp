@@ -1,0 +1,72 @@
+---
+title: Accordion
+description: Sections that open and close under their titles.
+---
+
+## Overview
+
+Accordion shows a list of titles; each opens to show its section under it (0115). Any number can be open at once. Status: Alpha on web, iOS and Android.
+
+```tsx
+import { Accordion, Text } from '@squilp/react'; // or '@squilp/react-native'
+
+<Accordion
+  items={[
+    { value: 'format', title: 'Format', content: <Text>Pool play on Saturday, then single elimination on Sunday.</Text> },
+    { value: 'scoring', title: 'Scoring', content: <Text>Best of three sets to 25, the third to 15. Win by two.</Text> },
+  ]}
+/>
+```
+
+## When to use
+
+- For details most people skip, such as an event's rules or refund policy.
+- On a phone, to keep a long page of sections short.
+- For views people switch between one at a time, use Tabs. For content everyone needs, show it.
+
+## Anatomy
+
+Each section is a title row, at least `size.target.min` tall, with a chevron that turns when it opens, and the content under it. Lines of `color.border.default` separate the sections.
+
+## Variants and states
+
+- **Open or closed,** controlled with `value` and `onValueChange`, or kept by the component from `defaultValue`.
+- **Disabled:** a section with `disabled` stays as it is, and its title is in `color.text.disabled`.
+- **Hover** underlines the title on the web. **Focus** shows the focus ring on the title row.
+
+## Platform notes
+
+- **Web:** each title is a heading at `headingLevel` (3 by default) holding a button. The chevron's turn stays still when people reduce motion.
+- **iOS and Android:** each title is a button; `headingLevel` is the web's.
+- Screenshots come with the Beta release.
+
+## Accessibility
+
+- **Role:** on the web, a heading holding a button with `aria-expanded` and `aria-controls`; the open section is a region named by its title. On iOS and Android, a button with its expanded state.
+- **Keyboard:** Tab moves between titles and into open content; Enter or Space opens or closes. Disabled titles are passed over.
+- **Announced:** the title, "button" and "collapsed" or "expanded".
+- **Test record:** not tested yet.
+
+## Tokens
+
+`color.border.default`, `color.border.focus`, `color.text.default`, `color.text.muted`, `color.text.disabled`, `border.width.thin`, `border.width.thick`, `size.target.min`, `space.inline.sm`, `space.inset.sm`, `space.inset.md`, `motion.duration.fast`, `motion.easing.standard`, and the `heading.xs` text style.
+
+## API
+
+| Prop | Values | Default | Notes |
+| --- | --- | --- | --- |
+| `items` | `{ value, title, content, disabled? }[]` | required | The sections, in order |
+| `value` | string[] | none | The open sections, when the parent controls them |
+| `defaultValue` | string[] | `[]` | The open sections at first |
+| `onValueChange` | `(value: string[]) => void` | none | Called after a section opens or closes |
+| `headingLevel` | 1 to 6 | 3 | Web only: the titles' level in the outline |
+
+## Do and don't
+
+- **Do** write short titles that say what is inside.
+- **Don't** hide what everyone must read, such as a deadline, in a closed section.
+- **Don't** nest an Accordion in another.
+
+## Changelog
+
+- First version, at Alpha.
