@@ -4,6 +4,7 @@ export { Avatar, type AvatarProps } from './components/Avatar/Avatar.js';
 export { Badge, type BadgeProps } from './components/Badge/Badge.js';
 export { Button, type ButtonProps } from './components/Button/Button.js';
 export { Card, type CardProps } from './components/Card/Card.js';
+export { List, type ListProps } from './components/List/List.js';
 export { Popover, type PopoverProps } from './components/Popover/Popover.js';
 export { useControllableState, type ControllableStateOptions } from './hooks/useControllableState.js';
 export { usePopoverTrigger, type PopoverTrigger } from './internal/popover-trigger.js';

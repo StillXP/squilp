@@ -1,0 +1,72 @@
+/*
+ * Rows between lines of border.width.thin in color.border.default (0116).
+ * A row is at least size.target.min tall; a row you can press shows
+ * color.background.subtle.hover on hover and the focus ring inside its edges.
+ */
+.list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.item + .item {
+  border-block-start: var(--squilp-border-width-thin) solid var(--squilp-color-border-default);
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: var(--squilp-space-inline-md);
+  box-sizing: border-box;
+  inline-size: 100%;
+  min-block-size: var(--squilp-size-target-min);
+  margin: 0;
+  padding-block: var(--squilp-space-inset-sm);
+  padding-inline: var(--squilp-space-inset-md);
+  border: 0;
+  background: none;
+  color: var(--squilp-color-text-default);
+  text-align: start;
+  text-decoration: none;
+}
+
+.pressable {
+  cursor: pointer;
+}
+
+.pressable:hover {
+  background-color: var(--squilp-color-background-subtle-hover);
+}
+
+.pressable:focus-visible {
+  outline: var(--squilp-border-width-thick) solid var(--squilp-color-border-focus);
+  outline-offset: calc(-1 * var(--squilp-border-width-thick));
+}
+
+.pressable:disabled {
+  color: var(--squilp-color-text-disabled);
+  background: none;
+  cursor: not-allowed;
+}
+
+.leading,
+.trailing {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+}
+
+.words {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-inline-size: 0;
+}
+
+.description {
+  color: var(--squilp-color-text-muted);
+}
+
+.pressable:disabled .description {
+  color: inherit;
+}
