@@ -1,0 +1,88 @@
+---
+title: Text area
+description: Several lines of text people write, with its label, help, count and error.
+---
+
+## Overview
+
+Text area takes text that can run to several lines: notes on a match, a message to a team, a description. It always shows its label, grows with the text, and with a limit shows how many characters are used (0094). Status: Alpha on web, iOS and Android.
+
+```tsx
+import { TextArea } from '@squilp/react'; // or '@squilp/react-native'
+
+<TextArea
+  label="Message to the team"
+  description="Sent as a text."
+  maxLength={160}
+  value={message}
+  onValueChange={setMessage}
+  error={messageError}
+  required
+/>
+```
+
+## When to use
+
+- For free text that can run to several lines. For one line, use Text field; to choose from a list, Select, Radio group or Combobox.
+- With a label that says what to write, and help in `description`.
+- With `maxLength` when there is a limit, so people see the count before they reach it.
+- With `rows` set to about the length you expect, as the field's size hints at how much to write.
+
+## Anatomy
+
+The label (`label-md`), an asterisk when required, the description (`body-sm`, muted), then the box with the text (`body-md`). Under the box, the error with the `error` icon and, at the end, the count.
+
+## Variants and states
+
+- **rows** and **maxRows:** it shows `rows` lines when empty (3) and grows with the text to `maxRows` (8), then scrolls. Set them equal for a field that never grows.
+- **maxLength:** a hard limit, with "86 of 500 characters" under the field. At the limit the count turns `color.text.danger`.
+- **Focus:** a `border.width.thick` outline in `color.border.focus` on the web; a thick `color.border.focus` border on iOS and Android.
+- **Error:** a thick `color.border.danger` border and the message in `color.text.danger`.
+- **Disabled:** the disabled background, border and text colors.
+
+## Platform notes
+
+- **Web:** a `label` and a `textarea`, with no resize handle. The description, count and error describe it. `name` sends the value with a form. The error sits in a polite live region, and a hidden live region says the characters left.
+- **iOS and Android:** a multi-line `TextInput` named by `label`. Its hint holds the error, the description, the count and "Required". The error and the characters left are announced.
+- Screenshots come with the Beta release.
+
+## Accessibility
+
+- **Role:** a multi-line text field, named by its visible label. Enter starts a new line and never submits a form.
+- **Announced:** the label, "required" when required and the value, then the description, the count and the error. The characters left once when 90% of the limit is used, and "Character limit reached" at the limit, never on every key.
+- **Keyboard:** Tab reaches the field.
+- **Test record:** not tested yet.
+
+## Tokens
+
+`color.text.default`, `color.text.muted`, `color.text.danger`, `color.text.disabled`, `color.background.raised`, `color.background.disabled`, `color.border.strong`, `color.border.focus`, `color.border.danger`, `color.border.disabled`, `border.width.thin`, `border.width.thick`, `radius.control`, `space.inset.sm`, `space.inset.md`, `space.inline.xs`, `space.inline.md`, `space.stack.xs`, `text.label.md`, `text.body.md` and `text.body.sm`.
+
+## API
+
+| Prop | Values | Default | Notes |
+| --- | --- | --- | --- |
+| `label` | string | Required | The visible label and the field's name |
+| `value` | string | None | When the parent controls the text |
+| `defaultValue` | string | `""` | When the field keeps its own |
+| `onValueChange` | function | None | Called with the new text |
+| `onBlur` | function | None | When the field loses focus |
+| `description` | string | None | Help under the label |
+| `error` | string | None | What is wrong and how to fix it |
+| `placeholder` | string | None | An example, never instructions |
+| `rows` | number | `3` | Lines when empty |
+| `maxRows` | number | `8` | Lines it grows to |
+| `maxLength` | number | None | Shows the count |
+| `required` | boolean | `false` | |
+| `disabled` | boolean | `false` | |
+| `name` | string | None | Web only |
+
+## Do and don't
+
+- **Do** show the limit with `maxLength` rather than an error after people submit.
+- **Do** size `rows` to the answer you expect: two lines for a short note, six for a message.
+- **Don't** use Text area for one line, such as a name.
+- **Don't** put instructions in the placeholder; they disappear as people type.
+
+## Changelog
+
+- First version, at Alpha.

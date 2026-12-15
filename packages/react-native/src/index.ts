@@ -10,6 +10,7 @@ export { Heading, type HeadingProps } from './components/Heading/Heading.js';
 export { Icon, type IconProps } from './components/Icon/Icon.js';
 export { IconButton, type IconButtonProps } from './components/IconButton/IconButton.js';
 export { Link, type LinkProps } from './components/Link/Link.js';
+export { TextArea, type TextAreaProps } from './components/TextArea/TextArea.js';
 export { TextField, type TextFieldProps } from './components/TextField/TextField.js';
 export { Stack, type StackProps } from './components/Stack/Stack.js';
 export { Text, type TextProps } from './components/Text/Text.js';

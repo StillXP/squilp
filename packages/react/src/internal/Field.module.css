@@ -1,0 +1,49 @@
+/*
+ * A label, an optional description, the box and the line under it, stacked
+ * (0093, 0094). The line under the box holds the error and, at its end, what a
+ * field adds, such as a count. The live region stays in the page while empty, so an error that appears is announced.
+ */
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--squilp-space-stack-xs);
+  inline-size: 100%;
+  min-inline-size: 0;
+}
+
+.label {
+  color: var(--squilp-color-text-default);
+}
+
+.required {
+  color: var(--squilp-color-text-danger);
+}
+
+.description {
+  margin: 0;
+  color: var(--squilp-color-text-muted);
+}
+
+.under {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--squilp-space-inline-md);
+}
+
+.message {
+  flex: 1;
+  min-inline-size: 0;
+}
+
+.error {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--squilp-space-inline-xs);
+  margin: 0;
+  color: var(--squilp-color-text-danger);
+}
+
+.error > :first-child {
+  flex-shrink: 0;
+  margin-block-start: var(--squilp-border-width-thick);
+}
