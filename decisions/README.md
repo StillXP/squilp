@@ -141,3 +141,4 @@ Squilp's architecture decision records, numbered and never deleted. A superseded
 | 0135 | [Publish the React packages](0135-publish-the-react-packages.md) | Accepted |
 | 0136 | [VolleyXP's screens are designed in Figma, then built in VolleyXP's repo](0136-volleyxp-screens-figma-first.md) | Accepted |
 | 0137 | [VolleyXP's product layer and the scorekeeper move to VolleyXP's repo](0137-volleyxp-code-moves-to-its-own-repo.md) | Accepted |
+| 0138 | [Run the eval set through Claude Code on a Claude plan](0138-evals-through-claude-code.md) | Accepted |
