@@ -13,7 +13,8 @@
     "lint": "eslint . --max-warnings 0",
     "version": "changeset version && pnpm install --lockfile-only",
     "test": "turbo run test && node --test \"lint/*.test.js\" \"evals/*.test.js\"",
-    "evals": "node evals/run.js"
+    "evals": "node evals/run.js",
+    "evals:claude-code": "node evals/run.js --claude-code"
   },
   "devDependencies": {
     "@anthropic-ai/sdk": "1.14.0",
