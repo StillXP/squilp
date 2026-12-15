@@ -1,0 +1,66 @@
+---
+title: Spinner
+description: A turning ring that says something is loading, when how long is unknown.
+---
+
+## Overview
+
+Spinner says something is loading when how long it will take is unknown (0102). Status: Alpha on web, iOS and Android.
+
+```tsx
+import { Spinner } from '@squilp/react'; // or '@squilp/react-native'
+
+<Spinner label="Loading standings" />
+```
+
+## When to use
+
+- For a wait of a second or more whose length is unknown, in the place where the content will appear.
+- With a label that says what is loading.
+- For a wait whose progress is known, use Progress bar. For a page whose layout is known, use Skeleton. For a button that started the wait, use Button's `loading`.
+
+## Anatomy
+
+One ring, open at the top, turning.
+
+## Variants and states
+
+- **Sizes:** Icon's, `sm`, `md` (default), `lg` and `xl`, from `size.icon`.
+- **Colors:** Icon's color roles; `accent` by default, `current` takes the color of the text around it.
+- **Reduced motion:** on the web it stands still, the open ring still reading as loading.
+
+## Platform notes
+
+- **Web:** the same ring as Button's loading state.
+- **iOS and Android:** the platform's activity indicator in Squilp's color. iOS draws two sizes: `sm` and `md` use the small one, `lg` and `xl` the large.
+- Screenshots come with the Beta release.
+
+## Accessibility
+
+- **Role:** a progress bar with no value, named by its label.
+- **Announced:** the label and "progress bar" when a screen reader reaches it. It does not announce itself when it appears.
+- **When loading ends,** say so in a live region of the page, such as `<p aria-live="polite">Standings loaded</p>`, and mark the loading area `aria-busy` while it fills.
+- **Keyboard:** not focusable.
+- **Test record:** not tested yet.
+
+## Tokens
+
+`color.text.accent`, `border.width.thick`, `radius.pill`, `size.icon.sm`, `size.icon.md`, `size.icon.lg`, `size.icon.xl`, `motion.duration.slow` and `motion.easing.standard`.
+
+## API
+
+| Prop | Values | Default | Notes |
+| --- | --- | --- | --- |
+| `label` | string | `Loading` | What is loading, for screen readers |
+| `size` | `sm`, `md`, `lg`, `xl` | `md` | From `size.icon` |
+| `color` | `current`, `default`, `muted`, `accent`, `danger`, `success`, `warning`, `info`, `live` | `accent` | |
+
+## Do and don't
+
+- **Do** say what is loading in the label.
+- **Do** put it where the content will appear.
+- **Don't** show a spinner for waits under a second; it flashes.
+
+## Changelog
+
+- First version, at Alpha.

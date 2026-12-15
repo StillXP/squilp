@@ -1,0 +1,107 @@
+{
+  "$schema": "../component.schema.json",
+  "name": "Spinner",
+  "code": "Spinner",
+  "category": "Feedback",
+  "summary": "A turning ring that says something is loading, when how long is unknown.",
+  "status": "alpha",
+  "platforms": {
+    "web": {
+      "supported": true
+    },
+    "ios": {
+      "supported": true
+    },
+    "android": {
+      "supported": true
+    }
+  },
+  "usage": {
+    "when": [
+      "For a wait of a second or more whose length is unknown, such as loading standings.",
+      "With a label that says what is loading, such as \"Loading standings\".",
+      "In the place where the content will appear, so people know where to look."
+    ],
+    "whenNot": [
+      {
+        "situation": "A wait whose progress is known, such as an upload.",
+        "instead": "Progress bar"
+      },
+      {
+        "situation": "A page whose layout is known before its content arrives.",
+        "instead": "Skeleton"
+      },
+      {
+        "situation": "A button that started the wait.",
+        "instead": "Button's loading"
+      }
+    ]
+  },
+  "tokens": [
+    "color.text.accent",
+    "border.width.thick",
+    "radius.pill",
+    "size.icon.sm",
+    "size.icon.md",
+    "size.icon.lg",
+    "size.icon.xl",
+    "motion.duration.slow",
+    "motion.easing.standard"
+  ],
+  "accessibility": {
+    "role": "A progress bar with no value, named by its label: a span on the web, the platform activity indicator in a view on iOS and Android.",
+    "keyboard": [
+      {
+        "keys": "Tab",
+        "action": "Passes over it: it is not focusable. Screen readers reach it as they read."
+      }
+    ],
+    "announced": [
+      "Its label and \"progress bar\", or \"busy\" on some screen readers.",
+      "When loading ends, the page says so in a live region, such as \"Standings loaded\"."
+    ],
+    "tests": []
+  },
+  "api": {
+    "props": [
+      {
+        "name": "label",
+        "type": "string",
+        "default": "Loading",
+        "required": false,
+        "description": "What is loading, for screen readers, such as \"Loading standings\"."
+      },
+      {
+        "name": "size",
+        "type": "string",
+        "values": [
+          "sm",
+          "md",
+          "lg",
+          "xl"
+        ],
+        "default": "md",
+        "required": false,
+        "description": "The size, from the size.icon tokens."
+      },
+      {
+        "name": "color",
+        "type": "string",
+        "values": [
+          "current",
+          "default",
+          "muted",
+          "accent",
+          "danger",
+          "success",
+          "warning",
+          "info",
+          "live"
+        ],
+        "default": "accent",
+        "required": false,
+        "description": "The color role. current takes the color of the text around it."
+      }
+    ]
+  }
+}

@@ -199,6 +199,11 @@ export const figmaProps = {
     disabled: { figma: 'disabled', property: 'disabled', status: 'Aligned', notes: 'Same name. Drawn with text.' },
     name: { figma: '(none)', figmaType: 'Not modelled', status: 'Code only', notes: 'Web only: the field\u2019s name in a form.' },
   },
+  Spinner: {
+    label: { figma: '(none)', figmaType: 'Write it in the handoff', status: 'Code only', notes: 'What is loading, for screen readers. Loading by default.' },
+    size: { figma: 'size', property: 'size', status: 'Aligned', notes: 'Same names and values, from size.icon.' },
+    color: { figma: '(ring fill)', figmaType: 'Change the ring\u2019s color variable', status: 'Differs', notes: 'Figma draws accent, the default; swap the ring\u2019s fill to another color.text variable.' },
+  },
   Select: {
     label: { figma: 'label', property: 'label', status: 'Aligned', notes: 'Same name. The visible label, which is also the name.' },
     options: { figma: '(none)', figmaType: 'Not modelled', status: 'Code only', notes: 'The list is the browser\u2019s or the phone\u2019s. Write the options in the handoff.' },
@@ -562,6 +567,14 @@ export function pages({ metadata, icons, lists, version }) {
       width: 320,
       sample: { label: 'Search teams', value: 'Spikers', placeholder: 'Team or club', description: 'Searches every division.' },
     },
+    {
+      ...base('Spinner'),
+      name: 'Spinner',
+      page: 'Spinner',
+      kind: 'spinner',
+      // md, the default, first, as Figma takes the first variant as the default.
+      variants: ((sizes) => [sizes.default, ...sizes.values.filter((size) => size !== sizes.default)])(prop('Spinner', 'size')).map((size) => ({ size })),
+    },
   ];
 }
 
@@ -715,7 +728,7 @@ async function inFigma(PAGE) {
   }
   // #end
 
-  // #kinds grid,text,heading,icon,stack,button,iconbutton,buttongroup,link,card,popover,textfield,textarea,select,combobox,checkbox,radiogroup,switch,slider,searchfield
+  // #kinds grid,text,heading,icon,stack,button,iconbutton,buttongroup,link,card,popover,textfield,textarea,select,combobox,checkbox,radiogroup,switch,slider,searchfield,spinner
   // The component pages of other components, for instances (Stack's samples).
   const setOn = async (pageName, setName) => {
     const other = figma.root.children.find((candidate) => candidate.name === pageName);
@@ -918,7 +931,7 @@ async function inFigma(PAGE) {
   };
   // #end
 
-  // #kinds stack,button,iconbutton,buttongroup,link,card,popover,textfield,textarea,select,combobox,checkbox,radiogroup,switch,slider,searchfield
+  // #kinds stack,button,iconbutton,buttongroup,link,card,popover,textfield,textarea,select,combobox,checkbox,radiogroup,switch,slider,searchfield,spinner
   // A grid with one row per value of the first properties (parts of them), for
   // sets whose variants differ in size so much that wrapping mixes the rows.
   const arrangeRows = (set, parts = 1) => {
@@ -1835,6 +1848,77 @@ async function inFigma(PAGE) {
         area.appendChild(row);
         row.appendChild(closed.createInstance());
         row.appendChild(opened.createInstance());
+      }),
+    );
+  }
+  // #end
+
+  // #kinds spinner
+  // Spinner: a ring of border/width/thick in color/text/accent, open at the
+  // top as the code's border is (0102), at each size/icon size. Figma draws it
+  // still; the code turns it.
+  if (PAGE.kind === 'spinner') {
+    column1.push(await docs());
+    const thick = resolved(variable('border/width/thick'));
+    const variantName = (entry) => `size=${entry.size}`;
+    const set = await upsertSet(
+      PAGE.name,
+      PAGE.variants.map((entry) => ({
+        name: variantName(entry),
+        build: async (component) => {
+          const length = resolved(variable(`size/icon/${entry.size}`));
+          component.layoutMode = 'NONE';
+          component.resize(length, length);
+          bind(component, ['width', 'height'], `size/icon/${entry.size}`);
+          component.fills = [];
+          component.clipsContent = false;
+          let ring = component.findChild((child) => child.type === 'ELLIPSE' && child.name === 'ring');
+          if (!ring) {
+            ring = figma.createEllipse();
+            ring.name = 'ring';
+            component.appendChild(ring);
+          }
+          ring.resize(length, length);
+          ring.x = 0;
+          ring.y = 0;
+          ring.constraints = { horizontal: 'SCALE', vertical: 'SCALE' };
+          // Angles run clockwise from the right: the gap is the top quarter.
+          ring.arcData = { startingAngle: -Math.PI / 4, endingAngle: (5 * Math.PI) / 4, innerRadius: (length - 2 * thick) / length };
+          ring.fills = [paint('color/text/accent')];
+          for (const extra of component.children.filter((node) => node !== ring)) extra.remove();
+        },
+      })),
+      page,
+      `${PAGE.docs.summary} Pick a size; write the label, what is loading, in the handoff. ${PAGE.docs.link}`,
+    );
+    arrangeRows(set, 1);
+    set.layoutMode = 'NONE';
+    // One row: the sizes side by side.
+    let x = 24;
+    for (const child of set.children) {
+      child.x = x;
+      child.y = 24;
+      x += child.width + 24;
+    }
+    set.resizeWithoutConstraints(x, 24 + Math.max(...set.children.map((child) => child.height)) + 24);
+    componentNode = set;
+    column1.push(set);
+    propsFrame = await props(set);
+    column1.push(
+      await prototype(async (area) => {
+        const card = figma.createAutoLayout('HORIZONTAL', { name: 'Loading standings' });
+        card.counterAxisAlignItems = 'CENTER';
+        bind(card, ['itemSpacing'], 'space/inline/sm');
+        card.fills = [];
+        card.appendChild(set.children.find((node) => node.name === variantName({ size: 'md' })).createInstance());
+        card.appendChild(await text('Loading standings', 'body/md', 'color/text/muted', 'words'));
+        area.appendChild(card);
+        const page = figma.createAutoLayout('VERTICAL', { name: 'Loading a page' });
+        page.counterAxisAlignItems = 'CENTER';
+        page.fills = [];
+        page.appendChild(set.children.find((node) => node.name === variantName({ size: 'xl' })).createInstance());
+        area.appendChild(page);
+        page.layoutSizingHorizontal = 'FILL';
       }),
     );
   }
@@ -3279,7 +3363,7 @@ async function inFigma(PAGE) {
   }
   // #end
 
-  // #kinds grid,text,heading,icon,stack,button,iconbutton,buttongroup,link,card,popover,textfield,textarea,select,combobox,checkbox,radiogroup,switch,slider,searchfield
+  // #kinds grid,text,heading,icon,stack,button,iconbutton,buttongroup,link,card,popover,textfield,textarea,select,combobox,checkbox,radiogroup,switch,slider,searchfield,spinner
   let y = 0;
   for (const node of column1) {
     node.x = 0;
@@ -3354,7 +3438,7 @@ export function pageScript(page) {
 export async function loadInputs() {
   const dir = new URL('../metadata/components/', import.meta.url);
   const metadata = {};
-  for (const file of ['button', 'button-group', 'grid', 'heading', 'icon', 'icon-button', 'link', 'card', 'checkbox', 'combobox', 'popover', 'radio-group', 'search-field', 'select', 'slider', 'stack', 'switch', 'text', 'text-area', 'text-field']) {
+  for (const file of ['button', 'button-group', 'grid', 'heading', 'icon', 'icon-button', 'link', 'card', 'checkbox', 'combobox', 'popover', 'radio-group', 'search-field', 'select', 'slider', 'spinner', 'stack', 'switch', 'text', 'text-area', 'text-field']) {
     const entry = JSON.parse(readFileSync(new URL(`${file}.json`, dir), 'utf8'));
     metadata[entry.code] = entry;
   }

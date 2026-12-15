@@ -19,6 +19,7 @@ export { Slider, type SliderProps } from './components/Slider/Slider.js';
 export { Switch, type SwitchProps } from './components/Switch/Switch.js';
 export { SearchField, type SearchFieldProps } from './components/SearchField/SearchField.js';
 export { Select, type SelectProps } from './components/Select/Select.js';
+export { Spinner, type SpinnerProps } from './components/Spinner/Spinner.js';
 export { Stack, type StackProps } from './components/Stack/Stack.js';
 export { Text, type TextProps } from './components/Text/Text.js';
 export { SquilpProvider, type ColorMode, type SquilpProviderProps } from './SquilpProvider.js';

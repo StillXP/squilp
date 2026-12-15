@@ -224,6 +224,18 @@ export default {
   metadata: { nestable: true },
 }`);
 
+  // Figma draws accent, the default color (0102); the label is written in the
+  // handoff.
+  add('Spinner.figma.js', 'Spinner', 'Spinner', `
+const size = instance.getEnum('size', { sm: 'sm', md: 'md', lg: 'lg', xl: 'xl' })
+
+export default {
+  example: figma.code\`<Spinner\${size === 'md' ? '' : \` size="\${size}"\`} label="Loading" />\`,
+  imports: [${JSON.stringify(IMPORT('Spinner'))}],
+  id: 'spinner',
+  metadata: { nestable: true },
+}`);
+
   // state and filled are Figma's alone (0101); showLabel off is hideLabel.
   // Figma's text becomes defaultValue when filled, or the placeholder.
   add('SearchField.figma.js', 'Search field', 'SearchField', `
