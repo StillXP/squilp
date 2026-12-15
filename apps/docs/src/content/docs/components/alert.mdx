@@ -1,0 +1,77 @@
+---
+title: Alert
+description: A message about the page or a task, such as "Match moved to court 3".
+---
+
+## Overview
+
+Alert shows a message that stays until it is dealt with or dismissed (0106). Status: Alpha on web, iOS and Android.
+
+```tsx
+import { Alert, Link } from '@squilp/react'; // or '@squilp/react-native'
+
+<Alert title="Match moved" action={<Link href="/schedule">See the schedule</Link>}>
+  Hawks against Owls now plays on court 3 at 7 pm.
+</Alert>
+
+{failed && (
+  <Alert tone="danger" title="Scores not sent" announce onDismiss={() => setFailed(false)}>
+    Check your connection and try again.
+  </Alert>
+)}
+```
+
+## When to use
+
+- For a message about the page or a task, at the top of what it is about.
+- With `announce` when it appears after the page loads.
+- For a brief confirmation, use Toast. For one field's error, use the field's `error`. For a decision, use Dialog.
+
+## Anatomy
+
+The tone's icon, a title, the message, an optional action, and an optional dismiss button, on a raised surface with an edge in the tone's color.
+
+## Variants and states
+
+- **Tones:** `info` (default), `success`, `warning` and `danger`.
+- **Title:** optional.
+- **Action:** one Button or Link under the message.
+- **Dismissible:** with `onDismiss`.
+
+## Platform notes
+
+- **Web:** with `announce`, a live region: role alert for warning and danger, role status for info and success.
+- **iOS and Android:** with `announce`, the title and message are announced when it appears.
+- Screenshots come with the Beta release.
+
+## Accessibility
+
+- **Announced:** only with `announce`, when it appears. An alert there from the start is read in order.
+- **Not color alone:** each tone has its icon.
+- **Keyboard:** Tab reaches the action and the dismiss button. After dismissing, move focus somewhere sensible, such as the heading above.
+- **Test record:** not tested yet.
+
+## Tokens
+
+`color.background.raised`, `color.border.default`, `color.text.default`, `color.background.info`, `color.text.info`, `color.background.success`, `color.text.success`, `color.background.warning`, `color.text.warning`, `color.background.danger`, `color.text.danger`, `border.width.thin`, `border.width.thick`, `radius.container`, `space.inset.md`, `space.inline.sm`, `space.inline.xs`, `space.stack.xs`, `size.icon.md`, `text.strong.md` and `text.body.md`.
+
+## API
+
+| Prop | Values | Default | Notes |
+| --- | --- | --- | --- |
+| `children` | node | required | The message |
+| `title` | string | none | |
+| `tone` | `info`, `success`, `warning`, `danger` | `info` | |
+| `announce` | boolean | `false` | For alerts that appear after load |
+| `action` | node | none | A Button or Link |
+| `onDismiss` | `() => void` | none | Shows the dismiss button |
+
+## Do and don't
+
+- **Do** say what happened and what to do next.
+- **Do** announce alerts that appear after an action.
+- **Don't** stack several alerts; combine them.
+
+## Changelog
+
+- First version, at Alpha.

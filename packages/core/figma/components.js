@@ -224,6 +224,14 @@ export const figmaProps = {
     lines: { figma: '(none)', figmaType: 'Write it in the handoff', status: 'Code only', notes: 'Figma draws three lines, the last shorter; resize or detach for others.' },
     size: { figma: '(none)', figmaType: 'Write it in the handoff', status: 'Code only', notes: 'Figma draws the xl circle, the default.' },
   },
+  Alert: {
+    children: { figma: 'message', property: 'message', status: 'Differs', notes: 'Figma calls the message message; code takes text or text with a Link.' },
+    title: { figma: 'title', property: 'title', status: 'Differs', notes: 'Shown when the Figma-only showTitle is on.' },
+    tone: { figma: 'tone', property: 'tone', status: 'Aligned', notes: 'Same names and values.' },
+    announce: { figma: '(none)', figmaType: 'Write it in the handoff', status: 'Code only', notes: 'Say whether the alert appears after the page loads.' },
+    action: { figma: '(none)', figmaType: 'Write it in the handoff', status: 'Code only', notes: 'Place a Button or Link under the message in the design.' },
+    onDismiss: { figma: 'showDismiss', property: 'showDismiss', status: 'Differs', notes: 'Figma shows the dismiss button; code shows it when onDismiss is given.' },
+  },
   Select: {
     label: { figma: 'label', property: 'label', status: 'Aligned', notes: 'Same name. The visible label, which is also the name.' },
     options: { figma: '(none)', figmaType: 'Not modelled', status: 'Code only', notes: 'The list is the browser\u2019s or the phone\u2019s. Write the options in the handoff.' },
@@ -621,6 +629,16 @@ export function pages({ metadata, icons, lists, version }) {
       variants: prop('Skeleton', 'shape').values.map((shape) => ({ shape })),
       width: 320,
     },
+    {
+      ...base('Alert'),
+      name: 'Alert',
+      page: 'Alert',
+      kind: 'alert',
+      variants: prop('Alert', 'tone').values.map((tone) => ({ tone })),
+      glyphs: { info: 'info', success: 'success', warning: 'warning', danger: 'error' },
+      width: 480,
+      sample: { title: 'Match moved', message: 'Hawks against Owls now plays on court 3 at 7 pm.' },
+    },
   ];
 }
 
@@ -774,7 +792,7 @@ async function inFigma(PAGE) {
   }
   // #end
 
-  // #kinds grid,text,heading,icon,stack,button,iconbutton,buttongroup,link,card,popover,textfield,textarea,select,combobox,checkbox,radiogroup,switch,slider,searchfield,spinner,progressbar,badge,skeleton
+  // #kinds grid,text,heading,icon,stack,button,iconbutton,buttongroup,link,card,popover,textfield,textarea,select,combobox,checkbox,radiogroup,switch,slider,searchfield,spinner,progressbar,badge,skeleton,alert
   // The component pages of other components, for instances (Stack's samples).
   const setOn = async (pageName, setName) => {
     const other = figma.root.children.find((candidate) => candidate.name === pageName);
@@ -977,7 +995,7 @@ async function inFigma(PAGE) {
   };
   // #end
 
-  // #kinds stack,button,iconbutton,buttongroup,link,card,popover,textfield,textarea,select,combobox,checkbox,radiogroup,switch,slider,searchfield,spinner,progressbar,badge,skeleton
+  // #kinds stack,button,iconbutton,buttongroup,link,card,popover,textfield,textarea,select,combobox,checkbox,radiogroup,switch,slider,searchfield,spinner,progressbar,badge,skeleton,alert
   // A grid with one row per value of the first properties (parts of them), for
   // sets whose variants differ in size so much that wrapping mixes the rows.
   const arrangeRows = (set, parts = 1) => {
@@ -1895,6 +1913,126 @@ async function inFigma(PAGE) {
         area.appendChild(row);
         row.appendChild(closed.createInstance());
         row.appendChild(opened.createInstance());
+      }),
+    );
+  }
+  // #end
+
+  // #kinds alert
+  // Alert: a raised surface with a thin color/border/default border and a
+  // thick start edge in the tone's color (0106), the tone's icon, the title
+  // and message, and a quiet close Icon button.
+  if (PAGE.kind === 'alert') {
+    column1.push(await docs());
+    const thick = resolved(variable('border/width/thick'));
+    const glyphs = {};
+    for (const [tone, name] of Object.entries(PAGE.glyphs)) glyphs[tone] = (await setOn('Icon', `Icons/${name}`)).defaultVariant;
+    const cross = (await setOn('Icon', 'Icons/close')).defaultVariant;
+    const iconButtons = await setOn('Icon button', 'Icon button');
+    const quiet = iconButtons.children.find((node) => node.name === 'variant=tertiary, size=sm, state=default, disabled=false, loading=false');
+    const words = async (parent, name, characters, style, color) => {
+      let node = parent.findChild((child) => child.type === 'TEXT' && child.name === name);
+      if (!node) node = await text(characters, style, color, name);
+      else node.componentPropertyReferences = {};
+      await node.setTextStyleIdAsync(textStyle(style).id);
+      node.fills = [paint(color)];
+      return node;
+    };
+    const variantName = (entry) => `tone=${entry.tone}`;
+    const set = await upsertSet(
+      PAGE.name,
+      PAGE.variants.map((entry) => ({
+        name: variantName(entry),
+        build: async (component) => {
+          component.layoutMode = 'HORIZONTAL';
+          component.resize(PAGE.width, component.height);
+          component.primaryAxisSizingMode = 'FIXED';
+          component.counterAxisSizingMode = 'AUTO';
+          component.counterAxisAlignItems = 'MIN';
+          pad(component, 'space/inset/md');
+          bind(component, ['itemSpacing'], 'space/inline/sm');
+          component.fills = [paint('color/background/raised')];
+          // No stroke at the start, where the edge stands: a stroke draws over it.
+          sideStroke(component, 'color/border/default', { Top: 'border/width/thin', Right: 'border/width/thin', Bottom: 'border/width/thin' });
+          corners(component, 'radius/container');
+          component.clipsContent = true;
+          let edge = component.findChild((child) => child.type === 'RECTANGLE' && child.name === 'edge');
+          if (!edge) {
+            edge = figma.createRectangle();
+            edge.name = 'edge';
+          }
+          edge.fills = [paint(`color/background/${entry.tone}`)];
+          let mark = component.findChild((child) => child.type === 'INSTANCE' && child.name === 'icon');
+          if (!mark) {
+            mark = glyphs[entry.tone].createInstance();
+            mark.name = 'icon';
+          }
+          bind(mark, ['width', 'height'], 'size/icon/md');
+          mark.findOne((node) => node.name === 'glyph').fills = [paint(`color/text/${entry.tone}`)];
+          let body = component.findChild((child) => child.type === 'FRAME' && child.name === 'body');
+          if (!body) body = figma.createAutoLayout('VERTICAL', { name: 'body' });
+          body.fills = [];
+          bind(body, ['itemSpacing'], 'space/stack/xs');
+          const title = await words(body, 'title', PAGE.sample.title, 'strong/md', 'color/text/default');
+          const message = await words(body, 'message', PAGE.sample.message, 'body/md', 'color/text/default');
+          [title, message].forEach((node, index) => body.insertChild(index, node));
+          for (const extra of body.children.filter((node) => node !== title && node !== message)) extra.remove();
+          let dismiss = component.findChild((child) => child.type === 'INSTANCE' && child.name === 'dismiss');
+          if (!dismiss) {
+            dismiss = quiet.createInstance();
+            dismiss.name = 'dismiss';
+          }
+          dismiss.setProperties({ [propertyKey(iconButtons, 'icon')]: cross.id });
+          const kept = [edge, mark, body, dismiss];
+          kept.forEach((node, index) => component.insertChild(index, node));
+          for (const extra of component.children.filter((node) => !kept.includes(node))) extra.remove();
+          body.layoutSizingHorizontal = 'FILL';
+          for (const node of [title, message]) {
+            node.layoutSizingHorizontal = 'FILL';
+            node.textAutoResize = 'HEIGHT';
+          }
+          edge.layoutPositioning = 'ABSOLUTE';
+          edge.resize(thick, component.height);
+          edge.x = 0;
+          edge.y = 0;
+          edge.constraints = { horizontal: 'MIN', vertical: 'STRETCH' };
+        },
+      })),
+      page,
+      `${PAGE.docs.summary} Pick a tone, write the title and message, and say in the handoff whether it is announced. ${PAGE.docs.link}`,
+    );
+    const ensure = (name, type, defaultValue) => {
+      const key = propertyKey(set, name);
+      if (key) {
+        set.editComponentProperty(key, { defaultValue });
+        return key;
+      }
+      return set.addComponentProperty(name, type, defaultValue);
+    };
+    const keys = {
+      title: ensure('title', 'TEXT', PAGE.sample.title),
+      showTitle: ensure('showTitle', 'BOOLEAN', true),
+      message: ensure('message', 'TEXT', PAGE.sample.message),
+      showDismiss: ensure('showDismiss', 'BOOLEAN', false),
+    };
+    for (const component of set.children) {
+      component.findOne((node) => node.name === 'title').componentPropertyReferences = { characters: keys.title, visible: keys.showTitle };
+      component.findOne((node) => node.name === 'message').componentPropertyReferences = { characters: keys.message };
+      component.findChild((node) => node.name === 'dismiss').componentPropertyReferences = { visible: keys.showDismiss };
+    }
+    arrangeRows(set, 1);
+    componentNode = set;
+    column1.push(set);
+    propsFrame = await props(set);
+    const find = (tone) => set.children.find((node) => node.name === variantName({ tone }));
+    column1.push(
+      await prototype(async (area) => {
+        const saved = find('success').createInstance();
+        saved.setProperties({ [keys.title]: 'Roster saved', [keys.message]: 'Twelve players are on the Hawks roster.', [keys.showDismiss]: true });
+        area.appendChild(saved);
+        const failed = find('danger').createInstance();
+        failed.setProperties({ [keys.title]: 'Scores not sent', [keys.message]: 'Check your connection and try again.' });
+        area.appendChild(failed);
       }),
     );
   }
@@ -3715,7 +3853,7 @@ async function inFigma(PAGE) {
   }
   // #end
 
-  // #kinds grid,text,heading,icon,stack,button,iconbutton,buttongroup,link,card,popover,textfield,textarea,select,combobox,checkbox,radiogroup,switch,slider,searchfield,spinner,progressbar,badge,skeleton
+  // #kinds grid,text,heading,icon,stack,button,iconbutton,buttongroup,link,card,popover,textfield,textarea,select,combobox,checkbox,radiogroup,switch,slider,searchfield,spinner,progressbar,badge,skeleton,alert
   let y = 0;
   for (const node of column1) {
     node.x = 0;
@@ -3790,7 +3928,7 @@ export function pageScript(page) {
 export async function loadInputs() {
   const dir = new URL('../metadata/components/', import.meta.url);
   const metadata = {};
-  for (const file of ['badge', 'button', 'button-group', 'grid', 'heading', 'icon', 'icon-button', 'link', 'card', 'checkbox', 'combobox', 'popover', 'progress-bar', 'radio-group', 'search-field', 'select', 'skeleton', 'slider', 'spinner', 'stack', 'switch', 'text', 'text-area', 'text-field']) {
+  for (const file of ['alert', 'badge', 'button', 'button-group', 'grid', 'heading', 'icon', 'icon-button', 'link', 'card', 'checkbox', 'combobox', 'popover', 'progress-bar', 'radio-group', 'search-field', 'select', 'skeleton', 'slider', 'spinner', 'stack', 'switch', 'text', 'text-area', 'text-field']) {
     const entry = JSON.parse(readFileSync(new URL(`${file}.json`, dir), 'utf8'));
     metadata[entry.code] = entry;
   }

@@ -35,3 +35,4 @@ export { spinnerColors, spinnerSizes, spinnerWords, type SpinnerProps } from './
 export { progressText, type ProgressBarProps } from './progress-bar.js';
 export { badgeIcons, badgeSizes, badgeTones, badgeVariants, type BadgeProps, type BadgeSize, type BadgeTone, type BadgeVariant } from './badge.js';
 export { skeletonShapes, type SkeletonProps, type SkeletonShape } from './skeleton.js';
+export { alertIcons, alertInterrupts, alertTones, alertWords, type AlertProps, type AlertTone } from './alert.js';
