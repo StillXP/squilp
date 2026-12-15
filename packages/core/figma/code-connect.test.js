@@ -76,3 +76,21 @@ test('Button leaves out its defaults, and reads an icon only when its toggle is 
   );
   assert.equal(render('Button.figma.js', { ...base, disabled: 'true', showIconEnd: true }, glyph).example, '<Button iconEnd="add" disabled>Save score</Button>');
 });
+
+test('Data table reads its columns from the header cells, or a stacked card’s labels', () => {
+  const body = files['DataTable.figma.js'].replace("import figma from 'figma'", '').replace('export default', 'return');
+  const run = (layout, layers) => {
+    const instance = {
+      getString: () => 'Pool A',
+      getBoolean: () => true,
+      getEnum: (name, mapping) => mapping[name === 'layout' ? layout : 'false'],
+      // path never matches a layer inside a nested instance, as in Figma.
+      findLayers: (match, { path } = {}) => layers.filter((layer) => match(layer) && (!path || layer.path?.join() === path.join())),
+    };
+    const code = (strings, ...parts) => strings.reduce((text, string, index) => text + string + (parts[index] ?? ''), '');
+    return new Function('figma', body)({ code, selectedInstance: instance }).example;
+  };
+  const text = (name, textContent, path) => ({ type: 'TEXT', name, textContent, path });
+  assert.match(run('table', [text('header', 'Team'), text('header', 'Won')]), /key: 'team', header: 'Team', rowHeader: true \},\n {4}\{ key: 'won', header: 'Won'/);
+  assert.match(run('stacked', [text('label', 'Won', ['row 1']), text('label', 'Won', ['row 2'])]), /key: 'name'[^\n]*\n {4}\{ key: 'won'[^\n]*\n {2}\]\}/);
+});

@@ -117,3 +117,14 @@ test('Button has every state for each variant and size, with disabled and loadin
   assert.equal(variants.find((entry) => entry.variant === 'tertiary' && entry.disabled).background, null);
   assert.ok(variants.filter((entry) => entry.disabled).every((entry) => entry.text === 'disabled'));
 });
+
+test('a slot with a show property keeps its own link, so Figma keeps it a slot', () => {
+  for (const [name, slots] of Object.entries({ Card: ['media'], List: ['leading', 'trailing'] })) {
+    const script = pageScript(byName[name]);
+    assert.match(script, /componentPropertyReferences = \{ slotContentId: first, visible \}/, name);
+    for (const slot of slots) {
+      assert.match(script, new RegExp(`linkSlot\\(set, '${slot}', `), slot);
+      assert.doesNotMatch(script, new RegExp(`=== '${slot}'\\)\\.componentPropertyReferences = \\{ visible`), slot);
+    }
+  }
+});
