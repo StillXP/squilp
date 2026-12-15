@@ -42,3 +42,19 @@ export { ToastProvider, useToast, type ToastProviderProps } from './components/T
 export { Tooltip, type TooltipProps } from './components/Tooltip/Tooltip.js';
 export { TopAppBar, type TopAppBarProps } from './components/TopAppBar/TopAppBar.js';
 export { ButtonGroup, type ButtonGroupProps } from './components/ButtonGroup/ButtonGroup.js';
+
+// Types named in the components' props, from @squilp/core, so code imports them from here.
+export type {
+  AccordionItem,
+  BottomNavigationItem,
+  BreadcrumbItem,
+  DataTableColumn,
+  DataTableSort,
+  ListItem,
+  MenuItem,
+  NavigationItem,
+  RadioOption,
+  SelectOption,
+  TabItem,
+  TopAppBarAction,
+} from '@squilp/core';
