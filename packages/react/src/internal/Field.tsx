@@ -14,6 +14,8 @@ interface FieldProps {
   description?: string;
   error?: string;
   required?: boolean;
+  /** Hides the label from sight; screen readers still say it (0101). */
+  hideLabel?: boolean;
   /** The box with the input. */
   children: ReactNode;
   /** Shown at the end of the line under the box, such as Text area's count. */
@@ -23,11 +25,11 @@ interface FieldProps {
 // The label, description and error every input shares (0093, 0094). The label
 // is a real <label>; the asterisk is hidden, as screen readers say "required".
 // The error sits in a polite live region, so it is announced when it appears.
-export function Field({ id, label, description, error, required = false, children, end }: FieldProps) {
+export function Field({ id, label, description, error, required = false, hideLabel = false, children, end }: FieldProps) {
   const ids = fieldIds(id);
   return (
     <div className={styles.field}>
-      <label htmlFor={ids.input} className={cx(textStyles['label-md'], styles.label)}>
+      <label htmlFor={ids.input} className={cx(textStyles['label-md'], styles.label, hideLabel && styles.hidden)}>
         {label}
         {required && (
           <span className={styles.required} aria-hidden="true">

@@ -30,3 +30,4 @@ export { checkboxWords, type CheckboxProps } from './checkbox.js';
 export { radioGroupDirections, radioGroupWords, type RadioGroupDirection, type RadioGroupProps, type RadioOption } from './radio-group.js';
 export { type SwitchProps } from './switch.js';
 export { sliderValue, type SliderProps } from './slider.js';
+export { searchFieldWords, type SearchFieldProps } from './search-field.js';

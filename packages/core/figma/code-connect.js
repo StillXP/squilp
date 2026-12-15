@@ -224,6 +224,25 @@ export default {
   metadata: { nestable: true },
 }`);
 
+  // state and filled are Figma's alone (0101); showLabel off is hideLabel.
+  // Figma's text becomes defaultValue when filled, or the placeholder.
+  add('SearchField.figma.js', 'Search field', 'SearchField', `
+const label = instance.getString('label')
+const size = instance.getEnum('size', { sm: 'sm', md: 'md', lg: 'lg' })
+const filled = instance.getEnum('filled', { true: true, false: false })
+const disabled = instance.getEnum('disabled', { true: true, false: false })
+const hideLabel = !instance.getBoolean('showLabel')
+const description = instance.getBoolean('showDescription') ? instance.getString('description') : undefined
+const words = filled ? instance.getString('value') : instance.getString('placeholder')
+const text = (name, value) => (value ? \` \${name}="\${value}"\` : '')
+
+export default {
+  example: figma.code\`<SearchField label="\${label}"\${hideLabel ? ' hideLabel' : ''}\${text(filled ? 'defaultValue' : 'placeholder', words)}\${size === 'md' ? '' : \` size="\${size}"\`}\${text('description', description)}\${disabled ? ' disabled' : ''} onSearch={search} />\`,
+  imports: [${JSON.stringify(IMPORT('SearchField'))}],
+  id: 'search-field',
+  metadata: { nestable: true },
+}`);
+
   // state is Figma's alone (0100). Figma's value is the shown words; when it
   // is a plain number it becomes defaultValue, and min, max and step are
   // written in the handoff.

@@ -20,6 +20,8 @@ interface FieldProps {
   description?: string;
   error?: string;
   required?: boolean;
+  /** Leaves the label out of sight; the input still carries it as its name (0101). */
+  hideLabel?: boolean;
   /** The box with the input. */
   children: ReactNode;
   /** Shown at the end of the line under the box, such as Text area's count. */
@@ -30,7 +32,7 @@ interface FieldProps {
 // Native has no label element, so these are hidden from screen readers and the
 // input carries them: the label as its name, the rest in its hint. An error
 // that appears is announced, as the web's live region does.
-export function Field({ label, description, error, required = false, children, end }: FieldProps) {
+export function Field({ label, description, error, required = false, hideLabel = false, children, end }: FieldProps) {
   const colors = useColors();
 
   useEffect(() => {
@@ -39,10 +41,12 @@ export function Field({ label, description, error, required = false, children, e
 
   return (
     <View style={{ gap: theme.space.stack.xs, alignSelf: 'stretch' }}>
-      <NativeText style={[theme.text.label.md, { color: colors.textDefault }]} aria-hidden>
-        {label}
-        {required && <NativeText style={{ color: colors.textDanger }}>{' *'}</NativeText>}
-      </NativeText>
+      {!hideLabel && (
+        <NativeText style={[theme.text.label.md, { color: colors.textDefault }]} aria-hidden>
+          {label}
+          {required && <NativeText style={{ color: colors.textDanger }}>{' *'}</NativeText>}
+        </NativeText>
+      )}
       {description && (
         <NativeText style={[theme.text.body.sm, { color: colors.textMuted }]} aria-hidden>
           {description}
