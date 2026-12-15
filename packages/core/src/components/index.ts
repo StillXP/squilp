@@ -46,3 +46,4 @@ export { tagWords, type TagProps } from './tag.js';
 export { type EmptyStateProps } from './empty-state.js';
 export { type AccordionItem, type AccordionProps } from './accordion.js';
 export { type ListItem, type ListProps } from './list.js';
+export { type TabItem, type TabsProps } from './tabs.js';

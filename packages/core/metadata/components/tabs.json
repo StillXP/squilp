@@ -1,0 +1,112 @@
+{
+  "$schema": "../component.schema.json",
+  "name": "Tabs",
+  "code": "Tabs",
+  "category": "Navigation",
+  "summary": "Views of one place, one at a time, such as a schedule by day.",
+  "status": "alpha",
+  "platforms": {
+    "web": {
+      "supported": true
+    },
+    "ios": {
+      "supported": true
+    },
+    "android": {
+      "supported": true
+    }
+  },
+  "usage": {
+    "when": [
+      "For two to six views of the same thing, such as a schedule by day or by court.",
+      "When people switch between the views and compare them."
+    ],
+    "whenNot": [
+      {
+        "situation": "Moving between the app's main places.",
+        "instead": "Bottom navigation or Side navigation"
+      },
+      {
+        "situation": "Sections people read one after another.",
+        "instead": "Accordion, or Headings"
+      }
+    ]
+  },
+  "tokens": [
+    "color.border.default",
+    "color.border.accent",
+    "color.border.focus",
+    "color.text.default",
+    "color.text.muted",
+    "color.text.accent",
+    "color.text.disabled",
+    "border.width.thin",
+    "border.width.thick",
+    "size.target.min",
+    "space.inset.md",
+    "space.stack.md",
+    "text.label.md"
+  ],
+  "accessibility": {
+    "role": "A tablist, named by label, of tabs that say whether they are selected, each controlling a tabpanel named by the tab.",
+    "keyboard": [
+      {
+        "keys": "Tab",
+        "action": "Moves to the selected tab, then into its panel. The row of tabs is one tab stop."
+      },
+      {
+        "keys": "Left and Right arrows",
+        "action": "Move to the previous or next tab and select it, wrapping at the ends. Disabled tabs are passed over."
+      },
+      {
+        "keys": "Home and End",
+        "action": "Move to the first or last tab and select it."
+      }
+    ],
+    "announced": [
+      "The tab's label, \"tab\", whether it is selected, and its place, such as 2 of 4."
+    ],
+    "tests": []
+  },
+  "api": {
+    "props": [
+      {
+        "name": "items",
+        "type": "TabItem<Node>[]",
+        "required": true,
+        "description": "The tabs, in order."
+      },
+      {
+        "name": "value",
+        "type": "string",
+        "required": false,
+        "description": "The selected tab, when the parent controls it."
+      },
+      {
+        "name": "defaultValue",
+        "type": "string",
+        "required": false,
+        "description": "The tab selected when it first shows, when the component keeps its own. The first tab that is not disabled when left out."
+      },
+      {
+        "name": "onValueChange",
+        "type": "(value: string) => void",
+        "required": false,
+        "description": "Called with the tab's value after one is selected."
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "required": false,
+        "description": "Names the row of tabs for screen readers, such as \"Days\"."
+      },
+      {
+        "name": "fitted",
+        "type": "boolean",
+        "default": false,
+        "required": false,
+        "description": "Shares the width equally between the tabs, for two to four tabs on a phone."
+      }
+    ]
+  }
+}
