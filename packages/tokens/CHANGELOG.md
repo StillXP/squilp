@@ -1,5 +1,15 @@
 # @squilp/tokens
 
+## 0.2.0
+
+### Minor Changes
+
+- 683553a: Add color.border.success, the border for a positive state such as a winner's path, and size.overlay.md, the width of dialogs such as a match's details (0088).
+- d8f96db: Add size.card.sm, the fixed width of cards in columns, such as a bracket's matches (0090).
+- 518005d: Add Dialog's shared props and metadata, and the `color.background.scrim` token with its `color.shade` primitives (0109).
+- 1ddc244: Add size.overlay.sm, the widest small overlays such as popovers grow (0083).
+- 8086fb4: Add the strong text styles, text.strong.md and text.strong.sm: bold at body-md's and caption's sizes, for words that must stand out (0091).
+
 ## 0.1.7
 
 ### Patch Changes
