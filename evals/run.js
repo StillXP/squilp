@@ -12,7 +12,7 @@ import { closeGraders, grade } from './grade.js';
 import { tasks } from './tasks.js';
 
 // Runs the eval set (0133): each task goes to Claude with the Squilp MCP
-// server's tools, and its answer is graded by code. Runs on release, or by hand:
+// server's tools, and its answer is graded by code. Runs by hand (0141):
 //   pnpm build && pnpm evals            (all tasks, through the API: costs money)
 //   pnpm evals standings team-form      (some)
 //   pnpm evals:claude-code [tasks]      (through Claude Code on your plan, 0138)
