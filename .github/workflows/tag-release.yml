@@ -40,15 +40,25 @@ jobs:
               echo "::error::$tag is not live on npm. Approve it there first."
               exit 1
             fi
-            if gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/$tag" >/dev/null 2>&1; then
-              echo "$tag is already tagged."
+            # The release comes last, so a tag without one is a run that stopped halfway.
+            if gh release view "$tag" >/dev/null 2>&1; then
+              echo "$tag is already released."
               continue
             fi
             # The commit that set this version: the release pull request.
             sha="$(git log -1 --format=%H -S"\"version\": \"$version\"" -- "$dir/package.json")"
-            gh api "repos/$GITHUB_REPOSITORY/git/refs" -f ref="refs/tags/$tag" -f sha="$sha" >/dev/null
+            if ! gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/$tag" >/dev/null 2>&1; then
+              gh api "repos/$GITHUB_REPOSITORY/git/refs" -f ref="refs/tags/$tag" -f sha="$sha" >/dev/null
+            fi
             # The release notes are this version's section of the changelog.
             awk -v v="## $version" '$0 == v { on = 1; next } /^## / && on { exit } on' "$dir/CHANGELOG.md" > notes.md
-            gh release create "$tag" --verify-tag --title "$tag" --notes-file notes.md
+            # GitHub can take a moment to find a tag it has just made.
+            for attempt in 1 2 3 4 5; do
+              if gh release create "$tag" --verify-tag --title "$tag" --notes-file notes.md; then
+                break
+              fi
+              if [ "$attempt" = 5 ]; then exit 1; fi
+              sleep 5
+            done
             echo "Tagged and released $tag at $sha."
           done
