@@ -1,5 +1,13 @@
 # @squilp/react-native
 
+## 0.2.1
+
+### Patch Changes
+
+- Updated dependencies [4c7ed96]
+  - @squilp/core@0.2.1
+  - @squilp/tokens@0.2.1
+
 ## 0.2.0
 
 ### Minor Changes
