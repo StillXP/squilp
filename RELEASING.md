@@ -11,6 +11,8 @@ Before merging it, bring the Figma library up to date, so the library and the pa
 1. Run the Figma page scripts on the library, in the order in `packages/core/figma/README.md`, then `pnpm --filter @squilp/core figma:connect`.
 2. Publish the library from Figma's Assets panel.
 
+Also run the agent evals on your Claude plan, `pnpm build` then `pnpm evals:claude-code`, and read the report if fewer than 9 of 10 pass (0138, 0141).
+
 ## Every release
 
 1. Pull requests that change a published package carry a changeset. GitHub Actions collects them in a pull request called "chore: release".

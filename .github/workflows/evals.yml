@@ -1,12 +1,9 @@
 name: Agent evals
 
 # The eval set (0133): ten screens built by Claude with the Squilp MCP server,
-# graded by code. It runs after each release is tagged, and by hand before
-# approving a release on npm. It costs money, so it never runs on pull requests.
+# graded by code. It costs money, so it runs only by hand (0141). Before a
+# release, pnpm evals:claude-code runs the same set on a Claude plan (0138).
 on:
-  workflow_run:
-    workflows: [Tag release]
-    types: [completed]
   workflow_dispatch:
 
 permissions:
@@ -15,7 +12,6 @@ permissions:
 jobs:
   evals:
     name: Run the eval set
-    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:

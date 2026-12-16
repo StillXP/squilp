@@ -27,7 +27,7 @@ pnpm evals standings team-form # some tasks
 
 It prints a pass or fail for each task, with the first problems found, and writes everything, including each answer's code and its tokens, to `evals/.out/report.json`. It fails when fewer than 90% of tasks pass; set `EVAL_MIN_PASS` to change that.
 
-In GitHub the API runner runs after each release is tagged, and by hand from the Actions tab (Agent evals, Run workflow). It needs the `ANTHROPIC_API_KEY` secret.
+In GitHub the API runner runs only by hand, from the Actions tab (Agent evals, Run workflow; 0141). It needs the `ANTHROPIC_API_KEY` secret.
 
 ## How it works
 
