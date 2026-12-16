@@ -4,7 +4,7 @@
   "code": "Alert",
   "category": "Feedback",
   "summary": "A message about the page or a task, such as \"Match moved to court 3\".",
-  "status": "alpha",
+  "status": "beta",
   "platforms": {
     "web": {
       "supported": true
@@ -77,7 +77,27 @@
       "Its icon says the tone, so no meaning rests on the edge color alone.",
       "The dismiss button as \"Dismiss, button\"."
     ],
-    "tests": []
+    "tests": [
+      {
+        "date": "2026-12-16",
+        "platform": "web",
+        "technology": "VoiceOver with Safari on iOS, and NVDA with Chrome on Windows",
+        "tester": "StillXP",
+        "notes": "macOS VoiceOver is not tested yet (0024)."
+      },
+      {
+        "date": "2026-12-16",
+        "platform": "ios",
+        "technology": "VoiceOver",
+        "tester": "StillXP"
+      },
+      {
+        "date": "2026-12-16",
+        "platform": "android",
+        "technology": "TalkBack and Accessibility Scanner",
+        "tester": "StillXP"
+      }
+    ]
   },
   "api": {
     "props": [

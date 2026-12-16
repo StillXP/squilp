@@ -5,7 +5,7 @@ description: One choice from two to five options, all shown, such as a division 
 
 ## Overview
 
-Radio group asks one question and shows every answer, so people can compare them before choosing one (0098). Status: Alpha on web, iOS and Android.
+Radio group asks one question and shows every answer, so people can compare them before choosing one (0098). Status: Beta on web, iOS and Android.
 
 ```tsx
 import { RadioGroup } from '@squilp/react'; // or '@squilp/react-native'
@@ -53,7 +53,7 @@ The label (`label-md`) and an asterisk when required, the description (`body-sm`
 - **Role:** a radio group named by its label, holding radios named by their labels.
 - **Announced:** the group's label, "radio group", and "required" when required, with its description and error; then each option's label, "radio button", whether it is selected and its place, such as "2 of 3". An option's description is read after it. An error that appears is announced.
 - **Keyboard (web):** Tab moves into the group, onto the chosen option or the first; arrow keys move between options and choose; Tab leaves the group.
-- **Test record:** not tested yet.
+- **Test record:** tested on 2026-12-16 by StillXP with VoiceOver and Safari on iOS and NVDA with Chrome on the web, VoiceOver on iOS, and TalkBack and Accessibility Scanner on Android. macOS VoiceOver is not tested yet (0024).
 
 ## Tokens
 
@@ -83,4 +83,5 @@ The label (`label-md`) and an asterisk when required, the description (`body-sm`
 
 ## Changelog
 
+- At Beta, after screen reader, keyboard and text scaling tests on web, iOS and Android, with its Figma component and Code Connect template.
 - First version, at Alpha.

@@ -5,7 +5,7 @@ description: The app's main places along the bottom of a phone screen, each an i
 
 ## Overview
 
-Bottom navigation is a tab bar of the app's three to five main places, along the bottom of a phone screen (0123). Status: Alpha on iOS and Android. It is not on the web, where pages use Side navigation, or a Top app bar's menu on a phone.
+Bottom navigation is a tab bar of the app's three to five main places, along the bottom of a phone screen (0123). Status: Beta on iOS and Android. It is not on the web, where pages use Side navigation, or a Top app bar's menu on a phone.
 
 ```tsx
 import { BottomNavigation } from '@squilp/react-native';
@@ -48,7 +48,7 @@ Places of equal width on `color.background.page`, below a `border.width.thin` li
 - **Role:** a tab bar named by `label` ("Main" by default). Each place is a tab named by its label, and the current one is selected.
 - **Keyboard and screen readers:** Tab or swiping moves through the places. Enter or a double tap goes to one.
 - **Announced:** each place as "Events, tab, 1 of 3", the current one as selected.
-- **Test record:** not tested yet.
+- **Test record:** tested on 2026-12-16 by StillXP with VoiceOver on iOS and TalkBack and Accessibility Scanner on Android.
 
 ## Tokens
 
@@ -70,4 +70,5 @@ Places of equal width on `color.background.page`, below a `border.width.thin` li
 
 ## Changelog
 
+- At Beta, after screen reader, keyboard and text scaling tests on iOS and Android, with its Figma component and Code Connect template.
 - First version, at Alpha.

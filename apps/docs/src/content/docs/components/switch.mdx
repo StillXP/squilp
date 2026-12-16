@@ -5,7 +5,7 @@ description: A setting people turn on or off, which takes effect at once.
 
 ## Overview
 
-Switch turns a setting on or off the moment it is pressed, such as showing scores live (0099). Status: Alpha on web, iOS and Android.
+Switch turns a setting on or off the moment it is pressed, such as showing scores live (0099). Status: Beta on web, iOS and Android.
 
 ```tsx
 import { Switch } from '@squilp/react'; // or '@squilp/react-native'
@@ -41,7 +41,7 @@ The label (`body-md`) and, under it, the description (`body-sm`, muted). The swi
 - **Announced:** the label, "switch", and "on" or "off", then the description.
 - **Keyboard (web):** Tab moves to it; Space turns it on or off.
 - **Motion:** the thumb slides with `motion.duration.fast`, and jumps when people reduce motion.
-- **Test record:** not tested yet.
+- **Test record:** tested on 2026-12-16 by StillXP with VoiceOver and Safari on iOS and NVDA with Chrome on the web, VoiceOver on iOS, and TalkBack and Accessibility Scanner on Android. macOS VoiceOver is not tested yet (0024).
 
 ## Tokens
 
@@ -66,4 +66,5 @@ The label (`body-md`) and, under it, the description (`body-sm`, muted). The swi
 
 ## Changelog
 
+- At Beta, after screen reader, keyboard and text scaling tests on web, iOS and Android, with its Figma component and Code Connect template.
 - First version, at Alpha.

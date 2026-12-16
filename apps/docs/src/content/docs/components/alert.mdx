@@ -5,7 +5,7 @@ description: A message about the page or a task, such as "Match moved to court 3
 
 ## Overview
 
-Alert shows a message that stays until it is dealt with or dismissed (0106). Status: Alpha on web, iOS and Android.
+Alert shows a message that stays until it is dealt with or dismissed (0106). Status: Beta on web, iOS and Android.
 
 ```tsx
 import { Alert, Link } from '@squilp/react'; // or '@squilp/react-native'
@@ -49,7 +49,7 @@ The tone's icon, a title, the message, an optional action, and an optional dismi
 - **Announced:** only with `announce`, when it appears. An alert there from the start is read in order.
 - **Not color alone:** each tone has its icon.
 - **Keyboard:** Tab reaches the action and the dismiss button. After dismissing, move focus somewhere sensible, such as the heading above.
-- **Test record:** not tested yet.
+- **Test record:** tested on 2026-12-16 by StillXP with VoiceOver and Safari on iOS and NVDA with Chrome on the web, VoiceOver on iOS, and TalkBack and Accessibility Scanner on Android. macOS VoiceOver is not tested yet (0024).
 
 ## Tokens
 
@@ -74,4 +74,5 @@ The tone's icon, a title, the message, an optional action, and an optional dismi
 
 ## Changelog
 
+- At Beta, after screen reader, keyboard and text scaling tests on web, iOS and Android, with its Figma component and Code Connect template.
 - First version, at Alpha.

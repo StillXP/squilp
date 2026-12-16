@@ -5,7 +5,7 @@ description: A bar that fills as a wait with known progress goes on, such as upl
 
 ## Overview
 
-Progress bar shows how far along a wait with known progress is (0103). Status: Alpha on web, iOS and Android.
+Progress bar shows how far along a wait with known progress is (0103). Status: Beta on web, iOS and Android.
 
 ```tsx
 import { ProgressBar } from '@squilp/react'; // or '@squilp/react-native'
@@ -43,7 +43,7 @@ The label and the value on one row, an optional description, then the bar.
 - **Announced:** the label, "progress bar" and the value in `formatValue`'s words or as a percentage, then the description.
 - **Changes are not announced** as the value moves. When the work ends, say so in a live region of the page.
 - **Keyboard:** not focusable.
-- **Test record:** not tested yet.
+- **Test record:** tested on 2026-12-16 by StillXP with VoiceOver and Safari on iOS and NVDA with Chrome on the web, VoiceOver on iOS, and TalkBack and Accessibility Scanner on Android. macOS VoiceOver is not tested yet (0024).
 
 ## Tokens
 
@@ -67,4 +67,5 @@ The label and the value on one row, an optional description, then the bar.
 
 ## Changelog
 
+- At Beta, after screen reader, keyboard and text scaling tests on web, iOS and Android, with its Figma component and Code Connect template.
 - First version, at Alpha.

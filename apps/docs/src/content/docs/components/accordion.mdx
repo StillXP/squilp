@@ -5,7 +5,7 @@ description: Sections that open and close under their titles.
 
 ## Overview
 
-Accordion shows a list of titles; each opens to show its section under it (0115). Any number can be open at once. Status: Alpha on web, iOS and Android.
+Accordion shows a list of titles; each opens to show its section under it (0115). Any number can be open at once. Status: Beta on web, iOS and Android.
 
 ```tsx
 import { Accordion, Text } from '@squilp/react'; // or '@squilp/react-native'
@@ -45,7 +45,7 @@ Each section is a title row, at least `size.target.min` tall, with a chevron tha
 - **Role:** on the web, a heading holding a button with `aria-expanded` and `aria-controls`; the open section is a region named by its title. On iOS and Android, a button with its expanded state.
 - **Keyboard:** Tab moves between titles and into open content; Enter or Space opens or closes. Disabled titles are passed over.
 - **Announced:** the title, "button" and "collapsed" or "expanded".
-- **Test record:** not tested yet.
+- **Test record:** tested on 2026-12-16 by StillXP with VoiceOver and Safari on iOS and NVDA with Chrome on the web, VoiceOver on iOS, and TalkBack and Accessibility Scanner on Android. macOS VoiceOver is not tested yet (0024).
 
 ## Tokens
 
@@ -69,4 +69,5 @@ Each section is a title row, at least `size.target.min` tall, with a chevron tha
 
 ## Changelog
 
+- At Beta, after screen reader, keyboard and text scaling tests on web, iOS and Android, with its Figma component and Code Connect template.
 - First version, at Alpha.

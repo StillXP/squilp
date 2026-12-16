@@ -5,7 +5,7 @@ description: One line of text people type, with its label, help and error.
 
 ## Overview
 
-Text field takes one line of text: a name, an email address, a phone number, a score or an amount. It always shows its label, can show help under it and an error under the field, and sets the right keyboard on phones (0093). Status: Alpha on web, iOS and Android.
+Text field takes one line of text: a name, an email address, a phone number, a score or an amount. It always shows its label, can show help under it and an error under the field, and sets the right keyboard on phones (0093). Status: Beta on web, iOS and Android.
 
 ```tsx
 import { TextField } from '@squilp/react'; // or '@squilp/react-native'
@@ -53,7 +53,7 @@ The label (`label-md`), an asterisk when required, the description (`body-sm`, m
 - **Role:** a text field, named by its visible label.
 - **Announced:** the label, "required" when required and the value, then the description, prefix and suffix and the error. On the web the field is "invalid" when it has an error. A password field has a Show password button, which becomes Hide password.
 - **Keyboard:** Tab reaches the field, then Show password.
-- **Test record:** not tested yet.
+- **Test record:** tested on 2026-12-16 by StillXP with VoiceOver and Safari on iOS and NVDA with Chrome on the web, VoiceOver on iOS, and TalkBack and Accessibility Scanner on Android. macOS VoiceOver is not tested yet (0024).
 
 ## Tokens
 
@@ -89,4 +89,5 @@ The label (`label-md`), an asterisk when required, the description (`body-sm`, m
 
 ## Changelog
 
+- At Beta, after screen reader, keyboard and text scaling tests on web, iOS and Android, with its Figma component and Code Connect template.
 - First version, at Alpha.

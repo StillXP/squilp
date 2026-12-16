@@ -4,7 +4,7 @@
   "code": "BottomNavigation",
   "category": "Navigation",
   "summary": "The app's main places along the bottom of a phone screen, each an icon over a label.",
-  "status": "alpha",
+  "status": "beta",
   "platforms": {
     "web": {
       "supported": false,
@@ -61,7 +61,20 @@
     "announced": [
       "Each place as \"Events, tab, 1 of 3\", the current one as selected."
     ],
-    "tests": []
+    "tests": [
+      {
+        "date": "2026-12-16",
+        "platform": "ios",
+        "technology": "VoiceOver",
+        "tester": "StillXP"
+      },
+      {
+        "date": "2026-12-16",
+        "platform": "android",
+        "technology": "TalkBack and Accessibility Scanner",
+        "tester": "StillXP"
+      }
+    ]
   },
   "api": {
     "props": [

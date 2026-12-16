@@ -5,7 +5,7 @@ description: One choice from a long list, found by typing.
 
 ## Overview
 
-Combobox takes one choice from a list too long to scroll: a team, a player, a club. People type part of a name, and the list narrows to the options that contain it (0096). Status: Alpha on web, iOS and Android.
+Combobox takes one choice from a list too long to scroll: a team, a player, a club. People type part of a name, and the list narrows to the options that contain it (0096). Status: Beta on web, iOS and Android.
 
 ```tsx
 import { Combobox } from '@squilp/react'; // or '@squilp/react-native'
@@ -46,7 +46,7 @@ The label (`label-md`), an asterisk when required, the description (`body-sm`, m
 - **Role:** on the web, a combo box controlling a list box of options; on iOS and Android, a button, then a search box and radios.
 - **Announced:** the label and the choice or placeholder, then the description and the error; "required" when required. How many options match, as the list narrows, and on the web each highlighted option.
 - **Keyboard (web):** typing opens and narrows the list; Down and Up move the highlight, Alt+Down opens it without moving; Enter chooses; Escape closes the list, then clears the text.
-- **Test record:** not tested yet.
+- **Test record:** tested on 2026-12-16 by StillXP with VoiceOver and Safari on iOS and NVDA with Chrome on the web, VoiceOver on iOS, and TalkBack and Accessibility Scanner on Android. macOS VoiceOver is not tested yet (0024).
 
 ## Tokens
 
@@ -77,4 +77,5 @@ As Select, with `color.background.subtle.hover` for the highlighted option, `col
 
 ## Changelog
 
+- At Beta, after screen reader, keyboard and text scaling tests on web, iOS and Android, with its Figma component and Code Connect template.
 - First version, at Alpha.

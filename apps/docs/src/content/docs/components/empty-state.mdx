@@ -5,7 +5,7 @@ description: What a page or a region shows when it has nothing to show yet.
 
 ## Overview
 
-Empty state fills the place of a list, a table or a page that has nothing in it yet, and says why or what comes next (0114). Status: Alpha on web, iOS and Android.
+Empty state fills the place of a list, a table or a page that has nothing in it yet, and says why or what comes next (0114). Status: Beta on web, iOS and Android.
 
 ```tsx
 import { Button, EmptyState } from '@squilp/react'; // or '@squilp/react-native'
@@ -38,7 +38,7 @@ Centered, at most `size.overlay.md` wide: a muted icon, the title as a heading, 
 - **Role:** the title is a heading at `headingLevel`; the icon is decorative.
 - **Announced:** the title as a heading, then the description.
 - **Keyboard:** Tab reaches the action, when there is one.
-- **Test record:** not tested yet.
+- **Test record:** tested on 2026-12-16 by StillXP with VoiceOver and Safari on iOS and NVDA with Chrome on the web, VoiceOver on iOS, and TalkBack and Accessibility Scanner on Android. macOS VoiceOver is not tested yet (0024).
 
 ## Tokens
 
@@ -62,4 +62,5 @@ Centered, at most `size.overlay.md` wide: a muted icon, the title as a heading, 
 
 ## Changelog
 
+- At Beta, after screen reader, keyboard and text scaling tests on web, iOS and Android, with its Figma component and Code Connect template.
 - First version, at Alpha.

@@ -5,7 +5,7 @@ description: Rows of records in columns, which people can sort, filter and selec
 
 ## Overview
 
-Data table shows records in columns that people compare, sort, filter and select, such as a pool's standings (0124). On a phone, each row becomes a card of labeled values. Status: Alpha on web, iOS and Android.
+Data table shows records in columns that people compare, sort, filter and select, such as a pool's standings (0124). On a phone, each row becomes a card of labeled values. Status: Beta on web, iOS and Android.
 
 ```tsx
 import { DataTable, SearchField } from '@squilp/react'; // or '@squilp/react-native'
@@ -56,7 +56,7 @@ A caption in `heading.xs` names the table. The header row is `label.md` in `colo
 - **Role:** on the web, a table named by its caption. Sortable headers are buttons, and their column headers say the order with `aria-sort`. The row header column names each row and its checkbox. On iOS and Android, the caption names the group, sort buttons say their order, and row checkboxes are checkboxes.
 - **Keyboard:** Tab moves to the table's region, then through the sort buttons and checkboxes. Arrow keys scroll the focused region. Enter or Space sorts; Space selects a row.
 - **Announced:** the caption and the table's size, then each cell with its headers; after a sort, "Sorted by Won, descending".
-- **Test record:** not tested yet.
+- **Test record:** tested on 2026-12-16 by StillXP with VoiceOver and Safari on iOS and NVDA with Chrome on the web, VoiceOver on iOS, and TalkBack and Accessibility Scanner on Android. macOS VoiceOver is not tested yet (0024).
 
 ## Tokens
 
@@ -88,4 +88,5 @@ A caption in `heading.xs` names the table. The header row is `label.md` in `colo
 
 ## Changelog
 
+- At Beta, after screen reader, keyboard and text scaling tests on web, iOS and Android, with its Figma component and Code Connect template.
 - First version, at Alpha.

@@ -4,7 +4,7 @@
   "code": "Badge",
   "category": "Feedback",
   "summary": "A short status label, such as \"Final\", \"Live\" or \"Clinched\".",
-  "status": "alpha",
+  "status": "beta",
   "platforms": {
     "web": {
       "supported": true
@@ -85,7 +85,27 @@
       "Its words, as part of the text around it.",
       "Status tones show an icon and live says \"Live\", so no meaning rests on color alone."
     ],
-    "tests": []
+    "tests": [
+      {
+        "date": "2026-12-16",
+        "platform": "web",
+        "technology": "VoiceOver with Safari on iOS, and NVDA with Chrome on Windows",
+        "tester": "StillXP",
+        "notes": "macOS VoiceOver is not tested yet (0024)."
+      },
+      {
+        "date": "2026-12-16",
+        "platform": "ios",
+        "technology": "VoiceOver",
+        "tester": "StillXP"
+      },
+      {
+        "date": "2026-12-16",
+        "platform": "android",
+        "technology": "TalkBack and Accessibility Scanner",
+        "tester": "StillXP"
+      }
+    ]
   },
   "api": {
     "props": [

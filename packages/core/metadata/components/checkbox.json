@@ -4,7 +4,7 @@
   "code": "Checkbox",
   "category": "Inputs",
   "summary": "A box people check to say yes to one thing, or to choose several from a list.",
-  "status": "alpha",
+  "status": "beta",
   "platforms": {
     "web": {
       "supported": true
@@ -80,7 +80,27 @@
       "Then the description and the error; \"required\" when required.",
       "An error that appears is announced."
     ],
-    "tests": []
+    "tests": [
+      {
+        "date": "2026-12-16",
+        "platform": "web",
+        "technology": "VoiceOver with Safari on iOS, and NVDA with Chrome on Windows",
+        "tester": "StillXP",
+        "notes": "macOS VoiceOver is not tested yet (0024)."
+      },
+      {
+        "date": "2026-12-16",
+        "platform": "ios",
+        "technology": "VoiceOver",
+        "tester": "StillXP"
+      },
+      {
+        "date": "2026-12-16",
+        "platform": "android",
+        "technology": "TalkBack and Accessibility Scanner",
+        "tester": "StillXP"
+      }
+    ]
   },
   "api": {
     "props": [

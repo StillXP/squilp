@@ -4,7 +4,7 @@
   "code": "Pagination",
   "category": "Navigation",
   "summary": "Pages of results, one at a time, with Previous, Next and the pages between.",
-  "status": "alpha",
+  "status": "beta",
   "platforms": {
     "web": {
       "supported": true
@@ -66,7 +66,15 @@
     "announced": [
       "\"Pagination, navigation\", then each page as \"Page 3\", the current one as the current page."
     ],
-    "tests": []
+    "tests": [
+      {
+        "date": "2026-12-16",
+        "platform": "web",
+        "technology": "VoiceOver with Safari on iOS, and NVDA with Chrome on Windows",
+        "tester": "StillXP",
+        "notes": "macOS VoiceOver is not tested yet (0024)."
+      }
+    ]
   },
   "api": {
     "props": [

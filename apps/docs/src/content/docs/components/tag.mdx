@@ -5,7 +5,7 @@ description: A label people pick or remove, such as a filter.
 
 ## Overview
 
-Tag is a label people pick or remove, such as a filter on the standings (0113). It shares Badge's tones and subtle look and adds a remove button. Status: Alpha on web, iOS and Android.
+Tag is a label people pick or remove, such as a filter on the standings (0113). It shares Badge's tones and subtle look and adds a remove button. Status: Beta on web, iOS and Android.
 
 ```tsx
 import { Tag } from '@squilp/react'; // or '@squilp/react-native'
@@ -40,7 +40,7 @@ Badge's pill in the tone's subtle colors: the status icon for info, success, war
 - **Role:** text; the remove button is a button named "Remove" and the words, such as "Remove Division 1".
 - **Keyboard:** Tab reaches the remove button; Enter or Space removes the tag.
 - **Focus:** after a tag is removed, move focus somewhere sensible, such as the next tag or the filter field. Tag cannot know where.
-- **Test record:** not tested yet.
+- **Test record:** tested on 2026-12-16 by StillXP with VoiceOver and Safari on iOS and NVDA with Chrome on the web, VoiceOver on iOS, and TalkBack and Accessibility Scanner on Android. macOS VoiceOver is not tested yet (0024).
 
 ## Tokens
 
@@ -64,4 +64,5 @@ Badge's subtle backgrounds and text colors, `color.border.focus`, `radius.pill`,
 
 ## Changelog
 
+- At Beta, after screen reader, keyboard and text scaling tests on web, iOS and Android, with its Figma component and Code Connect template.
 - First version, at Alpha.

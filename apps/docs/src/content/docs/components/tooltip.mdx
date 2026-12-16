@@ -5,7 +5,7 @@ description: A few words about a Button or Icon button, shown on hover, focus or
 
 ## Overview
 
-Tooltip shows a few words about the Button or Icon button it wraps (0107). Status: Alpha on web, iOS and Android.
+Tooltip shows a few words about the Button or Icon button it wraps (0107). Status: Beta on web, iOS and Android.
 
 ```tsx
 import { IconButton, Tooltip } from '@squilp/react'; // or '@squilp/react-native'
@@ -41,7 +41,7 @@ The trigger, a Button or Icon button, and a small bubble above it.
 - **Announced:** the button's name and role, then the tooltip's words as its description or hint. Words that are the button's own name are not repeated.
 - **WCAG 1.4.13:** dismissible with Escape, hoverable, and it stays until the pointer or focus leaves.
 - **Keyboard:** Tab to the button shows it.
-- **Test record:** not tested yet.
+- **Test record:** tested on 2026-12-16 by StillXP with VoiceOver and Safari on iOS and NVDA with Chrome on the web, VoiceOver on iOS, and TalkBack and Accessibility Scanner on Android. macOS VoiceOver is not tested yet (0024).
 
 ## Tokens
 
@@ -62,4 +62,5 @@ The trigger, a Button or Icon button, and a small bubble above it.
 
 ## Changelog
 
+- At Beta, after screen reader, keyboard and text scaling tests on web, iOS and Android, with its Figma component and Code Connect template.
 - First version, at Alpha.

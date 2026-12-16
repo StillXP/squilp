@@ -5,7 +5,7 @@ description: A brief message about something that just happened, such as "Scores
 
 ## Overview
 
-Toast confirms something that just happened without interrupting (0108). Status: Alpha on web, iOS and Android.
+Toast confirms something that just happened without interrupting (0108). Status: Beta on web, iOS and Android.
 
 ```tsx
 import { Button, ToastProvider, useToast } from '@squilp/react'; // or '@squilp/react-native'
@@ -49,7 +49,7 @@ The tone's icon, the message, an optional action and a dismiss button, in a stac
 - **Announced:** each message as it arrives; warning and danger interrupt.
 - **Never takes focus.** Its action and dismiss button are in the tab order; a toast with an action waits for people to reach it.
 - **WCAG 2.2.1:** toasts with an action do not time out.
-- **Test record:** not tested yet.
+- **Test record:** tested on 2026-12-16 by StillXP with VoiceOver and Safari on iOS and NVDA with Chrome on the web, VoiceOver on iOS, and TalkBack and Accessibility Scanner on Android. macOS VoiceOver is not tested yet (0024).
 
 ## Tokens
 
@@ -73,4 +73,5 @@ The tone's icon, the message, an optional action and a dismiss button, in a stac
 
 ## Changelog
 
+- At Beta, after screen reader, keyboard and text scaling tests on web, iOS and Android, with its Figma component and Code Connect template.
 - First version, at Alpha.

@@ -5,7 +5,7 @@ description: A list of actions that opens from a Button or Icon button.
 
 ## Overview
 
-Menu opens a short list of actions from a Button or Icon button, such as a match's edit, share and delete (0118). It opens where Popover opens, and closes when an action is chosen. Status: Alpha on web, iOS and Android.
+Menu opens a short list of actions from a Button or Icon button, such as a match's edit, share and delete (0118). It opens where Popover opens, and closes when an action is chosen. Status: Beta on web, iOS and Android.
 
 ```tsx
 import { IconButton, Menu } from '@squilp/react'; // or '@squilp/react-native'
@@ -48,7 +48,7 @@ Popover's panel, holding items at least `size.target.min` tall: an optional `siz
 - **Role:** the trigger has `aria-haspopup="menu"` and `aria-expanded`, and opens a menu named by `label`, of menu items.
 - **Keyboard:** Enter or Space on the trigger opens the menu on its first item; Up and Down move, wrapping; Home and End jump; Enter chooses; Escape or Tab closes.
 - **Announced:** the trigger's label, "menu button" and whether it is expanded; then each item's label, "menu item" and its place.
-- **Test record:** not tested yet.
+- **Test record:** tested on 2026-12-16 by StillXP with VoiceOver and Safari on iOS and NVDA with Chrome on the web, VoiceOver on iOS, and TalkBack and Accessibility Scanner on Android. macOS VoiceOver is not tested yet (0024).
 
 ## Tokens
 
@@ -73,4 +73,5 @@ Popover's panel, holding items at least `size.target.min` tall: an optional `siz
 
 ## Changelog
 
+- At Beta, after screen reader, keyboard and text scaling tests on web, iOS and Android, with its Figma component and Code Connect template.
 - First version, at Alpha.

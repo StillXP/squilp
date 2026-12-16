@@ -5,7 +5,7 @@ description: Several lines of text people write, with its label, help, count and
 
 ## Overview
 
-Text area takes text that can run to several lines: notes on a match, a message to a team, a description. It always shows its label, grows with the text, and with a limit shows how many characters are used (0094). Status: Alpha on web, iOS and Android.
+Text area takes text that can run to several lines: notes on a match, a message to a team, a description. It always shows its label, grows with the text, and with a limit shows how many characters are used (0094). Status: Beta on web, iOS and Android.
 
 ```tsx
 import { TextArea } from '@squilp/react'; // or '@squilp/react-native'
@@ -51,7 +51,7 @@ The label (`label-md`), an asterisk when required, the description (`body-sm`, m
 - **Role:** a multi-line text field, named by its visible label. Enter starts a new line and never submits a form.
 - **Announced:** the label, "required" when required and the value, then the description, the count and the error. The characters left once when 90% of the limit is used, and "Character limit reached" at the limit, never on every key.
 - **Keyboard:** Tab reaches the field.
-- **Test record:** not tested yet.
+- **Test record:** tested on 2026-12-16 by StillXP with VoiceOver and Safari on iOS and NVDA with Chrome on the web, VoiceOver on iOS, and TalkBack and Accessibility Scanner on Android. macOS VoiceOver is not tested yet (0024).
 
 ## Tokens
 
@@ -85,4 +85,5 @@ The label (`label-md`), an asterisk when required, the description (`body-sm`, m
 
 ## Changelog
 
+- At Beta, after screen reader, keyboard and text scaling tests on web, iOS and Android, with its Figma component and Code Connect template.
 - First version, at Alpha.

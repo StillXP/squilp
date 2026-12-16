@@ -5,7 +5,7 @@ description: The app's main places in a column, with the current one marked.
 
 ## Overview
 
-Side navigation lists the app's main places beside the content on wide screens (0122). Status: Alpha on the web, iOS and Android. On a phone, the same places go in Bottom navigation.
+Side navigation lists the app's main places beside the content on wide screens (0122). Status: Beta on the web, iOS and Android. On a phone, the same places go in Bottom navigation.
 
 ```tsx
 import { SideNavigation } from '@squilp/react';
@@ -49,7 +49,7 @@ A column of places, each at least `size.control.md` tall with `radius.control`, 
 - **Role:** on the web, a navigation landmark named by `label` ("Main" by default) holding a list. The current place has `aria-current="page"`. On iOS and Android, buttons, with the current one selected.
 - **Keyboard:** Tab moves through the places. Enter goes to a place; Space does too, on a button.
 - **Announced:** "Main, navigation", the list and its number of items, then each place, the current one as the current page.
-- **Test record:** not tested yet.
+- **Test record:** tested on 2026-12-16 by StillXP with VoiceOver and Safari on iOS and NVDA with Chrome on the web, VoiceOver on iOS, and TalkBack and Accessibility Scanner on Android. macOS VoiceOver is not tested yet (0024).
 
 ## Tokens
 
@@ -71,4 +71,5 @@ A column of places, each at least `size.control.md` tall with `radius.control`, 
 
 ## Changelog
 
+- At Beta, after screen reader, keyboard and text scaling tests on web, iOS and Android, with its Figma component and Code Connect template.
 - First version, at Alpha.
