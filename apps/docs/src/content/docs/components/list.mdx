@@ -5,7 +5,7 @@ description: Rows of one kind of thing, such as matches or teams, between lines.
 
 ## Overview
 
-List shows rows of one kind of thing between lines, each with a title, an optional description, and something before and after it (0116). A row can be a link or a button. Status: Alpha on web, iOS and Android.
+List shows rows of one kind of thing between lines, each with a title, an optional description, and something before and after it (0116). A row can be a link or a button. Status: Beta on web, iOS and Android.
 
 ```tsx
 import { Avatar, Badge, List } from '@squilp/react'; // or '@squilp/react-native'
@@ -46,7 +46,7 @@ A row is at least `size.target.min` tall: `leading`, then the title in `label.md
 - **Role:** a list of list items, named by `label`. A row with `href` is one link and a row with `onPress` one button, holding the row's text.
 - **Keyboard:** Tab moves between rows you can press; Enter follows or presses, and Space presses a button row.
 - **Announced:** the list's label and its number of items, then each row's title and description.
-- **Test record:** not tested yet.
+- **Test record:** tested on 2026-12-16 by StillXP with VoiceOver and Safari on iOS and NVDA with Chrome on the web, VoiceOver on iOS, and TalkBack and Accessibility Scanner on Android. macOS VoiceOver is not tested yet (0024).
 
 ## Tokens
 
@@ -67,4 +67,5 @@ A row is at least `size.target.min` tall: `leading`, then the title in `label.md
 
 ## Changelog
 
+- At Beta, after screen reader, keyboard and text scaling tests on web, iOS and Android, with its Figma component and Code Connect template.
 - First version, at Alpha.

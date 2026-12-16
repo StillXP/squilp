@@ -5,7 +5,7 @@ description: A thin line between groups of content.
 
 ## Overview
 
-Divider draws a thin line between groups of content (0111). Status: Alpha on web, iOS and Android.
+Divider draws a thin line between groups of content (0111). Status: Beta on web, iOS and Android.
 
 ```tsx
 import { Divider } from '@squilp/react'; // or '@squilp/react-native'
@@ -39,7 +39,7 @@ One line, `border.width.thin` thick, in `color.border.default`. It has no margin
 - **Role:** a separator on the web. Use `decorative` for a line that only draws, such as between the items of a list that already says how many it has; it is then hidden.
 - **Announced:** "separator" on the web, unless decorative.
 - **Keyboard:** not focusable.
-- **Test record:** not tested yet.
+- **Test record:** tested on 2026-12-16 by StillXP with VoiceOver and Safari on iOS and NVDA with Chrome on the web, VoiceOver on iOS, and TalkBack and Accessibility Scanner on Android. macOS VoiceOver is not tested yet (0024).
 
 ## Tokens
 
@@ -59,4 +59,5 @@ One line, `border.width.thin` thick, in `color.border.default`. It has no margin
 
 ## Changelog
 
+- At Beta, after screen reader, keyboard and text scaling tests on web, iOS and Android, with its Figma component and Code Connect template.
 - First version, at Alpha.

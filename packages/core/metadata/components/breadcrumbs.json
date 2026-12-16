@@ -4,7 +4,7 @@
   "code": "Breadcrumbs",
   "category": "Navigation",
   "summary": "Where a page sits in the site, as links to the pages above it.",
-  "status": "alpha",
+  "status": "beta",
   "platforms": {
     "web": {
       "supported": true
@@ -52,7 +52,15 @@
     "announced": [
       "\"Breadcrumbs, navigation\", the list and its number of items, then each link; the last as the current page."
     ],
-    "tests": []
+    "tests": [
+      {
+        "date": "2026-12-16",
+        "platform": "web",
+        "technology": "VoiceOver with Safari on iOS, and NVDA with Chrome on Windows",
+        "tester": "StillXP",
+        "notes": "macOS VoiceOver is not tested yet (0024)."
+      }
+    ]
   },
   "api": {
     "props": [

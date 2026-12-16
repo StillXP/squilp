@@ -5,7 +5,7 @@ description: A person's or a team's picture, or their initials when there is non
 
 ## Overview
 
-Avatar shows a person's or a team's picture, or their initials when there is no picture (0112). Status: Alpha on web, iOS and Android.
+Avatar shows a person's or a team's picture, or their initials when there is no picture (0112). Status: Beta on web, iOS and Android.
 
 ```tsx
 import { Avatar } from '@squilp/react'; // or '@squilp/react-native'
@@ -40,7 +40,7 @@ A square of `size.control`, cut to a circle or to the control radius, holding th
 - **Role:** an image named by `name`.
 - **Decorative:** when the name is written next to it, use `decorative`, so screen readers do not say the name twice.
 - **Keyboard:** not focusable.
-- **Test record:** not tested yet.
+- **Test record:** tested on 2026-12-16 by StillXP with VoiceOver and Safari on iOS and NVDA with Chrome on the web, VoiceOver on iOS, and TalkBack and Accessibility Scanner on Android. macOS VoiceOver is not tested yet (0024).
 
 ## Tokens
 
@@ -64,4 +64,5 @@ A square of `size.control`, cut to a circle or to the control radius, holding th
 
 ## Changelog
 
+- At Beta, after screen reader, keyboard and text scaling tests on web, iOS and Android, with its Figma component and Code Connect template.
 - First version, at Alpha.

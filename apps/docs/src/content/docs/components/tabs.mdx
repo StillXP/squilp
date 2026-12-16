@@ -5,7 +5,7 @@ description: Views of one place, one at a time, such as a schedule by day.
 
 ## Overview
 
-Tabs show one of a few views of the same place, with a row of tabs to switch between them (0117). Status: Alpha on web, iOS and Android.
+Tabs show one of a few views of the same place, with a row of tabs to switch between them (0117). Status: Beta on web, iOS and Android.
 
 ```tsx
 import { Tabs } from '@squilp/react'; // or '@squilp/react-native'
@@ -47,7 +47,7 @@ A row of tabs over a line of `color.border.default`, then the selected tab's pan
 - **Role:** a tablist named by `label`, of tabs that say whether they are selected, each controlling a tabpanel named by the tab.
 - **Keyboard:** Tab reaches the selected tab, then its panel. Left and Right move and select, wrapping at the ends; Home and End go to the first and last.
 - **Announced:** the tab's label, "tab", whether it is selected, and its place, such as 2 of 4.
-- **Test record:** not tested yet.
+- **Test record:** tested on 2026-12-16 by StillXP with VoiceOver and Safari on iOS and NVDA with Chrome on the web, VoiceOver on iOS, and TalkBack and Accessibility Scanner on Android. macOS VoiceOver is not tested yet (0024).
 
 ## Tokens
 
@@ -72,4 +72,5 @@ A row of tabs over a line of `color.border.default`, then the selected tab's pan
 
 ## Changelog
 
+- At Beta, after screen reader, keyboard and text scaling tests on web, iOS and Android, with its Figma component and Code Connect template.
 - First version, at Alpha.

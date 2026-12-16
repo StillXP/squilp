@@ -5,7 +5,7 @@ description: A box for the words to search for, with a clear button, such as fin
 
 ## Overview
 
-Search field takes the words to search for, with a search icon, a clear button and a keyboard key that says Search (0101). Status: Alpha on web, iOS and Android.
+Search field takes the words to search for, with a search icon, a clear button and a keyboard key that says Search (0101). Status: Beta on web, iOS and Android.
 
 ```tsx
 import { SearchField } from '@squilp/react'; // or '@squilp/react-native'
@@ -47,7 +47,7 @@ The label (`label-md`), unless hidden, and the description (`body-sm`, muted). T
 - **Role:** a search box, named by its label even when the label is hidden.
 - **Announced:** the label and "search field", then the description; a Clear search button while there is text.
 - **Keyboard (web):** Enter searches; Escape clears; Tab moves on to Clear search when there is text. Clearing puts focus back in the field.
-- **Test record:** not tested yet.
+- **Test record:** tested on 2026-12-16 by StillXP with VoiceOver and Safari on iOS and NVDA with Chrome on the web, VoiceOver on iOS, and TalkBack and Accessibility Scanner on Android. macOS VoiceOver is not tested yet (0024).
 
 ## Tokens
 
@@ -77,4 +77,5 @@ The label (`label-md`), unless hidden, and the description (`body-sm`, muted). T
 
 ## Changelog
 
+- At Beta, after screen reader, keyboard and text scaling tests on web, iOS and Android, with its Figma component and Code Connect template.
 - First version, at Alpha.

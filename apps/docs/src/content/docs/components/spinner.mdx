@@ -5,7 +5,7 @@ description: A turning ring that says something is loading, when how long is unk
 
 ## Overview
 
-Spinner says something is loading when how long it will take is unknown (0102). Status: Alpha on web, iOS and Android.
+Spinner says something is loading when how long it will take is unknown (0102). Status: Beta on web, iOS and Android.
 
 ```tsx
 import { Spinner } from '@squilp/react'; // or '@squilp/react-native'
@@ -41,7 +41,7 @@ One ring, open at the top, turning.
 - **Announced:** the label and "progress bar" when a screen reader reaches it. It does not announce itself when it appears.
 - **When loading ends,** say so in a live region of the page, such as `<p aria-live="polite">Standings loaded</p>`, and mark the loading area `aria-busy` while it fills.
 - **Keyboard:** not focusable.
-- **Test record:** not tested yet.
+- **Test record:** tested on 2026-12-16 by StillXP with VoiceOver and Safari on iOS and NVDA with Chrome on the web, VoiceOver on iOS, and TalkBack and Accessibility Scanner on Android. macOS VoiceOver is not tested yet (0024).
 
 ## Tokens
 
@@ -63,4 +63,5 @@ One ring, open at the top, turning.
 
 ## Changelog
 
+- At Beta, after screen reader, keyboard and text scaling tests on web, iOS and Android, with its Figma component and Code Connect template.
 - First version, at Alpha.

@@ -5,7 +5,7 @@ description: A number picked by dragging along a track, such as the points to wi
 
 ## Overview
 
-Slider picks a number in a known range by dragging a thumb along a track, with the value always shown beside the label (0100). Status: Alpha on web, iOS and Android.
+Slider picks a number in a known range by dragging a thumb along a track, with the value always shown beside the label (0100). Status: Beta on web, iOS and Android.
 
 ```tsx
 import { Slider } from '@squilp/react'; // or '@squilp/react-native'
@@ -49,7 +49,7 @@ The label (`label-md`) with the value (`body-md`) at the end of its row, the des
 - **Announced:** the label and the value, in `formatValue`'s words when given, then the description.
 - **Keyboard (web):** arrow keys move a step; Page Up and Page Down move further; Home and End go to the ends.
 - **Screen readers on iOS and Android:** swipe up or down to move a step.
-- **Test record:** not tested yet.
+- **Test record:** tested on 2026-12-16 by StillXP with VoiceOver and Safari on iOS and NVDA with Chrome on the web, VoiceOver on iOS, and TalkBack and Accessibility Scanner on Android. macOS VoiceOver is not tested yet (0024).
 
 ## Tokens
 
@@ -79,4 +79,5 @@ The label (`label-md`) with the value (`body-md`) at the end of its row, the des
 
 ## Changelog
 
+- At Beta, after screen reader, keyboard and text scaling tests on web, iOS and Android, with its Figma component and Code Connect template.
 - First version, at Alpha.

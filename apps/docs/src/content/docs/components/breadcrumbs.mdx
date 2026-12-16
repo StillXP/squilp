@@ -5,7 +5,7 @@ description: Where a page sits in the site, as links to the pages above it.
 
 ## Overview
 
-Breadcrumbs show the path from the top of the site to the current page, as links to each page above it (0119). Status: Alpha on the web. Breadcrumbs are web only: apps on iOS and Android go back one screen at a time with the Top app bar.
+Breadcrumbs show the path from the top of the site to the current page, as links to each page above it (0119). Status: Beta on the web. Breadcrumbs are web only: apps on iOS and Android go back one screen at a time with the Top app bar.
 
 ```tsx
 import { Breadcrumbs } from '@squilp/react';
@@ -45,7 +45,7 @@ Subtle Links in `body.md`, each followed by a `size.icon.sm` next arrow in `colo
 - **Role:** a navigation landmark named by `label` ("Breadcrumbs" by default), holding an ordered list. The current page has `aria-current="page"`; separators are hidden.
 - **Keyboard:** Tab moves between the links.
 - **Announced:** "Breadcrumbs, navigation", the list and its number of items, then each link, and the last as the current page.
-- **Test record:** not tested yet.
+- **Test record:** tested on 2026-12-16 by StillXP with VoiceOver and Safari on iOS and NVDA with Chrome on the web. macOS VoiceOver is not tested yet (0024).
 
 ## Tokens
 
@@ -66,4 +66,5 @@ Subtle Links in `body.md`, each followed by a `size.icon.sm` next arrow in `colo
 
 ## Changelog
 
+- At Beta, after screen reader, keyboard and text scaling tests on the web, with its Figma component and Code Connect template.
 - First version, at Alpha.

@@ -5,7 +5,7 @@ description: A modal panel in the middle of the screen for a short task or a dec
 
 ## Overview
 
-Dialog holds a short task or a decision while the page behind it waits (0109). Status: Alpha on web, iOS and Android.
+Dialog holds a short task or a decision while the page behind it waits (0109). Status: Beta on web, iOS and Android.
 
 ```tsx
 import { Button, Dialog } from '@squilp/react'; // or '@squilp/react-native'
@@ -54,7 +54,7 @@ The scrim over the page, and the panel: the title and description with a close b
 - **Announced:** its role, title and description when it opens.
 - **Keyboard:** Tab and Shift+Tab stay inside it. Escape closes it.
 - **Focus:** moves into it when it opens and back to what opened it when it closes.
-- **Test record:** not tested yet.
+- **Test record:** tested on 2026-12-16 by StillXP with VoiceOver and Safari on iOS and NVDA with Chrome on the web, VoiceOver on iOS, and TalkBack and Accessibility Scanner on Android. macOS VoiceOver is not tested yet (0024).
 
 ## Tokens
 
@@ -81,4 +81,5 @@ The scrim over the page, and the panel: the title and description with a close b
 
 ## Changelog
 
+- At Beta, after screen reader, keyboard and text scaling tests on web, iOS and Android, with its Figma component and Code Connect template.
 - First version, at Alpha.
