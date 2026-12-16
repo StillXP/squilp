@@ -35,4 +35,4 @@ Lock In, the system Squilp replaces, became messy because tools and patterns wer
 
 ## Current phase
 
-Phase 4: waves 2 to 4, the product layer and the scorekeeper app. See the roadmap in `docs/plan.md`. Decisions made in phase 1 are 0022 to 0037, in phase 2 0038 to 0056, and in phase 3 0057 to 0092.
+Phase 4: waves 2 to 4, the product layer and the scorekeeper app. The last two live in VolleyXP's repo (0137). See the roadmap in `docs/plan.md`. Decisions made in phase 1 are 0022 to 0037, in phase 2 0038 to 0056, and in phase 3 0057 to 0092.

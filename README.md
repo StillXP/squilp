@@ -21,7 +21,6 @@ Squilp is a deliberate v2 of Lock In, my first design system, which grew without
 | `apps/docs` | Documentation site (Astro Starlight) |
 | `apps/storybook` | Web Storybook with axe checks and Chromatic visual tests |
 | `apps/storybook-native` | On-device Storybook for React Native, run in Expo Go |
-| `apps/scorekeeper` | Expo scorekeeper app, the first native product |
 
 ## Principles
 
@@ -37,7 +36,7 @@ DTCG 2025.10 tokens · Style Dictionary v5 · React · React Native and Expo · 
 
 ## First product
 
-[VolleyXP](https://github.com/StillXP/volleyXP), a volleyball league and tournament platform. Its bracket, match card and match detail designs are rebuilt on Squilp; its other screens are redesigned on it.
+[VolleyXP](https://github.com/StillXP/volleyXP), a volleyball league and tournament platform. Its bracket, match card and match detail designs are rebuilt on Squilp; its other screens are redesigned on it. Its product layer and the Expo scorekeeper app, the first native product, live in its repo.
 
 ## License
 
