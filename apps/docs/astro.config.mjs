@@ -34,7 +34,7 @@ export default defineConfig({
         },
         // Proposals and submissions become GitHub issues (0011, 0086).
         { label: 'Contribute', items: ['contribute/propose', 'contribute/submit'] },
-        // VolleyXP's product layer, built on Squilp and versioned apart from it (0004, 0084).
+        // How VolleyXP moves to Squilp, and where its product layer lives (0134, 0137).
         { label: 'VolleyXP', items: [{ autogenerate: { directory: 'volleyxp' } }] },
       ],
     }),

@@ -13,8 +13,8 @@ Only the bracket, the match card and the match details are final designs. Squilp
 
 ## Before you start
 
-1. **Move to React 19.** `@squilp/react` needs React 19, and VolleyXP is on React 18. Next.js 15 supports React 19, so update `react`, `react-dom` and their types, and run the app's tests.
-2. **Add Squilp:** `@squilp/react`, `@squilp/tokens` and `@volleyxp/react`.
+1. **Move to React 19.** Done: `@squilp/react` needs it, and Next.js 15 supports it.
+2. **Add Squilp:** `@squilp/react` and `@squilp/tokens` from npm, and `@volleyxp/react` from the workspace.
 3. **Add the theme.** In `globals.css`, import Tailwind, then Squilp's theme, then the component styles:
 
    ```css

@@ -13,9 +13,7 @@
   },
   "dependencies": {
     "@squilp/react": "workspace:*",
-    "@squilp/tokens": "workspace:*",
-    "@volleyxp/core": "workspace:*",
-    "@volleyxp/react": "workspace:*"
+    "@squilp/tokens": "workspace:*"
   },
   "devDependencies": {
     "@fontsource-variable/inter": "5.3.1",
