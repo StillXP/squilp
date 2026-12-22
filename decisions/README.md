@@ -151,3 +151,4 @@ Squilp's architecture decision records, numbered and never deleted. A superseded
 | 0145 | [`pnpm storybook` builds the packages it reads first](0145-storybook-builds-its-packages.md) | Accepted |
 | 0146 | [Pool sheet joins the product layer](0146-pool-sheet.md) | Accepted |
 | 0147 | [Tag can be a link or a button](0147-tag-links.md) | Accepted |
+| 0148 | [Pool sheet and Standings table show where each team goes](0148-destination-tags.md) | Accepted |
