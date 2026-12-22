@@ -19,6 +19,7 @@
     "error": { "symbol": "error", "description": "An error or danger status." },
     "success": { "symbol": "check_circle", "description": "A success status." },
     "back": { "symbol": "arrow_back", "description": "Goes back to the previous screen." },
+    "forward": { "symbol": "arrow_forward", "description": "Goes forward to the next screen." },
     "next": { "symbol": "chevron_right", "description": "Goes to the next item or page, or opens a detail." },
     "external": { "symbol": "open_in_new", "description": "Opens outside the app, such as a link to another site." },
     "previous": { "symbol": "chevron_left", "description": "Goes to the previous item or page." },
