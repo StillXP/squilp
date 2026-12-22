@@ -348,9 +348,9 @@ export const figmaProps = {
     headingLevel: { figma: '(none)', figmaType: 'Write it in the handoff', status: 'Code only', notes: 'The title\u2019s heading level on the web, 1 by default.' },
   },
   SideNavigation: {
-    items: { figma: 'item 1 to item 4', figmaType: 'Exposed Navigation items with showItem4', status: 'Differs', notes: 'Set each place\u2019s label and icon; write each href, and the places under it, in the handoff.' },
+    items: { figma: 'items', property: 'items', status: 'Differs', notes: 'Figma takes Navigation items in a slot, one per row, with level for the nesting; code nests items. Write each href in the handoff.' },
     value: { figma: 'current', figmaType: 'On each Navigation item', status: 'Differs', notes: 'Figma marks one place current; code takes its key.' },
-    header: { figma: '(none)', figmaType: 'Write it in the handoff', status: 'Code only', notes: 'An image, an avatar, a title and a description above the places.' },
+    header: { figma: 'header', property: 'header', status: 'Differs', notes: 'header=true draws it, with title, description, showImage and the avatar; code takes an object. Set the image as a fill.' },
     label: { figma: '(none)', figmaType: 'Write it in the handoff', status: 'Code only', notes: 'Names the navigation; "Main" when left out.' },
   },
   BottomNavigation: {
@@ -955,13 +955,30 @@ export function pages({ metadata, icons, lists, version }) {
       name: 'Side navigation',
       page: 'Side navigation',
       kind: 'sidenavigation',
-      variants: [{ icons: true }, { icons: false }],
+      variants: [
+        { icons: true, header: false },
+        { icons: true, header: true },
+        { icons: false, header: false },
+        { icons: false, header: true },
+      ],
       sample: {
-        current: 1,
+        title: 'Summer Sand Classic',
+        description: 'East End Volleyball',
+        initials: 'SS',
         items: [
           { label: 'Events', glyph: 'date' },
-          { label: 'Teams', glyph: 'team' },
+          { label: 'Teams', glyph: 'team', current: true },
           { label: 'Players', glyph: 'person' },
+          { label: 'Settings', glyph: 'settings' },
+        ],
+        levels: [
+          { label: 'Tournament home', glyph: 'favorite' },
+          { label: 'Events', glyph: 'date', expanded: true },
+          { label: 'Men\u2019s Open', level: 2, expanded: true },
+          { label: 'Pools', level: 3, current: true },
+          { label: 'Bracket', level: 3 },
+          { label: 'Women\u2019s Open', level: 2, expanded: false },
+          { label: 'Teams', glyph: 'team' },
           { label: 'Settings', glyph: 'settings' },
         ],
       },
@@ -2666,11 +2683,13 @@ async function inFigma(PAGE) {
   // #end
 
   // #kinds sidenavigation
-  // Side navigation: a Navigation item set for one place, and the column of
-  // four exposed items (0122). A place is at least size/control/md tall with
+  // Side navigation: a Navigation item set for one place, a Navigation arrow
+  // set for one that opens, and the column: a header, and an items slot of
+  // Navigation items (0122, 0144). A place is at least size/control/md tall with
   // radius/control, a size/icon/md Icon and a label/md label; current, it is
   // color/background/accent-subtle with color/text/on-accent-subtle and the
-  // filled icon. state is Figma's.
+  // filled icon. Level 2 starts past the icon, and level 3 space/inset/md
+  // further in, through an indent frame. state is Figma's.
   if (PAGE.kind === 'sidenavigation') {
     column1.push(await docs());
     const iconSet = await setOn('Icon', 'Icon');
@@ -2684,14 +2703,48 @@ async function inFigma(PAGE) {
       }
       return owner.addComponentProperty(name, type, defaultValue);
     };
-    const itemName = (entry) => `current=${entry.current}, state=${entry.state}`;
-    const itemVariants = [
+    const itemName = (entry) => `level=${entry.level}, current=${entry.current}, state=${entry.state}`;
+    const looks = [
       { current: false, state: 'default' },
       { current: false, state: 'hover' },
       { current: false, state: 'focus' },
       { current: true, state: 'default' },
       { current: true, state: 'focus' },
     ];
+    const itemVariants = [1, 2, 3].flatMap((level) => looks.map((look) => ({ level, ...look })));
+    // Variants from before levels and the header take their new names first, so
+    // instances of them keep their link.
+    const renameVariants = (setName, rename) => {
+      const old = page.findOne((node) => node.type === 'COMPONENT_SET' && node.name === setName);
+      for (const component of old ? old.children : []) component.name = rename(component.name);
+    };
+    renameVariants('Navigation item', (name) => (name.includes('level=') ? name : `level=1, ${name}`));
+    renameVariants(PAGE.name, (name) => (name.includes('header=') ? name : `${name}, header=false`));
+
+    const expand = (await glyph('expand')).id;
+    const arrows = await upsertSet(
+      'Navigation arrow',
+      [false, true].map((expanded) => ({
+        name: `expanded=${expanded}`,
+        build: async (component) => {
+          component.layoutMode = 'HORIZONTAL';
+          component.primaryAxisSizingMode = 'AUTO';
+          component.counterAxisSizingMode = 'AUTO';
+          component.fills = [];
+          clear(component);
+          const mark = iconSet.children.find((node) => node.name === 'size=sm').createInstance();
+          mark.name = 'icon';
+          mark.setProperties({ [iconName]: expand });
+          for (const shape of mark.findAll((node) => node.name === 'glyph')) shape.fills = [paint('color/text/default')];
+          component.appendChild(mark);
+          if (expanded) mark.rotation = 180;
+        },
+      })),
+      page,
+      `The arrow of a Navigation item that has places under it: expanded turns it. ${PAGE.docs.link}`,
+    );
+    arrangeRows(arrows, 1);
+
     const first = PAGE.sample.items[0];
     const navItem = await upsertSet(
       'Navigation item',
@@ -2712,15 +2765,35 @@ async function inFigma(PAGE) {
           component.strokes = [];
           for (const extra of [...component.children]) extra.remove();
           const color = entry.current ? 'color/text/on-accent-subtle' : 'color/text/default';
-          const mark = iconSet.children.find((node) => node.name === 'size=md').createInstance();
-          mark.name = 'icon';
-          mark.setProperties({ [iconName]: (await glyph(first.glyph, entry.current)).id });
-          for (const shape of mark.findAll((node) => node.name === 'glyph')) shape.fills = [paint(color)];
-          component.appendChild(mark);
-          mark.isExposedInstance = true;
+          if (entry.level === 1) {
+            const mark = iconSet.children.find((node) => node.name === 'size=md').createInstance();
+            mark.name = 'icon';
+            mark.setProperties({ [iconName]: (await glyph(first.glyph, entry.current)).id });
+            for (const shape of mark.findAll((node) => node.name === 'glyph')) shape.fills = [paint(color)];
+            component.appendChild(mark);
+            mark.isExposedInstance = true;
+          } else {
+            const indent = figma.createAutoLayout('HORIZONTAL', { name: 'indent' });
+            indent.fills = [];
+            if (entry.level === 3) bind(indent, ['paddingLeft'], 'space/inset/md');
+            const space = figma.createFrame();
+            space.name = 'icon width';
+            space.fills = [];
+            space.resize(resolved(variable('size/icon/md')), 1);
+            indent.appendChild(space);
+            bind(space, ['width'], 'size/icon/md');
+            component.appendChild(indent);
+          }
           const words = await text(first.label, 'label/md', color, 'label');
           component.appendChild(words);
           words.layoutSizingHorizontal = 'FILL';
+          if (entry.level < 3) {
+            const arrow = arrows.defaultVariant.createInstance();
+            arrow.name = 'arrow';
+            for (const shape of arrow.findAll((node) => node.name === 'glyph')) shape.fills = [paint(color)];
+            component.appendChild(arrow);
+            arrow.isExposedInstance = true;
+          }
           if (entry.state === 'focus') {
             const ring = figma.createRectangle();
             ring.name = 'focus ring';
@@ -2739,18 +2812,25 @@ async function inFigma(PAGE) {
         },
       })),
       page,
-      `One place of Side navigation: set its label, icon and whether it is current from the Side navigation instance. Current places use the filled icon. state is Figma's. ${PAGE.docs.link}`,
+      `One place of Side navigation, in its items slot: set its label, level and whether it is current. Main places have an icon, filled when current. showArrow is for a place with places under it: set expanded on the arrow. state is Figma's. ${PAGE.docs.link}`,
     );
-    const itemKeys = { label: ensureOn(navItem, 'label', 'TEXT', first.label), showIcon: ensureOn(navItem, 'showIcon', 'BOOLEAN', true) };
+    const itemKeys = { label: ensureOn(navItem, 'label', 'TEXT', first.label), showIcon: ensureOn(navItem, 'showIcon', 'BOOLEAN', true), showArrow: ensureOn(navItem, 'showArrow', 'BOOLEAN', false) };
     for (const component of navItem.children) {
       component.findChild((node) => node.name === 'label').componentPropertyReferences = { characters: itemKeys.label };
-      component.findChild((node) => node.name === 'icon').componentPropertyReferences = { visible: itemKeys.showIcon };
+      for (const [layer, key] of [['icon', itemKeys.showIcon], ['arrow', itemKeys.showArrow]]) {
+        const part = component.findChild((node) => node.name === layer);
+        if (part) part.componentPropertyReferences = { visible: key };
+      }
     }
-    const find = (current, state = 'default') => navItem.children.find((node) => node.name === itemName({ current, state }));
-    await find(false).setReactionsAsync([{ trigger: { type: 'ON_HOVER' }, actions: [{ type: 'NODE', destinationId: find(false, 'hover').id, navigation: 'CHANGE_TO', transition: null }] }]);
+    const find = (level, current, state = 'default') => navItem.children.find((node) => node.name === itemName({ level, current, state }));
+    for (const level of [1, 2, 3]) {
+      await find(level, false).setReactionsAsync([{ trigger: { type: 'ON_HOVER' }, actions: [{ type: 'NODE', destinationId: find(level, false, 'hover').id, navigation: 'CHANGE_TO', transition: null }] }]);
+    }
     arrangeRows(navItem, 1);
 
-    const variantName = (entry) => `icons=${entry.icons}`;
+    const avatars = await setOn('Avatar', 'Avatar');
+    const avatarKey = propertyKey(avatars, 'initials');
+    const variantName = (entry) => `icons=${entry.icons}, header=${entry.header}`;
     const set = await upsertSet(
       PAGE.name,
       PAGE.variants.map((entry) => ({
@@ -2758,37 +2838,98 @@ async function inFigma(PAGE) {
         build: async (component) => {
           component.layoutMode = 'VERTICAL';
           component.primaryAxisSizingMode = 'AUTO';
-          component.counterAxisSizingMode = 'AUTO';
-          bind(component, ['itemSpacing'], 'space/stack/xs');
+          component.counterAxisSizingMode = 'FIXED';
+          component.resize(256, component.height);
+          component.itemSpacing = 0;
           component.fills = [];
           component.strokes = [];
-          for (const extra of [...component.children]) extra.remove();
-          const items = [];
-          for (const [index, sample] of PAGE.sample.items.entries()) {
-            const current = index === PAGE.sample.current;
-            const item = find(current).createInstance();
-            item.name = `item ${index + 1}`;
-            item.setProperties({ [itemKeys.label]: sample.label, [itemKeys.showIcon]: entry.icons });
-            const mark = item.findOne((node) => node.type === 'INSTANCE' && node.name === 'icon');
-            if (mark) mark.setProperties({ [iconName]: (await glyph(sample.glyph, current)).id });
-            component.appendChild(item);
-            items.push(item);
+          for (const extra of component.children.filter((node) => node.type !== 'SLOT')) extra.remove();
+          if (entry.header) {
+            const header = column('header', 'space/stack/xs');
+            component.insertChild(0, header);
+            header.layoutSizingHorizontal = 'FILL';
+            bind(header, ['paddingBottom'], 'space/stack/xs');
+            sideStroke(header, 'color/border/default', { Bottom: 'border/width/thin' });
+            const image = figma.createRectangle();
+            image.name = 'image';
+            image.resize(256, 128);
+            image.fills = [paint('color/background/subtle')];
+            image.lockAspectRatio();
+            fillWidth(header, image);
+            const identity = figma.createAutoLayout('HORIZONTAL', { name: 'identity' });
+            identity.fills = [];
+            identity.counterAxisAlignItems = 'CENTER';
+            bind(identity, ['itemSpacing'], 'space/inline/md');
+            pad(identity, 'space/inset/sm', 'space/inset/md');
+            fillWidth(header, identity);
+            const avatar = avatars.children.find((node) => node.name === 'shape=square, size=md').createInstance();
+            avatar.name = 'avatar';
+            avatar.setProperties({ [avatarKey]: PAGE.sample.initials });
+            identity.appendChild(avatar);
+            avatar.isExposedInstance = true;
+            const words = fillWidth(identity, column('words', 'space/stack/xs'));
+            await paragraph(words, PAGE.sample.title, 'label/lg', 'color/text/default', 'title');
+            await paragraph(words, PAGE.sample.description, 'caption', 'color/text/muted', 'description');
           }
-          for (const item of items) item.isExposedInstance = true;
+          let slot = component.findChild((node) => node.type === 'SLOT' && node.name === 'items');
+          if (!slot) {
+            slot = component.createSlot();
+            slot.name = 'items';
+          }
+          slot.layoutMode = 'VERTICAL';
+          slot.primaryAxisSizingMode = 'AUTO';
+          slot.fills = [];
+          bind(slot, ['itemSpacing'], 'space/stack/xs');
+          if (entry.header) pad(slot, 'space/inset/sm');
+          component.appendChild(slot);
+          slot.layoutSizingHorizontal = 'FILL';
+          clear(slot);
+          // Indents are drawn past an icon, so the levels show with icons only.
+          for (const sample of entry.header && entry.icons ? PAGE.sample.levels : PAGE.sample.items) {
+            const current = sample.current === true;
+            const level = sample.level ?? 1;
+            const item = find(level, current).createInstance();
+            item.name = sample.label;
+            item.setProperties({ [itemKeys.label]: sample.label, [itemKeys.showIcon]: entry.icons, [itemKeys.showArrow]: sample.expanded !== undefined });
+            const mark = level === 1 && item.findOne((node) => node.type === 'INSTANCE' && node.name === 'icon');
+            if (mark) mark.setProperties({ [iconName]: (await glyph(sample.glyph, current)).id });
+            const arrow = sample.expanded && item.findOne((node) => node.type === 'INSTANCE' && node.name === 'arrow');
+            if (arrow) arrow.setProperties({ expanded: 'true' });
+            slot.appendChild(item);
+            item.layoutSizingHorizontal = 'FILL';
+          }
         },
       })),
       page,
-      `${PAGE.docs.summary} Set each place's label and icon, and which one is current; showItem4 shows the fourth. Write each href and the label in the handoff. ${PAGE.docs.link}`,
+      `${PAGE.docs.summary} Put one Navigation item per row in the items slot, and set its level and which one is current. header=true shows what is selected: set its title, description, avatar and image fill. Write each href and the label in the handoff. ${PAGE.docs.link}`,
     );
-    const keys = { showItem4: ensureOn(set, 'showItem4', 'BOOLEAN', true) };
-    for (const component of set.children) component.findChild((node) => node.name === 'item 4').componentPropertyReferences = { visible: keys.showItem4 };
+    // Each new slot brings a property of its own, so all take the first.
+    const slotKeys = Object.keys(set.componentPropertyDefinitions).filter((key) => set.componentPropertyDefinitions[key].type === 'SLOT');
+    for (const component of set.children) component.findChild((node) => node.type === 'SLOT').componentPropertyReferences = { slotContentId: slotKeys[0] };
+    for (const key of slotKeys.slice(1)) set.deleteComponentProperty(key);
+    const oldToggle = propertyKey(set, 'showItem4');
+    if (oldToggle) set.deleteComponentProperty(oldToggle);
+    const keys = {
+      title: ensureOn(set, 'title', 'TEXT', PAGE.sample.title),
+      description: ensureOn(set, 'description', 'TEXT', PAGE.sample.description),
+      showDescription: ensureOn(set, 'showDescription', 'BOOLEAN', true),
+      showImage: ensureOn(set, 'showImage', 'BOOLEAN', true),
+    };
+    for (const component of set.children) {
+      const header = component.findChild((node) => node.name === 'header');
+      if (!header) continue;
+      header.findOne((node) => node.name === 'title').componentPropertyReferences = { characters: keys.title };
+      header.findOne((node) => node.name === 'description').componentPropertyReferences = { characters: keys.description, visible: keys.showDescription };
+      header.findOne((node) => node.name === 'image').componentPropertyReferences = { visible: keys.showImage };
+    }
     arrangeRows(set, 1);
     componentNode = set;
-    column1.push(set, navItem);
+    column1.push(set, navItem, arrows);
     propsFrame = await props(set);
     column1.push(
       await prototype(async (area) => {
         area.appendChild(set.defaultVariant.createInstance());
+        area.appendChild(set.children.find((node) => node.name === variantName({ icons: true, header: true })).createInstance());
       }),
     );
   }

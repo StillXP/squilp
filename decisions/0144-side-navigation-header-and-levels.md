@@ -23,9 +23,12 @@ Inside a tournament, VolleyXP's places are nested: Events holds the divisions, a
 - **Look:** the title is `label.lg` and the description `caption` in `color.text.muted`, above a line. With a header, the places have `space.inset.sm` around them, so the page gives the navigation no padding of its own. The surface and its edge stay the page's.
 - **Indents:** the second level lines up with the labels above it, and the third is `space.inset.md` further in: 44 and 60 px. The frame's 48 and 64 are primitives, which components do not use.
 - **Arrow:** a `size.icon.sm` expand icon that turns when the level is open, as in Accordion (0115). The frame draws it the same way in both states.
+- **Figma:** Navigation item gets `level` (`1`, `2`, `3`) and `showArrow`, with an exposed Navigation arrow whose `expanded` turns it: 15 variants, where an `arrow` variant would take 35. Side navigation gets an `items` slot in place of four fixed items and `showItem4`, so any structure can be drawn, and a `header` variant with `title`, `description`, `showDescription`, `showImage` and an exposed Avatar. The header is a variant because it changes the padding around the places.
 - **Status:** stays at Beta. The owner tests the levels and the header with screen readers.
 
 ## Consequences
 
+- In Figma, a Side navigation placed before this loses the labels and icons of its four items. VolleyXP's file had none.
+- The rows in Figma's slot have the same gap at every level, while code has none inside a level.
 - The frame has to change to match: Pools marked in place of Events, and the arrows turned on open levels.
 - Props to control which levels are open, or a header that can be pressed, can be added later without changing this API.

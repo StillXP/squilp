@@ -10,7 +10,7 @@ const nodes = JSON.parse(readFileSync(new URL('./library-nodes.json', import.met
 
 // Runs a template as Dev Mode would, against an instance with these property
 // values. figma.code joins the pieces, which is enough to read the snippet.
-function render(file, values, swap) {
+function render(file, values, swap, layers = []) {
   const body = files[file].replace("import figma from 'figma'", '').replace('export default', 'return');
   const code = (strings, ...parts) => strings.reduce((text, string, index) => text + string + (index < parts.length ? (parts[index] ?? '') : ''), '');
   const instance = {
@@ -22,6 +22,7 @@ function render(file, values, swap) {
     getBoolean: (name) => values[name],
     getSlot: (name) => values[name],
     getInstanceSwap: () => swap,
+    findLayers: (matches) => layers.filter(matches),
   };
   return new Function('figma', body)({ code, selectedInstance: instance });
 }
@@ -93,4 +94,37 @@ test('Data table reads its columns from the header cells, or a stacked card’s 
   const text = (name, textContent, path) => ({ type: 'TEXT', name, textContent, path });
   assert.match(run('table', [text('header', 'Team'), text('header', 'Won')]), /key: 'team', header: 'Team', rowHeader: true \},\n {4}\{ key: 'won', header: 'Won'/);
   assert.match(run('stacked', [text('label', 'Won', ['row 1']), text('label', 'Won', ['row 2'])]), /key: 'name'[^\n]*\n {4}\{ key: 'won'[^\n]*\n {2}\]\}/);
+});
+
+test('Side navigation nests the rows in its slot by their level, and writes the header', () => {
+  const row = (values, icon) => ({
+    type: 'INSTANCE',
+    properties: Object.fromEntries(Object.entries(values).map(([name, value]) => [name, { value }])),
+    getPropertyValue: (name) => values[name],
+    findInstance: () => (icon ? { type: 'INSTANCE', executeTemplate: () => ({ metadata: { props: { name: icon } } }) } : { type: 'ERROR' }),
+  });
+  const rows = [
+    row({ label: 'Events', level: '1', current: 'false', showArrow: true }, 'date'),
+    row({ label: 'Men’s Open', level: '2', current: 'false', showArrow: true }),
+    row({ label: 'Pools', level: '3', current: 'true', showArrow: false }),
+    row({ label: 'Teams', level: '1', current: 'false', showArrow: false }, 'team'),
+  ];
+  const values = { icons: 'true', header: 'true', items: 'rows', title: 'Summer Sand Classic', description: 'East End Volleyball', showDescription: true, showImage: false };
+  const { example } = render('SideNavigation.figma.js', values, undefined, rows);
+  assert.equal(
+    example,
+    `<SideNavigation
+  value="events-mens-open-pools"
+  header={{ title: 'Summer Sand Classic', description: 'East End Volleyball' }}
+  items={[
+    { key: 'events', label: 'Events', icon: 'date', items: [
+      { key: 'events-mens-open', label: 'Men’s Open', items: [
+        { key: 'events-mens-open-pools', label: 'Pools', href: '/events-mens-open-pools' },
+      ] },
+    ] },
+    { key: 'teams', label: 'Teams', icon: 'team', href: '/teams' },
+  ]}
+/>`,
+  );
+  assert.doesNotMatch(render('SideNavigation.figma.js', { ...values, header: 'false' }, undefined, rows).example, /header/);
 });
