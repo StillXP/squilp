@@ -8,7 +8,7 @@
   },
   "scripts": {
     "build": "turbo run build",
-    "storybook": "pnpm --filter @squilp/storybook dev",
+    "storybook": "turbo run build --filter=\"@squilp/storybook^...\" && pnpm --filter @squilp/storybook dev",
     "storybook:native": "pnpm --filter @squilp/storybook-native dev",
     "lint": "eslint . --max-warnings 0",
     "version": "changeset version && pnpm install --lockfile-only",
