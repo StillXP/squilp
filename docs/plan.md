@@ -193,6 +193,7 @@ Volleyball-specific parts live in a product layer built only from core component
 | --- | --- | --- |
 | Bracket | Card, Popover, Stack | Flagship and case study centerpiece. Its design, with Match card and the match detail sheet, is final. Needs tree semantics, keyboard movement between rounds, and a round-by-round view on phones |
 | Standings table | Data table, Badge | Rank, record and set ratio; highlights playoff lines |
+| Pool sheet | Data table, Icon | Every team's result against every other team in a pool, from each team's side; a card per team on phones (0146) |
 | Match card | Card, Badge, Avatar | Set-by-set scores, live and final states |
 | Schedule list | List, Tabs | Matches grouped by day, court or round |
 | Team identity | Avatar, Text | Team crest and name, used across every page |

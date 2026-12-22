@@ -122,6 +122,17 @@ export const Phone: Story = {
   },
 };
 
+export const PhoneWithoutSorting: Story = {
+  args: { columns: columns.map((column) => ({ ...column, sortable: false })) },
+  decorators: [(Story) => <div style={{ inlineSize: '22rem' }}>{Story()}</div>],
+  play: async ({ canvasElement }) => {
+    // With no sort buttons beside it, the caption still spans the cards, not its longest word.
+    const caption = canvasElement.querySelector('caption')!;
+    const region = canvasElement.querySelector('[role="region"]')!;
+    await expect(caption.getBoundingClientRect().width).toBe(region.getBoundingClientRect().width);
+  },
+};
+
 export const Variants: Story = {
   parameters: variantsSnapshot,
   args: { selectable: true, defaultSelected: ['sandstorm'], defaultSort: { key: 'won', direction: 'descending' } },
