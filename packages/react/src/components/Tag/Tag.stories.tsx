@@ -37,6 +37,33 @@ export const Removable: Story = {
   },
 };
 
+// A result that goes somewhere, such as where a team plays next (0147). The
+// label adds the team, since the tag sits beside its name.
+export const Link: Story = {
+  args: { children: 'Gold bracket', tone: 'success', size: 'sm', href: '#gold', label: 'Net Gains advances to Gold bracket', onPress: fn() },
+  play: async ({ args, canvas }) => {
+    const link = canvas.getByRole('link', { name: 'Net Gains advances to Gold bracket' });
+    await expect(link).toHaveAttribute('href', '#gold');
+    await expect(canvas.queryByRole('button')).toBeNull();
+    await userEvent.tab();
+    await expect(link).toHaveFocus();
+    await userEvent.keyboard('{Enter}');
+    await expect(args.onPress).toHaveBeenCalledOnce();
+    // A small tag's target still reaches size.target.min (WCAG 2.5.8).
+    const reach = getComputedStyle(link, '::after').blockSize;
+    await expect(parseFloat(reach)).toBeGreaterThanOrEqual(24);
+  },
+};
+
+export const Button: Story = {
+  args: { children: 'Gold bracket', tone: 'success', onPress: fn() },
+  play: async ({ args, canvas }) => {
+    await userEvent.click(canvas.getByRole('button', { name: 'Gold bracket' }));
+    await expect(args.onPress).toHaveBeenCalledOnce();
+    await expect(canvas.queryByRole('link')).toBeNull();
+  },
+};
+
 const filters = ['Division 1', 'Women', 'Saturday'];
 
 export const Filters: Story = {
@@ -67,6 +94,11 @@ export const Variants: Story = {
         <Stack key={size} direction="horizontal" gap="sm" wrap>
           {badgeTones.map((tone) => (
             <Tag key={tone} tone={tone} size={size} onRemove={() => {}}>
+              {tone}
+            </Tag>
+          ))}
+          {badgeTones.map((tone) => (
+            <Tag key={`${tone} link`} tone={tone} size={size} href="#">
               {tone}
             </Tag>
           ))}

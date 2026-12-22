@@ -30,3 +30,35 @@
   outline: var(--squilp-border-width-thick) solid var(--squilp-color-border-focus);
   outline-offset: calc(var(--squilp-border-width-thick) * -1);
 }
+
+/*
+ * A link or button tag (0147): the whole pill presses. It keeps Badge's look,
+ * outlines on hover, and its target reaches size.target.min above and below
+ * a small tag without changing its height.
+ */
+.pressable {
+  position: relative;
+  margin: 0;
+  text-decoration: none;
+  cursor: pointer;
+  transition: border-color var(--squilp-motion-duration-fast) var(--squilp-motion-easing-standard);
+}
+
+.pressable::after {
+  position: absolute;
+  inset-inline: 0;
+  inset-block-start: 50%;
+  min-block-size: var(--squilp-size-target-min);
+  block-size: 100%;
+  translate: 0 -50%;
+  content: '';
+}
+
+.pressable:hover {
+  border-color: var(--squilp-color-border-strong);
+}
+
+.pressable:focus-visible {
+  outline: var(--squilp-border-width-thick) solid var(--squilp-color-border-focus);
+  outline-offset: var(--squilp-border-width-thin);
+}

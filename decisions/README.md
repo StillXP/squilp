@@ -150,3 +150,4 @@ Squilp's architecture decision records, numbered and never deleted. A superseded
 | 0144 | [Side navigation has a header and up to three levels](0144-side-navigation-header-and-levels.md) | Accepted |
 | 0145 | [`pnpm storybook` builds the packages it reads first](0145-storybook-builds-its-packages.md) | Accepted |
 | 0146 | [Pool sheet joins the product layer](0146-pool-sheet.md) | Accepted |
+| 0147 | [Tag can be a link or a button](0147-tag-links.md) | Accepted |

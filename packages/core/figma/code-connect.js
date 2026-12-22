@@ -562,15 +562,17 @@ export default {
   metadata: { nestable: false },
 }`);
 
-  // showRemove writes onRemove as a placeholder; icon is written in the handoff (0113).
+  // showRemove writes onRemove as a placeholder, and link writes href and label
+  // as placeholders; icon and onPress are written in the handoff (0113, 0147).
   add('Tag.figma.js', 'Tag', 'Tag', `
 const label = instance.getString('label')
 const tone = instance.getEnum('tone', { neutral: 'neutral', accent: 'accent', info: 'info', success: 'success', warning: 'warning', danger: 'danger', live: 'live' })
 const size = instance.getEnum('size', { md: 'md', sm: 'sm' })
-const removable = instance.getBoolean('showRemove')
+const link = instance.getEnum('link', { false: false, true: true })
+const removable = !link && instance.getBoolean('showRemove')
 
 export default {
-  example: figma.code\`<Tag\${tone === 'neutral' ? '' : \` tone="\${tone}"\`}\${size === 'md' ? '' : \` size="\${size}"\`}\${removable ? ' onRemove={remove}' : ''}>\${label}</Tag>\`,
+  example: figma.code\`<Tag\${tone === 'neutral' ? '' : \` tone="\${tone}"\`}\${size === 'md' ? '' : \` size="\${size}"\`}\${link ? ' href={href} label={label}' : ''}\${removable ? ' onRemove={remove}' : ''}>\${label}</Tag>\`,
   imports: [${JSON.stringify(IMPORT('Tag'))}],
   id: 'tag',
   metadata: { nestable: true },

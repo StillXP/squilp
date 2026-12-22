@@ -292,7 +292,10 @@ export const figmaProps = {
     tone: { figma: 'tone', property: 'tone', status: 'Aligned', notes: 'Same names and values as Badge.' },
     size: { figma: 'size', property: 'size', status: 'Aligned', notes: 'Same names and values.' },
     icon: { figma: '(none)', figmaType: 'Write it in the handoff', status: 'Code only', notes: 'Figma draws each status tone\u2019s own icon.' },
-    onRemove: { figma: 'showRemove', property: 'showRemove', status: 'Differs', notes: 'Figma shows the remove button; code shows it when onRemove is set.' },
+    onRemove: { figma: 'showRemove', property: 'showRemove', status: 'Differs', notes: 'Figma shows the remove button; code shows it when onRemove is set. A link tag has none.' },
+    href: { figma: 'link', property: 'link', status: 'Differs', notes: 'Figma turns on link for the forward arrow; code makes the tag a link when href is set (0147).' },
+    onPress: { figma: '(none)', figmaType: 'Write it in the handoff', status: 'Code only', notes: 'With href, routes in the app; alone, makes the tag a button. Draw it with link.' },
+    label: { figma: '(none)', figmaType: 'Write it in the handoff', status: 'Code only', notes: 'Names a link tag for screen readers, such as the team and where it goes.' },
   },
   EmptyState: {
     title: { figma: 'title', property: 'title', status: 'Aligned', notes: 'Same name.' },
@@ -861,10 +864,10 @@ export function pages({ metadata, icons, lists, version }) {
     {
       ...base('Tag'),
       kind: 'tag',
-      // tone by size, the defaults first: 14 variants, Badge's subtle look.
-      variants: ['neutral', 'accent', 'info', 'success', 'warning', 'danger', 'live'].flatMap((tone) => ['md', 'sm'].map((size) => ({ tone, size }))),
+      // link by tone by size, the defaults first: 28 variants, Badge's subtle look (0147).
+      variants: ['false', 'true'].flatMap((link) => ['neutral', 'accent', 'info', 'success', 'warning', 'danger', 'live'].flatMap((tone) => ['md', 'sm'].map((size) => ({ tone, size, link })))),
       glyphs: { info: 'info', success: 'success', warning: 'warning', danger: 'error' },
-      sample: { label: 'Division 1', filters: ['Division 1', 'Women', 'Saturday'] },
+      sample: { label: 'Division 1', filters: ['Division 1', 'Women', 'Saturday'], results: [['success', 'Gold bracket', 'true'], ['info', 'Silver bracket', 'true'], ['neutral', 'Eliminated', 'false']] },
     },
     {
       ...base('EmptyState'),
@@ -1880,7 +1883,7 @@ async function inFigma(PAGE) {
       await find(entry.variant, entry.size, 'default').setReactionsAsync([{ trigger: { type: 'ON_HOVER' }, actions: [to('hover')] }]);
       await find(entry.variant, entry.size, 'hover').setReactionsAsync([{ trigger: { type: 'ON_PRESS' }, actions: [to('pressed')] }]);
     }
-    arrangeRows(set, 2);
+    arrangeRows(set, 1);
     componentNode = set;
     column1.push(set);
     propsFrame = await props(set);
@@ -2075,7 +2078,7 @@ async function inFigma(PAGE) {
         { trigger: { type: 'ON_HOVER' }, actions: [{ type: 'NODE', destinationId: find(entry.variant, entry.external, 'hover').id, navigation: 'CHANGE_TO', transition: null }] },
       ]);
     }
-    arrangeRows(set, 2);
+    arrangeRows(set, 1);
     componentNode = set;
     column1.push(set);
     propsFrame = await props(set);
@@ -3881,7 +3884,9 @@ async function inFigma(PAGE) {
   // #kinds tag
   // Tag: Badge's subtle pill (0104) with the words, then a close icon for the
   // remove button (0113), shown by showRemove. Status tones draw their icon
-  // first. Code's remove target reaches size/target/min past the icon.
+  // first. Code's remove target reaches size/target/min past the icon. With
+  // link, the forward arrow takes the status icon's place and there is no
+  // remove button (0147).
   if (PAGE.kind === 'tag') {
     column1.push(await docs());
     const looks = { neutral: ['subtle', 'default'], accent: ['accent-subtle', 'on-accent-subtle'], live: ['subtle', 'live'] };
@@ -3889,7 +3894,14 @@ async function inFigma(PAGE) {
     const glyphs = {};
     for (const [tone, name] of Object.entries(PAGE.glyphs)) glyphs[tone] = (await setOn('Icon', `Icons/${name}`)).defaultVariant;
     const cross = (await setOn('Icon', 'Icons/close')).defaultVariant;
-    const variantName = (entry) => `tone=${entry.tone}, size=${entry.size}`;
+    const arrow = (await setOn('Icon', 'Icons/forward')).defaultVariant;
+    const variantName = (entry) => `tone=${entry.tone}, size=${entry.size}, link=${entry.link}`;
+    // 0147 added link: the variants from before it become its false ones, so
+    // the instances already placed keep their link.
+    const before = page.findOne((node) => node.type === 'COMPONENT_SET' && node.name === PAGE.name);
+    for (const child of before ? before.children : []) {
+      if (!child.name.includes('link=')) child.name = `${child.name}, link=false`;
+    }
     const set = await upsertSet(
       PAGE.name,
       PAGE.variants.map((entry) => ({
@@ -3912,14 +3924,16 @@ async function inFigma(PAGE) {
           component.fills = [paint(`color/background/${background}`)];
           component.strokes = [];
           for (const extra of [...component.children]) extra.remove();
-          if (glyphs[entry.tone]) {
-            const mark = glyphs[entry.tone].createInstance();
+          const glyph = entry.link === 'true' ? arrow : glyphs[entry.tone];
+          if (glyph) {
+            const mark = glyph.createInstance();
             mark.name = 'icon';
             bind(mark, ['width', 'height'], 'size/icon/sm');
             mark.findOne((node) => node.name === 'glyph').fills = [paint(`color/text/${words}`)];
             component.appendChild(mark);
           }
           component.appendChild(await text(PAGE.sample.label, entry.size === 'sm' ? 'label/sm' : 'label/md', `color/text/${words}`, 'label'));
+          if (entry.link === 'true') return;
           const remove = cross.createInstance();
           remove.name = 'remove';
           bind(remove, ['width', 'height'], 'size/icon/sm');
@@ -3941,7 +3955,8 @@ async function inFigma(PAGE) {
     const keys = { label: ensure('label', 'TEXT', PAGE.sample.label), showRemove: ensure('showRemove', 'BOOLEAN', true) };
     for (const component of set.children) {
       component.findChild((node) => node.name === 'label').componentPropertyReferences = { characters: keys.label };
-      component.findChild((node) => node.name === 'remove').componentPropertyReferences = { visible: keys.showRemove };
+      const remove = component.findChild((node) => node.name === 'remove');
+      if (remove) remove.componentPropertyReferences = { visible: keys.showRemove };
     }
     arrangeRows(set, 1);
     componentNode = set;
@@ -3949,12 +3964,22 @@ async function inFigma(PAGE) {
     propsFrame = await props(set);
     column1.push(
       await prototype(async (area) => {
+        const results = figma.createAutoLayout('HORIZONTAL', { name: 'Results' });
+        results.counterAxisAlignItems = 'CENTER';
+        bind(results, ['itemSpacing'], 'space/inline/sm');
+        results.fills = [];
+        for (const [tone, words, link] of PAGE.sample.results) {
+          const tag = set.children.find((node) => node.name === variantName({ tone, size: 'sm', link })).createInstance();
+          tag.setProperties({ [keys.label]: words, ...(link === 'false' ? { [keys.showRemove]: false } : {}) });
+          results.appendChild(tag);
+        }
+        area.appendChild(results);
         const row = figma.createAutoLayout('HORIZONTAL', { name: 'Filters' });
         row.counterAxisAlignItems = 'CENTER';
         bind(row, ['itemSpacing'], 'space/inline/sm');
         row.fills = [];
         for (const words of PAGE.sample.filters) {
-          const tag = set.children.find((node) => node.name === variantName({ tone: 'neutral', size: 'md' })).createInstance();
+          const tag = set.children.find((node) => node.name === variantName({ tone: 'neutral', size: 'md', link: 'false' })).createInstance();
           tag.setProperties({ [keys.label]: words });
           row.appendChild(tag);
         }

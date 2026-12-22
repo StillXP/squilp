@@ -1160,6 +1160,14 @@
         "live"
       ],
       "default": "neutral"
+    },
+    "link": {
+      "type": "VARIANT",
+      "options": [
+        "false",
+        "true"
+      ],
+      "default": "false"
     }
   },
   "Text": {

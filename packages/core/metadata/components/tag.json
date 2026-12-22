@@ -3,7 +3,7 @@
   "name": "Tag",
   "code": "Tag",
   "category": "Data display",
-  "summary": "A label people pick or remove, such as a filter.",
+  "summary": "A label people pick or remove, such as a filter, or that takes them where it says.",
   "status": "beta",
   "platforms": {
     "web": {
@@ -19,7 +19,8 @@
   "usage": {
     "when": [
       "For the filters chosen on a page, each with a remove button, such as \"Division 1\" and \"Women\".",
-      "For labels on an item that people set, such as a team's pools."
+      "For labels on an item that people set, such as a team's pools.",
+      "For a result that goes somewhere, beside what it is about, such as where a team plays next: \"Gold bracket\", linking to that bracket. Give it a label that names the team."
     ],
     "whenNot": [
       {
@@ -29,6 +30,10 @@
       {
         "situation": "Choosing among options.",
         "instead": "Checkbox, Radio group or Select"
+      },
+      {
+        "situation": "A link in a sentence or on its own line, with no tone to show.",
+        "instead": "Link"
       }
     ]
   },
@@ -56,22 +61,26 @@
     "size.icon.sm",
     "size.target.min",
     "text.label.sm",
-    "text.label.md"
+    "text.label.md",
+    "color.border.strong",
+    "motion.duration.fast",
+    "motion.easing.standard"
   ],
   "accessibility": {
-    "role": "Text, with a button named \"Remove\" and the words when it is removable.",
+    "role": "Text, with a button named \"Remove\" and the words when it is removable. With href, one link; with onPress alone, one button, named by label or the words.",
     "keyboard": [
       {
         "keys": "Tab",
-        "action": "Moves to the remove button, when there is one."
+        "action": "Moves to the remove button, or to a link or button tag."
       },
       {
         "keys": "Enter or Space",
-        "action": "Removes it. The page then moves focus somewhere sensible, such as the next tag."
+        "action": "Removes it, and the page then moves focus somewhere sensible, such as the next tag. Enter follows a link tag; Enter or Space presses a button tag."
       }
     ],
     "announced": [
-      "The words; the remove button as \"Remove Division 1, button\"."
+      "The words; the remove button as \"Remove Division 1, button\".",
+      "A link tag by its label: \"Net Gains advances to Gold bracket, link\"."
     ],
     "tests": [
       {
@@ -169,13 +178,31 @@
           "warning"
         ],
         "required": false,
-        "description": "An icon before the words, in place of the status tone's own."
+        "description": "An icon before the words, in place of the status tone's own, or of the forward arrow a link or button tag shows."
       },
       {
         "name": "onRemove",
         "type": "() => void",
         "required": false,
-        "description": "Shows a remove button, named \"Remove\" and the words, and is called when it is pressed. Move focus somewhere sensible after it."
+        "description": "Shows a remove button, named \"Remove\" and the words, and is called when it is pressed. Move focus somewhere sensible after it. Ignored with href or onPress: a link cannot hold a button."
+      },
+      {
+        "name": "href",
+        "type": "string",
+        "required": false,
+        "description": "Makes the whole tag a link to the place it names, such as a team's next match: \"Gold bracket\". It shows the forward arrow."
+      },
+      {
+        "name": "onPress",
+        "type": "() => void",
+        "required": false,
+        "description": "With href, called in place of following it, for an app's own routing. Alone, it makes the tag a button."
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "required": false,
+        "description": "Names a link or button tag for screen readers when its words need more around them, such as \"Net Gains advances to Gold bracket\". Keep the words in it, so people who speak to their device can say them. Without it, the name is the words."
       }
     ]
   }
