@@ -154,3 +154,4 @@ Squilp's architecture decision records, numbered and never deleted. A superseded
 | 0148 | [Pool sheet and Standings table show where each team goes](0148-destination-tags.md) | Accepted |
 | 0149 | [Text area gives its field through ref](0149-text-area-ref.md) | Accepted |
 | 0150 | [Tournament admins write the description in Markdown, with a toolbar](0150-tournament-description.md) | Accepted |
+| 0151 | [VolleyXP develops against a local Squilp, and Squilp releases in batches](0151-local-squilp.md) | Accepted |
