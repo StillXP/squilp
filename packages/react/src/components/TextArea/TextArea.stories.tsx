@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { expect, fn, waitFor } from 'storybook/test';
+import { Button } from '../Button/Button';
 import { Stack } from '../Stack/Stack';
 import { variantsSnapshot } from '../snapshot';
 import { TextArea } from './TextArea';
@@ -89,6 +90,30 @@ export const Disabled: Story = {
   args: { disabled: true, defaultValue: 'Court 2 lights are out.' },
   play: async ({ canvas }) => {
     await expect(canvas.getByRole('textbox', { name: 'Match notes' })).toBeDisabled();
+  },
+};
+
+// ref reaches the field, for what the props do not cover, such as a toolbar
+// that formats the selected text (0149).
+function WithRefExample(args: Story['args']) {
+  const field = useRef<HTMLTextAreaElement>(null);
+  return (
+    <Stack gap="sm">
+      <TextArea {...args} ref={field} defaultValue="Bring two balls" />
+      <Button variant="secondary" onPress={() => field.current?.select()}>
+        Select all
+      </Button>
+    </Stack>
+  );
+}
+
+export const WithRef: Story = {
+  render: (args) => <WithRefExample {...args} />,
+  play: async ({ canvas, userEvent }) => {
+    const field = canvas.getByRole<HTMLTextAreaElement>('textbox', { name: 'Match notes' });
+    await userEvent.click(canvas.getByRole('button', { name: 'Select all' }));
+    await expect(field.selectionStart).toBe(0);
+    await expect(field.selectionEnd).toBe('Bring two balls'.length);
   },
 };
 

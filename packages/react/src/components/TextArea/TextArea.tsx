@@ -2,13 +2,16 @@
 
 import { textAreaNearLimit, textAreaWords, type TextAreaProps as SharedTextAreaProps } from '@squilp/core';
 import textStyles from '@squilp/tokens/text-styles.module.css';
-import { useEffect, useId, useLayoutEffect, useRef, useState } from 'react';
+import { type Ref, useEffect, useId, useImperativeHandle, useLayoutEffect, useRef, useState } from 'react';
 import { useControllableState } from '../../hooks/useControllableState.js';
 import { cx } from '../../internal/cx.js';
 import { Field, fieldIds } from '../../internal/Field.js';
 import styles from './TextArea.module.css';
 
-export type TextAreaProps = SharedTextAreaProps;
+export type TextAreaProps = SharedTextAreaProps & {
+  /** The field itself, for what the props do not cover, such as a toolbar that formats the selected text (0149). */
+  ref?: Ref<HTMLTextAreaElement>;
+};
 
 // Several lines of text in Field's label, description and error (0094). It
 // shows rows lines when empty and grows with the text to maxRows, then
@@ -30,10 +33,12 @@ export function TextArea({
   required = false,
   disabled = false,
   name,
+  ref,
 }: TextAreaProps) {
   const id = useId();
   const ids = { ...fieldIds(id), count: `${id}-count` };
   const area = useRef<HTMLTextAreaElement>(null);
+  useImperativeHandle(ref, () => area.current as HTMLTextAreaElement, []);
   const [text, setText] = useControllableState({ value, defaultValue, onChange: onValueChange });
   const most = Math.max(rows, maxRows);
   const describedBy = [description && ids.description, maxLength !== undefined && ids.count, error && ids.error].filter(Boolean).join(' ') || undefined;
