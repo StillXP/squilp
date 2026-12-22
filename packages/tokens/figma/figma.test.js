@@ -105,7 +105,7 @@ test('Color and Typography variables are offered only in their own pickers', () 
   const scopes = (set) => leaves(doc[set]).map(({ path, token }) => [path.join('/'), token.$extensions[EXT].scopes]);
   for (const [name, scope] of [...scopes('Color'), ...scopes('Typography')]) assert.ok(scope?.length > 0 && !scope.includes('ALL_SCOPES'), name);
   assert.deepEqual(Object.fromEntries(scopes('Typography'))['font/size/200'], ['FONT_SIZE']);
-  assert.deepEqual(Object.fromEntries(scopes('Color'))['color/text/default'], ['TEXT_FILL']);
+  assert.deepEqual(Object.fromEntries(scopes('Color'))['color/text/default'], ['SHAPE_FILL', 'TEXT_FILL']);
   // Primitives get no scopes from the Figma script: the import reads [] as every scope.
   assert.ok(leaves(doc.Primitives).every(({ token }) => token.$extensions[EXT].scopes === undefined));
 });

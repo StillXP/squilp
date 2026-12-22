@@ -8,7 +8,7 @@ const { icons: map } = JSON.parse(readFileSync(new URL('icons/map.json', import.
 
 test('every name in the map is exported, in order', () => {
   assert.deepEqual(iconNames, Object.keys(map));
-  assert.equal(iconNames.length, 32);
+  assert.equal(iconNames.length, 33);
 });
 
 test('each icon has a meaning, its Material symbol and two paths on the view box', () => {
