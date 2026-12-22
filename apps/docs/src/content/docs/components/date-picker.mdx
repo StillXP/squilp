@@ -5,7 +5,7 @@ description: A date people type, or choose from a calendar beside the field.
 
 ## Overview
 
-Date picker takes one day. People can always type it, and a calendar beside the field helps when the weekday matters (0142). Status: Alpha on web, iOS and Android.
+Date picker takes one day. People can always type it, and a calendar beside the field helps when the weekday matters (0142). Status: Beta on web, iOS and Android.
 
 ```tsx
 import { DatePicker } from '@squilp/react'; // or '@squilp/react-native'
@@ -57,7 +57,7 @@ The label (`label-md`), an asterisk when required, then a line with the descript
 - **Announced:** the label and the date, then the description, the example and the error; "required" when required. The button says "Choose date for", the label and the chosen date. On the web, each day is read in full with its weekday, and the month when it changes.
 - **Keyboard (web):** Enter or Space on the button opens the calendar on the chosen day, or today. Arrow keys move by day and week, Home and End to the ends of the week, Page Up and Page Down by month, and by year with Shift. Enter or Space chooses; Escape closes. Focus returns to the button either way.
 - **Autofill:** set `autoComplete="bday"` when asking people for their own birthday.
-- **Test record:** not tested yet.
+- **Test record:** tested on 2026-12-22 by StillXP with VoiceOver and Safari on iOS, NVDA with Chrome and Voice Access on the web, VoiceOver and Voice Control on iOS, and TalkBack, Voice Access and Accessibility Scanner on Android. macOS VoiceOver is not tested yet (0024).
 
 ## Tokens
 
@@ -91,4 +91,5 @@ As Text field, with `color.background.overlay`, `color.border.default`, `radius.
 
 ## Changelog
 
+- At Beta, after screen reader, voice control, keyboard and text scaling tests on web, iOS and Android, with its Figma component and Code Connect template.
 - First version, at Alpha.

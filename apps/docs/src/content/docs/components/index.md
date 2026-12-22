@@ -25,7 +25,7 @@ description: The components Squilp ships, and their status on each platform.
 | [Switch](/components/switch/) | Beta | Web, iOS, Android |
 | [Slider](/components/slider/) | Beta | Web, iOS, Android |
 | [Search field](/components/search-field/) | Beta | Web, iOS, Android |
-| [Date picker](/components/date-picker/) | Alpha | Web, iOS, Android |
+| [Date picker](/components/date-picker/) | Beta | Web, iOS, Android |
 | [Spinner](/components/spinner/) | Beta | Web, iOS, Android |
 | [Progress bar](/components/progress-bar/) | Beta | Web, iOS, Android |
 | [Badge](/components/badge/) | Beta | Web, iOS, Android |
@@ -50,6 +50,6 @@ description: The components Squilp ships, and their status on each platform.
 | [Bottom navigation](/components/bottom-navigation/) | Beta | iOS, Android |
 | [Data table](/components/data-table/) | Beta | Web, iOS, Android |
 
-That completes the first wave. The second, Inputs, is complete: Text field, Text area, Select, Combobox, Checkbox, Radio group, Switch, Slider, Search field and Date picker, which is at Alpha until its screen reader tests. The third, Feedback, Dialog and Sheet, is complete: Spinner, Progress bar, Badge, Skeleton, Alert, Tooltip, Toast, Dialog and Sheet. The fourth, Navigation and Data display, is complete: Divider, Avatar, Tag, Empty state, Accordion, List, Tabs, Menu, Breadcrumbs, Pagination, Top app bar, Side navigation, Bottom navigation and Data table.
+That completes the first wave. The second, Inputs, is complete: Text field, Text area, Select, Combobox, Checkbox, Radio group, Switch, Slider, Search field and Date picker. The third, Feedback, Dialog and Sheet, is complete: Spinner, Progress bar, Badge, Skeleton, Alert, Tooltip, Toast, Dialog and Sheet. The fourth, Navigation and Data display, is complete: Divider, Avatar, Tag, Empty state, Accordion, List, Tabs, Menu, Breadcrumbs, Pagination, Top app bar, Side navigation, Bottom navigation and Data table.
 
 Every component gets a page here before it reaches Beta. Each page follows the same template: overview, when to use, anatomy, variants and states, platform notes, accessibility, tokens, API, do and don't, and changelog.
