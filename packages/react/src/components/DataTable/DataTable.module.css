@@ -142,6 +142,11 @@
     display: block;
   }
 
+  /* Left a table caption, it would shrink to its longest word once the table is a block. */
+  .stack .caption {
+    display: block;
+  }
+
   /* The header row becomes the sort buttons above the cards. */
   .stack thead tr {
     display: flex;

@@ -149,3 +149,4 @@ Squilp's architecture decision records, numbered and never deleted. A superseded
 | 0143 | [Breadcrumbs open a menu of the pages at the current level](0143-breadcrumbs-siblings.md) | Accepted |
 | 0144 | [Side navigation has a header and up to three levels](0144-side-navigation-header-and-levels.md) | Accepted |
 | 0145 | [`pnpm storybook` builds the packages it reads first](0145-storybook-builds-its-packages.md) | Accepted |
+| 0146 | [Pool sheet joins the product layer](0146-pool-sheet.md) | Accepted |
