@@ -43,7 +43,7 @@ export const figmaOnlyProps = {
   SearchField: { filled: 'Draws the field with text in it; code has value.' },
   Select: { invalid },
   Sheet: { screen: 'Draws the compact or regular layout; code follows the screen.' },
-  SideNavigation: { icons: 'Draws the items with icons; in code, icon on each item.', showItem4: 'Shows a fourth item, from items.' },
+  SideNavigation: { icons: 'Draws the items with icons; in code, icon on each item.', title: "The header's title, from header.", description: "The header's description, from header.", showImage: "Shows the header's image; in code, setting image does it." },
   Tabs: { content: "The selected tab's content, from items.", showTab3: 'Shows a third tab, from items.', showTab4: 'Shows a fourth tab, from items.' },
   TextArea: { invalid },
   TextField: { invalid },

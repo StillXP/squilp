@@ -51,7 +51,16 @@ export { type MenuItem, type MenuProps } from './menu.js';
 export { breadcrumbsWords, type BreadcrumbItem, type BreadcrumbSibling, type BreadcrumbsProps } from './breadcrumbs.js';
 export { paginationRange, paginationWords, type PaginationProps } from './pagination.js';
 export { topAppBarWords, type TopAppBarAction, type TopAppBarProps } from './top-app-bar.js';
-export { sideNavigationWords, type NavigationItem, type SideNavigationProps } from './side-navigation.js';
+export {
+  sideNavigationPath,
+  sideNavigationWords,
+  type NavigationItem,
+  type SideNavigationHeader,
+  type SideNavigationItem,
+  type SideNavigationLevel2Item,
+  type SideNavigationLevel3Item,
+  type SideNavigationProps,
+} from './side-navigation.js';
 export { type BottomNavigationItem, type BottomNavigationProps } from './bottom-navigation.js';
 export { dataTableRows, dataTableValue, dataTableWords, nextDataTableSort, type DataTableColumn, type DataTableProps, type DataTableSort, type DataTableSortDirection, type DataTableValue } from './data-table.js';
 export { datePickerAutoCompletes, datePickerWords, type DatePickerAutoComplete, type DatePickerProps } from './date-picker.js';

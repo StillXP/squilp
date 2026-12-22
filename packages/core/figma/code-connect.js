@@ -288,33 +288,47 @@ export default {
   metadata: { nestable: false },
 }`, NATIVE_REPO);
 
-  // Each place is an exposed Navigation item, read for its label, icon and
-  // whether it is current; hrefs are written in the handoff (0122).
+  // The rows are Navigation items in the items slot, in order: level nests
+  // each one under the last row of the level above. A key joins the labels on
+  // the way, since two divisions both have Pools. hrefs, the label and the
+  // pictures are written in the handoff (0122, 0144).
   add('SideNavigation.figma.js', 'Side navigation', 'SideNavigation', `
 const icons = instance.getEnum('icons', { true: true, false: false })
-const count = instance.getBoolean('showItem4') ? 4 : 3
-const key = (words) => words.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
+const header = instance.getEnum('header', { true: true, false: false })
+const rowsIn = instance.getSlot('items')
+const key = (words) => words.toLowerCase().replace(/[\u2019']/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
 const quote = (words) => words.replace(/'/g, "\\\\'")
-const items = []
+const tree = []
+const parents = []
 let value = ''
-for (let index = 1; index <= count; index += 1) {
-  const item = instance.findInstance(\`item \${index}\`)
-  if (!item || item.type !== 'INSTANCE') continue
+const rows = rowsIn ? instance.findLayers((node) => node.type === 'INSTANCE' && node.properties.level !== undefined && node.properties.showArrow !== undefined, { traverseInstances: true }) : []
+for (const item of rows) {
+  if (item.type !== 'INSTANCE') continue
   const words = String(item.getPropertyValue('label')).trim()
-  if (String(item.getPropertyValue('current')) === 'true') value = key(words)
-  let icon = ''
-  if (icons) {
-    const mark = instance.findInstance('icon', { path: [\`item \${index}\`], traverseInstances: true })
+  const level = Math.min(Number(item.getPropertyValue('level')), parents.length + 1)
+  parents.length = level - 1
+  const parent = parents[level - 2]
+  const place = { key: parent ? \`\${parent.key}-\${key(words)}\` : key(words), label: quote(words), icon: '', items: [] }
+  if (String(item.getPropertyValue('current')) === 'true') value = place.key
+  if (icons && level === 1) {
+    const mark = item.findInstance('icon')
     const name = mark && mark.type === 'INSTANCE' ? mark.executeTemplate().metadata.props.name : undefined
-    if (name) icon = \`, icon: '\${name}'\`
+    if (name) place.icon = \`, icon: '\${name}'\`
   }
-  items.push(\`\\n    { key: '\${key(words)}', label: '\${quote(words)}'\${icon}, href: '/\${key(words)}' },\`)
+  ;(parent ? parent.items : tree).push(place)
+  parents.push(place)
 }
+const write = (places, indent) => places.map((place) => place.items.length > 0
+  ? \`\\n\${indent}{ key: '\${place.key}', label: '\${place.label}'\${place.icon}, items: [\${write(place.items, indent + '  ')}\\n\${indent}] },\`
+  : \`\\n\${indent}{ key: '\${place.key}', label: '\${place.label}'\${place.icon}, href: '/\${place.key}' },\`).join('')
+const description = header && instance.getBoolean('showDescription') ? \`, description: '\${quote(instance.getString('description'))}'\` : ''
+const image = header && instance.getBoolean('showImage') ? ", image: '/image.jpg'" : ''
+const selected = header ? \`\\n  header={{ title: '\${quote(instance.getString('title'))}'\${description}\${image} }}\` : ''
 
 export default {
   example: figma.code\`<SideNavigation
-  value="\${value}"
-  items={[\${items.join('')}
+  value="\${value}"\${selected}
+  items={[\${write(tree, '    ')}
   ]}
 />\`,
   imports: [${JSON.stringify(IMPORT('SideNavigation'))}],

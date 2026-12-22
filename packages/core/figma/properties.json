@@ -954,6 +954,18 @@
     }
   },
   "SideNavigation": {
+    "description": {
+      "type": "TEXT",
+      "default": "East End Volleyball"
+    },
+    "header": {
+      "type": "VARIANT",
+      "options": [
+        "false",
+        "true"
+      ],
+      "default": "false"
+    },
     "icons": {
       "type": "VARIANT",
       "options": [
@@ -962,9 +974,20 @@
       ],
       "default": "true"
     },
-    "showItem4": {
+    "items": {
+      "type": "SLOT"
+    },
+    "showDescription": {
       "type": "BOOLEAN",
       "default": true
+    },
+    "showImage": {
+      "type": "BOOLEAN",
+      "default": true
+    },
+    "title": {
+      "type": "TEXT",
+      "default": "Summer Sand Classic"
     }
   },
   "Skeleton": {
