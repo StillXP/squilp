@@ -4,7 +4,7 @@
   "code": "DatePicker",
   "category": "Inputs",
   "summary": "A date people type, or choose from a calendar beside the field.",
-  "status": "alpha",
+  "status": "beta",
   "platforms": {
     "web": {
       "supported": true
@@ -114,7 +114,27 @@
       "The button as \"Choose date for\", the label and the chosen date.",
       "On the web, each day in full with its weekday, whether it is chosen or cannot be, and the month when it changes."
     ],
-    "tests": []
+    "tests": [
+      {
+        "date": "2026-12-22",
+        "platform": "web",
+        "technology": "VoiceOver with Safari on iOS, NVDA with Chrome on Windows, and Voice Access on Windows",
+        "tester": "StillXP",
+        "notes": "macOS VoiceOver is not tested yet (0024)."
+      },
+      {
+        "date": "2026-12-22",
+        "platform": "ios",
+        "technology": "VoiceOver and Voice Control",
+        "tester": "StillXP"
+      },
+      {
+        "date": "2026-12-22",
+        "platform": "android",
+        "technology": "TalkBack, Voice Access and Accessibility Scanner",
+        "tester": "StillXP"
+      }
+    ]
   },
   "api": {
     "props": [
