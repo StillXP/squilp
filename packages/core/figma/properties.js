@@ -34,6 +34,7 @@ export const figmaOnlyProps = {
   Breadcrumbs: { current: "The last step's label, from items.", levels: 'How many steps come before it; in code, the length of items.' },
   Checkbox: { invalid },
   Combobox: { invalid },
+  DatePicker: { invalid },
   EmptyState: { screen: 'Draws the compact or regular layout; code follows the screen.', showIcon: 'Shows the icon; in code, setting icon does it.' },
   List: { title: oneItem, description: oneItem, leading: oneItem, trailing: oneItem, disabled: oneItem, pressable: 'Draws a row that is a link or button; in code, href or onPress on the item.' },
   Menu: { icons: 'Draws the items with icons; in code, icon on each item.', showItem3: 'Shows a third item, from items.', showItem4: 'Shows a fourth item, from items.' },

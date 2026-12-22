@@ -1,0 +1,229 @@
+{
+  "$schema": "../component.schema.json",
+  "name": "Date picker",
+  "code": "DatePicker",
+  "category": "Inputs",
+  "summary": "A date people type, or choose from a calendar beside the field.",
+  "status": "alpha",
+  "platforms": {
+    "web": {
+      "supported": true
+    },
+    "ios": {
+      "supported": true
+    },
+    "android": {
+      "supported": true
+    }
+  },
+  "usage": {
+    "when": [
+      "For one day, such as a birthday, a match day or an entry deadline.",
+      "When people know the date and can type it, or need to see its weekday to choose it.",
+      "With min and max when only some dates make sense, and a description that says why."
+    ],
+    "whenNot": [
+      {
+        "situation": "A few dates to choose from, such as the days of one tournament.",
+        "instead": "Radio group"
+      },
+      {
+        "situation": "A month or a year alone.",
+        "instead": "Select"
+      },
+      {
+        "situation": "A start and an end.",
+        "instead": "Two Date pickers, each with its own label"
+      },
+      {
+        "situation": "A time, or a date with a time.",
+        "instead": "Text field"
+      }
+    ]
+  },
+  "tokens": [
+    "color.text.default",
+    "color.text.muted",
+    "color.text.danger",
+    "color.text.disabled",
+    "color.text.accent",
+    "color.text.on-accent",
+    "color.text.on-accent-subtle",
+    "color.background.raised",
+    "color.background.disabled",
+    "color.background.overlay",
+    "color.background.accent",
+    "color.background.accent-subtle",
+    "color.border.default",
+    "color.border.strong",
+    "color.border.focus",
+    "color.border.danger",
+    "color.border.disabled",
+    "border.width.thin",
+    "border.width.thick",
+    "radius.control",
+    "radius.container",
+    "elevation.overlay",
+    "size.control.sm",
+    "size.control.md",
+    "size.control.lg",
+    "size.overlay.sm",
+    "size.icon.sm",
+    "space.inset.sm",
+    "space.inset.md",
+    "space.inline.xs",
+    "space.inline.sm",
+    "space.stack.xs",
+    "space.stack.sm",
+    "text.label.md",
+    "text.body.md",
+    "text.body.sm",
+    "text.caption"
+  ],
+  "accessibility": {
+    "role": "A text field named by its visible label, and a button that opens a calendar. On the web the calendar is a dialog holding a grid of days, each a button. On iOS and Android it is the system's own.",
+    "keyboard": [
+      {
+        "keys": "Tab and Shift+Tab",
+        "action": "Move between the field and the calendar button; in the calendar, between the month buttons and the days."
+      },
+      {
+        "keys": "Enter or Space",
+        "action": "On the button, opens the calendar on the chosen day, or today. On a day, chooses it and closes the calendar."
+      },
+      {
+        "keys": "Arrow keys",
+        "action": "Move by a day and by a week."
+      },
+      {
+        "keys": "Home and End",
+        "action": "Move to the start and the end of the week."
+      },
+      {
+        "keys": "Page Up and Page Down",
+        "action": "Move by a month; with Shift, by a year."
+      },
+      {
+        "keys": "Escape",
+        "action": "Closes the calendar without choosing. Focus returns to the button."
+      }
+    ],
+    "announced": [
+      "Its label and the date, then the description, an example of how to type a date, and the error; \"required\" when required.",
+      "An error when people leave the field with a date it cannot take, and what to enter instead.",
+      "The button as \"Choose date for\", the label and the chosen date.",
+      "On the web, each day in full with its weekday, whether it is chosen or cannot be, and the month when it changes."
+    ],
+    "tests": []
+  },
+  "api": {
+    "props": [
+      {
+        "name": "label",
+        "type": "string",
+        "required": true,
+        "description": "The visible label, which is also the field's name."
+      },
+      {
+        "name": "value",
+        "type": "string",
+        "required": false,
+        "description": "The date as \"YYYY-MM-DD\", when the parent controls it. \"\" is no date."
+      },
+      {
+        "name": "defaultValue",
+        "type": "string",
+        "default": "\"\"",
+        "required": false,
+        "description": "The first date as \"YYYY-MM-DD\", when the field keeps its own. \"\" is no date."
+      },
+      {
+        "name": "onValueChange",
+        "type": "(value: string) => void",
+        "required": false,
+        "description": "Called with the date as \"YYYY-MM-DD\" when one is typed in full or chosen, and with \"\" when what is typed is not a date it can take."
+      },
+      {
+        "name": "onBlur",
+        "type": "() => void",
+        "required": false,
+        "description": "Called when the text field loses focus: a good moment to check that a required date is there."
+      },
+      {
+        "name": "description",
+        "type": "string",
+        "required": false,
+        "description": "Help under the label. An example of how to type a date always follows it."
+      },
+      {
+        "name": "error",
+        "type": "string",
+        "required": false,
+        "description": "What is wrong and how to fix it, in place of the field's own message for a date it cannot take."
+      },
+      {
+        "name": "min",
+        "type": "string",
+        "required": false,
+        "description": "The first date allowed, as \"YYYY-MM-DD\"."
+      },
+      {
+        "name": "max",
+        "type": "string",
+        "required": false,
+        "description": "The last date allowed, as \"YYYY-MM-DD\"."
+      },
+      {
+        "name": "size",
+        "type": "string",
+        "values": [
+          "sm",
+          "md",
+          "lg"
+        ],
+        "default": "md",
+        "required": false,
+        "description": "The field's height, from size.control."
+      },
+      {
+        "name": "required",
+        "type": "boolean",
+        "default": false,
+        "required": false,
+        "description": "Whether a date must be given. It shows an asterisk, and screen readers say \"required\"."
+      },
+      {
+        "name": "disabled",
+        "type": "boolean",
+        "default": false,
+        "required": false,
+        "description": "Whether the field is turned off."
+      },
+      {
+        "name": "autoComplete",
+        "type": "string",
+        "values": [
+          "off",
+          "bday"
+        ],
+        "required": false,
+        "description": "Set to bday when asking people for their own birthday, so phones and browsers can fill it in."
+      },
+      {
+        "name": "locale",
+        "type": "string",
+        "required": false,
+        "description": "The locale for the order, the month names and the calendar, such as \"en-GB\". Defaults to the viewer's."
+      },
+      {
+        "name": "name",
+        "type": "string",
+        "required": false,
+        "description": "The field's name in a form. It sends the date as \"YYYY-MM-DD\".",
+        "platformOnly": [
+          "web"
+        ]
+      }
+    ]
+  }
+}

@@ -44,6 +44,7 @@ Move one screen at a time. Both systems work side by side until the last screen 
 | `Button` | Button | `onClick` becomes `onPress`. Variants and sizes keep their names. Drop `loadingLabel`: while loading, Button announces its text and "Loading". Drop `style`. |
 | `Button` with only an icon and `aria-label` | Icon button | Its `label` is the name screen readers read. |
 | `InputField` | Text field | `onChange` gets an event; `onValueChange` gets the value. `hint` becomes `description`. `type="number"` keeps a string and brings a number keyboard, so drop `inputMode` and check the range when the form is sent, with `error`. |
+| `InputField` with `type="date"`, or any other date input | Date picker | `value` and `onValueChange` keep the `YYYY-MM-DD` text. `min` and `max` keep their names. In a React Native app, also install `@react-native-community/datetimepicker`; outside Expo Go that needs a new build (0142). |
 | `Link` with `as={NextLink}` | Link | Keep `href`, and route with `onPress={() => router.push(href)}`. A click with a modifier key still opens a new tab. `standalone` keeps its name. |
 | `Tag` for a status | Badge | `tone="brand"` becomes `accent`; `neutral`, `info`, `warning` and `danger` keep their names. Squilp's Tag is for filters people remove. |
 | `RadioGroup` | Radio group | `legend` becomes `label`. |

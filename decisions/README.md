@@ -145,3 +145,4 @@ Squilp's architecture decision records, numbered and never deleted. A superseded
 | 0139 | [The metadata lists the fields of the types props name](0139-prop-type-shapes.md) | Accepted |
 | 0140 | [Figma-only properties are listed, with a reason](0140-figma-only-properties.md) | Accepted |
 | 0141 | [The eval workflow runs only by hand](0141-evals-by-hand.md) | Accepted |
+| 0142 | [Date picker is a typed field with a calendar beside it](0142-date-picker.md) | Accepted |

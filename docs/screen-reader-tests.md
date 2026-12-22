@@ -58,6 +58,23 @@ Stories: Default, IconTrigger, PressOutside.
 - [ ] Web: Escape closes it and focus returns to the trigger. A press outside also closes it.
 - [ ] iOS: the two-finger escape gesture closes it. Android: the back button closes it.
 
+## Date picker
+
+Stories: Default, Limits, WithError, ControlledInAnotherOrder on the web; Default, Filled, Birthday, Limits, DayBeforeMonth on iOS and Android.
+
+- [ ] Field: its label, "text field" or "edit", then the description and "For example" with a date. "Required" when required.
+- [ ] Type a date, then leave the field: it is written out with its month as a word. Come back to it: the written date is read.
+- [ ] Type 2/30/2026, then leave: the error is announced without moving to it, and the text stays as typed.
+- [ ] Limits: type 9/21/2026, then leave. The error names the last date allowed.
+- [ ] Calendar button: "Choose date for", the label and the chosen date, then "button".
+- [ ] Web: opening it reads the calendar's name and the day with focus, in full with its weekday. The arrow keys, Home, End, Page Up and Page Down each read the new day. The month buttons read the new month.
+- [ ] Web: a day outside the limits is read as unavailable, and Enter on it does nothing. Escape closes the calendar, and choosing a day does too; focus is on the button after both.
+- [ ] iOS: VoiceOver can reach every day, the month buttons and Done. Done fills the field, and Close does not. VoiceOver lands on the calendar button, or near it, afterwards.
+- [ ] Android: TalkBack can choose a day in the system's dialog. OK fills the field, and Cancel does not.
+- [ ] iOS and Android: with the phone set to a language that puts the day first, the example puts the day first too, and typing in that order works.
+- [ ] Voice control (Voice Control on iOS, Voice Access on Android, Voice Access on Windows): "tap Match day" reaches the field, dictating "September 13 2026" fills it, and "tap Choose date" opens the calendar.
+- [ ] Text at its largest: nothing is cut off in the field, the error or the calendar.
+
 ## Recording the results
 
 - For each Squilp component, add one entry per platform to `accessibility.tests` in `packages/core/metadata/components/<name>.json`: the date, platform, technology, your GitHub username, and notes for anything not tested. Then change `status` to `beta`, regenerate the Figma scripts, and fill the "Test record" line on the docs page.

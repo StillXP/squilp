@@ -1,0 +1,91 @@
+/*
+ * The calendar in Date picker's popover (0142). The box around the text field
+ * is Text field's. Seven equal columns fill the popover, so days shrink with a
+ * narrow screen instead of scrolling. A day's state never rests on color
+ * alone: the chosen day is filled, today is underlined, and a day outside the
+ * limits is struck through.
+ */
+.calendar {
+  display: flex;
+  flex-direction: column;
+  gap: var(--squilp-space-stack-sm);
+  inline-size: calc(var(--squilp-size-overlay-sm) - 2 * var(--squilp-space-inset-md) - 2 * var(--squilp-border-width-thin));
+  max-inline-size: 100%;
+}
+
+.bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.title {
+  color: var(--squilp-color-text-default);
+}
+
+.grid {
+  inline-size: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+}
+
+.weekday {
+  padding: 0;
+  padding-block-end: var(--squilp-space-stack-xs);
+  color: var(--squilp-color-text-muted);
+  text-align: center;
+}
+
+.cell {
+  padding: 0;
+  text-align: center;
+}
+
+.day {
+  inline-size: 100%;
+  min-block-size: var(--squilp-size-control-md);
+  padding: 0;
+  border: 0;
+  border-radius: var(--squilp-radius-control);
+  background-color: transparent;
+  color: var(--squilp-color-text-default);
+  cursor: pointer;
+}
+
+.day:hover {
+  background-color: var(--squilp-color-background-accent-subtle);
+  color: var(--squilp-color-text-on-accent-subtle);
+}
+
+.day:focus-visible {
+  position: relative;
+  outline: var(--squilp-border-width-thick) solid var(--squilp-color-border-focus);
+  outline-offset: calc(-1 * var(--squilp-border-width-thin));
+}
+
+.day[aria-current='date'] {
+  text-decoration: underline;
+  text-decoration-thickness: var(--squilp-border-width-thick);
+  text-underline-offset: var(--squilp-space-stack-xs);
+}
+
+/*
+ * The border shows the chosen day in Windows High Contrast, which drops fills.
+ * No other day has one, as High Contrast draws transparent borders too.
+ */
+.cell[aria-selected='true'] .day {
+  border: var(--squilp-border-width-thick) solid var(--squilp-color-background-accent);
+  background-color: var(--squilp-color-background-accent);
+  color: var(--squilp-color-text-on-accent);
+}
+
+.cell[aria-selected='true'] .day:focus-visible {
+  outline-offset: var(--squilp-border-width-thin);
+}
+
+.day[aria-disabled='true'] {
+  background-color: transparent;
+  color: var(--squilp-color-text-disabled);
+  text-decoration: line-through;
+  cursor: not-allowed;
+}

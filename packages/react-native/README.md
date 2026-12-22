@@ -10,7 +10,7 @@ import { Heading, SquilpProvider, Text } from '@squilp/react-native';
 </SquilpProvider>
 ```
 
-Components: Text, Heading, Icon, Stack and Grid, at Alpha. Icon needs `react-native-svg`, which Expo includes (0068).
+Components: Text, Heading, Icon, Stack and Grid, at Alpha. Icon needs `react-native-svg` (0068) and Date picker needs `@react-native-community/datetimepicker` (0142). Expo Go includes both.
 
 ## Color modes
 

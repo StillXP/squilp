@@ -1,0 +1,94 @@
+---
+title: Date picker
+description: A date people type, or choose from a calendar beside the field.
+---
+
+## Overview
+
+Date picker takes one day. People can always type it, and a calendar beside the field helps when the weekday matters (0142). Status: Alpha on web, iOS and Android.
+
+```tsx
+import { DatePicker } from '@squilp/react'; // or '@squilp/react-native'
+
+<DatePicker
+  label="Match day"
+  description="During the September league"
+  value={day}
+  onValueChange={setDay}
+  min="2026-09-01"
+  max="2026-09-30"
+  required
+/>
+```
+
+The value is the day as text, `YYYY-MM-DD`, or `""` for none. It has no time or time zone, so a birthday never moves a day.
+
+## When to use
+
+- For one day: a birthday, a match day, an entry deadline.
+- For a start and an end, use two Date pickers, each with its own label.
+- For a few dates to choose from, such as the days of one tournament, use Radio group. For a month or a year alone, use Select.
+
+## Anatomy
+
+The label (`label-md`), an asterisk when required, then a line with the description and an example of how to type a date (`body-sm`, muted). Under them, the box with the date (`body-md`) and a small Icon button with the `date` icon. Under the box, the error with the `error` icon. The button opens the calendar: on the web a [Popover](/components/popover/) with the month, buttons for the months before and after, and a grid of days.
+
+## Variants and states
+
+- **size:** `sm`, `md` (default) or `lg`, from `size.control`. On iOS and Android it is never shorter than `size.target.min`.
+- **Typing:** the text stays exactly as typed. On leaving the field, a date is written out with its month as a word, so a swapped day and month is easy to see.
+- **Error:** when people leave the field with a date it cannot take, it keeps what they typed and says what to enter. `error` replaces that message with your own.
+- **Days in the calendar:** the chosen day is filled, today is underlined, and days outside `min` and `max` are struck through and cannot be chosen.
+- **Focus and disabled:** as Text field. A disabled field has no calendar button.
+
+## Platform notes
+
+- **What it reads:** the viewer's order of day, month and year, with or without leading zeros; slashes, dots, hyphens, spaces or nothing between the parts; the month as a number or a word; and `YYYY-MM-DD` anywhere. The year is typed in full, since a short one is a guess.
+- **Locale:** it follows the viewer's. `locale` sets another. On the web, a page rendered on a server starts in US English and changes once it loads, so set `locale` when the server knows it.
+- **Web:** the calendar is Squilp's own. It is not the browser's date input, which is hard to use with voice control. `name` sends the date as `YYYY-MM-DD` with a form.
+- **iOS:** the calendar is the system's, in a [Sheet](/components/sheet/). Done keeps the day it shows; closing the sheet changes nothing.
+- **Android:** the calendar is the system's date dialog. It takes its colors and language from the app and the phone, not from Squilp or `locale`.
+- **Install:** iOS and Android apps need `@react-native-community/datetimepicker`. Expo Go includes it; any other app needs a new build after adding it.
+- Screenshots come with the Beta release.
+
+## Accessibility
+
+- **Role:** a text field named by its label, and a button that opens a calendar. The whole job can be done in the field, so nobody has to use the calendar. On the web the calendar is a dialog with a grid of days, each a button.
+- **Announced:** the label and the date, then the description, the example and the error; "required" when required. The button says "Choose date for", the label and the chosen date. On the web, each day is read in full with its weekday, and the month when it changes.
+- **Keyboard (web):** Enter or Space on the button opens the calendar on the chosen day, or today. Arrow keys move by day and week, Home and End to the ends of the week, Page Up and Page Down by month, and by year with Shift. Enter or Space chooses; Escape closes. Focus returns to the button either way.
+- **Autofill:** set `autoComplete="bday"` when asking people for their own birthday.
+- **Test record:** not tested yet.
+
+## Tokens
+
+As Text field, with `color.background.overlay`, `color.border.default`, `radius.container`, `elevation.overlay` and `size.overlay.sm` for the calendar; `size.control.md` for each day's height; `color.background.accent` and `color.text.on-accent` for the chosen day; `color.background.accent-subtle` and `color.text.on-accent-subtle` under the pointer; and `color.text.disabled` for a day that cannot be chosen.
+
+## API
+
+| Prop | Values | Default | Notes |
+| --- | --- | --- | --- |
+| `label` | string | Required | The visible label and the field's name |
+| `value` | string | None | `YYYY-MM-DD`, when the parent controls it; `""` is none |
+| `defaultValue` | string | `""` | When the field keeps its own |
+| `onValueChange` | function | None | Called with the date, and with `""` when what is typed is not one it can take |
+| `onBlur` | function | None | Called when the field loses focus |
+| `description` | string | None | Help under the label; the example follows it |
+| `error` | string | None | Replaces the field's own message |
+| `min`, `max` | string | None | The first and last dates allowed, `YYYY-MM-DD` |
+| `size` | `sm`, `md`, `lg` | `md` | |
+| `required` | boolean | `false` | |
+| `disabled` | boolean | `false` | |
+| `autoComplete` | `off`, `bday` | `off` | |
+| `locale` | string | The viewer's | Such as `en-GB` |
+| `name` | string | None | Web only |
+
+## Do and don't
+
+- **Do** say why some dates are not allowed, in `description`, as well as setting `min` and `max`.
+- **Do** check a required date when the form is sent: an empty field has no message of its own.
+- **Don't** write the format in the description; the example is always there.
+- **Don't** use it for a time.
+
+## Changelog
+
+- First version, at Alpha.

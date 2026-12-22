@@ -139,6 +139,23 @@ export const figmaProps = {
     disabled: { figma: 'disabled', property: 'disabled', status: 'Differs', notes: 'Drawn only with state=default and invalid=false. state, Figma only, draws focus.' },
     name: { figma: '(none)', figmaType: 'Not modelled', status: 'Code only', notes: 'Web only: the field\u2019s name in a form.' },
   },
+  DatePicker: {
+    label: { figma: 'label', property: 'label', status: 'Aligned', notes: 'Same name. The visible label, which is also the name.' },
+    value: { figma: 'value', property: 'value', status: 'Differs', notes: 'The date as people read it, with its month as a word. Code takes "YYYY-MM-DD".' },
+    defaultValue: { figma: '(value)', figmaType: 'Use value', status: 'Differs', notes: 'Where an uncontrolled field starts. Draw it with value.' },
+    onValueChange: { figma: '(none)', figmaType: 'Not modelled', status: 'Code only', notes: 'Behavior.' },
+    onBlur: { figma: '(none)', figmaType: 'Not modelled', status: 'Code only', notes: 'Behavior: a good moment to check that a required date is there.' },
+    description: { figma: 'description', property: 'description', status: 'Differs', notes: 'Always shown. Figma\u2019s holds the help and the example of how to type a date; code adds the example itself.' },
+    error: { figma: 'error', property: 'error', status: 'Differs', notes: 'Shown when invalid=true, Figma only. Code writes its own message for a date it cannot take; error replaces it.' },
+    min: { figma: '(none)', figmaType: 'Write it in the handoff', status: 'Code only', notes: 'The first date allowed. The prototype strikes out the days before it.' },
+    max: { figma: '(none)', figmaType: 'Write it in the handoff', status: 'Code only', notes: 'The last date allowed.' },
+    size: { figma: 'size', property: 'size', status: 'Aligned', notes: 'Same names, values and default.' },
+    required: { figma: 'required', property: 'required', status: 'Aligned', notes: 'Same name and default. Shows the asterisk.' },
+    disabled: { figma: 'disabled', property: 'disabled', status: 'Differs', notes: 'Drawn only with state=default and invalid=false. state, Figma only, draws focus.' },
+    autoComplete: { figma: '(none)', figmaType: 'Write it in the handoff', status: 'Code only', notes: 'bday when asking people for their own birthday.' },
+    locale: { figma: '(none)', figmaType: 'Not modelled', status: 'Code only', notes: 'Follows the viewer. Figma draws US English.' },
+    name: { figma: '(none)', figmaType: 'Not modelled', status: 'Code only', notes: 'Web only: the field\u2019s name in a form.' },
+  },
   Checkbox: {
     label: { figma: 'label', property: 'label', status: 'Aligned', notes: 'Same name. The text beside the box, which is also its name.' },
     checked: { figma: 'checked', property: 'checked', status: 'Differs', notes: 'Figma\u2019s checked is false, true or mixed. Code\u2019s is a boolean; mixed is indeterminate.' },
@@ -723,6 +740,26 @@ export function pages({ metadata, icons, lists, version }) {
       sample: { label: 'Search teams', value: 'Spikers', placeholder: 'Team or club', description: 'Searches every division.' },
     },
     {
+      ...base('DatePicker'),
+      name: 'Date picker',
+      page: 'Date picker',
+      kind: 'datepicker',
+      variants: textFieldVariants(prop('DatePicker', 'size')),
+      width: 320,
+      sample: {
+        label: 'Match day',
+        value: lists.longDate('2026-09-13', 'en-US'),
+        description: lists.datePickerWords.example(lists.exampleDate('en-US', '2026')),
+        error: lists.datePickerWords.unreadable(lists.exampleDate('en-US', '2026')),
+        month: lists.monthTitle('2026-09-13', 'en-US'),
+        weekdays: lists.weekdayNames(0, 'en-US').map((day) => day.short),
+        weeks: lists.monthWeeks('2026-09-13', 0).map((week) => week.map((day) => (day ? String(Number(day.slice(8))) : ''))),
+        chosen: '13',
+        // The days before the 5th are outside the limits.
+        first: 5,
+      },
+    },
+    {
       ...base('Spinner'),
       name: 'Spinner',
       page: 'Spinner',
@@ -1126,7 +1163,7 @@ async function inFigma(PAGE) {
   }
   // #end
 
-  // #kinds grid,text,heading,icon,stack,button,iconbutton,buttongroup,link,card,popover,textfield,textarea,select,combobox,checkbox,radiogroup,switch,slider,searchfield,spinner,progressbar,badge,skeleton,alert,tooltip,toast,dialog,sheet,divider,avatar,tag,emptystate,accordion,list,tabs,menu,breadcrumbs,pagination,topappbar,sidenavigation,bottomnavigation,datatable
+  // #kinds grid,text,heading,icon,stack,button,iconbutton,buttongroup,link,card,popover,textfield,textarea,select,combobox,datepicker,checkbox,radiogroup,switch,slider,searchfield,spinner,progressbar,badge,skeleton,alert,tooltip,toast,dialog,sheet,divider,avatar,tag,emptystate,accordion,list,tabs,menu,breadcrumbs,pagination,topappbar,sidenavigation,bottomnavigation,datatable
   // The component pages of other components, for instances (Stack's samples).
   const setOn = async (pageName, setName) => {
     const other = figma.root.children.find((candidate) => candidate.name === pageName);
@@ -1329,7 +1366,7 @@ async function inFigma(PAGE) {
   };
   // #end
 
-  // #kinds stack,button,iconbutton,buttongroup,link,card,popover,textfield,textarea,select,combobox,checkbox,radiogroup,switch,slider,searchfield,spinner,progressbar,badge,skeleton,alert,tooltip,toast,dialog,sheet,divider,avatar,tag,emptystate,accordion,list,tabs,menu,breadcrumbs,pagination,topappbar,sidenavigation,bottomnavigation,datatable
+  // #kinds stack,button,iconbutton,buttongroup,link,card,popover,textfield,textarea,select,combobox,datepicker,checkbox,radiogroup,switch,slider,searchfield,spinner,progressbar,badge,skeleton,alert,tooltip,toast,dialog,sheet,divider,avatar,tag,emptystate,accordion,list,tabs,menu,breadcrumbs,pagination,topappbar,sidenavigation,bottomnavigation,datatable
   // A grid with one row per value of the first properties (parts of them), for
   // sets whose variants differ in size so much that wrapping mixes the rows.
   const arrangeRows = (set, parts = 1) => {
@@ -5655,14 +5692,28 @@ async function inFigma(PAGE) {
   }
   // #end
 
-  // #kinds select,combobox
+  // #kinds select,combobox,datepicker
   // Select: Text field's label, description, box and error, with the choice
   // and the expand icon in the box (0095). The open list is the browser's or
   // the phone's, so it is not drawn. As on Text field's page, texts are
-  // unlinked while styled and linked again once every variant is built.
-  if (PAGE.kind === 'select' || PAGE.kind === 'combobox') {
+  // unlinked while styled and linked again once every variant is built. Date
+  // picker has the calendar button in place of the expand icon, and its
+  // description always shows, as it holds the example (0142).
+  if (PAGE.kind === 'select' || PAGE.kind === 'combobox' || PAGE.kind === 'datepicker') {
     column1.push(await docs());
-    const expand = (await setOn('Icon', 'Icons/expand')).defaultVariant;
+    const dated = PAGE.kind === 'datepicker';
+    const expand = dated ? null : (await setOn('Icon', 'Icons/expand')).defaultVariant;
+    const iconButtons = dated ? await setOn('Icon button', 'Icon button') : null;
+    const quiet = dated ? iconButtons.children.find((node) => node.name === 'variant=tertiary, size=sm, state=default, disabled=false, loading=false') : null;
+    const iconButton = async (parent, name, icon) => {
+      let button = parent.findChild((child) => child.type === 'INSTANCE' && child.name === name);
+      if (!button) {
+        button = quiet.createInstance();
+        button.name = name;
+      }
+      button.setProperties({ [propertyKey(iconButtons, 'icon')]: (await setOn('Icon', `Icons/${icon}`)).defaultVariant.id });
+      return button;
+    };
     const errorGlyph = (await setOn('Icon', 'Icons/error')).defaultVariant;
     const thin = resolved(variable('border/width/thin'));
     const thick = resolved(variable('border/width/thick'));
@@ -5723,8 +5774,12 @@ async function inFigma(PAGE) {
           box.strokeAlign = 'INSIDE';
           bind(box, ['strokeWeight'], entry.invalid ? 'border/width/thick' : 'border/width/thin');
           const value = await words(box, 'value', PAGE.sample.value, 'body/md', entry.disabled ? 'color/text/disabled' : 'color/text/default');
-          const chevron = glyph(box, 'expand', expand, 'md', entry.disabled ? 'color/text/disabled' : 'color/text/muted');
-          const boxKept = [value, chevron];
+          const boxKept = [value];
+          if (!dated) boxKept.push(glyph(box, 'expand', expand, 'md', entry.disabled ? 'color/text/disabled' : 'color/text/muted'));
+          else if (!entry.disabled) {
+            boxKept.push(await iconButton(box, 'calendar', 'date'));
+            bind(box, ['paddingRight'], 'space/inline/xs');
+          }
           boxKept.forEach((node, index) => box.insertChild(index, node));
           value.layoutGrow = 1;
           value.textAutoResize = 'HEIGHT';
@@ -5773,7 +5828,9 @@ async function inFigma(PAGE) {
         },
       })),
       page,
-      `${PAGE.docs.summary} Set the label and the choice in value, turn on what the field shows, and write the options in the handoff. A placeholder is value in color/text/muted. state draws focus; invalid draws an error. ${PAGE.docs.link}`,
+      dated
+        ? `${PAGE.docs.summary} Set the label, the date in value, and any help before the example in description. Write min and max in the handoff. state draws focus; invalid draws an error. ${PAGE.docs.link}`
+        : `${PAGE.docs.summary} Set the label and the choice in value, turn on what the field shows, and write the options in the handoff. A placeholder is value in color/text/muted. state draws focus; invalid draws an error. ${PAGE.docs.link}`,
     );
     const ensure = (name, type, defaultValue) => {
       const key = propertyKey(set, name);
@@ -5785,12 +5842,12 @@ async function inFigma(PAGE) {
     };
     const keys = {};
     for (const name of ['label', 'value', 'description', 'error']) keys[name] = ensure(name, 'TEXT', PAGE.sample[name]);
-    for (const name of ['required', 'showDescription']) keys[name] = ensure(name, 'BOOLEAN', false);
+    for (const name of dated ? ['required'] : ['required', 'showDescription']) keys[name] = ensure(name, 'BOOLEAN', false);
     for (const component of set.children) {
       const at = (name) => component.findOne((node) => node.name === name);
       at('label').findChild((node) => node.name === 'label').componentPropertyReferences = { characters: keys.label };
       at('required').componentPropertyReferences = { visible: keys.required };
-      component.findChild((node) => node.name === 'description').componentPropertyReferences = { characters: keys.description, visible: keys.showDescription };
+      component.findChild((node) => node.name === 'description').componentPropertyReferences = dated ? { characters: keys.description } : { characters: keys.description, visible: keys.showDescription };
       at('value').componentPropertyReferences = { characters: keys.value };
       const message = at('message');
       if (message) message.componentPropertyReferences = { characters: keys.error };
@@ -5803,11 +5860,74 @@ async function inFigma(PAGE) {
     await find('md', 'default', false, false).setReactionsAsync([
       { trigger: { type: 'ON_CLICK' }, actions: [{ type: 'NODE', destinationId: find('md', 'focus', false, false).id, navigation: 'CHANGE_TO', transition: null }] },
     ]);
+    const overlay = (await figma.getLocalEffectStylesAsync()).find((style) => style.name === 'elevation/overlay');
+    if (!overlay) throw new Error('No elevation/overlay effect style: run the token sync first');
+    // Date picker's prototype shows the web's calendar open under the field,
+    // on the chosen day, with the days before min struck out (0142).
+    if (dated) {
+      column1.push(
+        await prototype(async (area) => {
+          const open = figma.createAutoLayout('VERTICAL', { name: 'Open' });
+          open.fills = [];
+          bind(open, ['itemSpacing'], 'space/stack/xs');
+          area.appendChild(open);
+          open.appendChild(find('md', 'default', false, false).createInstance());
+          const panel = figma.createAutoLayout('VERTICAL', { name: 'calendar' });
+          open.appendChild(panel);
+          panel.layoutSizingHorizontal = 'FILL';
+          bind(panel, ['paddingTop', 'paddingBottom', 'paddingLeft', 'paddingRight'], 'space/inset/md');
+          bind(panel, ['itemSpacing'], 'space/stack/sm');
+          panel.fills = [paint('color/background/overlay')];
+          panel.strokes = [paint('color/border/default')];
+          panel.strokeAlign = 'INSIDE';
+          bind(panel, ['strokeWeight'], 'border/width/thin');
+          corners(panel, 'radius/container');
+          await panel.setEffectStyleIdAsync(overlay.id);
+          const line = (parent, name) => {
+            const frame = figma.createAutoLayout('HORIZONTAL', { name });
+            parent.appendChild(frame);
+            frame.fills = [];
+            frame.layoutSizingHorizontal = 'FILL';
+            frame.counterAxisAlignItems = 'CENTER';
+            return frame;
+          };
+          const bar = line(panel, 'month');
+          bar.primaryAxisAlignItems = 'SPACE_BETWEEN';
+          bar.appendChild(await iconButton(bar, 'previous', 'previous'));
+          bar.appendChild(await text(PAGE.sample.month, 'label/md', 'color/text/default', 'title'));
+          bar.appendChild(await iconButton(bar, 'next', 'next'));
+          const days = figma.createAutoLayout('VERTICAL', { name: 'days' });
+          panel.appendChild(days);
+          days.fills = [];
+          days.layoutSizingHorizontal = 'FILL';
+          const cell = async (parent, characters, style, color) => {
+            const frame = line(parent, characters || 'empty');
+            frame.primaryAxisAlignItems = 'CENTER';
+            // An empty day holds an empty text, so its row is as tall as the others.
+            frame.appendChild(await text(characters, style, color, 'day'));
+            return frame;
+          };
+          const header = line(days, 'weekdays');
+          for (const day of PAGE.sample.weekdays) await cell(header, day, 'caption', 'color/text/muted');
+          for (const week of PAGE.sample.weeks) {
+            const days7 = line(days, 'week');
+            for (const day of week) {
+              const chosen = day === PAGE.sample.chosen;
+              const outside = day !== '' && Number(day) < PAGE.sample.first;
+              const frame = await cell(days7, day, 'body/md', chosen ? 'color/text/on-accent' : outside ? 'color/text/disabled' : 'color/text/default');
+              bind(frame, ['minHeight'], 'size/control/md');
+              if (outside) frame.children[0].textDecoration = 'STRIKETHROUGH';
+              if (chosen) {
+                frame.fills = [paint('color/background/accent')];
+                corners(frame, 'radius/control');
+              }
+            }
+          }
+        }),
+      );
     // Combobox's prototype shows the list open under a focused field, narrowed
     // by what was typed, with the first match highlighted (0096).
-    if (PAGE.kind === 'combobox') {
-      const overlay = (await figma.getLocalEffectStylesAsync()).find((style) => style.name === 'elevation/overlay');
-      if (!overlay) throw new Error('No elevation/overlay effect style: run the token sync first');
+    } else if (PAGE.kind === 'combobox') {
       column1.push(
         await prototype(async (area) => {
           const open = figma.createAutoLayout('VERTICAL', { name: 'Open, narrowed' });
@@ -6239,7 +6359,7 @@ async function inFigma(PAGE) {
   }
   // #end
 
-  // #kinds grid,text,heading,icon,stack,button,iconbutton,buttongroup,link,card,popover,textfield,textarea,select,combobox,checkbox,radiogroup,switch,slider,searchfield,spinner,progressbar,badge,skeleton,alert,tooltip,toast,dialog,sheet,divider,avatar,tag,emptystate,accordion,list,tabs,menu,breadcrumbs,pagination,topappbar,sidenavigation,bottomnavigation,datatable
+  // #kinds grid,text,heading,icon,stack,button,iconbutton,buttongroup,link,card,popover,textfield,textarea,select,combobox,datepicker,checkbox,radiogroup,switch,slider,searchfield,spinner,progressbar,badge,skeleton,alert,tooltip,toast,dialog,sheet,divider,avatar,tag,emptystate,accordion,list,tabs,menu,breadcrumbs,pagination,topappbar,sidenavigation,bottomnavigation,datatable
   let y = 0;
   for (const node of column1) {
     node.x = 0;
@@ -6314,7 +6434,7 @@ export function pageScript(page) {
 export async function loadInputs() {
   const dir = new URL('../metadata/components/', import.meta.url);
   const metadata = {};
-  for (const file of ['accordion', 'alert', 'avatar', 'badge', 'bottom-navigation', 'breadcrumbs', 'button', 'button-group', 'grid', 'heading', 'icon', 'icon-button', 'link', 'card', 'checkbox', 'combobox', 'data-table', 'dialog', 'divider', 'empty-state', 'list', 'menu', 'pagination', 'popover', 'progress-bar', 'radio-group', 'search-field', 'select', 'sheet', 'side-navigation', 'skeleton', 'slider', 'spinner', 'stack', 'switch', 'tabs', 'tag', 'text', 'text-area', 'text-field', 'toast', 'tooltip', 'top-app-bar']) {
+  for (const file of ['accordion', 'alert', 'avatar', 'badge', 'bottom-navigation', 'breadcrumbs', 'button', 'button-group', 'grid', 'heading', 'icon', 'icon-button', 'link', 'card', 'checkbox', 'combobox', 'data-table', 'date-picker', 'dialog', 'divider', 'empty-state', 'list', 'menu', 'pagination', 'popover', 'progress-bar', 'radio-group', 'search-field', 'select', 'sheet', 'side-navigation', 'skeleton', 'slider', 'spinner', 'stack', 'switch', 'tabs', 'tag', 'text', 'text-area', 'text-field', 'toast', 'tooltip', 'top-app-bar']) {
     const entry = JSON.parse(readFileSync(new URL(`${file}.json`, dir), 'utf8'));
     metadata[entry.code] = entry;
   }
