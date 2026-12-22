@@ -1,6 +1,7 @@
 import { describe, expect, jest, test } from '@jest/globals';
 import { render, screen, userEvent } from '@testing-library/react-native';
-import { AccessibilityInfo } from 'react-native';
+import { type ComponentRef, createRef } from 'react';
+import { AccessibilityInfo, TextInput } from 'react-native';
 import { theme } from '../../internal/theme.js';
 import { TextArea } from './TextArea.js';
 
@@ -12,6 +13,12 @@ describe('TextArea', () => {
     expect(field).toHaveProp('multiline', true);
     await userEvent.setup().type(field, 'Court 2');
     expect(onValueChange).toHaveBeenLastCalledWith('Court 2');
+  });
+
+  test('gives its input through ref', async () => {
+    const field = createRef<ComponentRef<typeof TextInput>>();
+    await render(<TextArea label="Match notes" ref={field} />);
+    expect(field.current).toBeInstanceOf(TextInput);
   });
 
   test('is rows lines tall when empty and grows to maxRows', async () => {

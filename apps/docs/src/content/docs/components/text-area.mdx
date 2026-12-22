@@ -75,6 +75,7 @@ The label (`label-md`), an asterisk when required, the description (`body-sm`, m
 | `required` | boolean | `false` | |
 | `disabled` | boolean | `false` | |
 | `name` | string | None | Web only |
+| `ref` | ref | None | The field itself: the web's `textarea`, or React Native's `TextInput`. For what the props do not cover, such as a toolbar that formats the selected text |
 
 ## Do and don't
 
@@ -85,5 +86,6 @@ The label (`label-md`), an asterisk when required, the description (`body-sm`, m
 
 ## Changelog
 
+- `ref` gives the field itself, for a formatting toolbar (0149).
 - At Beta, after screen reader, keyboard and text scaling tests on web, iOS and Android, with its Figma component and Code Connect template.
 - First version, at Alpha.

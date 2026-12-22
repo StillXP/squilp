@@ -152,3 +152,5 @@ Squilp's architecture decision records, numbered and never deleted. A superseded
 | 0146 | [Pool sheet joins the product layer](0146-pool-sheet.md) | Accepted |
 | 0147 | [Tag can be a link or a button](0147-tag-links.md) | Accepted |
 | 0148 | [Pool sheet and Standings table show where each team goes](0148-destination-tags.md) | Accepted |
+| 0149 | [Text area gives its field through ref](0149-text-area-ref.md) | Accepted |
+| 0150 | [Tournament admins write the description in Markdown, with a toolbar](0150-tournament-description.md) | Accepted |

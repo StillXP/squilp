@@ -1,5 +1,5 @@
 import { textAreaNearLimit, textAreaWords, type TextAreaProps as SharedTextAreaProps } from '@squilp/core';
-import { useEffect, useRef, useState } from 'react';
+import { type ComponentRef, type Ref, useEffect, useRef, useState } from 'react';
 import { AccessibilityInfo, Text as NativeText, TextInput } from 'react-native';
 import { useControllableState } from '../../hooks/useControllableState.js';
 import { useColors } from '../../internal/color.js';
@@ -7,7 +7,10 @@ import { Field, fieldHint } from '../../internal/Field.js';
 import { theme } from '../../internal/theme.js';
 
 // name is the web's alone (0094).
-export type TextAreaProps = Omit<SharedTextAreaProps, 'name'>;
+export type TextAreaProps = Omit<SharedTextAreaProps, 'name'> & {
+  /** The input itself, for what the props do not cover, such as a toolbar that formats the selected text (0149). */
+  ref?: Ref<ComponentRef<typeof TextInput>>;
+};
 
 // Several lines of text in Field's label, description and error (0094). The
 // input shows rows lines when empty and grows with the text to maxRows, then
@@ -28,6 +31,7 @@ export function TextArea({
   maxLength,
   required = false,
   disabled = false,
+  ref,
 }: TextAreaProps) {
   const colors = useColors();
   const [text, setText] = useControllableState({ value, defaultValue, onChange: onValueChange });
@@ -60,6 +64,7 @@ export function TextArea({
       }
     >
       <TextInput
+        ref={ref}
         multiline
         aria-label={label}
         accessibilityHint={fieldHint([error, description, count, required && textAreaWords.required])}
