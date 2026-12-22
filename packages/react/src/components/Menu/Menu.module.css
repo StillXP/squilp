@@ -1,12 +1,17 @@
 /*
  * Popover's panel, with no padding of its own (0118), holding items at least
  * size.target.min tall. The focused item shows color.background.subtle.hover,
- * the same as hover, so the arrows show where they are.
+ * the same as hover, so the arrows show where they are. The current page is
+ * marked by a check instead of a fill, which would look focused (0143).
  */
 .menu {
-  display: flex;
   flex-direction: column;
   padding: var(--squilp-space-inset-sm) 0;
+}
+
+/* Only while open: any other display would show a closed popover. */
+.menu:popover-open {
+  display: flex;
 }
 
 .item {
@@ -26,6 +31,10 @@
   text-decoration: none;
   white-space: nowrap;
   cursor: pointer;
+}
+
+.label {
+  flex: 1;
 }
 
 .item:hover,

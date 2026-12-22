@@ -53,6 +53,7 @@ export { useColors } from './internal/color.js';
 export type {
   BottomNavigationItem,
   BreadcrumbItem,
+  BreadcrumbSibling,
   DataTableSort,
   DataTableValue,
   MenuItem,

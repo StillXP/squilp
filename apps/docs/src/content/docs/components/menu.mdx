@@ -35,20 +35,22 @@ Popover's panel, holding items at least `size.target.min` tall: an optional `siz
 
 - **Danger:** an action that cannot be undone, such as delete, is in `color.text.danger`. Confirm it with a Dialog.
 - **Disabled:** an item that cannot be chosen now, in `color.text.disabled`, passed over by the arrow keys.
+- **Current:** the page people are on, in a menu that moves between pages, has a `size.icon.sm` check after its label (0143).
 - **Hover and focus** tint the item; focus also draws the ring inside it.
 
 ## Platform notes
 
 - **Web** follows the WAI-ARIA menu button pattern, in a native popover: the browser closes it on Escape or a press outside and returns focus to the trigger.
+- **Links on the web:** with `href` and `onPress`, a plain click calls `onPress` so the app's router can move, as on Link. A click with a modifier key still opens the link.
 - **iOS and Android** open it in Popover's panel; the back button or the escape gesture closes it.
 - Screenshots come with the Beta release.
 
 ## Accessibility
 
-- **Role:** the trigger has `aria-haspopup="menu"` and `aria-expanded`, and opens a menu named by `label`, of menu items.
+- **Role:** the trigger has `aria-haspopup="menu"` and `aria-expanded`, and opens a menu named by `label`, of menu items. The current item has `aria-current="page"` on the web, and is selected on iOS and Android.
 - **Keyboard:** Enter or Space on the trigger opens the menu on its first item; Up and Down move, wrapping; Home and End jump; Enter chooses; Escape or Tab closes.
 - **Announced:** the trigger's label, "menu button" and whether it is expanded; then each item's label, "menu item" and its place.
-- **Test record:** tested on 2026-12-16 by StillXP with VoiceOver and Safari on iOS and NVDA with Chrome on the web, VoiceOver on iOS, and TalkBack and Accessibility Scanner on Android. macOS VoiceOver is not tested yet (0024).
+- **Test record:** tested on 2026-12-16 by StillXP with VoiceOver and Safari on iOS and NVDA with Chrome on the web, VoiceOver on iOS, and TalkBack and Accessibility Scanner on Android. macOS VoiceOver is not tested yet (0024), and neither is `current`, which came later.
 
 ## Tokens
 
@@ -60,18 +62,19 @@ Popover's panel, holding items at least `size.target.min` tall: an optional `siz
 | --- | --- | --- | --- |
 | `trigger` | a Button or Icon button | required | Menu tells it how to open the menu |
 | `label` | string | required | Names the menu |
-| `items` | `{ key, label, icon?, onPress?, href?, danger?, disabled? }[]` | required | The actions, in order |
+| `items` | `{ key, label, icon?, onPress?, href?, current?, danger?, disabled? }[]` | required | The actions, in order |
 | `open` | boolean | none | Whether it is open, when the parent controls it |
 | `defaultOpen` | boolean | `false` | Whether it starts open |
 | `onOpenChange` | `(open: boolean) => void` | none | Called when it opens or closes |
 
 ## Do and don't
 
-- **Do** start each label with a verb: "Edit match", not "Match".
+- **Do** start an action's label with a verb: "Edit match", not "Match". A page's label is its name.
 - **Do** give every item an icon, or none.
 - **Don't** put more than about seven actions in one menu.
 
 ## Changelog
 
+- Items take `current`, `onPress` replaces following `href` on the web, and a closed menu is hidden again (0143).
 - At Beta, after screen reader, keyboard and text scaling tests on web, iOS and Android, with its Figma component and Code Connect template.
 - First version, at Alpha.

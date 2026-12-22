@@ -48,6 +48,7 @@ export { ButtonGroup, type ButtonGroupProps } from './components/ButtonGroup/But
 export type {
   BottomNavigationItem,
   BreadcrumbItem,
+  BreadcrumbSibling,
   DataTableSort,
   DataTableValue,
   MenuItem,

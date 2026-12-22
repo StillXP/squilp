@@ -64,6 +64,28 @@ export const Keyboard: Story = {
   },
 };
 
+export const Current: Story = {
+  args: {
+    label: 'Stages',
+    items: [
+      { key: 'pools', label: 'Pools', href: '#pools', onPress: edit, current: true },
+      { key: 'playoffs', label: 'Playoffs', href: '#playoffs' },
+    ],
+  },
+  play: async ({ canvas }) => {
+    await expect(canvas.queryByRole('menu')).toBeNull();
+    await userEvent.click(canvas.getByRole('button', { name: 'Match actions' }));
+    const pools = canvas.getByRole('menuitem', { name: 'Pools' });
+    await expect(pools).toHaveAttribute('aria-current', 'page');
+    await expect(canvas.getByRole('menuitem', { name: 'Playoffs' })).not.toHaveAttribute('aria-current');
+    edit.mockClear();
+    await userEvent.click(pools);
+    await expect(edit).toHaveBeenCalledTimes(1);
+    // onPress routes in place of the link.
+    await expect(window.location.hash).not.toBe('#pools');
+  },
+};
+
 export const Variants: Story = {
   parameters: variantsSnapshot,
   args: { defaultOpen: true },

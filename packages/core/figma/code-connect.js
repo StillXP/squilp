@@ -371,10 +371,12 @@ export default {
 }`);
 
   // Each step is an exposed subtle Link, read for its text; href is written in
-  // the handoff, so the template writes a placeholder. Web only (0119).
+  // the handoff, so the template writes a placeholder. Figma draws only the
+  // arrow of siblings, so the template writes sample pages (0143). Web only (0119).
   add('Breadcrumbs.figma.js', 'Breadcrumbs', 'Breadcrumbs', `
 const levels = Number(instance.getEnum('levels', { 1: '1', 2: '2', 3: '3' }))
 const current = instance.getString('current')
+const siblings = instance.getBoolean('showSiblings')
 const quote = (words) => words.replace(/'/g, "\\\\'")
 const steps = []
 for (let index = 1; index <= levels; index += 1) {
@@ -382,11 +384,17 @@ for (let index = 1; index <= levels; index += 1) {
   if (!step || step.type !== 'INSTANCE') continue
   steps.push(\`\\n    { label: '\${quote(String(step.getPropertyValue('children')).trim())}', href: '#' },\`)
 }
+const last = siblings
+  ? \`, siblings: [
+      { key: 'current', label: '\${quote(current)}', href: '#', current: true },
+      { key: 'other', label: 'Name the other page', href: '#' },
+    ]\`
+  : ''
 
 export default {
   example: figma.code\`<Breadcrumbs
   items={[\${steps.join('')}
-    { label: '\${quote(current)}' },
+    { label: '\${quote(current)}'\${last} },
   ]}
 />\`,
   imports: [${JSON.stringify(IMPORT('Breadcrumbs'))}],
@@ -396,7 +404,7 @@ export default {
 
   // Figma draws the menu open, without its trigger, so the template writes an
   // Icon button with the more icon, the usual trigger. Each item is an exposed
-  // Menu item, read for its label, icon, danger and disabled; keys are made
+  // Menu item, read for its label, icon, current, danger and disabled; keys are made
   // from the labels. label is written in the handoff (0118).
   add('Menu.figma.js', 'Menu', 'Menu', `
 const icons = instance.getEnum('icons', { true: true, false: false })
@@ -415,9 +423,10 @@ for (let index = 1; index <= 4; index += 1) {
     const name = mark && mark.type === 'INSTANCE' ? mark.executeTemplate().metadata.props.name : undefined
     if (name) icon = \`, icon: '\${name}'\`
   }
+  const current = String(item.getPropertyValue('current')) === 'true' ? ', current: true' : ''
   const danger = String(item.getPropertyValue('danger')) === 'true' ? ', danger: true' : ''
   const disabled = String(item.getPropertyValue('disabled')) === 'true' ? ', disabled: true' : ''
-  items.push(\`\\n    { key: '\${key(words)}', label: '\${quote(words)}'\${icon}, onPress: () => {}\${danger}\${disabled} },\`)
+  items.push(\`\\n    { key: '\${key(words)}', label: '\${quote(words)}'\${icon}, onPress: () => {}\${current}\${danger}\${disabled} },\`)
 }
 
 export default {

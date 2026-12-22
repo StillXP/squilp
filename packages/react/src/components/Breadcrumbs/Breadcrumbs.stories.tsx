@@ -1,9 +1,10 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { expect, fn, userEvent } from 'storybook/test';
+import { expect, fn, userEvent, waitFor } from 'storybook/test';
 import { variantsSnapshot } from '../snapshot';
 import { Breadcrumbs } from './Breadcrumbs';
 
 const onPress = fn();
+const openPlayoffs = fn();
 
 const meta = {
   title: 'Navigation/Breadcrumbs',
@@ -40,6 +41,48 @@ export const Named: Story = {
   },
 };
 
+export const Siblings: Story = {
+  args: {
+    items: [
+      { label: 'Summer Sand Classic', href: '#event' },
+      { label: 'Men’s Open', href: '#division' },
+      {
+        label: 'Pools',
+        siblings: [
+          { key: 'pools', label: 'Pools', href: '#pools', current: true },
+          { key: 'playoffs', label: 'Playoffs', href: '#playoffs', onPress: openPlayoffs },
+        ],
+      },
+    ],
+  },
+  play: async ({ canvas }) => {
+    const trigger = canvas.getByRole('button', { name: 'Pools' });
+    await expect(trigger).toHaveAttribute('aria-current', 'page');
+    await expect(trigger).toHaveAttribute('aria-haspopup', 'menu');
+    await expect(canvas.queryByRole('menu')).toBeNull();
+    await userEvent.click(trigger);
+    await expect(canvas.getByRole('menu', { name: 'Pages at this level' })).toBeVisible();
+    const pools = canvas.getByRole('menuitem', { name: 'Pools' });
+    await waitFor(() => expect(pools).toHaveFocus());
+    await expect(pools).toHaveAttribute('aria-current', 'page');
+    const playoffs = canvas.getByRole('menuitem', { name: 'Playoffs' });
+    await expect(playoffs).not.toHaveAttribute('aria-current');
+    await userEvent.keyboard('{ArrowDown}{Enter}');
+    await expect(openPlayoffs).toHaveBeenCalledTimes(1);
+    // onPress routes in place of the link.
+    await expect(window.location.hash).not.toBe('#playoffs');
+    await expect(trigger).toHaveAttribute('aria-expanded', 'false');
+    await waitFor(() => expect(trigger).toHaveFocus());
+    await expect(canvas.queryByRole('menu')).toBeNull();
+  },
+};
+
 export const Variants: Story = {
   parameters: variantsSnapshot,
+  render: (args) => (
+    <>
+      <Breadcrumbs {...args} />
+      <Breadcrumbs {...args} label="With siblings" items={Siblings.args?.items ?? []} />
+    </>
+  ),
 };

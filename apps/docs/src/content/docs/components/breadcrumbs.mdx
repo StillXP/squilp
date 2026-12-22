@@ -19,10 +19,29 @@ import { Breadcrumbs } from '@squilp/react';
 />
 ```
 
+When the current page has others at its level, give the last item `siblings`. It then opens a menu of them (0143):
+
+```tsx
+<Breadcrumbs
+  items={[
+    { label: 'Summer Sand Classic', href: '/events/summer-sand' },
+    { label: 'Men’s Open', href: '/events/summer-sand/mens-open' },
+    {
+      label: 'Pools',
+      siblings: [
+        { key: 'pools', label: 'Pools', href: '/events/summer-sand/mens-open/pools', current: true },
+        { key: 'playoffs', label: 'Playoffs', href: '/events/summer-sand/mens-open/playoffs' },
+      ],
+    },
+  ]}
+/>
+```
+
 ## When to use
 
 - On a page three or more levels deep, such as a pool inside an event.
 - Above the page's heading, so people can go up a level.
+- With `siblings`, to move between pages at one level, such as a division's pools and playoffs.
 - On a flat site or a top-level page, the main navigation is enough. For steps of a task, use a progress pattern.
 
 ## Anatomy
@@ -33,6 +52,7 @@ Subtle Links in `body.md`, each followed by a `size.icon.sm` next arrow in `colo
 
 - **Links** take Link's subtle look, with its hover and focus.
 - **The current page** is text, not a link.
+- **With `siblings`**, the current page is a button with a `size.icon.sm` expand icon, underlined on hover. It opens a [Menu](/components/menu/) with a check after the current page.
 
 ## Platform notes
 
@@ -42,29 +62,32 @@ Subtle Links in `body.md`, each followed by a `size.icon.sm` next arrow in `colo
 
 ## Accessibility
 
-- **Role:** a navigation landmark named by `label` ("Breadcrumbs" by default), holding an ordered list. The current page has `aria-current="page"`; separators are hidden.
-- **Keyboard:** Tab moves between the links.
-- **Announced:** "Breadcrumbs, navigation", the list and its number of items, then each link, and the last as the current page.
-- **Test record:** tested on 2026-12-16 by StillXP with VoiceOver and Safari on iOS and NVDA with Chrome on the web. macOS VoiceOver is not tested yet (0024).
+- **Role:** a navigation landmark named by `label` ("Breadcrumbs" by default), holding an ordered list. The current page has `aria-current="page"`; separators are hidden. With `siblings`, the current page is a menu button, and its menu is named "Pages at this level".
+- **Keyboard:** Tab moves between the links, and to the current page when it has `siblings`. Enter or Space opens its menu, which works as Menu does.
+- **Announced:** "Breadcrumbs, navigation", the list and its number of items, then each link, and the last as the current page, and as a menu button when it has `siblings`.
+- **Test record:** tested on 2026-12-16 by StillXP with VoiceOver and Safari on iOS and NVDA with Chrome on the web. macOS VoiceOver is not tested yet (0024), and neither is `siblings`, which came later.
 
 ## Tokens
 
-`color.text.default`, `color.text.muted`, `size.icon.sm`, `space.inline.xs`, the `body.md` text style, and Link's tokens.
+`border.width.thick`, `border.width.thin`, `color.border.focus`, `color.text.default`, `color.text.muted`, `radius.control`, `size.icon.sm`, `size.target.min`, `space.inline.xs`, the `body.md` text style, and Link's and Menu's tokens.
 
 ## API
 
 | Prop | Values | Default | Notes |
 | --- | --- | --- | --- |
-| `items` | `{ label, href?, onPress? }[]` | required | From the top of the site to the current page, which comes last |
+| `items` | `{ label, href?, onPress?, siblings? }[]` | required | From the top of the site to the current page, which comes last |
+| `siblings`, on the last item | `{ key, label, href?, onPress?, current? }[]` | none | Every page at its level, in order, with `current` on the one people are on |
 | `label` | string | `Breadcrumbs` | Names the navigation |
 
 ## Do and don't
 
 - **Do** use each page's heading as its label.
 - **Do** end with the current page, as text.
+- **Do** list `siblings` in the same order on every page at that level.
 - **Don't** use Breadcrumbs as the only way to move around the site.
 
 ## Changelog
 
+- `siblings` on the last item opens a menu of the pages at its level (0143).
 - At Beta, after screen reader, keyboard and text scaling tests on the web, with its Figma component and Code Connect template.
 - First version, at Alpha.

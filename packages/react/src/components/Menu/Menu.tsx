@@ -2,7 +2,7 @@
 
 import type { MenuProps as SharedMenuProps } from '@squilp/core';
 import textStyles from '@squilp/tokens/text-styles.module.css';
-import { useEffect, useId, useRef, type CSSProperties, type KeyboardEvent, type ReactNode } from 'react';
+import { useEffect, useId, useRef, type CSSProperties, type KeyboardEvent, type MouseEvent, type ReactNode } from 'react';
 import { useControllableState } from '../../hooks/useControllableState.js';
 import { cx } from '../../internal/cx.js';
 import { PopoverTriggerContext } from '../../internal/popover-trigger.js';
@@ -16,7 +16,8 @@ export type MenuProps = SharedMenuProps<ReactNode>;
 // WAI-ARIA menu button pattern. It is a native popover placed like Popover's:
 // the browser closes it on Escape or a press outside and returns focus to the
 // trigger. Opening moves focus to the first item; the arrows, Home and End
-// move between items; choosing one, or Tab, closes it.
+// move between items; choosing one, or Tab, closes it. An item with href and
+// onPress routes as Link does, and the current page has a check (0143).
 export function Menu({ trigger, label, items, open, defaultOpen = false, onOpenChange }: MenuProps) {
   const id = `squilp-menu-${useId().replace(/[^a-zA-Z0-9-]/g, '')}`;
   const anchor = `--${id}`;
@@ -73,20 +74,29 @@ export function Menu({ trigger, label, items, open, defaultOpen = false, onOpenC
           const body = (
             <>
               {item.icon && <Icon name={item.icon} size="sm" />}
-              <span>{item.label}</span>
+              <span className={styles.label}>{item.label}</span>
+              {item.current && <Icon name="confirm" size="sm" />}
             </>
           );
           const className = cx(styles.item, item.danger && styles.danger, textStyles['label-md']);
+          const current = item.current ? 'page' : undefined;
           const choose = () => {
             item.onPress?.();
             setOpen(false);
           };
+          // A click with a modifier key still opens href the browser's way.
+          const follow = (event: MouseEvent) => {
+            const plain = event.button === 0 && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey;
+            if (!item.onPress || !plain) return setOpen(false);
+            event.preventDefault();
+            choose();
+          };
           return item.href !== undefined && !item.disabled ? (
-            <a key={item.key} role="menuitem" tabIndex={-1} href={item.href} className={className} onClick={choose}>
+            <a key={item.key} role="menuitem" tabIndex={-1} href={item.href} aria-current={current} className={className} onClick={follow}>
               {body}
             </a>
           ) : (
-            <button key={item.key} type="button" role="menuitem" tabIndex={-1} aria-disabled={item.disabled || undefined} className={className} onClick={item.disabled ? undefined : choose}>
+            <button key={item.key} type="button" role="menuitem" tabIndex={-1} aria-current={current} aria-disabled={item.disabled || undefined} className={className} onClick={item.disabled ? undefined : choose}>
               {body}
             </button>
           );

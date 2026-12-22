@@ -31,7 +31,7 @@ const oneItem = 'Figma draws one item; code takes it in items.';
 export const figmaOnlyProps = {
   Accordion: { title: oneItem, content: oneItem },
   BottomNavigation: { places: 'How many places are drawn; in code, the length of items.' },
-  Breadcrumbs: { current: "The last step's label, from items.", levels: 'How many steps come before it; in code, the length of items.' },
+  Breadcrumbs: { current: "The last step's label, from items.", levels: 'How many steps come before it; in code, the length of items.', showSiblings: 'Shows the arrow of a page that opens a menu; in code, siblings on the last item.' },
   Checkbox: { invalid },
   Combobox: { invalid },
   DatePicker: { invalid },

@@ -30,6 +30,22 @@ describe('Menu', () => {
     expect(screen.queryByText('Edit match')).toBeNull();
   });
 
+  test('marks the current page as selected', async () => {
+    await render(
+      <Menu
+        defaultOpen
+        label="Stages"
+        trigger={<IconButton icon="more" label="Stages" />}
+        items={[
+          { key: 'pools', label: 'Pools', current: true },
+          { key: 'playoffs', label: 'Playoffs' },
+        ]}
+      />,
+    );
+    expect(screen.getByRole('menuitem', { name: 'Pools', selected: true })).toBeTruthy();
+    expect(screen.queryByRole('menuitem', { name: 'Playoffs', selected: true })).toBeNull();
+  });
+
   test('keeps a disabled item from being chosen', async () => {
     const score = jest.fn();
     await render(<Menu defaultOpen label="Match actions" trigger={<IconButton icon="more" label="Match actions" />} items={[{ key: 'score', label: 'Enter score', onPress: score, disabled: true }]} />);

@@ -21,7 +21,8 @@
   "usage": {
     "when": [
       "On a page three or more levels deep, such as a pool inside an event inside the events list.",
-      "Above the page's heading, so people can go up a level."
+      "Above the page's heading, so people can go up a level.",
+      "With siblings, when the current page has others at its level, such as a division's pools and playoffs."
     ],
     "whenNot": [
       {
@@ -35,22 +36,31 @@
     ]
   },
   "tokens": [
+    "border.width.thick",
+    "border.width.thin",
+    "color.border.focus",
     "color.text.default",
     "color.text.muted",
+    "radius.control",
     "size.icon.sm",
+    "size.target.min",
     "space.inline.xs",
     "text.body.md"
   ],
   "accessibility": {
-    "role": "A navigation landmark named by label (\"Breadcrumbs\" by default), holding an ordered list of links; the current page is text with aria-current page. The separators are hidden.",
+    "role": "A navigation landmark named by label (\"Breadcrumbs\" by default), holding an ordered list of links; the current page is text with aria-current page. With siblings, the current page is a menu button, still with aria-current page, that opens a Menu named \"Pages at this level\". The separators are hidden.",
     "keyboard": [
       {
         "keys": "Tab",
-        "action": "Moves between the links. The current page is not a link."
+        "action": "Moves between the links, and to the current page when it has siblings. Without them, it is not a stop."
+      },
+      {
+        "keys": "Enter or Space on the current page",
+        "action": "With siblings, opens the menu, which then works as Menu does."
       }
     ],
     "announced": [
-      "\"Breadcrumbs, navigation\", the list and its number of items, then each link; the last as the current page."
+      "\"Breadcrumbs, navigation\", the list and its number of items, then each link; the last as the current page. With siblings, the last is also a menu button, collapsed or expanded."
     ],
     "tests": [
       {
@@ -58,7 +68,7 @@
         "platform": "web",
         "technology": "VoiceOver with Safari on iOS, and NVDA with Chrome on Windows",
         "tester": "StillXP",
-        "notes": "macOS VoiceOver is not tested yet (0024)."
+        "notes": "macOS VoiceOver is not tested yet (0024). Siblings (0143) came later and is not tested yet."
       }
     ]
   },
@@ -87,6 +97,45 @@
             "type": "() => void",
             "required": false,
             "description": "Called in place of following href, for an app's own routing, as on Link."
+          },
+          {
+            "name": "siblings",
+            "type": "BreadcrumbSibling[]",
+            "required": false,
+            "description": "On the last step only: every page at its level, in order, the current one too. The step then opens a menu of them.",
+            "fields": [
+              {
+                "name": "key",
+                "type": "string",
+                "required": true,
+                "description": "Tells pages apart; it is not shown."
+              },
+              {
+                "name": "label",
+                "type": "string",
+                "required": true,
+                "description": "The page's name, as its heading says it."
+              },
+              {
+                "name": "href",
+                "type": "string",
+                "required": false,
+                "description": "Where the page is."
+              },
+              {
+                "name": "onPress",
+                "type": "() => void",
+                "required": false,
+                "description": "Called in place of following href, for an app's own routing, as on Link."
+              },
+              {
+                "name": "current",
+                "type": "boolean",
+                "default": false,
+                "required": false,
+                "description": "Marks the page people are on."
+              }
+            ]
           }
         ]
       },

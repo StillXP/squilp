@@ -20,3 +20,13 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {};
+
+export const Current: Story = {
+  args: {
+    label: 'Stages',
+    items: [
+      { key: 'pools', label: 'Pools', onPress: () => {}, current: true },
+      { key: 'playoffs', label: 'Playoffs', onPress: () => {} },
+    ],
+  },
+};
