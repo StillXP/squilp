@@ -1,5 +1,30 @@
 # @squilp/react-native
 
+## 0.3.0
+
+### Minor Changes
+
+- 29a9848: Breadcrumbs' last item takes `siblings`, the pages at its level, and then opens a menu of them (0143). Menu items take `current`, which marks the page people are on with a check.
+  
+  On the web, a Menu item with both `href` and `onPress` now calls `onPress` in place of following the link, as Link does. A closed Menu is also hidden again: its panel stayed on the page.
+- 304418c: Add Date picker at Alpha: a date people type, with a calendar beside the field (0142). `@squilp/core` also exports the calendar date functions behind it.
+  
+  `@squilp/react-native` has a new peer dependency, `@react-native-community/datetimepicker`. Install it with `npx expo install @react-native-community/datetimepicker`, or with your package manager at version 9. It is native code, so an app that does not run in Expo Go needs a new build.
+- 245d726: Side navigation takes `items` on a place, for up to three levels that open and close, and a `header` with an image, an avatar, a title and a description, such as the selected tournament (0144). The levels above the current place open to show it. Without them, nothing changes.
+- 2bbd43b: Tag can be a link or a button (0147). `href` makes the whole tag a link, with the forward arrow in place of the status icon; `onPress` with it routes in the app, and alone makes the tag a button. `label` names it for screen readers when the words need more around them, such as "Net Gains advances to Gold bracket". Its target reaches `size.target.min` without changing its height. `onRemove` is ignored on a link or button tag.
+
+### Patch Changes
+
+- Updated dependencies [29a9848]
+- Updated dependencies [e859575]
+- Updated dependencies [304418c]
+- Updated dependencies [63d4eaf]
+- Updated dependencies [4c7ed96]
+- Updated dependencies [245d726]
+- Updated dependencies [2bbd43b]
+  - @squilp/core@0.3.0
+  - @squilp/tokens@0.3.0
+
 ## 0.2.0
 
 ### Minor Changes
