@@ -16,6 +16,7 @@ A form is a set of fields with one main action. Every Squilp field takes the sam
 | Choose one of two to five options, all shown | [Radio group](/components/radio-group/) |
 | Choose one of six or more | [Select](/components/select/) |
 | Search a long list as they type | [Combobox](/components/combobox/) |
+| Give a date | [Date picker](/components/date-picker/), with `min` and `max` when only some dates make sense |
 | Say yes to one thing, or pick several from a short list | [Checkbox](/components/checkbox/) |
 | Change a setting that takes effect at once | [Switch](/components/switch/), outside a form |
 

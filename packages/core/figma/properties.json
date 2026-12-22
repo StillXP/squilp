@@ -807,6 +807,61 @@
       "default": "Spikers"
     }
   },
+  "DatePicker": {
+    "label": {
+      "type": "TEXT",
+      "default": "Match day"
+    },
+    "value": {
+      "type": "TEXT",
+      "default": "September 13, 2026"
+    },
+    "description": {
+      "type": "TEXT",
+      "default": "For example, 9/13/2026."
+    },
+    "error": {
+      "type": "TEXT",
+      "default": "Enter a real date, with the year in full, such as 9/13/2026."
+    },
+    "required": {
+      "type": "BOOLEAN",
+      "default": false
+    },
+    "size": {
+      "type": "VARIANT",
+      "options": [
+        "md",
+        "sm",
+        "lg"
+      ],
+      "default": "md"
+    },
+    "state": {
+      "type": "VARIANT",
+      "options": [
+        "default",
+        "focus"
+      ],
+      "default": "default"
+    },
+    "invalid": {
+      "type": "VARIANT",
+      "options": [
+        "false",
+        "true"
+      ],
+      "default": "false"
+    },
+    "disabled": {
+      "type": "VARIANT",
+      "options": [
+        "false",
+        "true"
+      ],
+      "default": "false"
+    }
+  },
   "Select": {
     "description": {
       "type": "TEXT",

@@ -744,6 +744,31 @@ export default {
   metadata: { nestable: true },
 }`);
 
+  // state and invalid are Figma's alone (0142): invalid draws the error, which
+  // code shows when error is set, or by itself for a date it cannot take. Code
+  // adds the example at the end of the description, so the snippet leaves it
+  // out. Figma's value is the date as read; it becomes "YYYY-MM-DD".
+  add('DatePicker.figma.js', 'Date picker', 'DatePicker', `
+const label = instance.getString('label')
+const shown = instance.getString('value').trim().match(/^([A-Z][a-z]+) (\\d{1,2}), (\\d{4})$/)
+const size = instance.getEnum('size', { sm: 'sm', md: 'md', lg: 'lg' })
+const invalid = instance.getEnum('invalid', { true: true, false: false })
+const disabled = instance.getEnum('disabled', { true: true, false: false })
+const required = instance.getBoolean('required')
+const description = instance.getString('description').replace(/\\s*For example, [^ ]+$/, '')
+const error = invalid ? instance.getString('error') : undefined
+const month = shown ? ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'].indexOf(shown[1]) + 1 : 0
+const two = (number) => String(number).padStart(2, '0')
+const date = month ? shown[3] + '-' + two(month) + '-' + two(shown[2]) : undefined
+const text = (name, words) => (words ? \` \${name}="\${words}"\` : '')
+
+export default {
+  example: figma.code\`<DatePicker label="\${label}"\${text('defaultValue', date)}\${size === 'md' ? '' : \` size="\${size}"\`}\${text('description', description)}\${text('error', error)}\${required ? ' required' : ''}\${disabled ? ' disabled' : ''} />\`,
+  imports: [${JSON.stringify(IMPORT('DatePicker'))}],
+  id: 'date-picker',
+  metadata: { nestable: true },
+}`);
+
   // state is Figma's alone (0100). Figma's value is the shown words; when it
   // is a plain number it becomes defaultValue, and min, max and step are
   // written in the handoff.
