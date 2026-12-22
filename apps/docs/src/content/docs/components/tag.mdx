@@ -1,50 +1,57 @@
 ---
 title: Tag
-description: A label people pick or remove, such as a filter.
+description: A label people pick or remove, such as a filter, or that takes them where it says.
 ---
 
 ## Overview
 
-Tag is a label people pick or remove, such as a filter on the standings (0113). It shares Badge's tones and subtle look and adds a remove button. Status: Beta on web, iOS and Android.
+Tag is a label people pick or remove, such as a filter on the standings (0113). It shares Badge's tones and subtle look and adds a remove button. With `href` the whole tag is a link to where it says, such as the bracket a team goes to (0147). Status: Beta on web, iOS and Android.
 
 ```tsx
 import { Tag } from '@squilp/react'; // or '@squilp/react-native'
 
 <Tag onRemove={() => removeFilter('division-1')}>Division 1</Tag>
+
+<Tag tone="success" size="sm" href="/brackets/gold" label="Net Gains advances to Gold bracket">
+  Gold bracket
+</Tag>
 ```
 
 ## When to use
 
 - For the filters chosen on a page, each with a remove button.
 - For labels on an item that people set, such as a team's pools.
+- For a result that goes somewhere, beside what it is about: "Gold bracket" next to a team, linking to that bracket. A result that goes nowhere, such as "Eliminated", stays a plain neutral tag.
+- For a link in a sentence or on its own line, use Link.
 - For a status people do not change, such as "Final", use Badge. For choosing among options, use Checkbox, Radio group or Select.
 
 ## Anatomy
 
-Badge's pill in the tone's subtle colors: the status icon for info, success, warning and danger, the words, then a close icon for the remove button.
+Badge's pill in the tone's subtle colors: the status icon for info, success, warning and danger, the words, then a close icon for the remove button. A link or button tag shows the forward arrow in place of the status icon, and has no remove button.
 
 ## Variants and states
 
 - **Tones:** Badge's, `neutral` by default. Status tones show their icon, so the meaning is never color alone.
 - **Sizes:** `sm` and `md` (default).
 - **Removable:** with `onRemove`, a remove button follows the words.
+- **Link:** with `href`, the whole tag is one link; `onPress` with it routes in the app, and `onPress` alone makes it a button. It outlines in `color.border.strong` on hover or press. `onRemove` is ignored, since a link cannot hold a button.
 
 ## Platform notes
 
-- **Web:** the remove button is a `button` whose target is `size.target.min`, reaching past the icon into the tag's padding.
-- **iOS and Android:** a pressable whose press reaches `size.target.min` past the icon.
+- **Web:** the remove button is a `button` whose target is `size.target.min`, reaching past the icon into the tag's padding. A link or button tag is an `a` or a `button` whose target reaches `size.target.min` above and below, without changing its height. A click with a modifier key still opens `href` in a new tab.
+- **iOS and Android:** a pressable whose press reaches `size.target.min` past the icon. A link or button tag is one pressable with the link or button role; without `onPress`, `href` opens with the system's handler.
 - Screenshots come with the Beta release.
 
 ## Accessibility
 
-- **Role:** text; the remove button is a button named "Remove" and the words, such as "Remove Division 1".
-- **Keyboard:** Tab reaches the remove button; Enter or Space removes the tag.
+- **Role:** text; the remove button is a button named "Remove" and the words, such as "Remove Division 1". A link or button tag is named by `label`, or by the words. When it sits beside what it is about, such as a team's name, give it a `label` that names both, starting from the words people see: "Net Gains advances to Gold bracket".
+- **Keyboard:** Tab reaches the remove button; Enter or Space removes the tag. Tab reaches a link or button tag; Enter follows a link, and Enter or Space presses a button.
 - **Focus:** after a tag is removed, move focus somewhere sensible, such as the next tag or the filter field. Tag cannot know where.
-- **Test record:** tested on 2026-12-16 by StillXP with VoiceOver and Safari on iOS and NVDA with Chrome on the web, VoiceOver on iOS, and TalkBack and Accessibility Scanner on Android. macOS VoiceOver is not tested yet (0024).
+- **Test record:** tested on 2026-12-16 by StillXP with VoiceOver and Safari on iOS and NVDA with Chrome on the web, VoiceOver on iOS, and TalkBack and Accessibility Scanner on Android. macOS VoiceOver is not tested yet (0024). The link and button forms are not tested with screen readers yet.
 
 ## Tokens
 
-Badge's subtle backgrounds and text colors, `color.border.focus`, `radius.pill`, `border.width.thin`, `border.width.thick`, `space.inline.xs`, `space.inline.sm`, `space.stack.xs`, `size.icon.sm`, `size.target.min` and the label text styles.
+Badge's subtle backgrounds and text colors, `color.border.focus`, `color.border.strong`, `motion.duration.fast`, `motion.easing.standard`, `radius.pill`, `border.width.thin`, `border.width.thick`, `space.inline.xs`, `space.inline.sm`, `space.stack.xs`, `size.icon.sm`, `size.target.min` and the label text styles.
 
 ## API
 
@@ -54,15 +61,21 @@ Badge's subtle backgrounds and text colors, `color.border.focus`, `radius.pill`,
 | `tone` | Badge's tones | `neutral` | |
 | `size` | `sm`, `md` | `md` | |
 | `icon` | an icon name | the status tone's | |
-| `onRemove` | function | none | Shows the remove button |
+| `onRemove` | function | none | Shows the remove button. Ignored with `href` or `onPress` |
+| `href` | string | none | Makes the whole tag a link, with the forward arrow |
+| `onPress` | function | none | With `href`, routes in place of following it; alone, makes the tag a button |
+| `label` | string | the words | Names a link or button tag; keep the words in it |
 
 ## Do and don't
 
 - **Do** keep the words short: one to three.
 - **Do** move focus after a removal.
 - **Don't** use a Tag for a status; use Badge.
+- **Do** give a link tag a `label` that says whose result it is.
+- **Don't** make a tag a link when it goes nowhere new, such as "Eliminated".
 
 ## Changelog
 
+- Links and buttons: `href`, `onPress` and `label` (0147).
 - At Beta, after screen reader, keyboard and text scaling tests on web, iOS and Android, with its Figma component and Code Connect template.
 - First version, at Alpha.

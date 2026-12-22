@@ -16,6 +16,7 @@
 }
 
 .sm {
+  padding-block: 0;
   padding-inline: var(--squilp-space-inline-sm);
 }
 
