@@ -3,7 +3,7 @@
   "name": "Side navigation",
   "code": "SideNavigation",
   "category": "Navigation",
-  "summary": "The app's main places in a column, with the current one marked.",
+  "summary": "The app's main places in a column, up to three levels deep, with the current one marked.",
   "status": "beta",
   "platforms": {
     "web": {
@@ -19,7 +19,8 @@
   "usage": {
     "when": [
       "Beside the content on wide screens, such as the web on a laptop or the app on a tablet.",
-      "For three to seven main places, such as Events, Teams and Players."
+      "For three to seven main places, such as Events, Teams and Players.",
+      "For the places inside one tournament or event, with a header that says which one is selected."
     ],
     "whenNot": [
       {
@@ -34,35 +35,46 @@
   },
   "tokens": [
     "color.background.accent-subtle",
+    "color.background.subtle",
     "color.background.subtle.hover",
     "color.background.subtle.pressed",
+    "color.border.default",
     "color.border.focus",
     "color.text.default",
+    "color.text.muted",
     "color.text.on-accent-subtle",
     "border.width.thick",
+    "border.width.thin",
+    "motion.duration.fast",
+    "motion.easing.standard",
     "radius.control",
     "size.control.md",
     "size.icon.md",
+    "size.icon.sm",
+    "space.inline.md",
     "space.inline.sm",
     "space.inset.sm",
     "space.inset.md",
     "space.stack.xs",
+    "text.caption",
+    "text.label.lg",
     "text.label.md"
   ],
   "accessibility": {
-    "role": "On the web, a navigation landmark named by label (\"Main\" by default) holding a list of links, or buttons without href; the current place has aria-current page. On iOS and Android, buttons, the current one selected.",
+    "role": "On the web, a navigation landmark named by label (\"Main\" by default) holding a list of links, or buttons without href; the current place has aria-current page. On iOS and Android, buttons, the current one selected. A place with items is a button that says whether it is expanded, with a nested list under it on the web. While a closed level hides the current place, the place that holds it is marked: aria-current true on the web, selected on iOS and Android. The header is text; its pictures are decorative.",
     "keyboard": [
       {
         "keys": "Tab",
-        "action": "Moves through the places."
+        "action": "Moves through the places that show."
       },
       {
         "keys": "Enter",
-        "action": "Goes to the place. Space also does, on a button."
+        "action": "Goes to the place, or opens or closes the level under it. Space also does, on a button."
       }
     ],
     "announced": [
-      "\"Main, navigation\", the list and its number of items, then each place; the current one as the current page, or selected on iOS and Android."
+      "\"Main, navigation\", the list and its number of items, then each place; the current one as the current page, or selected on iOS and Android.",
+      "A place with items: \"Events, button, expanded\" or \"collapsed\"."
     ],
     "tests": [
       {
@@ -90,10 +102,74 @@
     "props": [
       {
         "name": "items",
-        "type": "NavigationItem[]",
+        "type": "SideNavigationItem[]",
         "required": true,
         "description": "The places, in order.",
         "fields": [
+          {
+            "name": "items",
+            "type": "SideNavigationLevel2Item[]",
+            "required": false,
+            "description": "The places under this one. With them, pressing it only opens or closes them, and href and onPress are not used.",
+            "fields": [
+              {
+                "name": "items",
+                "type": "SideNavigationLevel3Item[]",
+                "required": false,
+                "description": "The places under this one. With them, pressing it only opens or closes them.",
+                "fields": [
+                  {
+                    "name": "key",
+                    "type": "string",
+                    "required": true,
+                    "description": "Tells places apart, at every level, and is what value names. It is not shown."
+                  },
+                  {
+                    "name": "label",
+                    "type": "string",
+                    "required": true,
+                    "description": "The place's name, such as \"Pools\"."
+                  },
+                  {
+                    "name": "href",
+                    "type": "string",
+                    "required": false,
+                    "description": "Makes the place a link to this address. Not used when it has items."
+                  },
+                  {
+                    "name": "onPress",
+                    "type": "() => void",
+                    "required": false,
+                    "description": "Called when the place is chosen. With href on the web, a plain click calls it instead of following the link. Not used when it has items."
+                  }
+                ]
+              },
+              {
+                "name": "key",
+                "type": "string",
+                "required": true,
+                "description": "Tells places apart, at every level, and is what value names. It is not shown."
+              },
+              {
+                "name": "label",
+                "type": "string",
+                "required": true,
+                "description": "The place's name, such as \"Pools\"."
+              },
+              {
+                "name": "href",
+                "type": "string",
+                "required": false,
+                "description": "Makes the place a link to this address. Not used when it has items."
+              },
+              {
+                "name": "onPress",
+                "type": "() => void",
+                "required": false,
+                "description": "Called when the place is chosen. With href on the web, a plain click calls it instead of following the link. Not used when it has items."
+              }
+            ]
+          },
           {
             "name": "key",
             "type": "string",
@@ -165,7 +241,39 @@
         "name": "value",
         "type": "string",
         "required": false,
-        "description": "The key of the current place."
+        "description": "The key of the current place, at any level. The levels above it open to show it."
+      },
+      {
+        "name": "header",
+        "type": "SideNavigationHeader",
+        "required": false,
+        "description": "What the places belong to, such as the selected tournament or event, above them.",
+        "fields": [
+          {
+            "name": "title",
+            "type": "string",
+            "required": true,
+            "description": "The name of what is selected, such as \"Summer Sand Classic\"."
+          },
+          {
+            "name": "description",
+            "type": "string",
+            "required": false,
+            "description": "A line under the title, such as the organizer."
+          },
+          {
+            "name": "image",
+            "type": "string",
+            "required": false,
+            "description": "The address of a wide image across the top. It is decorative, so choose one that says nothing the title does not."
+          },
+          {
+            "name": "avatar",
+            "type": "string",
+            "required": false,
+            "description": "The address of a square picture beside the title, such as a logo. Without it, or when it fails to load, the title's initials show."
+          }
+        ]
       },
       {
         "name": "label",

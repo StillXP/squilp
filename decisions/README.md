@@ -147,3 +147,4 @@ Squilp's architecture decision records, numbered and never deleted. A superseded
 | 0141 | [The eval workflow runs only by hand](0141-evals-by-hand.md) | Accepted |
 | 0142 | [Date picker is a typed field with a calendar beside it](0142-date-picker.md) | Accepted |
 | 0143 | [Breadcrumbs open a menu of the pages at the current level](0143-breadcrumbs-siblings.md) | Accepted |
+| 0144 | [Side navigation has a header and up to three levels](0144-side-navigation-header-and-levels.md) | Accepted |

@@ -1,11 +1,11 @@
 ---
 title: Side navigation
-description: The app's main places in a column, with the current one marked.
+description: The app's main places in a column, up to three levels deep, with the current one marked.
 ---
 
 ## Overview
 
-Side navigation lists the app's main places beside the content on wide screens (0122). Status: Beta on the web, iOS and Android. On a phone, the same places go in Bottom navigation.
+Side navigation lists the app's main places beside the content on wide screens (0122), with levels that open and close under a place and a header for what is selected (0144). Status: Beta on the web, iOS and Android. On a phone, the same places go in Bottom navigation.
 
 ```tsx
 import { SideNavigation } from '@squilp/react';
@@ -20,22 +20,62 @@ import { SideNavigation } from '@squilp/react';
 />
 ```
 
+Inside one tournament, a header says which one, and places hold the places under them:
+
+```tsx
+<SideNavigation
+  label="Tournament"
+  value="mens-pools"
+  header={{
+    title: 'Summer Sand Classic',
+    description: 'East End Volleyball',
+    image: '/summer-sand-classic/photo.jpg',
+    avatar: '/summer-sand-classic/logo.png',
+  }}
+  items={[
+    { key: 'home', label: 'Tournament home', icon: 'favorite', href: '/summer-sand-classic' },
+    {
+      key: 'events',
+      label: 'Events',
+      icon: 'date',
+      items: [
+        {
+          key: 'mens-open',
+          label: 'Men’s Open',
+          items: [
+            { key: 'mens-pools', label: 'Pools', href: '/summer-sand-classic/mens-open/pools' },
+            { key: 'mens-bracket', label: 'Bracket', href: '/summer-sand-classic/mens-open/bracket' },
+          ],
+        },
+      ],
+    },
+    { key: 'teams', label: 'Teams', icon: 'team', href: '/summer-sand-classic/teams' },
+  ]}
+/>
+```
+
 ## When to use
 
 - Beside the content on wide screens, such as the web on a laptop or the app on a tablet.
 - For three to seven main places.
+- For the places inside one tournament or event, with a header that says which one is selected.
 - On a phone, use Bottom navigation. For views of the same thing on one screen, use Tabs.
 
 ## Anatomy
 
 A column of places, each at least `size.control.md` tall with `radius.control`, holding an optional `size.icon.md` icon and a `label.md` label. It fills the width the page gives it.
 
+- **Levels:** a place with `items` ends with a `size.icon.sm` arrow. The second level lines up with the labels above it, and the third is `space.inset.md` further in.
+- **Header:** an image twice as wide as it is tall, cropped to fit, then a square Avatar beside a `label.lg` title and a `caption` description, above a line. It reaches the edges, and the places have `space.inset.sm` around them, so give the navigation no padding of its own.
+
 ## Variants and states
 
 - **Current:** `color.background.accent-subtle` with `color.text.on-accent-subtle`, and the icon's filled version.
 - **Hover:** `color.background.subtle.hover`. **Pressed** on iOS and Android: `color.background.subtle.pressed`.
 - **Focus:** a `color.border.focus` ring inside the place.
-- Give every place an icon, or none.
+- **Open and closed:** pressing a place with `items` opens or closes them, and the arrow turns. The levels above the current place start open, and open when it moves.
+- **Current inside a closed level:** the place that holds it is marked, until people open it.
+- Give every main place an icon, or none. The levels under them have none.
 
 ## Platform notes
 
@@ -46,30 +86,34 @@ A column of places, each at least `size.control.md` tall with `radius.control`, 
 
 ## Accessibility
 
-- **Role:** on the web, a navigation landmark named by `label` ("Main" by default) holding a list. The current place has `aria-current="page"`. On iOS and Android, buttons, with the current one selected.
-- **Keyboard:** Tab moves through the places. Enter goes to a place; Space does too, on a button.
-- **Announced:** "Main, navigation", the list and its number of items, then each place, the current one as the current page.
-- **Test record:** tested on 2026-12-16 by StillXP with VoiceOver and Safari on iOS and NVDA with Chrome on the web, VoiceOver on iOS, and TalkBack and Accessibility Scanner on Android. macOS VoiceOver is not tested yet (0024).
+- **Role:** on the web, a navigation landmark named by `label` ("Main" by default) holding a list. The current place has `aria-current="page"`. On iOS and Android, buttons, with the current one selected. A place with `items` is a button that says whether it is expanded. The header's pictures are decorative.
+- **Keyboard:** Tab moves through the places that show. Enter goes to a place, or opens or closes the level under it; Space does too, on a button.
+- **Announced:** "Main, navigation", the list and its number of items, then each place, the current one as the current page. A place with `items` is "Events, button, expanded" or "collapsed".
+- **Test record:** tested on 2026-12-16 by StillXP with VoiceOver and Safari on iOS and NVDA with Chrome on the web, VoiceOver on iOS, and TalkBack and Accessibility Scanner on Android. macOS VoiceOver is not tested yet (0024). The levels and the header are not tested yet.
 
 ## Tokens
 
-`color.background.accent-subtle`, `color.background.subtle.hover`, `color.background.subtle.pressed`, `color.border.focus`, `color.text.default`, `color.text.on-accent-subtle`, `border.width.thick`, `radius.control`, `size.control.md`, `size.icon.md`, `space.inline.sm`, `space.inset.sm`, `space.inset.md`, `space.stack.xs`, and the `label.md` text style.
+`color.background.accent-subtle`, `color.background.subtle`, `color.background.subtle.hover`, `color.background.subtle.pressed`, `color.border.default`, `color.border.focus`, `color.text.default`, `color.text.muted`, `color.text.on-accent-subtle`, `border.width.thick`, `border.width.thin`, `motion.duration.fast`, `motion.easing.standard`, `radius.control`, `size.control.md`, `size.icon.md`, `size.icon.sm`, `space.inline.md`, `space.inline.sm`, `space.inset.sm`, `space.inset.md`, `space.stack.xs`, and the `caption`, `label.lg` and `label.md` text styles.
 
 ## API
 
 | Prop | Values | Default | Notes |
 | --- | --- | --- | --- |
-| `items` | `{ key, label, icon?, href?, onPress? }[]` | required | The places, in order |
-| `value` | string | none | The current place's key |
+| `items` | `{ key, label, icon?, href?, onPress?, items? }[]` | required | The places, in order, up to three levels. `icon` is for main places only. With `items`, `href` and `onPress` are not used |
+| `value` | string | none | The current place's key, at any level |
+| `header` | `{ title, description?, image?, avatar? }` | none | What the places belong to. `image` and `avatar` are addresses |
 | `label` | string | `Main` | Names the navigation |
 
 ## Do and don't
 
 - **Do** use the same places, in the same order, as Bottom navigation on phones.
 - **Do** name places with short nouns, such as Events.
+- **Do** list a place's own page among its `items`, such as All events, when it has one.
+- **Don't** use the same key twice, even at different levels.
 - **Don't** put actions such as Sign out among the places.
 
 ## Changelog
 
+- Added `items` on a place, for up to three levels, and `header` (0144).
 - At Beta, after screen reader, keyboard and text scaling tests on web, iOS and Android, with its Figma component and Code Connect template.
 - First version, at Alpha.

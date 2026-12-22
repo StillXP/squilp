@@ -3,11 +3,65 @@
  * color.text.default (0122). Hover is color.background.subtle.hover; the
  * current place is color.background.accent-subtle with
  * color.text.on-accent-subtle and a filled icon.
+ *
+ * The header (0144) is an image twice as wide as it is tall, then a square
+ * Avatar beside the title and description, with a line below. It reaches the
+ * edges, so the places under it take space.inset.sm around them. Places at the
+ * second level line up with the labels above them, past the icon; the third
+ * level is space.inset.md further in.
  */
+.header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--squilp-space-stack-xs);
+  padding-block-end: var(--squilp-space-stack-xs);
+  border-block-end: var(--squilp-border-width-thin) solid var(--squilp-color-border-default);
+  color: var(--squilp-color-text-default);
+}
+
+.image {
+  display: block;
+  inline-size: 100%;
+  aspect-ratio: 2 / 1;
+  object-fit: cover;
+  background-color: var(--squilp-color-background-subtle);
+}
+
+.identity {
+  display: flex;
+  align-items: center;
+  gap: var(--squilp-space-inline-md);
+  padding-block: var(--squilp-space-inset-sm);
+  padding-inline: var(--squilp-space-inset-md);
+}
+
+.words {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--squilp-space-stack-xs);
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+
+.description {
+  color: var(--squilp-color-text-muted);
+}
+
 .list {
   display: flex;
   flex-direction: column;
   gap: var(--squilp-space-stack-xs);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.inset {
+  padding: var(--squilp-space-inset-sm);
+}
+
+.sublist {
   margin: 0;
   padding: 0;
   list-style: none;
@@ -32,6 +86,22 @@
   cursor: pointer;
 }
 
+.level2 {
+  padding-inline-start: calc(2 * var(--squilp-space-inset-md));
+}
+
+.level3 {
+  padding-inline-start: calc(3 * var(--squilp-space-inset-md));
+}
+
+.icons .level2 {
+  padding-inline-start: calc(var(--squilp-space-inset-md) + var(--squilp-size-icon-md) + var(--squilp-space-inline-sm));
+}
+
+.icons .level3 {
+  padding-inline-start: calc(2 * var(--squilp-space-inset-md) + var(--squilp-size-icon-md) + var(--squilp-space-inline-sm));
+}
+
 .place:hover {
   background-color: var(--squilp-color-background-subtle-hover);
 }
@@ -50,6 +120,16 @@
 .label {
   flex: 1;
   min-inline-size: 0;
+}
+
+.chevron {
+  display: inline-flex;
+  flex-shrink: 0;
+  transition: transform var(--squilp-motion-duration-fast) var(--squilp-motion-easing-standard);
+}
+
+.expanded {
+  transform: rotate(180deg);
 }
 
 @media (forced-colors: active) {

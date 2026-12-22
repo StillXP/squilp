@@ -60,6 +60,10 @@ export type {
   NavigationItem,
   RadioOption,
   SelectOption,
+  SideNavigationHeader,
+  SideNavigationItem,
+  SideNavigationLevel2Item,
+  SideNavigationLevel3Item,
   TopAppBarAction,
 } from '@squilp/core';
 export type { AccordionItem, DataTableColumn, ListItem, TabItem } from './internal/item-types.js';

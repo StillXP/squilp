@@ -348,8 +348,9 @@ export const figmaProps = {
     headingLevel: { figma: '(none)', figmaType: 'Write it in the handoff', status: 'Code only', notes: 'The title\u2019s heading level on the web, 1 by default.' },
   },
   SideNavigation: {
-    items: { figma: 'item 1 to item 4', figmaType: 'Exposed Navigation items with showItem4', status: 'Differs', notes: 'Set each place\u2019s label and icon; write each href in the handoff.' },
+    items: { figma: 'item 1 to item 4', figmaType: 'Exposed Navigation items with showItem4', status: 'Differs', notes: 'Set each place\u2019s label and icon; write each href, and the places under it, in the handoff.' },
     value: { figma: 'current', figmaType: 'On each Navigation item', status: 'Differs', notes: 'Figma marks one place current; code takes its key.' },
+    header: { figma: '(none)', figmaType: 'Write it in the handoff', status: 'Code only', notes: 'An image, an avatar, a title and a description above the places.' },
     label: { figma: '(none)', figmaType: 'Write it in the handoff', status: 'Code only', notes: 'Names the navigation; "Main" when left out.' },
   },
   BottomNavigation: {
