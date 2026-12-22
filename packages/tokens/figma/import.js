@@ -83,7 +83,8 @@ function qualify(doc) {
 // Figma script instead, because the import reads [] as "every scope".
 const scopeRules = [
   [['Color', 'color', 'background'], ['FRAME_FILL', 'SHAPE_FILL']],
-  [['Color', 'color', 'text'], ['TEXT_FILL']],
+  // Shapes too: icons are vectors, and take their color from the text roles.
+  [['Color', 'color', 'text'], ['SHAPE_FILL', 'TEXT_FILL']],
   [['Color', 'color', 'border'], ['STROKE_COLOR']],
   [['Typography', 'font', 'size'], ['FONT_SIZE']],
   [['Typography', 'font', 'weight'], ['FONT_WEIGHT']],

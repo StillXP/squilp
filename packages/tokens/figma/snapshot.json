@@ -352,6 +352,7 @@
         "Light": "{primitives.color.purple.700}"
       },
       "scopes": [
+        "SHAPE_FILL",
         "TEXT_FILL"
       ]
     },
@@ -362,6 +363,7 @@
         "Light": "{primitives.color.red.700}"
       },
       "scopes": [
+        "SHAPE_FILL",
         "TEXT_FILL"
       ]
     },
@@ -372,6 +374,7 @@
         "Light": "{primitives.color.neutral.950}"
       },
       "scopes": [
+        "SHAPE_FILL",
         "TEXT_FILL"
       ]
     },
@@ -382,6 +385,7 @@
         "Light": "{primitives.color.neutral.500}"
       },
       "scopes": [
+        "SHAPE_FILL",
         "TEXT_FILL"
       ]
     },
@@ -392,6 +396,7 @@
         "Light": "{primitives.color.blue.800}"
       },
       "scopes": [
+        "SHAPE_FILL",
         "TEXT_FILL"
       ]
     },
@@ -402,6 +407,7 @@
         "Light": "{primitives.color.red.700}"
       },
       "scopes": [
+        "SHAPE_FILL",
         "TEXT_FILL"
       ]
     },
@@ -412,6 +418,7 @@
         "Light": "{primitives.color.neutral.600}"
       },
       "scopes": [
+        "SHAPE_FILL",
         "TEXT_FILL"
       ]
     },
@@ -422,6 +429,7 @@
         "Light": "{primitives.color.neutral.0}"
       },
       "scopes": [
+        "SHAPE_FILL",
         "TEXT_FILL"
       ]
     },
@@ -432,6 +440,7 @@
         "Light": "{primitives.color.purple.800}"
       },
       "scopes": [
+        "SHAPE_FILL",
         "TEXT_FILL"
       ]
     },
@@ -442,6 +451,7 @@
         "Light": "{primitives.color.neutral.0}"
       },
       "scopes": [
+        "SHAPE_FILL",
         "TEXT_FILL"
       ]
     },
@@ -452,6 +462,7 @@
         "Light": "{primitives.color.neutral.0}"
       },
       "scopes": [
+        "SHAPE_FILL",
         "TEXT_FILL"
       ]
     },
@@ -462,6 +473,7 @@
         "Light": "{primitives.color.neutral.0}"
       },
       "scopes": [
+        "SHAPE_FILL",
         "TEXT_FILL"
       ]
     },
@@ -472,6 +484,7 @@
         "Light": "{primitives.color.neutral.0}"
       },
       "scopes": [
+        "SHAPE_FILL",
         "TEXT_FILL"
       ]
     },
@@ -482,6 +495,7 @@
         "Light": "{primitives.color.neutral.950}"
       },
       "scopes": [
+        "SHAPE_FILL",
         "TEXT_FILL"
       ]
     },
@@ -492,6 +506,7 @@
         "Light": "{primitives.color.green.800}"
       },
       "scopes": [
+        "SHAPE_FILL",
         "TEXT_FILL"
       ]
     },
@@ -502,6 +517,7 @@
         "Light": "{primitives.color.yellow.800}"
       },
       "scopes": [
+        "SHAPE_FILL",
         "TEXT_FILL"
       ]
     },
