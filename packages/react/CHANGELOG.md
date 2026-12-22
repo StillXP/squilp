@@ -1,5 +1,16 @@
 # @squilp/react
 
+## 0.4.0
+
+### Minor Changes
+
+- 0854279: Text area takes `ref`, which gives its field: the web's `textarea`, or React Native's `TextInput` (0149).
+
+### Patch Changes
+
+- @squilp/core@0.4.0
+  - @squilp/tokens@0.4.0
+
 ## 0.3.0
 
 ### Minor Changes
