@@ -57,7 +57,7 @@
     "text.label.md"
   ],
   "accessibility": {
-    "role": "On the web, a menu button: the trigger has aria-haspopup menu and aria-expanded, and opens a menu named by label, of menu items. On iOS and Android, Popover's dialog holding a menu of menu items.",
+    "role": "On the web, a menu button: the trigger has aria-haspopup menu and aria-expanded, and opens a menu named by label, of menu items. On iOS and Android, Popover's dialog holding a menu of menu items. The current item has aria-current page on the web, and is selected on iOS and Android.",
     "keyboard": [
       {
         "keys": "Enter or Space on the trigger",
@@ -81,7 +81,7 @@
       }
     ],
     "announced": [
-      "The trigger's label, \"menu button\" and \"collapsed\" or \"expanded\"; then each item's label, \"menu item\" and its place."
+      "The trigger's label, \"menu button\" and \"collapsed\" or \"expanded\"; then each item's label, \"menu item\" and its place; the current item also as the current page, or selected."
     ],
     "tests": [
       {
@@ -89,7 +89,7 @@
         "platform": "web",
         "technology": "VoiceOver with Safari on iOS, and NVDA with Chrome on Windows",
         "tester": "StillXP",
-        "notes": "macOS VoiceOver is not tested yet (0024)."
+        "notes": "macOS VoiceOver is not tested yet (0024). The current item (0143) came later and is not tested yet on any platform."
       },
       {
         "date": "2026-12-16",
@@ -182,13 +182,20 @@
             "name": "onPress",
             "type": "() => void",
             "required": false,
-            "description": "Called when the item is chosen; the menu then closes."
+            "description": "Called when the item is chosen; the menu then closes. With href, it is called in place of following it, for an app's own routing, as on Link."
           },
           {
             "name": "href",
             "type": "string",
             "required": false,
             "description": "Makes the item a link to this address."
+          },
+          {
+            "name": "current",
+            "type": "boolean",
+            "default": false,
+            "required": false,
+            "description": "Marks the item as the page people are on, with a check after its label."
           },
           {
             "name": "danger",

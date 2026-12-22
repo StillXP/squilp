@@ -229,13 +229,20 @@
             "name": "onPress",
             "type": "() => void",
             "required": false,
-            "description": "Called when the item is chosen; the menu then closes."
+            "description": "Called when the item is chosen; the menu then closes. With href, it is called in place of following it, for an app's own routing, as on Link."
           },
           {
             "name": "href",
             "type": "string",
             "required": false,
             "description": "Makes the item a link to this address."
+          },
+          {
+            "name": "current",
+            "type": "boolean",
+            "default": false,
+            "required": false,
+            "description": "Marks the item as the page people are on, with a check after its label."
           },
           {
             "name": "danger",

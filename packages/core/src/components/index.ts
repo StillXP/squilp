@@ -48,7 +48,7 @@ export { type AccordionItem, type AccordionProps } from './accordion.js';
 export { type ListItem, type ListProps } from './list.js';
 export { type TabItem, type TabsProps } from './tabs.js';
 export { type MenuItem, type MenuProps } from './menu.js';
-export { breadcrumbsWords, type BreadcrumbItem, type BreadcrumbsProps } from './breadcrumbs.js';
+export { breadcrumbsWords, type BreadcrumbItem, type BreadcrumbSibling, type BreadcrumbsProps } from './breadcrumbs.js';
 export { paginationRange, paginationWords, type PaginationProps } from './pagination.js';
 export { topAppBarWords, type TopAppBarAction, type TopAppBarProps } from './top-app-bar.js';
 export { sideNavigationWords, type NavigationItem, type SideNavigationProps } from './side-navigation.js';

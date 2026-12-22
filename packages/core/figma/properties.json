@@ -130,6 +130,10 @@
         "1"
       ],
       "default": "3"
+    },
+    "showSiblings": {
+      "type": "BOOLEAN",
+      "default": false
     }
   },
   "Button": {
@@ -378,6 +382,61 @@
     "showCaption": {
       "type": "BOOLEAN",
       "default": true
+    }
+  },
+  "DatePicker": {
+    "description": {
+      "type": "TEXT",
+      "default": "For example, 9/13/2026."
+    },
+    "disabled": {
+      "type": "VARIANT",
+      "options": [
+        "false",
+        "true"
+      ],
+      "default": "false"
+    },
+    "error": {
+      "type": "TEXT",
+      "default": "Enter a real date, with the year in full, such as 9/13/2026."
+    },
+    "invalid": {
+      "type": "VARIANT",
+      "options": [
+        "false",
+        "true"
+      ],
+      "default": "false"
+    },
+    "label": {
+      "type": "TEXT",
+      "default": "Match day"
+    },
+    "required": {
+      "type": "BOOLEAN",
+      "default": false
+    },
+    "size": {
+      "type": "VARIANT",
+      "options": [
+        "md",
+        "sm",
+        "lg"
+      ],
+      "default": "md"
+    },
+    "state": {
+      "type": "VARIANT",
+      "options": [
+        "default",
+        "focus"
+      ],
+      "default": "default"
+    },
+    "value": {
+      "type": "TEXT",
+      "default": "September 13, 2026"
     }
   },
   "Dialog": {
@@ -805,61 +864,6 @@
     "value": {
       "type": "TEXT",
       "default": "Spikers"
-    }
-  },
-  "DatePicker": {
-    "label": {
-      "type": "TEXT",
-      "default": "Match day"
-    },
-    "value": {
-      "type": "TEXT",
-      "default": "September 13, 2026"
-    },
-    "description": {
-      "type": "TEXT",
-      "default": "For example, 9/13/2026."
-    },
-    "error": {
-      "type": "TEXT",
-      "default": "Enter a real date, with the year in full, such as 9/13/2026."
-    },
-    "required": {
-      "type": "BOOLEAN",
-      "default": false
-    },
-    "size": {
-      "type": "VARIANT",
-      "options": [
-        "md",
-        "sm",
-        "lg"
-      ],
-      "default": "md"
-    },
-    "state": {
-      "type": "VARIANT",
-      "options": [
-        "default",
-        "focus"
-      ],
-      "default": "default"
-    },
-    "invalid": {
-      "type": "VARIANT",
-      "options": [
-        "false",
-        "true"
-      ],
-      "default": "false"
-    },
-    "disabled": {
-      "type": "VARIANT",
-      "options": [
-        "false",
-        "true"
-      ],
-      "default": "false"
     }
   },
   "Select": {

@@ -1,7 +1,8 @@
 /*
  * Steps in body.md, as Link, wrapping onto more lines when they do not fit (0119),
  * with space.inline.xs around each size.icon.sm separator in
- * color.text.muted. The current page is in color.text.default.
+ * color.text.muted. The current page is in color.text.default, and looks the
+ * same as a button that opens the pages at its level (0143).
  */
 .list {
   display: flex;
@@ -21,6 +22,28 @@
 
 .current {
   color: var(--squilp-color-text-default);
+}
+
+.trigger {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: var(--squilp-size-target-min);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--squilp-radius-control);
+  background: none;
+  cursor: pointer;
+}
+
+.trigger:hover {
+  text-decoration-line: underline;
+  text-decoration-thickness: var(--squilp-border-width-thin);
+}
+
+.trigger:focus-visible {
+  outline: var(--squilp-border-width-thick) solid var(--squilp-color-border-focus);
+  outline-offset: var(--squilp-border-width-thin);
 }
 
 .separator {

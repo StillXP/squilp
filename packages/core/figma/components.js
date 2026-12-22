@@ -323,13 +323,13 @@ export const figmaProps = {
   Menu: {
     trigger: { figma: '(none)', figmaType: 'Draw it beside', status: 'Differs', notes: 'Figma draws the open menu: place it under a Button or Icon button, as in the prototype.' },
     label: { figma: '(none)', figmaType: 'Write it in the handoff', status: 'Code only', notes: 'Names the menu for screen readers.' },
-    items: { figma: 'item 1 to item 4', figmaType: 'Exposed Menu item instances', status: 'Differs', notes: 'Set each item\u2019s label, icon, danger and disabled; showItem3 and showItem4 show more.' },
+    items: { figma: 'item 1 to item 4', figmaType: 'Exposed Menu item instances', status: 'Differs', notes: 'Set each item\u2019s label, icon, current, danger and disabled; showItem3 and showItem4 show more.' },
     open: { figma: '(none)', figmaType: 'Not modelled', status: 'Code only', notes: 'Figma draws it open.' },
     defaultOpen: { figma: '(none)', figmaType: 'Not modelled', status: 'Code only', notes: 'Whether it starts open.' },
     onOpenChange: { figma: '(none)', figmaType: 'Not modelled', status: 'Code only', notes: 'Behavior: the trigger, choosing an item, Escape or a press outside.' },
   },
   Breadcrumbs: {
-    items: { figma: 'step 1 to step 3, current', figmaType: 'Exposed Link instances and a text', status: 'Differs', notes: 'Set each step\u2019s link text and the current page; levels picks how many steps come before it. Write each href in the handoff.' },
+    items: { figma: 'step 1 to step 3, current', figmaType: 'Exposed Link instances and a text', status: 'Differs', notes: 'Set each step\u2019s link text and the current page; levels picks how many steps come before it, and showSiblings shows the arrow that siblings adds. Write each href and the siblings in the handoff.' },
     label: { figma: '(none)', figmaType: 'Write it in the handoff', status: 'Code only', notes: 'Names the navigation; "Breadcrumbs" when left out.' },
   },
   Pagination: {
@@ -3035,12 +3035,14 @@ async function inFigma(PAGE) {
   // Breadcrumbs: exposed subtle Link instances, one per step above the page,
   // each followed by a size/icon/sm next Icon in color/text/muted, then the
   // current page in body/md and color/text/default (0119). levels is how many
-  // steps come before the current page. Web only.
+  // steps come before the current page. showSiblings shows the size/icon/sm
+  // expand Icon of a page that opens the pages at its level (0143). Web only.
   if (PAGE.kind === 'breadcrumbs') {
     column1.push(await docs());
     const links = await setOn('Link', 'Link');
     const iconSet = await setOn('Icon', 'Icon');
     const next = (await setOn('Icon', 'Icons/next')).defaultVariant;
+    const expand = (await setOn('Icon', 'Icons/expand')).defaultVariant;
     const subtle = links.children.find((node) => node.name === 'variant=subtle, external=false, state=default');
     const linkText = propertyKey(links, 'children');
     const variantName = (entry) => `levels=${entry.levels}`;
@@ -3070,16 +3072,30 @@ async function inFigma(PAGE) {
             for (const shape of mark.findAll((node) => node.name === 'glyph')) shape.fills = [paint('color/text/muted')];
             component.appendChild(mark);
           }
-          component.appendChild(await text(PAGE.sample.current, 'body/md', 'color/text/default', 'current'));
+          const here = figma.createAutoLayout('HORIZONTAL', { name: 'current page' });
+          here.fills = [];
+          here.counterAxisAlignItems = 'CENTER';
+          bind(here, ['minHeight'], 'size/target/min');
+          component.appendChild(here);
+          here.appendChild(await text(PAGE.sample.current, 'body/md', 'color/text/default', 'current'));
+          const arrow = iconSet.children.find((node) => node.name === 'size=sm').createInstance();
+          arrow.name = 'siblings';
+          arrow.setProperties({ [propertyKey(iconSet, 'name')]: expand.id });
+          for (const shape of arrow.findAll((node) => node.name === 'glyph')) shape.fills = [paint('color/text/default')];
+          here.appendChild(arrow);
           for (const step of steps) step.isExposedInstance = true;
         },
       })),
       page,
-      `${PAGE.docs.summary} Pick how many levels come before the current page, then set each step's link text and the current page. Write each href in the handoff. Web only. ${PAGE.docs.link}`,
+      `${PAGE.docs.summary} Pick how many levels come before the current page, then set each step's link text and the current page. showSiblings shows the arrow of a page that opens the others at its level: draw a Menu under it. Write each href in the handoff. Web only. ${PAGE.docs.link}`,
     );
     const currentKey = propertyKey(set, 'current') ?? set.addComponentProperty('current', 'TEXT', PAGE.sample.current);
     set.editComponentProperty(currentKey, { defaultValue: PAGE.sample.current });
-    for (const component of set.children) component.findChild((node) => node.name === 'current').componentPropertyReferences = { characters: currentKey };
+    const siblingsKey = propertyKey(set, 'showSiblings') ?? set.addComponentProperty('showSiblings', 'BOOLEAN', false);
+    for (const component of set.children) {
+      component.findOne((node) => node.type === 'TEXT' && node.name === 'current').componentPropertyReferences = { characters: currentKey };
+      component.findOne((node) => node.type === 'INSTANCE' && node.name === 'siblings').componentPropertyReferences = { visible: siblingsKey };
+    }
     arrangeRows(set, 1);
     componentNode = set;
     column1.push(set);
@@ -3106,7 +3122,7 @@ async function inFigma(PAGE) {
   // a thin border, radius/container and elevation/overlay, padded by
   // space/inset/sm above and below. An item is at least size/target/min tall,
   // a size/icon/sm Icon and a label/md label; danger is color/text/danger.
-  // state is Figma's.
+  // current shows a confirm Icon after the label (0143). state is Figma's.
   if (PAGE.kind === 'menu') {
     column1.push(await docs());
     const iconSet = await setOn('Icon', 'Icon');
@@ -3156,6 +3172,11 @@ async function inFigma(PAGE) {
           const words = await text(first.label, 'label/md', color, 'label');
           component.appendChild(words);
           words.layoutSizingHorizontal = 'FILL';
+          const check = iconSet.children.find((node) => node.name === 'size=sm').createInstance();
+          check.name = 'check';
+          check.setProperties({ [iconName]: (await glyph('confirm')).id });
+          for (const shape of check.findAll((node) => node.name === 'glyph')) shape.fills = [paint(color)];
+          component.appendChild(check);
           if (entry.state === 'focus') {
             const ring = figma.createRectangle();
             ring.name = 'focus ring';
@@ -3173,10 +3194,11 @@ async function inFigma(PAGE) {
         },
       })),
       page,
-      `One action of Menu: set its label, icon, danger and disabled from the Menu instance. state is Figma's. ${PAGE.docs.link}`,
+      `One action of Menu: set its label, icon, current, danger and disabled from the Menu instance. state is Figma's. ${PAGE.docs.link}`,
     );
-    const itemKeys = { label: ensureOn(menuItem, 'label', 'TEXT', first.label), showIcon: ensureOn(menuItem, 'showIcon', 'BOOLEAN', true) };
+    const itemKeys = { label: ensureOn(menuItem, 'label', 'TEXT', first.label), showIcon: ensureOn(menuItem, 'showIcon', 'BOOLEAN', true), current: ensureOn(menuItem, 'current', 'BOOLEAN', false) };
     for (const component of menuItem.children) {
+      component.findChild((node) => node.name === 'check').componentPropertyReferences = { visible: itemKeys.current };
       component.findChild((node) => node.name === 'label').componentPropertyReferences = { characters: itemKeys.label };
       component.findChild((node) => node.name === 'icon').componentPropertyReferences = { visible: itemKeys.showIcon };
     }
@@ -3224,7 +3246,7 @@ async function inFigma(PAGE) {
         },
       })),
       page,
-      `${PAGE.docs.summary} Drawn open: place it under its Button or Icon button. Set each item's label, icon, danger and disabled; showItem3 and showItem4 show more. Write the label in the handoff. ${PAGE.docs.link}`,
+      `${PAGE.docs.summary} Drawn open: place it under its Button or Icon button. Set each item's label, icon, current, danger and disabled; showItem3 and showItem4 show more. Write the label in the handoff. ${PAGE.docs.link}`,
     );
     const keys = { showItem3: ensureOn(set, 'showItem3', 'BOOLEAN', true), showItem4: ensureOn(set, 'showItem4', 'BOOLEAN', true) };
     for (const component of set.children) {

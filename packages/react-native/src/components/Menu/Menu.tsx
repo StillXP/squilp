@@ -11,7 +11,7 @@ export type MenuProps = SharedMenuProps<ReactNode>;
 
 // A list of actions that opens from a Button or Icon button (0118). It opens in
 // Popover's panel, placed and closed as Popover's is, with a menu of menu items
-// inside; choosing one closes it.
+// inside; choosing one closes it. The current page has a check and is selected (0143).
 export function Menu({ trigger, label, items, open, defaultOpen = false, onOpenChange }: MenuProps) {
   const colors = useColors();
   const [isOpen, setOpen] = useControllableState({ value: open, defaultValue: defaultOpen, onChange: onOpenChange });
@@ -25,6 +25,7 @@ export function Menu({ trigger, label, items, open, defaultOpen = false, onOpenC
               key={item.key}
               role="menuitem"
               aria-disabled={item.disabled}
+              aria-selected={item.current}
               disabled={item.disabled}
               onPress={() => {
                 if (item.onPress) item.onPress();
@@ -46,7 +47,12 @@ export function Menu({ trigger, label, items, open, defaultOpen = false, onOpenC
                   <Icon name={item.icon} size="sm" />
                 </CurrentColorContext.Provider>
               )}
-              <NativeText style={[theme.text.label.md, { color: colors[color] }]}>{item.label}</NativeText>
+              <NativeText style={[theme.text.label.md, { flex: 1, color: colors[color] }]}>{item.label}</NativeText>
+              {item.current && (
+                <CurrentColorContext.Provider value={color}>
+                  <Icon name="confirm" size="sm" />
+                </CurrentColorContext.Provider>
+              )}
             </Pressable>
           );
         })}
