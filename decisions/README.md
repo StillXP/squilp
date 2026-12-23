@@ -153,4 +153,6 @@ Squilp's architecture decision records, numbered and never deleted. A superseded
 | 0147 | [Tag can be a link or a button](0147-tag-links.md) | Accepted |
 | 0148 | [Pool sheet and Standings table show where each team goes](0148-destination-tags.md) | Accepted |
 | 0149 | [Text area gives its field through ref](0149-text-area-ref.md) | Accepted |
-| 0150 | [Tournament admins write the description in Markdown, with a toolbar](0150-tournament-description.md) | Accepted |
+| 0150 | [Tournament admins write the description in Markdown, with a toolbar](0150-tournament-description.md) | Accepted, toolbar buttons superseded by 0152 |
+| 0151 | [VolleyXP develops against a local Squilp, and Squilp releases in batches](0151-local-squilp.md) | Accepted |
+| 0152 | [The formatting toolbar uses icon buttons, and Squilp gains five formatting icons](0152-formatting-icons.md) | Accepted |

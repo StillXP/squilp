@@ -33,6 +33,11 @@
     "team": { "symbol": "group", "description": "A team or a group of people." },
     "notifications": { "symbol": "notifications", "description": "Notifications." },
     "favorite": { "symbol": "star", "description": "Marks something as a favorite." },
-    "mixed": { "symbol": "remove", "description": "Some but not all, such as a checkbox whose list is partly checked." }
+    "mixed": { "symbol": "remove", "description": "Some but not all, such as a checkbox whose list is partly checked." },
+    "bold": { "symbol": "format_bold", "description": "Makes text bold, in a text editor." },
+    "italic": { "symbol": "format_italic", "description": "Makes text italic, in a text editor." },
+    "heading": { "symbol": "title", "description": "Makes a line a heading, in a text editor." },
+    "list": { "symbol": "format_list_bulleted", "description": "Makes lines a bulleted list, in a text editor." },
+    "link": { "symbol": "link", "description": "Adds a link, in a text editor." }
   }
 }

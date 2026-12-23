@@ -17,6 +17,7 @@ Every icon comes outlined and filled. The filled version is for selected states,
 | Status | info, warning, error, success, mixed |
 | Navigation | back, forward, next, previous, external, expand, show, hide |
 | Content | date, time, person, team, notifications, favorite |
+| Formatting | bold, italic, heading, list, link |
 
 ## Tokens
 

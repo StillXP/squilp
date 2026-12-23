@@ -1,6 +1,6 @@
 # 0150: Tournament admins write the description in Markdown, with a toolbar
 
-Status: Accepted · Date: 2026-12-22
+Status: Accepted, its toolbar buttons superseded by 0152 · Date: 2026-12-22
 
 ## Context
 
