@@ -34,7 +34,7 @@ export interface DataTableColumn<Row, Node> {
   key: string;
   /** The column's header, and each cell's label in the stacked layout. */
   header: string;
-  /** What the cell shows. Without it, the cell shows the value. */
+  /** What the cell shows. Without it, the cell shows the value. Give null for an empty cell: a card on a phone leaves out its line. */
   cell?: (row: Row) => Node;
   /** The cell's plain value, for sorting and filtering. Without it, row[key]. */
   value?: (row: Row) => DataTableValue;
@@ -49,7 +49,7 @@ export interface DataTableColumn<Row, Node> {
    */
   align?: 'start' | 'end';
   /**
-   * Makes this column's cells name their rows, such as a team's name. Give one column it.
+   * Makes this column's cells name their rows, such as a team's name. Give one column it. As the first column, it stays in place when the table scrolls sideways.
    * @default false
    */
   rowHeader?: boolean;

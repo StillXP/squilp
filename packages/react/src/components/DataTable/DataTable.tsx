@@ -26,6 +26,8 @@ export type DataTableProps<Row> = SharedDataTableProps<Row, ReactNode>;
 // keyboards can scroll it, and the header row sticks inside it. Below the
 // medium size class, a container query turns each row into a card of labeled
 // values; explicit roles keep the table's meaning when its display changes.
+// When the first column names the rows, it stays in place as the table
+// scrolls sideways, and a card leaves out a line whose cell gave null (0154).
 export function DataTable<Row>({
   columns,
   rows,
@@ -55,6 +57,7 @@ export function DataTable<Row>({
   const all = keys.length > 0 && keys.every((key) => chosenSet.has(key));
   const some = !all && keys.some((key) => chosenSet.has(key));
   const header = columns.find((column) => column.rowHeader);
+  const pinned = columns[0]?.rowHeader === true;
   const span = columns.length + (selectable ? 1 : 0);
 
   const press = (column: DataTableColumn<Row, ReactNode>) => {
@@ -66,7 +69,7 @@ export function DataTable<Row>({
   const toggleAll = () => setChosen(all ? chosen.filter((entry) => !keys.includes(entry)) : [...new Set([...chosen, ...keys])]);
 
   return (
-    <div className={cx(styles.dataTable, compactLayout === 'stack' && styles.stack)}>
+    <div className={cx(styles.dataTable, compactLayout === 'stack' && styles.stack, pinned && styles.pinned, selectable && styles.selectable)}>
       <div className={styles.region} role="region" aria-labelledby={`${id}-caption`} tabIndex={0}>
         <table role="table" className={cx(styles.table, textStyles['body-md'])} aria-busy={loading || undefined}>
           <caption id={`${id}-caption`} className={cx(styles.caption, textStyles['heading-xs'], hideCaption && styles.hidden)}>
@@ -131,12 +134,14 @@ export function DataTable<Row>({
                     {columns.map((column) => {
                       const Cell = column.rowHeader ? 'th' : 'td';
                       const content = column.cell ? column.cell(row) : String(dataTableValue(row, column) ?? '');
+                      const blank = content === null || content === undefined || content === false;
                       return (
                         <Cell
                           key={column.key}
                           role={column.rowHeader ? 'rowheader' : 'cell'}
                           scope={column.rowHeader ? 'row' : undefined}
                           data-label={column.header}
+                          data-empty={blank || undefined}
                           className={cx(styles.cell, column.rowHeader && cx(styles.rowHeader, textStyles['body-md']), column.align === 'end' && styles.end)}
                         >
                           {content}

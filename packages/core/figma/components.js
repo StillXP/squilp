@@ -2330,8 +2330,8 @@ async function inFigma(PAGE) {
   // space/inset/md over a border/width/thin color/border/default line; headers
   // are label/md in color/text/muted on color/background/subtle, with a
   // size/icon/sm arrow, color/text/accent when sorted; values are body/md.
-  // Selected cells are color/background/accent-subtle. The table sits in a
-  // radius/container border at size/overlay/md; layout=stacked draws the
+  // Selected cells are color/background/accent-subtle. The table sits on
+  // color/background/raised in a radius/container border at size/overlay/md; layout=stacked draws the
   // compact cards at size/overlay/sm, under sort buttons.
   if (PAGE.kind === 'datatable') {
     column1.push(await docs());
@@ -2484,7 +2484,7 @@ async function inFigma(PAGE) {
             const table = figma.createAutoLayout('VERTICAL', { name: 'table' });
             component.appendChild(table);
             table.layoutSizingHorizontal = 'FILL';
-            table.fills = [];
+            table.fills = [paint('color/background/raised')];
             table.strokes = [paint('color/border/default')];
             table.strokeAlign = 'INSIDE';
             bind(table, ['strokeWeight'], 'border/width/thin');

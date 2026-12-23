@@ -43,12 +43,13 @@ A caption in `heading.xs` names the table. The header row is `label.md` in `colo
 - **Filtering:** `query` keeps the rows with a value that contains it. Put a Search field above the table and pass its value.
 - **Selection:** `selectable` adds a checkbox to each row and one for all rows. Selected rows are `color.background.accent-subtle`.
 - **Loading and empty:** `loading` shows a Spinner in place of the rows; with no rows the table says "No rows", or "No rows match" when the query hides them all. Pass `empty`, such as an Empty state, to say more.
-- **Phones:** below 40rem of its container on the web, and in the compact size class on iOS and Android, each row is a card of labeled values under the sort buttons. `compactLayout="scroll"` keeps the table and scrolls it sideways instead.
+- **Phones:** below 40rem of its container on the web, and in the compact size class on iOS and Android, each row is a card of labeled values under the sort buttons. `compactLayout="scroll"` keeps the table and scrolls it sideways instead. A cell whose `cell` gives `null` is left out of its card.
+- **Wide tables:** on the web, a table too wide for its space scrolls sideways in its region. When the row header is the first column, it stays in place, with the row checkboxes before it. The table sits on `color.background.raised`, so the cells that scroll under it stay hidden.
 
 ## Platform notes
 
 - **Web:** a `table` in a focusable region that scrolls both ways, so the header sticks to its top. The stacked layout uses a container query.
-- **iOS and Android:** Views, by size class. For a long table, page it with your own controls: this table draws every row.
+- **iOS and Android:** Views, by size class. For a long table, page it with your own controls: this table draws every row. The row header doesn't stay in place yet when the table scrolls sideways (0154).
 - Screenshots come with the Beta release.
 
 ## Accessibility
@@ -66,7 +67,7 @@ A caption in `heading.xs` names the table. The header row is `label.md` in `colo
 
 | Prop | Values | Default | Notes |
 | --- | --- | --- | --- |
-| `columns` | `{ key, header, cell?, value?, sortable?, align?, rowHeader? }[]` | required | `value` reads the value to sort and filter by; `cell` draws it |
+| `columns` | `{ key, header, cell?, value?, sortable?, align?, rowHeader? }[]` | required | `value` reads the value to sort and filter by; `cell` draws it, and `null` leaves it empty |
 | `rows` | array | required | The records |
 | `rowKey` | `(row) => string` | required | Each row's ID |
 | `caption` | string | required | Names the table |
@@ -82,7 +83,7 @@ A caption in `heading.xs` names the table. The header row is `label.md` in `colo
 
 ## Do and don't
 
-- **Do** mark the column that names each row `rowHeader`: it labels the row's checkbox and the card's title.
+- **Do** mark the column that names each row `rowHeader`, and put it first: it labels the row's checkbox and the card's title, and stays in place when the table scrolls sideways.
 - **Do** align numbers to the end.
 - **Don't** put buttons in every row for actions on many rows; select rows and act on them from above the table.
 

@@ -155,4 +155,6 @@ Squilp's architecture decision records, numbered and never deleted. A superseded
 | 0149 | [Text area gives its field through ref](0149-text-area-ref.md) | Accepted |
 | 0150 | [Tournament admins write the description in Markdown, with a toolbar](0150-tournament-description.md) | Accepted, toolbar buttons superseded by 0152 |
 | 0151 | [VolleyXP develops against a local Squilp, and Squilp releases in batches](0151-local-squilp.md) | Accepted |
-| 0152 | [The formatting toolbar uses icon buttons, and Squilp gains five formatting icons](0152-formatting-icons.md) | Accepted |
+| 0152 | [The formatting toolbar uses icon buttons, and Squilp gains five formatting icons](0152-formatting-icons.md) | Accepted, shortcuts bullet superseded by 0153 |
+| 0153 | [The formatting shortcuts move from the help text to the tooltips](0153-formatting-shortcuts-in-tooltips.md) | Accepted |
+| 0154 | [Data table pins its row-header column and drops empty lines from phone cards](0154-data-table-pinned-column.md) | Accepted |

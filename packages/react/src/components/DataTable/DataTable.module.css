@@ -4,7 +4,8 @@
  * space.inset.sm and space.inset.md (0124). Selected rows are
  * color.background.accent-subtle. Numbers sit at the end in tabular figures.
  * Below the medium size class, 40rem, which a query cannot read as a variable
- * (0066), the stack layout turns each row into a card.
+ * (0066), the stack layout turns each row into a card. The table sits on
+ * color.background.raised, so a pinned column (0154) covers what scrolls under it.
  */
 .dataTable {
   container-type: inline-size;
@@ -13,6 +14,7 @@
 .region {
   max-block-size: 100%;
   overflow: auto;
+  background-color: var(--squilp-color-background-raised);
   border: var(--squilp-border-width-thin) solid var(--squilp-color-border-default);
   border-radius: var(--squilp-radius-container);
 }
@@ -33,11 +35,54 @@
   text-align: start;
 }
 
-.head th {
+/*
+ * The header row sticks as one layer, so inside it the pinned corner can sit
+ * above the headers that scroll under it without a layer of its own.
+ */
+.head {
   position: sticky;
   z-index: var(--squilp-layer-sticky);
   inset-block-start: 0;
+}
+
+.head th {
   background-color: var(--squilp-color-background-subtle);
+}
+
+/*
+ * The row-header column, and the checkboxes before it, stay in place when the
+ * table scrolls sideways, above the cells that scroll under them.
+ */
+.pinned .select,
+.pinned .rowHeader,
+.pinned .head th:first-child {
+  position: sticky;
+  z-index: var(--squilp-layer-base);
+  inset-inline-start: 0;
+}
+
+.pinned tbody .select,
+.pinned tbody .rowHeader {
+  background-color: var(--squilp-color-background-raised);
+}
+
+.pinned tbody .chosen > * {
+  background-color: var(--squilp-color-background-accent-subtle);
+}
+
+/* The caption keeps to the width of its words, so it can stay in place too. */
+.pinned .caption {
+  position: sticky;
+  inset-inline-start: 0;
+  inline-size: max-content;
+}
+
+/* The checkbox column is its box and its padding wide. */
+.pinned.selectable .rowHeader,
+.pinned.selectable .head th:nth-child(2) {
+  position: sticky;
+  z-index: var(--squilp-layer-base);
+  inset-inline-start: calc(var(--squilp-size-icon-md) + 2 * var(--squilp-space-inset-md));
 }
 
 .header,
@@ -133,6 +178,32 @@
 @container (width < 40rem) {
   .stack .region {
     border: 0;
+    background: none;
+  }
+
+  .stack .head {
+    position: static;
+  }
+
+  .stack.pinned .caption {
+    position: static;
+    inline-size: auto;
+  }
+
+  .stack.pinned .rowHeader,
+  .stack.pinned .head th:first-child,
+  .stack.pinned.selectable .head th:nth-child(2) {
+    position: static;
+  }
+
+  .stack.pinned tbody .select,
+  .stack.pinned tbody .rowHeader {
+    background: none;
+  }
+
+  /* A cell that gave null has no line in its card (0154). */
+  .stack .cell[data-empty] {
+    display: none;
   }
 
   .stack .table,

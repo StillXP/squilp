@@ -1,6 +1,6 @@
 # 0152: The formatting toolbar uses icon buttons, and Squilp gains five formatting icons
 
-Status: Accepted · Date: 2026-12-23
+Status: Accepted, its shortcuts bullet superseded by 0153 · Date: 2026-12-23
 
 Supersedes the toolbar's buttons in 0150.
 
