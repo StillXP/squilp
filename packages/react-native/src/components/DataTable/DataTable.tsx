@@ -77,6 +77,11 @@ export function DataTable<Row>({
       content
     );
   };
+  const blank = (row: Row, column: Column<Row>) => {
+    if (!column.cell) return false;
+    const content = column.cell(row);
+    return content === null || content === undefined || content === false;
+  };
   const rowLabel = (row: Row, key: string) => (header ? String(dataTableValue(row, header) ?? key) : key);
   const line = { borderBottomWidth: theme.border.width.thin, borderBottomColor: colors.borderDefault };
   const pad = { paddingVertical: theme.space.inset.sm, paddingHorizontal: theme.space.inset.md };
@@ -120,7 +125,8 @@ export function DataTable<Row>({
                 </View>
               )}
               {columns
-                .filter((column) => !column.rowHeader)
+                // A cell that gave null has no line in its card (0154).
+                .filter((column) => !column.rowHeader && !blank(row, column))
                 .map((column) => (
                   <View key={column.key} style={{ flexDirection: 'row', justifyContent: 'space-between', gap: theme.space.inline.md }}>
                     <NativeText style={[theme.text.body.md, { color: colors.textMuted }]}>{column.header}</NativeText>

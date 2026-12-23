@@ -57,6 +57,15 @@ describe('DataTable', () => {
     expect(screen.getAllByText('Won')).toHaveLength(2);
   });
 
+  test('leaves a line out of a card when its cell gives null', async () => {
+    dimensions.mockReturnValue(phone);
+    const noted = [...columns, { key: 'note', header: 'Note', cell: (row: Standing) => (row.won === 4 ? null : row.won >= 3 ? 'Playoffs' : 'Out') }];
+    await render(<DataTable caption="Pool A standings" columns={noted} rows={rows} rowKey={(row) => row.id} />);
+    expect(screen.getAllByText('Note')).toHaveLength(2);
+    expect(screen.getByText('Playoffs')).toBeTruthy();
+    expect(screen.getByText('Out')).toBeTruthy();
+  });
+
   test('says when nothing matches', async () => {
     await render(<DataTable caption="Pool A standings" columns={columns} rows={rows} rowKey={(row) => row.id} query="zzz" />);
     expect(screen.getByText('No rows match')).toBeTruthy();

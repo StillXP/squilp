@@ -133,6 +133,49 @@ export const PhoneWithoutSorting: Story = {
   },
 };
 
+const wide = [
+  ...columns,
+  { key: 'lost', header: 'Lost', align: 'end' as const, value: (row: Standing) => row.played - row.won },
+  { key: 'points', header: 'Points for', align: 'end' as const, value: (row: Standing) => row.won * 21 + 40 },
+  { key: 'against', header: 'Points against', align: 'end' as const, value: (row: Standing) => (row.played - row.won) * 21 + 55 },
+];
+
+// A table too wide for its space scrolls sideways; the team names and their
+// checkboxes stay in place (0154).
+export const ScrollsSideways: Story = {
+  args: { columns: wide, selectable: true, compactLayout: 'scroll' },
+  decorators: [(Story) => <div style={{ inlineSize: '22rem' }}>{Story()}</div>],
+  play: async ({ canvas, canvasElement }) => {
+    const region = canvasElement.querySelector<HTMLElement>('[role="region"]')!;
+    const name = canvas.getByRole('rowheader', { name: 'Sandstorm' });
+    const box = canvas.getByRole('checkbox', { name: 'Select Sandstorm' }).closest('td')!;
+    const played = canvas.getAllByRole('cell').find((cell) => cell.textContent === '4')!;
+    const before = { name: name.getBoundingClientRect().left, played: played.getBoundingClientRect().left };
+    region.scrollLeft = region.scrollWidth;
+    await new Promise((resolve) => requestAnimationFrame(resolve));
+    await expect(region.scrollLeft).toBeGreaterThan(0);
+    await expect(name.getBoundingClientRect().left).toBeCloseTo(before.name, 0);
+    await expect(box.getBoundingClientRect().right).toBeCloseTo(name.getBoundingClientRect().left, 0);
+    await expect(played.getBoundingClientRect().left).toBeLessThan(before.played);
+    await expect(canvasElement.querySelector('caption')!.getBoundingClientRect().left).toBeGreaterThanOrEqual(region.getBoundingClientRect().left);
+  },
+};
+
+// A cell that gives null is left out of its card: Dig Deep has no note.
+export const PhoneWithEmptyCells: Story = {
+  args: {
+    columns: [...columns, { key: 'note', header: 'Note', cell: (row: Standing) => (row.won === 4 ? null : row.won >= 3 ? 'Playoffs' : 'Out') }],
+  },
+  decorators: [(Story) => <div style={{ inlineSize: '22rem' }}>{Story()}</div>],
+  play: async ({ canvas }) => {
+    const row = (team: string) => canvas.getByRole('rowheader', { name: team }).closest('tr')!;
+    await expect(within(row('Sandstorm')).getByText('Playoffs')).toBeVisible();
+    const empty = row('Dig Deep').querySelector('[data-empty]')!;
+    await expect(empty).toHaveAttribute('data-label', 'Note');
+    await expect(empty).not.toBeVisible();
+  },
+};
+
 export const Variants: Story = {
   parameters: variantsSnapshot,
   args: { selectable: true, defaultSelected: ['sandstorm'], defaultSort: { key: 'won', direction: 'descending' } },

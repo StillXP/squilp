@@ -134,7 +134,7 @@
             "name": "cell",
             "type": "(row: Row) => ReactNode",
             "required": false,
-            "description": "What the cell shows. Without it, the cell shows the value."
+            "description": "What the cell shows. Without it, the cell shows the value. Give null for an empty cell: a card on a phone leaves out its line."
           },
           {
             "name": "value",
@@ -165,7 +165,7 @@
             "type": "boolean",
             "default": false,
             "required": false,
-            "description": "Makes this column's cells name their rows, such as a team's name. Give one column it."
+            "description": "Makes this column's cells name their rows, such as a team's name. Give one column it. As the first column, it stays in place when the table scrolls sideways."
           }
         ]
       },
