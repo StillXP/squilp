@@ -608,11 +608,13 @@ const title = instance.getString('title')
 const description = instance.getBoolean('showDescription') ? instance.getString('description') : undefined
 const children = instance.getSlot('children')
 const actions = instance.getSlot('actions')
+const side = instance.getEnum('side', { bottom: undefined, start: 'start' })
 
 export default {
   example: figma.code\`<Sheet
   title=\${JSON.stringify(title)}\${description ? \`
-  description=\${JSON.stringify(description)}\` : ''}
+  description=\${JSON.stringify(description)}\` : ''}\${side ? \`
+  side="\${side}"\` : ''}
   open={open}
   onOpenChange={setOpen}
   actions={<>\${actions}</>}

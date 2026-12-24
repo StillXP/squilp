@@ -948,6 +948,14 @@
       "type": "BOOLEAN",
       "default": true
     },
+    "side": {
+      "type": "VARIANT",
+      "options": [
+        "bottom",
+        "start"
+      ],
+      "default": "bottom"
+    },
     "title": {
       "type": "TEXT",
       "default": "Match details"
@@ -1136,6 +1144,14 @@
       "type": "TEXT",
       "default": "Division 1"
     },
+    "link": {
+      "type": "VARIANT",
+      "options": [
+        "false",
+        "true"
+      ],
+      "default": "false"
+    },
     "showRemove": {
       "type": "BOOLEAN",
       "default": true
@@ -1160,14 +1176,6 @@
         "live"
       ],
       "default": "neutral"
-    },
-    "link": {
-      "type": "VARIANT",
-      "options": [
-        "false",
-        "true"
-      ],
-      "default": "false"
     }
   },
   "Text": {

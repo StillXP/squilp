@@ -10,10 +10,11 @@ import styles from './Sheet.module.css';
 
 export type SheetProps = SharedSheetProps<ReactNode>;
 
-// A modal panel docked to the bottom of the screen (0110), on Dialog's native
+// A modal panel docked to the bottom of the screen (0110), or to its start side
+// at full height for moving between places (0157), on Dialog's native
 // <dialog>: the page behind it is inert, focus stays inside it and goes back
 // to what opened it. Close, Escape or a press on the scrim closes it.
-export function Sheet({ title, description, children, actions, open, onOpenChange }: SheetProps) {
+export function Sheet({ title, description, children, actions, open, onOpenChange, side = 'bottom' }: SheetProps) {
   const id = useId();
   const dialog = useModalDialog(open, onOpenChange, true);
 
@@ -23,7 +24,7 @@ export function Sheet({ title, description, children, actions, open, onOpenChang
       {...dialog.props}
       aria-labelledby={`${id}-title`}
       aria-describedby={description ? `${id}-description` : undefined}
-      className={styles.sheet}
+      className={cx(styles.sheet, styles[side])}
     >
       <div className={styles.panel}>
         <div className={styles.header}>

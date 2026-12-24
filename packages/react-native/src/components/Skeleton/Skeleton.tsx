@@ -1,25 +1,11 @@
 import type { SkeletonProps as SharedSkeletonProps } from '@squilp/core';
-import { useEffect, useRef, useState } from 'react';
-import { AccessibilityInfo, Animated, Easing, View, type DimensionValue } from 'react-native';
+import { useEffect, useRef } from 'react';
+import { Animated, Easing, View, type DimensionValue } from 'react-native';
 import { useColors } from '../../internal/color.js';
+import { useReduceMotion } from '../../internal/reduce-motion.js';
 import { theme } from '../../internal/theme.js';
 
 export type SkeletonProps = SharedSkeletonProps;
-
-// Whether people asked for less motion, kept up to date.
-function useReduceMotion() {
-  const [reduce, setReduce] = useState(false);
-  useEffect(() => {
-    let live = true;
-    void AccessibilityInfo.isReduceMotionEnabled().then((value) => live && setReduce(value));
-    const subscription = AccessibilityInfo.addEventListener('reduceMotionChanged', setReduce);
-    return () => {
-      live = false;
-      subscription.remove();
-    };
-  }, []);
-  return reduce;
-}
 
 // A placeholder in the shape of content that is loading (0105). Hidden from
 // screen readers: the screen says it is loading. It pulses between two

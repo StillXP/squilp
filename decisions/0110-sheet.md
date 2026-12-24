@@ -1,6 +1,6 @@
 # 0110: Sheet
 
-Status: Accepted · Date: 2026-12-14
+Status: Accepted, bottom-only placement superseded by 0157 · Date: 2026-12-14
 
 ## Context
 
