@@ -1,5 +1,20 @@
 # @squilp/react-native
 
+## 0.5.0
+
+### Minor Changes
+
+- 1478d53: Data table: on the web, the row-header column stays in place when the table scrolls sideways, and the table sits on `color.background.raised`. On every platform, a cell that gives `null` is left out of its phone card.
+- 8ce6911: Sheet takes `side`: `bottom`, the default, or `start`, which docks it to the start side of the screen at full height. Use it for Side navigation opened from a menu button on a phone.
+
+### Patch Changes
+
+- Updated dependencies [1478d53]
+- Updated dependencies [2f24aea]
+- Updated dependencies [8ce6911]
+  - @squilp/core@0.5.0
+  - @squilp/tokens@0.5.0
+
 ## 0.4.0
 
 ### Minor Changes
