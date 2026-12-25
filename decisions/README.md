@@ -113,7 +113,7 @@ Squilp's architecture decision records, numbered and never deleted. A superseded
 | 0107 | [Tooltip](0107-tooltip.md) | Accepted |
 | 0108 | [Toast](0108-toast.md) | Accepted |
 | 0109 | [Dialog](0109-dialog.md) | Accepted |
-| 0110 | [Sheet](0110-sheet.md) | Accepted |
+| 0110 | [Sheet](0110-sheet.md) | Accepted, bottom-only placement superseded by 0157 |
 | 0111 | [Divider](0111-divider.md) | Accepted |
 | 0112 | [Avatar](0112-avatar.md) | Accepted |
 | 0113 | [Tag](0113-tag.md) | Accepted |
@@ -158,3 +158,7 @@ Squilp's architecture decision records, numbered and never deleted. A superseded
 | 0152 | [The formatting toolbar uses icon buttons, and Squilp gains five formatting icons](0152-formatting-icons.md) | Accepted, shortcuts bullet superseded by 0153 |
 | 0153 | [The formatting shortcuts move from the help text to the tooltips](0153-formatting-shortcuts-in-tooltips.md) | Accepted |
 | 0154 | [Data table pins its row-header column and drops empty lines from phone cards](0154-data-table-pinned-column.md) | Accepted |
+| 0155 | [Tournament Home changes with the tournament's state, and prizes belong to events](0155-tournament-home.md) | Accepted |
+| 0156 | [A tournament's matches page is ordered by time, with a titled Match card for every match](0156-tournament-matches-page.md) | Accepted |
+| 0157 | [Sheet can open from the side, for a tournament's places on phones](0157-sheet-from-the-side.md) | Accepted |
+| 0158 | [Site header joins VolleyXP's product layer](0158-site-header.md) | Accepted |

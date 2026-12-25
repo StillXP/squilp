@@ -275,6 +275,7 @@ export const figmaProps = {
     actions: { figma: 'actions', property: 'actions', status: 'Aligned', notes: 'A slot: put the Buttons in it, the main one last.' },
     open: { figma: '(none)', figmaType: 'Not modelled', status: 'Code only', notes: 'Figma draws it open. The parent owns it in code.' },
     onOpenChange: { figma: '(none)', figmaType: 'Not modelled', status: 'Code only', notes: 'Behavior: Close, Escape, the back button and the scrim.' },
+    side: { figma: 'side', property: 'side', status: 'Aligned', notes: 'Same names and values. Set the height of start to the screen’s.' },
   },
   Divider: {
     orientation: { figma: 'orientation', property: 'orientation', status: 'Aligned', notes: 'Same names, values and default.' },
@@ -843,8 +844,9 @@ export function pages({ metadata, icons, lists, version }) {
       kind: 'sheet',
       // Figma's own: code is as wide as the screen up to size.overlay.md.
       variants: [
-        { screen: 'compact', width: 'size/overlay/sm' },
-        { screen: 'regular', width: 'size/overlay/md' },
+        { side: 'bottom', screen: 'compact', width: 'size/overlay/sm' },
+        { side: 'bottom', screen: 'regular', width: 'size/overlay/md' },
+        { side: 'start', screen: 'compact', width: 'size/overlay/sm' },
       ],
       sample: { title: 'Match details', description: 'Quarterfinal - W1, Court 2.', body: 'Winner advances to Semifinal - W5. Loser finishes 5th.', action: 'Done' },
     },
@@ -4108,8 +4110,9 @@ async function inFigma(PAGE) {
   // #end
 
   // #kinds sheet
-  // Sheet: Dialog's panel docked to the bottom (0110), with its top corners
-  // rounded and no bottom border. screen is Figma's: compact draws it on a
+  // Sheet: Dialog's panel docked to the bottom (0110), or to the start side as
+  // tall as the screen (0157), with the corners away from its edge rounded and
+  // no border along that edge. screen is Figma's: compact draws it on a
   // small phone, regular at its widest. The scrim is drawn by code.
   if (PAGE.kind === 'sheet') {
     column1.push(await docs());
@@ -4138,7 +4141,12 @@ async function inFigma(PAGE) {
       clear(slot);
       return slot;
     };
-    const variantName = (entry) => `screen=${entry.screen}`;
+    const variantName = (entry) => `side=${entry.side}, screen=${entry.screen}`;
+    // Sheets placed before side keep their link: their variants gain its name (0157).
+    const old = page.findOne((node) => node.type === 'COMPONENT_SET' && node.name === PAGE.name);
+    for (const component of old ? old.children : []) {
+      if (!component.name.includes('side=')) component.name = `side=bottom, ${component.name}`;
+    }
     const set = await upsertSet(
       PAGE.name,
       PAGE.variants.map((entry) => ({
@@ -4146,17 +4154,28 @@ async function inFigma(PAGE) {
         build: async (component) => {
           const sample = PAGE.sample;
           component.layoutMode = 'VERTICAL';
-          component.primaryAxisSizingMode = 'AUTO';
+          const start = entry.side === 'start';
           component.counterAxisSizingMode = 'FIXED';
+          // Before the width is bound: a resize would unbind it.
+          if (start) component.resize(component.width, 640);
           bind(component, ['width'], entry.width);
+          component.primaryAxisSizingMode = start ? 'FIXED' : 'AUTO';
           component.fills = [paint('color/background/modal')];
           component.strokes = [paint('color/border/default')];
-          bind(component, ['strokeTopWeight', 'strokeLeftWeight', 'strokeRightWeight'], 'border/width/thin');
-          component.strokeBottomWeight = 0;
           component.strokeAlign = 'INSIDE';
-          bind(component, ['topLeftRadius', 'topRightRadius'], 'radius/container');
+          if (start) {
+            bind(component, ['strokeRightWeight'], 'border/width/thin');
+            component.strokeTopWeight = 0;
+            component.strokeLeftWeight = 0;
+            bind(component, ['topRightRadius', 'bottomRightRadius'], 'radius/container');
+            component.topLeftRadius = 0;
+          } else {
+            bind(component, ['strokeTopWeight', 'strokeLeftWeight', 'strokeRightWeight'], 'border/width/thin');
+            bind(component, ['topLeftRadius', 'topRightRadius'], 'radius/container');
+            component.bottomRightRadius = 0;
+          }
+          component.strokeBottomWeight = 0;
           component.bottomLeftRadius = 0;
-          component.bottomRightRadius = 0;
           component.clipsContent = true;
           await component.setEffectStyleIdAsync(modal.id);
           for (const extra of component.children.filter((node) => node.type !== 'SLOT')) extra.remove();
@@ -4193,6 +4212,7 @@ async function inFigma(PAGE) {
           component.insertChild(1, body);
           component.insertChild(2, actions);
           body.layoutSizingHorizontal = 'FILL';
+          if (start) body.layoutSizingVertical = 'FILL';
           actions.layoutSizingHorizontal = 'FILL';
           // The sample wraps at the sheet's width.
           line.layoutSizingHorizontal = 'FILL';
@@ -4202,7 +4222,7 @@ async function inFigma(PAGE) {
         },
       })),
       page,
-      `${PAGE.docs.summary} Write the title and description, put the content in the children slot and the Buttons in the actions slot, the main one last. Code docks it to the bottom of the screen, as wide as the screen up to size.overlay.md, and draws the scrim. screen is Figma's. ${PAGE.docs.link}`,
+      `${PAGE.docs.summary} Write the title and description, put the content in the children slot and the Buttons in the actions slot, the main one last. Code docks it to the bottom of the screen, as wide as the screen up to size.overlay.md, or with side=start to the side, as tall as the screen: set its height to match. Code draws the scrim. screen is Figma's. ${PAGE.docs.link}`,
     );
     const ensure = (name, type, defaultValue) => {
       const key = propertyKey(set, name);
@@ -4217,13 +4237,20 @@ async function inFigma(PAGE) {
       component.findOne((node) => node.name === 'title').componentPropertyReferences = { characters: keys.title };
       component.findOne((node) => node.name === 'description').componentPropertyReferences = { characters: keys.description, visible: keys.showDescription };
     }
+    // A variant added to the set brings slot properties of its own: every
+    // variant shares the first of each, which placed Sheets already use.
+    for (const name of ['children', 'actions']) {
+      const [first, ...extra] = Object.keys(set.componentPropertyDefinitions).filter((key) => key.split('#')[0] === name);
+      for (const component of set.children) component.findChild((node) => node.type === 'SLOT' && node.name === name).componentPropertyReferences = { slotContentId: first };
+      for (const key of extra) set.deleteComponentProperty(key);
+    }
     arrangeRows(set, 1);
     componentNode = set;
     column1.push(set);
     propsFrame = await props(set);
     column1.push(
       await prototype(async (area) => {
-        const phone = set.children.find((node) => node.name === variantName({ screen: 'compact' })).createInstance();
+        const phone = set.children.find((node) => node.name === variantName({ side: 'bottom', screen: 'compact' })).createInstance();
         area.appendChild(phone);
       }),
     );

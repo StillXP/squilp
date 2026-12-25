@@ -1,5 +1,6 @@
 import { describe, expect, jest, test } from '@jest/globals';
 import { fireEvent, render, screen } from '@testing-library/react-native';
+import { StyleSheet } from 'react-native';
 import { Text } from '../Text/Text.js';
 import { Sheet } from './Sheet.js';
 
@@ -19,5 +20,15 @@ describe('Sheet', () => {
     await fireEvent.press(screen.getByTestId('sheet-scrim', { includeHiddenElements: true }));
     expect(onOpenChange).toHaveBeenCalledTimes(2);
     expect(onOpenChange).toHaveBeenLastCalledWith(false);
+  });
+
+  test('docks to the bottom, or to the start side at full height', async () => {
+    const styleOf = () => StyleSheet.flatten(screen.getByLabelText('Places').props.style);
+    const { rerender } = await render(<Sheet title="Places" open onOpenChange={() => {}} />);
+    expect(styleOf()).toMatchObject({ bottom: 0, alignSelf: 'center' });
+    expect(styleOf().top).toBeUndefined();
+    await rerender(<Sheet title="Places" side="start" open onOpenChange={() => {}} />);
+    expect(styleOf()).toMatchObject({ top: 0, bottom: 0, start: 0 });
+    expect(styleOf().maxHeight).toBeUndefined();
   });
 });

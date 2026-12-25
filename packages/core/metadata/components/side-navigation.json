@@ -20,11 +20,12 @@
     "when": [
       "Beside the content on wide screens, such as the web on a laptop or the app on a tablet.",
       "For three to seven main places, such as Events, Teams and Players.",
-      "For the places inside one tournament or event, with a header that says which one is selected."
+      "For the places inside one tournament or event, with a header that says which one is selected.",
+      "On a phone, for those same places, in a Sheet with side=\"start\" that a menu button opens. The Sheet's title takes the header's place."
     ],
     "whenNot": [
       {
-        "situation": "The app on a phone.",
+        "situation": "The app's own main places on a phone.",
         "instead": "Bottom navigation"
       },
       {

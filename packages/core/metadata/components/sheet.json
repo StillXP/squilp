@@ -3,7 +3,7 @@
   "name": "Sheet",
   "code": "Sheet",
   "category": "Overlays",
-  "summary": "A modal panel docked to the bottom of the screen, for a longer task, a list or details on a phone, such as a match's details.",
+  "summary": "A modal panel docked to the bottom of the screen, for a longer task, a list or details on a phone, such as a match's details, or to its start side, for moving between places.",
   "status": "beta",
   "platforms": {
     "web": {
@@ -20,6 +20,7 @@
     "when": [
       "For details, a list or a form that needs more room than a Dialog, above all on a phone.",
       "For the match detail sheet, and the options of Select and Combobox on iOS and Android.",
+      "With side=\"start\", for Side navigation opened from a menu button on a phone.",
       "With its Buttons in actions, the main one last."
     ],
     "whenNot": [
@@ -43,6 +44,7 @@
     "layer.modal",
     "border.width.thin",
     "radius.container",
+    "size.overlay.sm",
     "size.overlay.md",
     "size.target.min",
     "space.inset.sm",
@@ -129,6 +131,17 @@
         "type": "(open: boolean) => void",
         "required": true,
         "description": "Called with false on Close, Escape, the back button or a press on the scrim."
+      },
+      {
+        "name": "side",
+        "type": "string",
+        "values": [
+          "bottom",
+          "start"
+        ],
+        "default": "bottom",
+        "required": false,
+        "description": "Where it docks. Use start for Side navigation on a phone: it is as tall as the screen, so opening a level moves nothing else."
       }
     ]
   }

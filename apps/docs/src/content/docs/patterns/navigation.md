@@ -10,6 +10,7 @@ Navigation has three levels, each with its own component, so people always know 
 | People want to | On a phone | On wider screens |
 | --- | --- | --- |
 | Go to another of the app's main places | [Bottom navigation](/components/bottom-navigation/) | [Side navigation](/components/side-navigation/) |
+| Go to a place inside a tournament or event | [Side navigation](/components/side-navigation/) in a [Sheet](/components/sheet/) from the side, opened by a menu button | Side navigation |
 | See another view of the same place | [Tabs](/components/tabs/) | Tabs |
 | Go back, or up a level | [Top app bar](/components/top-app-bar/)'s back button | [Breadcrumbs](/components/breadcrumbs/) |
 | Go to one related page | [Link](/components/link/) | Link |
@@ -21,6 +22,12 @@ Navigation has three levels, each with its own component, so people always know 
 - The current place is marked by the component; never mark it another way.
 - Switch from Bottom navigation to Side navigation when the size class is `medium` or wider ([Layout](/foundations/layout/)), so the app on a tablet and the web on a laptop look alike.
 - Each place keeps where people were in it, so switching back returns them there.
+
+## Places inside a tournament or event
+
+- They change from one tournament to the next, so they don't go in Bottom navigation, which is the same on every screen (0157).
+- On a phone, the Top app bar's menu action opens them in a Sheet with `side="start"`, titled with the tournament's name. Picking a place closes the Sheet.
+- On wider screens, the same Side navigation sits beside the content, with its header.
 
 ## Views of one place
 
