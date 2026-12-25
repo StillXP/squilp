@@ -3,6 +3,7 @@ import { useState } from 'react';
 import { expect, fn, waitFor, within } from 'storybook/test';
 import { Button } from '../Button/Button';
 import { SideNavigation } from '../SideNavigation/SideNavigation';
+import { variantsSnapshot } from '../snapshot';
 import { Text } from '../Text/Text';
 import { Sheet, type SheetProps } from './Sheet';
 
@@ -124,5 +125,24 @@ export const Start: Story = {
     await userEvent.pointer({ keys: '[MouseLeft]', target: sheet, coords: { clientX: box.right + 1, clientY: 1 } });
     await waitFor(() => expect(page().queryByRole('dialog')).toBeNull());
     await expect(opener).toHaveFocus();
+  },
+};
+
+// Both sides in the one snapshot 0019 allows. They don't overlap at Chromatic's
+// width; the bottom one opens last, so its scrim covers the other. Apps never
+// open a Sheet over a Sheet. The page is given a height because an open
+// <dialog> takes none.
+export const Variants: Story = {
+  parameters: variantsSnapshot,
+  render: ({ title, description, children, onOpenChange }) => {
+    const shared = { title, description, open: true, onOpenChange, actions: <Button>Done</Button> };
+    return (
+      <div style={{ blockSize: '40rem' }}>
+        <Sheet {...shared} side="start">
+          {children}
+        </Sheet>
+        <Sheet {...shared}>{children}</Sheet>
+      </div>
+    );
   },
 };
