@@ -38,6 +38,9 @@
     "italic": { "symbol": "format_italic", "description": "Makes text italic, in a text editor." },
     "heading": { "symbol": "title", "description": "Makes a line a heading, in a text editor." },
     "list": { "symbol": "format_list_bulleted", "description": "Makes lines a bulleted list, in a text editor." },
-    "link": { "symbol": "link", "description": "Adds a link, in a text editor." }
+    "link": { "symbol": "link", "description": "Adds a link, in a text editor." },
+    "prize": { "symbol": "trophy", "description": "Prizes, awards or a win." },
+    "bracket": { "symbol": "account_tree", "description": "A bracket, or the stages of a tournament's format." },
+    "stream": { "symbol": "live_tv", "description": "A live stream." }
   }
 }

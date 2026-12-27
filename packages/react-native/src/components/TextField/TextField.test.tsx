@@ -14,6 +14,12 @@ describe('TextField', () => {
     expect(field).toHaveProp('value', 'Lopez');
   });
 
+  test('keeps its name when the label is hidden', async () => {
+    await render(<TextField label="Seed for Lopez/Reyes" hideLabel />);
+    expect(screen.getByLabelText('Seed for Lopez/Reyes')).toBeTruthy();
+    expect(screen.queryByText('Seed for Lopez/Reyes', { includeHiddenElements: true })).toBeNull();
+  });
+
   test('hints the description, the affixes and Required', async () => {
     await render(<TextField label="Entry fee" type="number" prefix="$" suffix="per team" description="Paid at check-in." required />);
     const field = screen.getByLabelText('Entry fee');

@@ -3,10 +3,15 @@ export const checkboxWords = {
   required: 'Required',
 } as const;
 
-// The props Checkbox has on every platform (decision record 0097).
+// The props Checkbox has on every platform (decision records 0097 and 0159).
 export interface CheckboxProps {
   /** The visible label beside the box, which is also its name. */
   label: string;
+  /**
+   * Hides the label from sight, for a checkbox whose row and column name it in a table. Screen readers still say it.
+   * @default false
+   */
+  hideLabel?: boolean;
   /** Whether it is checked, when the parent controls it. */
   checked?: boolean;
   /**

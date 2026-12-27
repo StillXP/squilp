@@ -16,7 +16,7 @@ Every icon comes outlined and filled. The filled version is for selected states,
 | Actions | close, confirm, search, menu, add, edit, remove, more, filter, sort, share, download, settings |
 | Status | info, warning, error, success, mixed |
 | Navigation | back, forward, next, previous, external, expand, show, hide |
-| Content | date, time, person, team, notifications, favorite |
+| Content | date, time, person, team, notifications, favorite, prize, bracket, stream |
 | Formatting | bold, italic, heading, list, link |
 
 ## Tokens

@@ -26,6 +26,7 @@ const keyboards: Record<TextFieldType, KeyboardTypeOptions> = {
 // and suffix and "Required".
 export function TextField({
   label,
+  hideLabel = false,
   value,
   defaultValue = '',
   onValueChange,
@@ -58,7 +59,7 @@ export function TextField({
   );
 
   return (
-    <Field label={label} description={description} error={error} required={required}>
+    <Field label={label} description={description} error={error} required={required} hideLabel={hideLabel}>
       {/* A press anywhere in the box focuses the input. */}
       <Pressable
         accessible={false}

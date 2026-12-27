@@ -17,6 +17,7 @@ export type CheckboxProps = Omit<SharedCheckboxProps, 'name' | 'value'>;
 // mixed state. An error that appears is announced.
 export function Checkbox({
   label,
+  hideLabel = false,
   checked,
   defaultChecked = false,
   onCheckedChange,
@@ -36,7 +37,7 @@ export function Checkbox({
 
   const boxBorder = disabled ? colors.borderDisabled : error ? colors.borderDanger : filled ? colors.borderAccent : colors.borderStrong;
   const boxFill = disabled ? colors.backgroundDisabled : filled ? colors.backgroundAccent : colors.backgroundRaised;
-  const under = { marginLeft: theme.size.icon.md + theme.space.inline.sm };
+  const under = { marginLeft: hideLabel ? 0 : theme.size.icon.md + theme.space.inline.sm };
 
   return (
     <View style={{ alignSelf: 'stretch' }}>
@@ -49,7 +50,11 @@ export function Checkbox({
         disabled={disabled}
         // Pressing a mixed box checks it, as on the web.
         onPress={() => setChecked(indeterminate ? true : !isChecked)}
-        style={{ flexDirection: 'row', alignItems: 'center', gap: theme.space.inline.sm, minHeight: theme.size.target.min }}
+        style={[
+          { flexDirection: 'row', alignItems: 'center', gap: theme.space.inline.sm, minHeight: theme.size.target.min },
+          // Alone, the box sits in a square that presses (0159).
+          hideLabel && { alignSelf: 'flex-start', justifyContent: 'center', minWidth: theme.size.target.min },
+        ]}
       >
         <View
           style={{
@@ -69,10 +74,12 @@ export function Checkbox({
             </CurrentColorContext.Provider>
           )}
         </View>
-        <NativeText style={[theme.text.body.md, { flex: 1, color: disabled ? colors.textDisabled : colors.textDefault }]}>
-          {label}
-          {required && <NativeText style={{ color: colors.textDanger }}>{' *'}</NativeText>}
-        </NativeText>
+        {!hideLabel && (
+          <NativeText style={[theme.text.body.md, { flex: 1, color: disabled ? colors.textDisabled : colors.textDefault }]}>
+            {label}
+            {required && <NativeText style={{ color: colors.textDanger }}>{' *'}</NativeText>}
+          </NativeText>
+        )}
       </Pressable>
       {description && (
         <NativeText style={[theme.text.body.sm, under, { color: colors.textMuted }]} aria-hidden>

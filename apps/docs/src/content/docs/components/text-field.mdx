@@ -5,7 +5,7 @@ description: One line of text people type, with its label, help and error.
 
 ## Overview
 
-Text field takes one line of text: a name, an email address, a phone number, a score or an amount. It always shows its label, can show help under it and an error under the field, and sets the right keyboard on phones (0093). Status: Beta on web, iOS and Android.
+Text field takes one line of text: a name, an email address, a phone number, a score or an amount. It shows its label, can show help under it and an error under the field, and sets the right keyboard on phones (0093). Status: Beta on web, iOS and Android.
 
 ```tsx
 import { TextField } from '@squilp/react'; // or '@squilp/react-native'
@@ -27,6 +27,7 @@ import { TextField } from '@squilp/react'; // or '@squilp/react-native'
 
 - For one line of free text. For several lines, use Text area; to choose from a list, Select, Radio group or Combobox; to search, Search field; for a date, Date picker.
 - With a label that says what to type. Put format help in `description`, not in the placeholder, which disappears as people type.
+- With `hideLabel` only where the field’s place already names it, such as a column of seeds in a table. The label must still say which row it belongs to: "Seed for Lopez/Reyes".
 - With `type`, so phones show the right keyboard, and `autoComplete` for anything about the person.
 - With an `error` that says what is wrong and how to fix it, shown after people leave the field or submit, not while they type.
 
@@ -50,7 +51,7 @@ The label (`label-md`), an asterisk when required, the description (`body-sm`, m
 
 ## Accessibility
 
-- **Role:** a text field, named by its visible label.
+- **Role:** a text field, named by its label, also when `hideLabel` hides it from sight.
 - **Announced:** the label, "required" when required and the value, then the description, prefix and suffix and the error. On the web the field is "invalid" when it has an error. A password field has a Show password button, which becomes Hide password.
 - **Keyboard:** Tab reaches the field, then Show password.
 - **Test record:** tested on 2026-12-16 by StillXP with VoiceOver and Safari on iOS and NVDA with Chrome on the web, VoiceOver on iOS, and TalkBack and Accessibility Scanner on Android. macOS VoiceOver is not tested yet (0024).
@@ -64,6 +65,7 @@ The label (`label-md`), an asterisk when required, the description (`body-sm`, m
 | Prop | Values | Default | Notes |
 | --- | --- | --- | --- |
 | `label` | string | Required | The visible label and the field's name |
+| `hideLabel` | boolean | `false` | Hides the label from sight only |
 | `value` | string | None | When the parent controls the text |
 | `defaultValue` | string | `""` | When the field keeps its own |
 | `onValueChange` | function | None | Called with the new text |
@@ -89,5 +91,6 @@ The label (`label-md`), an asterisk when required, the description (`body-sm`, m
 
 ## Changelog
 
+- `hideLabel` hides the label from sight (0159).
 - At Beta, after screen reader, keyboard and text scaling tests on web, iOS and Android, with its Figma component and Code Connect template.
 - First version, at Alpha.

@@ -20,7 +20,8 @@
     "when": [
       "For one yes or no that takes effect when a form is sent, such as agreeing to terms.",
       "For choosing any number from a short list, each a checkbox, in a group with a heading.",
-      "With a label that says what checking it means, written so that checked is yes."
+      "With a label that says what checking it means, written so that checked is yes.",
+      "With hideLabel only in a table, where the row and the column name it, and a label that says both: \"Court 1 for Open\"."
     ],
     "whenNot": [
       {
@@ -64,7 +65,7 @@
     "text.body.sm"
   ],
   "accessibility": {
-    "role": "A checkbox, named by its visible label: the browser's own on the web, a pressable with the checkbox role on iOS and Android.",
+    "role": "A checkbox, named by its label: the browser's own on the web, a pressable with the checkbox role on iOS and Android.",
     "keyboard": [
       {
         "keys": "Tab and Shift+Tab",
@@ -109,6 +110,13 @@
         "type": "string",
         "required": true,
         "description": "The visible label beside the box, which is also its name."
+      },
+      {
+        "name": "hideLabel",
+        "type": "boolean",
+        "default": false,
+        "required": false,
+        "description": "Hides the label from sight, for a checkbox whose row and column name it in a table. Screen readers still say it."
       },
       {
         "name": "checked",

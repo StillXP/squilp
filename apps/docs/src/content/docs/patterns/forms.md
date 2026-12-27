@@ -22,7 +22,7 @@ A form is a set of fields with one main action. Every Squilp field takes the sam
 
 ## Labels and help
 
-- Every field has a visible label that says what to enter. A placeholder is not a label: it disappears when people type.
+- Every field has a visible label that says what to enter, except in a table whose column names it (`hideLabel`). A placeholder is not a label: it disappears when people type.
 - Format help goes in `description`, such as "As it appears on the roster".
 - Set `required` on each field people must fill. The field shows an asterisk, and screen readers hear "required". Say once, above the form, that the asterisk means required.
 - Set `autoComplete` on fields about the person, such as name and email, so browsers and phones can fill them.

@@ -96,7 +96,7 @@ Squilp's architecture decision records, numbered and never deleted. A superseded
 | 0090 | [Bracket cards are VolleyXP's fixed width, and lines meet their middle](0090-bracket-cards-fixed-width.md) | Accepted |
 | 0091 | [Strong text styles for bold words](0091-strong-text-styles.md) | Accepted |
 | 0092 | [VolleyXP's Bracket page in Figma is built by hand from the library](0092-volleyxp-figma-page-by-hand.md) | Accepted, file superseded by 0137 |
-| 0093 | [Text field](0093-text-field.md) | Accepted |
+| 0093 | [Text field](0093-text-field.md) | Accepted, hidden label bullet superseded by 0159 |
 | 0094 | [Text area](0094-text-area.md) | Accepted |
 | 0095 | [Select](0095-select.md) | Accepted |
 | 0096 | [Combobox](0096-combobox.md) | Accepted |
@@ -162,3 +162,4 @@ Squilp's architecture decision records, numbered and never deleted. A superseded
 | 0156 | [A tournament's matches page is ordered by time, with a titled Match card for every match](0156-tournament-matches-page.md) | Accepted |
 | 0157 | [Sheet can open from the side, for a tournament's places on phones](0157-sheet-from-the-side.md) | Accepted |
 | 0158 | [Site header joins VolleyXP's product layer](0158-site-header.md) | Accepted |
+| 0159 | [Text field and Checkbox can hide their label in a table](0159-hidden-labels-in-tables.md) | Accepted |

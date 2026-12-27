@@ -1,6 +1,7 @@
 import { beforeEach, describe, expect, jest, test } from '@jest/globals';
 import { render, screen, userEvent } from '@testing-library/react-native';
 import { AccessibilityInfo } from 'react-native';
+import { theme } from '../../internal/theme.js';
 import { Checkbox } from './Checkbox.js';
 
 describe('Checkbox', () => {
@@ -30,6 +31,16 @@ describe('Checkbox', () => {
     await render(<Checkbox label="I agree" description="The tournament rules." required error="Agree to the rules to enter." />);
     expect(screen.getByRole('checkbox', { name: 'I agree' })).toHaveProp('accessibilityHint', 'Agree to the rules to enter. The tournament rules. Required');
     expect(announce).toHaveBeenCalledWith('Agree to the rules to enter.');
+  });
+
+  test('keeps its name, and a target to press, when the label is hidden', async () => {
+    const onCheckedChange = jest.fn();
+    await render(<Checkbox label="Court 1 for Open" hideLabel onCheckedChange={onCheckedChange} />);
+    expect(screen.queryByText('Court 1 for Open')).toBeNull();
+    const box = screen.getByRole('checkbox', { name: 'Court 1 for Open' });
+    expect(box).toHaveStyle({ minWidth: theme.size.target.min, minHeight: theme.size.target.min });
+    await userEvent.setup().press(box);
+    expect(onCheckedChange).toHaveBeenLastCalledWith(true);
   });
 
   test('does not change when disabled', async () => {
