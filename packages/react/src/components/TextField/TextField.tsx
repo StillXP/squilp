@@ -28,6 +28,7 @@ const inputTypes = {
 // description, prefix, suffix and error describe the input.
 export function TextField({
   label,
+  hideLabel = false,
   value,
   defaultValue = '',
   onValueChange,
@@ -54,7 +55,7 @@ export function TextField({
   const kind = type === 'password' && shown ? inputTypes.text : inputTypes[type];
 
   return (
-    <Field id={id} label={label} description={description} error={error} required={required}>
+    <Field id={id} label={label} description={description} error={error} required={required} hideLabel={hideLabel}>
       {/* A press anywhere in the box focuses the input, as on a phone. */}
       <div
         className={cx(styles.control, styles[size], type === 'password' && !disabled && styles.button, error && styles.invalid, disabled && styles.disabled)}

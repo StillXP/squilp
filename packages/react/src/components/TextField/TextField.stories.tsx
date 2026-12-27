@@ -42,6 +42,14 @@ export const Description: Story = {
   },
 };
 
+export const HiddenLabel: Story = {
+  args: { label: 'Seed for Lopez/Reyes', hideLabel: true, type: 'number', defaultValue: '1' },
+  play: async ({ canvas }) => {
+    // Out of sight, the label still names the field.
+    await expect(canvas.getByRole('textbox', { name: 'Seed for Lopez/Reyes' })).toHaveValue('1');
+  },
+};
+
 export const WithError: Story = {
   args: { label: 'Email', type: 'email', defaultValue: 'lopez@', required: true, error: 'Enter an email address like name@example.com.' },
   play: async ({ canvas }) => {
@@ -127,6 +135,7 @@ export const Variants: Story = {
         <TextField key={size} label={`Team name, ${size}`} size={size} placeholder="Lopez/Reyes" />
       ))}
       <TextField label="Search teams" iconStart="search" />
+      <TextField label="Hidden label" hideLabel placeholder="Hidden label" />
       <TextField label="Phone" type="tel" description="We text you when your match is called." />
       <TextField label="Email" type="email" required defaultValue="lopez@" error="Enter an email address like name@example.com." />
       <TextField label="Password" type="password" defaultValue="spike2026" />

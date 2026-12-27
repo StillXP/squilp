@@ -48,6 +48,18 @@ export const Required: Story = {
   },
 };
 
+export const HiddenLabel: Story = {
+  args: { label: 'Court 1 for Open', hideLabel: true },
+  play: async ({ args, canvas, userEvent }) => {
+    // Out of sight, the label still names the box, which has a full target to press.
+    const box = canvas.getByRole('checkbox', { name: 'Court 1 for Open' });
+    const { width, height } = box.getBoundingClientRect();
+    await expect(Math.min(width, height)).toBeGreaterThanOrEqual(24);
+    await userEvent.click(box);
+    await expect(args.onCheckedChange).toHaveBeenLastCalledWith(true);
+  },
+};
+
 const days = ['Saturday', 'Sunday'];
 
 export const Indeterminate: Story = {
@@ -128,6 +140,8 @@ export const Variants: Story = {
       <Checkbox label="Not checked" />
       <Checkbox label="Checked" defaultChecked />
       <Checkbox label="Mixed" indeterminate />
+      <Checkbox label="Hidden label" hideLabel />
+      <Checkbox label="Hidden label, with an error" hideLabel error="Choose a court." />
       <Checkbox label="With a description" description="Sent the evening before each match day." />
       <Checkbox label="Required, with an error" required error="Agree to the rules to enter." />
       <Checkbox label="Disabled" disabled />

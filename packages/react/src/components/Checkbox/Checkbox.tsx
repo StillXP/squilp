@@ -17,6 +17,7 @@ export type CheckboxProps = SharedCheckboxProps;
 // attribute. The error sits in a polite live region, so it is announced.
 export function Checkbox({
   label,
+  hideLabel = false,
   checked,
   defaultChecked = false,
   onCheckedChange,
@@ -38,7 +39,7 @@ export function Checkbox({
   });
 
   return (
-    <div className={cx(styles.checkbox, error && styles.invalid, disabled && styles.disabled)}>
+    <div className={cx(styles.checkbox, hideLabel && styles.bare, error && styles.invalid, disabled && styles.disabled)}>
       <span className={styles.control}>
         <input
           ref={input}

@@ -290,6 +290,10 @@
       "type": "BOOLEAN",
       "default": false
     },
+    "showLabel": {
+      "type": "BOOLEAN",
+      "default": true
+    },
     "state": {
       "type": "VARIANT",
       "options": [
@@ -1304,6 +1308,10 @@
     "showIconStart": {
       "type": "BOOLEAN",
       "default": false
+    },
+    "showLabel": {
+      "type": "BOOLEAN",
+      "default": true
     },
     "showPasswordButton": {
       "type": "BOOLEAN",

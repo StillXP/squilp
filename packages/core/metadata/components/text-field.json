@@ -19,7 +19,8 @@
   "usage": {
     "when": [
       "For one line of free text: a name, an email address, a phone number, a score or an amount.",
-      "With a label that says what to type, always visible. Put format help in description, not in the placeholder.",
+      "With a label that says what to type. Put format help in description, not in the placeholder.",
+      "With hideLabel only where the field's place already names it, such as a column in a table, and a label that says which row: \"Seed for Lopez/Reyes\".",
       "With type set, so phones show the right keyboard, and autoComplete for anything about the person.",
       "With an error that says what is wrong and how to fix it, shown after people leave the field or submit."
     ],
@@ -69,7 +70,7 @@
     "text.body.sm"
   ],
   "accessibility": {
-    "role": "A text field, named by its visible label. The description, prefix, suffix and error describe it.",
+    "role": "A text field, named by its label. The description, prefix, suffix and error describe it.",
     "keyboard": [
       {
         "keys": "Tab and Shift+Tab",
@@ -114,7 +115,14 @@
         "name": "label",
         "type": "string",
         "required": true,
-        "description": "The visible label, which is also the field's name. A placeholder is never a label."
+        "description": "The label, which is also the field's name. A placeholder is never a label."
+      },
+      {
+        "name": "hideLabel",
+        "type": "boolean",
+        "default": false,
+        "required": false,
+        "description": "Hides the label from sight, for a field whose place already names it, such as a column of seeds in a table. Screen readers still say it."
       },
       {
         "name": "value",
@@ -187,6 +195,7 @@
           "add",
           "back",
           "bold",
+          "bracket",
           "close",
           "confirm",
           "date",
@@ -212,12 +221,14 @@
           "notifications",
           "person",
           "previous",
+          "prize",
           "remove",
           "search",
           "settings",
           "share",
           "show",
           "sort",
+          "stream",
           "success",
           "team",
           "time",

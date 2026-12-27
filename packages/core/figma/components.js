@@ -92,6 +92,7 @@ export const figmaProps = {
   },
   TextField: {
     label: { figma: 'label', property: 'label', status: 'Aligned', notes: 'Same name. The visible label, which is also the name.' },
+    hideLabel: { figma: 'showLabel', property: 'showLabel', status: 'Differs', notes: 'The other way round: showLabel off is hideLabel on.' },
     value: { figma: 'value', property: 'value', status: 'Differs', notes: 'Sample text in the field. Code takes the text from value or keeps its own.' },
     defaultValue: { figma: '(value)', figmaType: 'Use value', status: 'Differs', notes: 'Where an uncontrolled field starts. Draw it with value.' },
     onValueChange: { figma: '(none)', figmaType: 'Not modelled', status: 'Code only', notes: 'Behavior.' },
@@ -158,6 +159,7 @@ export const figmaProps = {
   },
   Checkbox: {
     label: { figma: 'label', property: 'label', status: 'Aligned', notes: 'Same name. The text beside the box, which is also its name.' },
+    hideLabel: { figma: 'showLabel', property: 'showLabel', status: 'Differs', notes: 'The other way round: showLabel off is hideLabel on.' },
     checked: { figma: 'checked', property: 'checked', status: 'Differs', notes: 'Figma\u2019s checked is false, true or mixed. Code\u2019s is a boolean; mixed is indeterminate.' },
     defaultChecked: { figma: '(checked)', figmaType: 'Use checked', status: 'Differs', notes: 'Where an uncontrolled checkbox starts. Draw it with checked.' },
     onCheckedChange: { figma: '(none)', figmaType: 'Not modelled', status: 'Code only', notes: 'Behavior.' },
@@ -5864,9 +5866,12 @@ async function inFigma(PAGE) {
     const keys = {};
     for (const name of ['label', 'description', 'error']) keys[name] = ensure(name, 'TEXT', PAGE.sample[name]);
     for (const name of ['required', 'showDescription']) keys[name] = ensure(name, 'BOOLEAN', false);
+    keys.showLabel = ensure('showLabel', 'BOOLEAN', true);
     for (const component of set.children) {
       const at = (name) => component.findOne((node) => node.name === name);
-      at('label').findChild((node) => node.name === 'label').componentPropertyReferences = { characters: keys.label };
+      const top = at('label');
+      top.componentPropertyReferences = { visible: keys.showLabel };
+      top.findChild((node) => node.name === 'label').componentPropertyReferences = { characters: keys.label };
       at('required').componentPropertyReferences = { visible: keys.required };
       at('description').componentPropertyReferences = { characters: keys.description, visible: keys.showDescription };
       const message = at('message');
@@ -6531,10 +6536,13 @@ async function inFigma(PAGE) {
     const keys = {};
     for (const name of ['label', 'value', 'description', 'error', 'prefix', 'suffix']) keys[name] = ensure(name, 'TEXT', PAGE.sample[name]);
     for (const name of ['required', 'showDescription', 'showIconStart', 'showPrefix', 'showSuffix', 'showPasswordButton']) keys[name] = ensure(name, 'BOOLEAN', false);
+    keys.showLabel = ensure('showLabel', 'BOOLEAN', true);
     keys.iconStart = ensure('iconStart', 'INSTANCE_SWAP', glyphFor(PAGE.iconStart).id, { preferredValues: glyphs.map((glyph) => ({ type: 'COMPONENT_SET', key: glyph.key })) });
     for (const component of set.children) {
       const at = (name) => component.findOne((node) => node.name === name);
-      at('label').findChild((node) => node.name === 'label').componentPropertyReferences = { characters: keys.label };
+      const top = component.findChild((node) => node.name === 'label');
+      top.componentPropertyReferences = { visible: keys.showLabel };
+      top.findChild((node) => node.name === 'label').componentPropertyReferences = { characters: keys.label };
       at('required').componentPropertyReferences = { visible: keys.required };
       component.findChild((node) => node.name === 'description').componentPropertyReferences = { characters: keys.description, visible: keys.showDescription };
       at('value').componentPropertyReferences = { characters: keys.value };

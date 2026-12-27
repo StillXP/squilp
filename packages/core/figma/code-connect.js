@@ -863,6 +863,7 @@ export default {
   // code shows when error is set. checked=mixed is indeterminate.
   add('Checkbox.figma.js', 'Checkbox', 'Checkbox', `
 const label = instance.getString('label')
+const hideLabel = !instance.getBoolean('showLabel')
 const checked = instance.getEnum('checked', { false: 'false', true: 'true', mixed: 'mixed' })
 const invalid = instance.getEnum('invalid', { true: true, false: false })
 const disabled = instance.getEnum('disabled', { true: true, false: false })
@@ -872,7 +873,7 @@ const error = invalid ? instance.getString('error') : undefined
 const text = (name, words) => (words ? \` \${name}="\${words}"\` : '')
 
 export default {
-  example: figma.code\`<Checkbox label="\${label}"\${checked === 'true' ? ' defaultChecked' : ''}\${checked === 'mixed' ? ' indeterminate' : ''}\${text('description', description)}\${text('error', error)}\${required ? ' required' : ''}\${disabled ? ' disabled' : ''} />\`,
+  example: figma.code\`<Checkbox label="\${label}"\${hideLabel ? ' hideLabel' : ''}\${checked === 'true' ? ' defaultChecked' : ''}\${checked === 'mixed' ? ' indeterminate' : ''}\${text('description', description)}\${text('error', error)}\${required ? ' required' : ''}\${disabled ? ' disabled' : ''} />\`,
   imports: [${JSON.stringify(IMPORT('Checkbox'))}],
   id: 'checkbox',
   metadata: { nestable: true },
@@ -951,6 +952,7 @@ export default {
   const fieldSize = prop(metadata, 'TextField', 'size');
   add('TextField.figma.js', 'TextField', 'TextField', `
 const label = instance.getString('label')
+const hideLabel = !instance.getBoolean('showLabel')
 const value = instance.getString('value')
 const size = instance.getEnum('size', ${JSON.stringify(identity(fieldSize.values))})
 const invalid = instance.getEnum('invalid', { true: true, false: false })
@@ -966,7 +968,7 @@ const iconStart = glyph && glyph.type === 'INSTANCE' ? glyph.executeTemplate().m
 const text = (name, words) => (words ? \` \${name}="\${words}"\` : '')
 
 export default {
-  example: figma.code\`<TextField label="\${label}"\${password ? ' type="password"' : ''}\${size === '${fieldSize.default}' ? '' : \` size="\${size}"\`}\${text('defaultValue', value)}\${text('description', description)}\${text('error', error)}\${text('iconStart', iconStart)}\${text('prefix', prefix)}\${text('suffix', suffix)}\${required ? ' required' : ''}\${disabled ? ' disabled' : ''} />\`,
+  example: figma.code\`<TextField label="\${label}"\${hideLabel ? ' hideLabel' : ''}\${password ? ' type="password"' : ''}\${size === '${fieldSize.default}' ? '' : \` size="\${size}"\`}\${text('defaultValue', value)}\${text('description', description)}\${text('error', error)}\${text('iconStart', iconStart)}\${text('prefix', prefix)}\${text('suffix', suffix)}\${required ? ' required' : ''}\${disabled ? ' disabled' : ''} />\`,
   imports: [${JSON.stringify(IMPORT('TextField'))}],
   id: 'text-field',
   metadata: { nestable: true },

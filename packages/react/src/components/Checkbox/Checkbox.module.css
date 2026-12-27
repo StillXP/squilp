@@ -25,6 +25,35 @@
   grid-column: 2;
 }
 
+/* Without a visible label (0159), the box stands alone in a square of
+   size.target.min, all of which presses, and what is under it starts at the
+   same edge. The label is out of sight, still read (0101). */
+.bare {
+  position: relative;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.bare .control {
+  align-items: center;
+  justify-content: center;
+  inline-size: var(--squilp-size-target-min);
+  block-size: var(--squilp-size-target-min);
+}
+
+.bare .label {
+  position: absolute;
+  inline-size: var(--squilp-border-width-thin);
+  block-size: var(--squilp-border-width-thin);
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.bare .description,
+.bare .message {
+  grid-column: 1;
+}
+
 .input {
   position: absolute;
   inset: 0;

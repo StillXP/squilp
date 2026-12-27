@@ -1,6 +1,6 @@
 # 0093: Text field
 
-Status: Accepted · Date: 2026-12-13
+Status: Accepted, its hidden label bullet superseded by 0159 · Date: 2026-12-13
 
 ## Context
 

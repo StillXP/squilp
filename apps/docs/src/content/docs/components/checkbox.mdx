@@ -24,6 +24,7 @@ import { Checkbox } from '@squilp/react'; // or '@squilp/react-native'
 - For a yes or no that takes effect when a form is sent. For a setting that takes effect at once, use Switch.
 - For choosing any number from a short list, each a checkbox, under a heading or a fieldset's legend. For one choice, use Radio group; for a long list, Combobox.
 - With a label that says what checking means, so that checked is yes: "Email me the schedule", not "Don't email me".
+- With `hideLabel` only in a table, where the row and the column name the box. The label must still say both: "Court 1 for Open".
 
 ## Anatomy
 
@@ -44,7 +45,7 @@ The box, then the label (`body-md`) and an asterisk when required. Under the lab
 
 ## Accessibility
 
-- **Role:** a checkbox, named by its label.
+- **Role:** a checkbox, named by its label, also when `hideLabel` hides it from sight.
 - **Announced:** the label, "checkbox", and "checked", "not checked" or "mixed"; then the description and the error, and "required" when required. An error that appears is announced.
 - **Keyboard (web):** Tab moves to it; Space checks or unchecks it.
 - **Test record:** tested on 2026-12-16 by StillXP with VoiceOver and Safari on iOS and NVDA with Chrome on the web, VoiceOver on iOS, and TalkBack and Accessibility Scanner on Android. macOS VoiceOver is not tested yet (0024).
@@ -58,6 +59,7 @@ The box, then the label (`body-md`) and an asterisk when required. Under the lab
 | Prop | Values | Default | Notes |
 | --- | --- | --- | --- |
 | `label` | string | Required | The text beside the box and its name |
+| `hideLabel` | boolean | `false` | Hides the label from sight only |
 | `checked` | boolean | None | When the parent controls it |
 | `defaultChecked` | boolean | `false` | When it keeps its own state |
 | `onCheckedChange` | function | None | Called with the new state |
@@ -77,5 +79,6 @@ The box, then the label (`body-md`) and an asterisk when required. Under the lab
 
 ## Changelog
 
+- `hideLabel` hides the label from sight (0159).
 - At Beta, after screen reader, keyboard and text scaling tests on web, iOS and Android, with its Figma component and Code Connect template.
 - First version, at Alpha.

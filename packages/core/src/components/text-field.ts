@@ -31,10 +31,15 @@ export const textFieldWords = {
   required: 'Required',
 } as const;
 
-// The props Text field has on every platform (decision record 0093).
+// The props Text field has on every platform (decision records 0093 and 0159).
 export interface TextFieldProps {
-  /** The visible label, which is also the field's name. A placeholder is never a label. */
+  /** The label, which is also the field's name. A placeholder is never a label. */
   label: string;
+  /**
+   * Hides the label from sight, for a field whose place already names it, such as a column of seeds in a table. Screen readers still say it.
+   * @default false
+   */
+  hideLabel?: boolean;
   /** The text, when the parent controls it. */
   value?: string;
   /**
