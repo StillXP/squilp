@@ -1,5 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { useState } from 'react';
 import { expect, fn, userEvent, waitFor } from 'storybook/test';
+import { Button } from '../Button/Button';
 import { IconButton } from '../IconButton/IconButton';
 import { variantsSnapshot } from '../snapshot';
 import { Menu } from './Menu';
@@ -83,6 +85,34 @@ export const Current: Story = {
     await expect(edit).toHaveBeenCalledTimes(1);
     // onPress routes in place of the link.
     await expect(window.location.hash).not.toBe('#pools');
+  },
+};
+
+// The browser closes it on a press outside and reports it a moment later. A
+// render in between must not open it again.
+export const ClosesWhileRendering: Story = {
+  render: function Render(args) {
+    const [count, setCount] = useState(0);
+    return (
+      <>
+        <Menu {...args} />
+        <Button onPress={() => setCount(count + 1)}>{`Rendered ${count}`}</Button>
+      </>
+    );
+  },
+  play: async ({ canvas }) => {
+    const trigger = canvas.getByRole('button', { name: 'Match actions' });
+    await userEvent.click(trigger);
+    const panel = canvas.getByRole('menu');
+    await waitFor(() => expect(trigger).toHaveAttribute('aria-expanded', 'true'));
+    panel.hidePopover();
+    canvas.getByRole('button', { name: 'Rendered 0' }).click();
+    await canvas.findByText('Rendered 1');
+    await waitFor(() => expect(trigger).toHaveAttribute('aria-expanded', 'false'));
+    await expect(panel).not.toBeVisible();
+    // It still opens again.
+    await userEvent.click(trigger);
+    await expect(panel).toBeVisible();
   },
 };
 

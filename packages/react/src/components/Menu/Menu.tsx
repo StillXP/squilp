@@ -2,9 +2,10 @@
 
 import type { MenuProps as SharedMenuProps } from '@squilp/core';
 import textStyles from '@squilp/tokens/text-styles.module.css';
-import { useEffect, useId, useRef, type CSSProperties, type KeyboardEvent, type MouseEvent, type ReactNode } from 'react';
+import { useId, useRef, type CSSProperties, type KeyboardEvent, type MouseEvent, type ReactNode } from 'react';
 import { useControllableState } from '../../hooks/useControllableState.js';
 import { cx } from '../../internal/cx.js';
+import { useNativePopover } from '../../internal/native-popover.js';
 import { PopoverTriggerContext } from '../../internal/popover-trigger.js';
 import { Icon } from '../Icon/Icon.js';
 import popover from '../Popover/Popover.module.css';
@@ -25,13 +26,7 @@ export function Menu({ trigger, label, items, open, defaultOpen = false, onOpenC
   const panel = useRef<HTMLDivElement>(null);
   const entries = () => [...(panel.current?.querySelectorAll<HTMLElement>('[role="menuitem"]:not([aria-disabled="true"])') ?? [])];
 
-  useEffect(() => {
-    const element = panel.current;
-    if (!element) return;
-    const shown = element.matches(':popover-open');
-    if (isOpen && !shown) element.showPopover();
-    if (!isOpen && shown) element.hidePopover();
-  });
+  const toggling = useNativePopover(panel, isOpen, setOpen, () => entries()[0]?.focus());
 
   const move = (event: KeyboardEvent) => {
     const list = entries();
@@ -64,11 +59,7 @@ export function Menu({ trigger, label, items, open, defaultOpen = false, onOpenC
         className={cx(popover.popover, styles.menu)}
         style={{ positionAnchor: anchor } as CSSProperties}
         onKeyDown={move}
-        onToggle={(event) => {
-          const nowOpen = event.newState === 'open';
-          if (nowOpen) entries()[0]?.focus();
-          setOpen(nowOpen);
-        }}
+        {...toggling}
       >
         {items.map((item) => {
           const body = (
