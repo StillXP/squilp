@@ -1,6 +1,6 @@
 import type { IconName } from '../icons.js';
 
-export const buttonVariants = ['primary', 'secondary', 'tertiary', 'danger'] as const;
+export const buttonVariants = ['primary', 'secondary', 'tertiary', 'danger', 'danger-secondary'] as const;
 export type ButtonVariant = (typeof buttonVariants)[number];
 
 export const buttonSizes = ['sm', 'md', 'lg'] as const;
@@ -18,7 +18,7 @@ export interface ButtonProps {
   /** The visible text, which is also the button's name. Start with a verb: "Save score", not "OK". */
   children: string;
   /**
-   * The emphasis. Use one primary per view, and danger for actions that cannot be undone.
+   * The emphasis. Use one primary per view. danger is for a destructive main action, and danger-secondary for one beside other actions.
    * @default primary
    */
   variant?: ButtonVariant;

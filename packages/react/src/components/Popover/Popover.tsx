@@ -1,8 +1,9 @@
 'use client';
 
 import type { PopoverProps as SharedPopoverProps } from '@squilp/core';
-import { useEffect, useId, useRef, type CSSProperties, type ReactNode } from 'react';
+import { useId, useRef, type CSSProperties, type ReactNode } from 'react';
 import { useControllableState } from '../../hooks/useControllableState.js';
+import { useNativePopover } from '../../internal/native-popover.js';
 import { PopoverTriggerContext } from '../../internal/popover-trigger.js';
 import styles from './Popover.module.css';
 
@@ -19,15 +20,7 @@ export function Popover({ children, trigger, label, open, defaultOpen = false, o
   const anchor = `--${id}`;
   const [isOpen, setOpen] = useControllableState({ value: open, defaultValue: defaultOpen, onChange: onOpenChange });
   const panel = useRef<HTMLDivElement>(null);
-
-  // Keeps the browser's popover in step with the state, after every render.
-  useEffect(() => {
-    const element = panel.current;
-    if (!element) return;
-    const shown = element.matches(':popover-open');
-    if (isOpen && !shown) element.showPopover();
-    if (!isOpen && shown) element.hidePopover();
-  });
+  const toggling = useNativePopover(panel, isOpen, setOpen, () => panel.current?.focus());
 
   return (
     <>
@@ -48,11 +41,7 @@ export function Popover({ children, trigger, label, open, defaultOpen = false, o
         onKeyDown={(event) => {
           if (event.key === 'Escape') setOpen(false);
         }}
-        onToggle={(event) => {
-          const nowOpen = event.newState === 'open';
-          if (nowOpen) event.currentTarget.focus();
-          setOpen(nowOpen);
-        }}
+        {...toggling}
       >
         {children}
       </div>

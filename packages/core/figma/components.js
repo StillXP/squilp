@@ -416,6 +416,7 @@ const buttonLooks = {
   secondary: { background: null, hover: 'subtle/hover', pressed: 'subtle/pressed', text: 'default', textActive: 'default', border: 'strong' },
   tertiary: { background: null, hover: 'accent-subtle', pressed: 'accent-subtle/pressed', text: 'accent', textActive: 'on-accent-subtle', border: null },
   danger: { background: 'danger', hover: 'danger/hover', pressed: 'danger/pressed', text: 'on-danger', textActive: 'on-danger', border: null },
+  'danger-secondary': { background: null, hover: 'danger-subtle', pressed: 'danger-subtle', text: 'danger', textActive: 'danger', border: 'danger' },
 };
 
 // Every Button variant: each state, then disabled and loading, drawn only with

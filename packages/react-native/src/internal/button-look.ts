@@ -16,6 +16,7 @@ export const buttonLooks: Record<ButtonVariant, ButtonLook> = {
   secondary: { background: undefined, backgroundPressed: 'backgroundSubtlePressed', text: 'textDefault', textPressed: 'textDefault', border: 'borderStrong' },
   tertiary: { background: undefined, backgroundPressed: 'backgroundAccentSubtlePressed', text: 'textAccent', textPressed: 'textOnAccentSubtle', border: undefined },
   danger: { background: 'backgroundDanger', backgroundPressed: 'backgroundDangerPressed', text: 'textOnDanger', textPressed: 'textOnDanger', border: undefined },
+  'danger-secondary': { background: undefined, backgroundPressed: 'backgroundDangerSubtle', text: 'textDanger', textPressed: 'textDanger', border: 'borderDanger' },
 };
 
 // The background, border and text roles for a state.

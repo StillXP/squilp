@@ -17,6 +17,16 @@ describe('Button', () => {
     expect(screen.getByText('Save score')).toHaveStyle({ color: theme.color.light.textOnAccent });
   });
 
+  test('is outlined in the danger color as danger-secondary', async () => {
+    await render(
+      <Button variant="danger-secondary" iconStart="remove">
+        Delete team
+      </Button>,
+    );
+    expect(screen.getByRole('button')).toHaveStyle({ backgroundColor: 'transparent', borderColor: theme.color.light.borderDanger });
+    expect(screen.getByText('Delete team')).toHaveStyle({ color: theme.color.light.textDanger });
+  });
+
   test('reaches size.target.min with hitSlop', async () => {
     await render(<Button size="sm">Save score</Button>);
     const slop = (theme.size.target.min - theme.size.control.sm) / 2;

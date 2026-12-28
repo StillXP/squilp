@@ -20,7 +20,8 @@
     "when": [
       "For an action in the current view: save, submit, add, confirm.",
       "Primary for the one main action of a view, secondary beside it, tertiary for low-emphasis actions in toolbars, cards and tables.",
-      "Danger for an action that cannot be undone, usually confirmed in a Dialog first."
+      "Danger where the destructive action is the main one, usually in the Dialog that confirms it.",
+      "Danger secondary for a destructive action beside other actions, with an icon: Delete stage in a panel of settings."
     ],
     "whenNot": [
       {
@@ -48,14 +49,17 @@
     "color.background.danger",
     "color.background.danger.hover",
     "color.background.danger.pressed",
+    "color.background.danger-subtle",
     "color.background.disabled",
     "color.text.default",
     "color.text.accent",
     "color.text.on-accent",
     "color.text.on-accent-subtle",
     "color.text.on-danger",
+    "color.text.danger",
     "color.text.disabled",
     "color.border.strong",
+    "color.border.danger",
     "color.border.disabled",
     "color.border.focus",
     "size.control.sm",
@@ -134,11 +138,12 @@
           "primary",
           "secondary",
           "tertiary",
-          "danger"
+          "danger",
+          "danger-secondary"
         ],
         "default": "primary",
         "required": false,
-        "description": "The emphasis. Use one primary per view, and danger for actions that cannot be undone."
+        "description": "The emphasis. Use one primary per view. danger is for a destructive main action, and danger-secondary for one beside other actions."
       },
       {
         "name": "size",

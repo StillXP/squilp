@@ -30,8 +30,8 @@ Every page follows Lock In's format, on Squilp variables and text styles (0029, 
 | Heading | Heading, 6 variants | `size`, `children` (text) |
 | Icon | Icon, 4 variants, plus one `Icons/<name>` set per icon in an Icons section, built by `Icons.js` | `size`, `name` (instance swap), and `filled` on the nested icon |
 | Stack | Stack, 11 variants | `direction`, `gap`, `children` (slot) |
-| Button | Button, 72 variants: `variant` × `size` × `state`, plus `disabled` and `loading` at the default state (0077) | `variant`, `size`, `state`, `disabled`, `loading`, `children` (text), `showIconStart` / `iconStart`, `showIconEnd` / `iconEnd` (instance swap) |
-| Icon button | Icon button, 72 variants, square, with Button's states and colors (0078) | `variant`, `size`, `state`, `disabled`, `loading`, `icon` (instance swap). `label` is code only |
+| Button | Button, 90 variants: `variant` × `size` × `state`, plus `disabled` and `loading` at the default state (0077) | `variant`, `size`, `state`, `disabled`, `loading`, `children` (text), `showIconStart` / `iconStart`, `showIconEnd` / `iconEnd` (instance swap) |
+| Icon button | Icon button, 90 variants, square, with Button's states and colors (0078) | `variant`, `size`, `state`, `disabled`, `loading`, `icon` (instance swap). `label` is code only |
 | Button group | Button group, 2 variants, a wrapping `children` slot with a secondary and a primary Button (0079) | `align`, `children` (slot). `label` is code only |
 | Card | Card, 5 variants: `pressable` and the Figma-only `state`. `media` and `children` are slots, and `showMedia` shows the media slot (0081) | `children`, `media`. `pressable` stands for `href` or `onPress`, which are code only |
 | Link | Link, 18 variants: `variant`, `external` and the Figma-only `state`. The underline is a rectangle bound to the border width variables, and the icon a fixed `Icons/next` or `Icons/external` instance (0080) | `children`, `variant`, `external`. `href` and `onPress` are code only |

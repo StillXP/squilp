@@ -108,7 +108,7 @@ test('the checksum is FNV-1a', () => {
 
 test('Button has every state for each variant and size, with disabled and loading only at state=default', () => {
   const { variants } = byName.Button;
-  assert.equal(variants.length, 4 * 3 * 6);
+  assert.equal(variants.length, 5 * 3 * 6);
   assert.deepEqual(variants[0], { variant: 'primary', size: 'md', state: 'default', disabled: false, loading: false, background: 'accent', text: 'on-accent', border: null });
   for (const entry of variants.filter((candidate) => candidate.disabled || candidate.loading)) assert.equal(entry.state, 'default');
   const names = variants.map((entry) => [entry.variant, entry.size, entry.state, entry.disabled, entry.loading].join());
