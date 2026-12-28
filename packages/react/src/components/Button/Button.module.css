@@ -74,6 +74,13 @@
   --button-text: var(--squilp-color-text-on-danger);
 }
 
+.danger-secondary {
+  --button-background-hover: var(--squilp-color-background-danger-subtle);
+  --button-background-pressed: var(--squilp-color-background-danger-subtle);
+  --button-text: var(--squilp-color-text-danger);
+  --button-border: var(--squilp-color-border-danger);
+}
+
 .sm {
   min-block-size: var(--squilp-size-control-sm);
   padding-inline: var(--squilp-space-inset-sm);
@@ -99,7 +106,8 @@
   cursor: not-allowed;
 }
 
-.secondary:disabled {
+.secondary:disabled,
+.danger-secondary:disabled {
   --button-border: var(--squilp-color-border-disabled);
 }
 

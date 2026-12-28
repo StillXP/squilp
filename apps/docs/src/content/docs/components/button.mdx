@@ -19,7 +19,8 @@ import { Button } from '@squilp/react'; // or '@squilp/react-native'
 
 - For an action in the current view. To go to another page or URL, use Link.
 - Primary for the one main action of a view, secondary beside it, tertiary for low-emphasis actions in toolbars, cards and tables.
-- Danger for an action that cannot be undone, usually confirmed in a Dialog first.
+- Danger where the destructive action is the main one, usually in the Dialog that confirms it.
+- Danger secondary for a destructive action beside other actions, with an icon: Delete stage in a panel of settings.
 - For an action shown as an icon alone, use Icon button.
 
 ## Anatomy
@@ -28,7 +29,7 @@ A container with an optional start icon, the text and an optional end icon. Whil
 
 ## Variants and states
 
-- **variant:** `primary` (default) fills with the accent, `secondary` is outlined, `tertiary` is text in the accent color, `danger` fills with the danger color.
+- **variant:** `primary` (default) fills with the accent, `secondary` is outlined, `tertiary` is text in the accent color, `danger` fills with the danger color, `danger-secondary` is outlined in it (0160).
 - **size:** `sm`, `md` (default) and `lg`: 32, 40 and 48 px high, from `size.control`.
 - **States:** hover (web only), pressed, focus (web: a 2 px ring in `color.border.focus`), loading and disabled.
 
@@ -48,14 +49,14 @@ A container with an optional start icon, the text and an optional end icon. Whil
 
 ## Tokens
 
-`color.background.accent` with `hover` and `pressed`, `color.background.accent-subtle` with `pressed`, `color.background.subtle.hover` and `pressed`, `color.background.danger` with `hover` and `pressed`, `color.background.disabled`, the text roles `default`, `accent`, `on-accent`, `on-accent-subtle`, `on-danger` and `disabled`, `color.border.strong`, `disabled` and `focus`, `size.control`, `size.target.min`, `size.icon`, `space.inset`, `space.inline.sm`, `radius.control`, `border.width`, `text.label.md` and `lg`, and `motion.duration.fast` and `slow` with `motion.easing.standard`.
+`color.background.accent` with `hover` and `pressed`, `color.background.accent-subtle` with `pressed`, `color.background.subtle.hover` and `pressed`, `color.background.danger` with `hover` and `pressed`, `color.background.danger-subtle`, `color.background.disabled`, the text roles `default`, `accent`, `on-accent`, `on-accent-subtle`, `on-danger`, `danger` and `disabled`, `color.border.strong`, `danger`, `disabled` and `focus`, `size.control`, `size.target.min`, `size.icon`, `space.inset`, `space.inline.sm`, `radius.control`, `border.width`, `text.label.md` and `lg`, and `motion.duration.fast` and `slow` with `motion.easing.standard`.
 
 ## API
 
 | Prop | Values | Default | Notes |
 | --- | --- | --- | --- |
 | `children` | string | Required | The visible text and the name |
-| `variant` | `primary`, `secondary`, `tertiary`, `danger` | `primary` | |
+| `variant` | `primary`, `secondary`, `tertiary`, `danger`, `danger-secondary` | `primary` | |
 | `size` | `sm`, `md`, `lg` | `md` | From `size.control` |
 | `iconStart` | A name from the icon map | None | Before the text |
 | `iconEnd` | A name from the icon map | None | After the text |
@@ -76,5 +77,6 @@ A container with an optional start icon, the text and an optional end icon. Whil
 
 ## Changelog
 
+- `danger-secondary`, an outlined destructive button (0160).
 - At Beta, after screen reader, keyboard and text scaling tests on web, iOS and Android, with its Figma component and Code Connect template (0077).
 - First version, at Alpha.

@@ -196,7 +196,8 @@
         "primary",
         "secondary",
         "tertiary",
-        "danger"
+        "danger",
+        "danger-secondary"
       ],
       "default": "primary"
     }
@@ -596,7 +597,8 @@
         "tertiary",
         "primary",
         "secondary",
-        "danger"
+        "danger",
+        "danger-secondary"
       ],
       "default": "tertiary"
     }

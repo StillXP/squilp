@@ -163,3 +163,4 @@ Squilp's architecture decision records, numbered and never deleted. A superseded
 | 0157 | [Sheet can open from the side, for a tournament's places on phones](0157-sheet-from-the-side.md) | Accepted |
 | 0158 | [Site header joins VolleyXP's product layer](0158-site-header.md) | Accepted |
 | 0159 | [Text field and Checkbox can hide their label in a table](0159-hidden-labels-in-tables.md) | Accepted |
+| 0160 | [Button and Icon button have an outlined destructive variant](0160-danger-secondary-button.md) | Accepted |
