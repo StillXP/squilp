@@ -1,6 +1,6 @@
 # Case study draft: Squilp
 
-Roadmap row 54, the portfolio milestone at Gate 3. This draft follows the chapters in the plan's portfolio case study plan. Marks such as **[capture]** show evidence still to record. The numbers are as of 13 Dec 2026.
+Roadmap row 54, the portfolio milestone at Gate 3. This draft follows the chapters in the plan's portfolio case study plan. Marks such as **[capture]** show evidence still to record. The numbers are as of 29 Dec 2026.
 
 ## The short version
 
@@ -41,7 +41,7 @@ I rebuilt it on purpose as Squilp. One token source drives web, iOS, Android and
 
 **The claim:** decisions are deliberate and traceable.
 
-- **86 decision records** so far, each with its context, the options considered, the decision and its consequences. None is deleted: a superseded record links to its replacement. Ones worth showing:
+- **172 decision records** so far, each with its context, the options considered, the decision and its consequences. None is deleted: a superseded record links to its replacement. Ones worth showing:
   - **0007, reversing 0006.** I had planned league and team color theming. On reflection it added a runtime theme generator and testing for little v1 value, so I cut it and kept components on semantic accent roles, leaving a brand layer possible later. This is the record "I reversed".
   - **0046, superseding 0023's token sync.** A better tool appeared, so I trialled it on a draft file at a pinned version before trusting the library to it.
   - **0072, Figma components generated from code.** This is why the Figma library cannot drift from the components.
@@ -67,9 +67,22 @@ I rebuilt it on purpose as Squilp. One token source drives web, iOS, Android and
 
 **The claim:** a system with its own character.
 
-- **Before and after:** VolleyXP's bracket on Lock In (`before/volleyxp-bracket-desktop.png`, `before/volleyxp-bracket-phone.png`) beside the rebuilt Bracket in light, dark and high contrast, on a desktop and a phone. **[capture]** after screenshots from Storybook, iOS and Android.
+- **Before and after:** VolleyXP's bracket on Lock In (`before/volleyxp-bracket-desktop.png`, `before/volleyxp-bracket-phone.png`) beside the rebuilt Bracket in light, dark and high contrast, on a desktop and a phone (`after/`, from the web Storybook). **[capture]** the same on iOS and Android.
 - The foundations explorations against Lock In. **[capture]** the chosen palette, type scale and wordmark.
 - **[capture]** motion details, such as the Popover opening and the focus ring.
+
+## 5. The product: moving VolleyXP over
+
+**The claim:** a real product moved onto the system, and the system got better for it.
+
+- **Lock In is gone.** VolleyXP retired it on 29 Dec 2026, when nothing imported it any more (0171).
+- **The product found the gaps.** Building VolleyXP's pages on Squilp is where these came from:
+  - levels in Side navigation (0144), once a tournament had events with stages;
+  - a Tag that is a link (0147), for where a team goes next;
+  - a pinned column in Data table (0154), for pool sheets too wide for their space;
+  - an outlined destructive button (0160), for Delete stage beside other settings.
+- **One rule for page widths (0172).** The app had grown three widths of its own, and none for most pages. It now has one: content at most 1280px and centered on the window, with brackets using the full width.
+- **[capture]** before and after of one VolleyXP page beside the bracket.
 
 ## What I would do differently
 
@@ -81,6 +94,7 @@ I rebuilt it on purpose as Squilp. One token source drives web, iOS, Android and
 ## Still to capture for Gate 3
 
 - [ ] The token demo recording (`demo-script.md`).
-- [ ] Screen reader tests of the wave 1 components and Bracket, with dates in the inventory.
-- [ ] After screenshots of Bracket on all three platforms, in every mode.
+- [x] Screen reader tests of the wave 1 components and Bracket, dated in each component's metadata and on Bracket's page.
+- [x] After screenshots of Bracket on the web, in every mode (`after/`).
+- [ ] After screenshots of Bracket on iOS and Android.
 - [ ] Tag `gate-3` on the merge that passes the gate.

@@ -1,4 +1,4 @@
-# Screen reader tests: wave 1
+# Screen reader tests
 
 The tests that move the rest of wave 1 and Bracket from Alpha to Beta. Button and the primitives were tested on 2026-12-10. What is announced comes from each component's metadata (`accessibility.announced`), so a mismatch means the component or its metadata is wrong.
 
@@ -74,6 +74,70 @@ Stories: Default, Limits, WithError, ControlledInAnotherOrder on the web; Defaul
 - [ ] iOS and Android: with the phone set to a language that puts the day first, the example puts the day first too, and typing in that order works.
 - [ ] Voice control (Voice Control on iOS, Voice Access on Android, Voice Access on Windows): "tap Match day" reaches the field, dictating "September 13 2026" fills it, and "tap Choose date" opens the calendar.
 - [ ] Text at its largest: nothing is cut off in the field, the error or the calendar.
+
+## Added since the 16 December tests
+
+These components are at Beta and were tested before the parts below were added, so only the new parts need testing.
+
+### Breadcrumbs: sibling pages (0143)
+
+Web only. Story: Siblings.
+
+- [ ] The last step: the page's name, "button", "collapsed", and that it is the current page.
+- [ ] Opening it: the menu is named "Pages at this level". Arrow keys move, and Escape closes it and returns focus to the step.
+- [ ] The page you are on is announced as current in the menu.
+
+### Menu: the current item (0143)
+
+Story: Current, on the web and native.
+
+- [ ] Web: the item is announced as the current page. iOS and Android: as selected.
+- [ ] You can tell it apart without color, by its check.
+
+### Side navigation: levels and header (0144)
+
+Stories: Levels, WithHeader. Web also: OpensToTheCurrentPlace.
+
+- [ ] A place with others in it: its name, "button", and "collapsed" or "expanded". Pressing it only opens or closes it.
+- [ ] The current page is announced as current. With its level closed, the place that holds it is announced as current instead.
+- [ ] The header's title and description are read once, and its pictures are not announced.
+- [ ] Web: Tab does not stop in a closed level.
+
+### Tag: links and buttons (0147)
+
+Stories: Link, Button. Web only: the native Storybook has no story for them yet, so test them there in VolleyXP's Standings table.
+
+- [ ] Announced: its label, then "link" or "button". The arrow is not announced.
+- [ ] Voice control: saying the words you see presses it.
+
+### Data table: pinned column (0154)
+
+Web only. Stories: ScrollsSideways, PhoneWithEmptyCells.
+
+- [ ] Table navigation still reads across each row, with the row and column headers, after scrolling sideways.
+- [ ] Keyboard: a focused control is never hidden behind the pinned column.
+- [ ] Phone: a line left out of a card is not announced.
+
+### Sheet: from the side (0157)
+
+Story: Start, on the web and native.
+
+- [ ] Opening it: its title and "dialog". Focus moves into it and stays in it.
+- [ ] Web: Escape and a press outside close it, and focus returns to what opened it. iOS: the two-finger escape gesture closes it. Android: the back button closes it.
+- [ ] With reduced motion on, it appears without sliding.
+
+### Checkbox and Text field: hidden labels (0159)
+
+Checkbox story: HiddenLabel, on the web.
+
+- [ ] The label is still announced, with the role and state, and names the row it is in.
+- [ ] Voice control: "Click" or "Tap" with the label's words works, or the numbers overlay reaches it.
+
+### Button and Icon button: danger secondary (0160)
+
+Story: Variants.
+
+- [ ] Announced as any other button. You can tell it apart from secondary without color, by its words and icon.
 
 ## Recording the results
 
