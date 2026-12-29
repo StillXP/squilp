@@ -38,6 +38,11 @@ test('the grid has 4, 8 and 12 columns', () => {
   assert.equal(variable('layout-width-content'), '80rem');
 });
 
+test('forms and the sidebar have their own widths', () => {
+  assert.equal(variable('layout-width-form'), '40rem');
+  assert.equal(variable('layout-width-sidebar'), '16rem');
+});
+
 const require = createRequire(import.meta.url);
 const tailwind = readFileSync(require.resolve('tailwindcss/index.css'), 'utf8');
 const theme = `${tailwind}\n${read('dist/tailwind.css')}`;
@@ -61,9 +66,11 @@ for (const [className, query] of [
   });
 }
 
-test("Tailwind's max-w-content caps page content", async () => {
+test("Tailwind's max-w-content caps page content, and forms and the sidebar have classes too", async () => {
   const { build } = await compile(theme);
   assert.ok(build(['max-w-content']).includes('max-width: var(--squilp-layout-width-content);'));
+  assert.ok(build(['max-w-form']).includes('max-width: var(--squilp-layout-width-form);'));
+  assert.ok(build(['w-sidebar']).includes('width: var(--squilp-layout-width-sidebar);'));
 });
 
 test('size classes are not Tailwind variants', async () => {

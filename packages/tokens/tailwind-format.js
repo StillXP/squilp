@@ -26,7 +26,7 @@ const namespaces = {
   // sm: to 2xl:. Tailwind writes these into media queries, where a CSS variable
   // cannot go, so they hold the value itself.
   breakpoint: ['breakpoint'],
-  // max-w-content.
+  // max-w-content, max-w-form and w-sidebar.
   'layout.width': ['container'],
   // Size classes and the grid are for components. Apps use breakpoints and
   // Tailwind's grid-cols-*, gap-* and px-* (0048).
