@@ -283,7 +283,7 @@
   .stack tbody .select {
     position: absolute;
     inset-block-start: var(--squilp-space-inset-md);
-    inset-inline-end: var(--squilp-space-inset-md);
+    inset-inline: auto var(--squilp-space-inset-md);
     padding: 0;
     border: 0;
   }

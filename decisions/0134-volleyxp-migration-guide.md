@@ -1,6 +1,6 @@
 # 0134: The VolleyXP migration guide
 
-Status: Accepted · Date: 2026-12-14
+Status: Accepted, Tailwind superseded by 0161 · Date: 2026-12-14
 
 ## Context
 

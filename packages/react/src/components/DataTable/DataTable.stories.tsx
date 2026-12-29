@@ -118,8 +118,33 @@ export const Phone: Story = {
   decorators: [(Story) => <div style={{ inlineSize: '22rem' }}>{Story()}</div>],
   play: async ({ canvas }) => {
     await expect(canvas.getByRole('button', { name: 'Won' })).toBeVisible();
-    await expect(canvas.getByRole('rowheader', { name: 'Dig Deep' })).toBeVisible();
+    const name = canvas.getByRole('rowheader', { name: 'Dig Deep' });
+    await expect(name).toBeVisible();
+    // The checkbox sits at the card's end, clear of the name at its start.
+    const words = document.createRange();
+    words.selectNodeContents(name);
+    const box = canvas.getByRole('checkbox', { name: 'Select Dig Deep' });
+    await expect(box.getBoundingClientRect().left).toBeGreaterThanOrEqual(words.getBoundingClientRect().right);
   },
+};
+
+const headerSitsAtTheTop: Story['play'] = async ({ canvas, canvasElement }) => {
+  await expect(canvas.getByRole('table', { name: 'Pool A standings' })).toBeInTheDocument();
+  const region = canvasElement.querySelector('[role="region"]')!;
+  const head = canvasElement.querySelector('thead')!;
+  await expect(head.getBoundingClientRect().top - region.getBoundingClientRect().top).toBeLessThanOrEqual(1);
+};
+
+// Out of sight, the caption still names the table and takes no room above it.
+export const HiddenCaption: Story = {
+  args: { hideCaption: true },
+  play: headerSitsAtTheTop,
+};
+
+export const PhoneWithHiddenCaption: Story = {
+  args: { hideCaption: true, selectable: true },
+  decorators: [(Story) => <div style={{ inlineSize: '22rem' }}>{Story()}</div>],
+  play: headerSitsAtTheTop,
 };
 
 export const PhoneWithoutSorting: Story = {

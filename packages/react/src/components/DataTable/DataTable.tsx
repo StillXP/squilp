@@ -72,7 +72,7 @@ export function DataTable<Row>({
     <div className={cx(styles.dataTable, compactLayout === 'stack' && styles.stack, pinned && styles.pinned, selectable && styles.selectable)}>
       <div className={styles.region} role="region" aria-labelledby={`${id}-caption`} tabIndex={0}>
         <table role="table" className={cx(styles.table, textStyles['body-md'])} aria-busy={loading || undefined}>
-          <caption id={`${id}-caption`} className={cx(styles.caption, textStyles['heading-xs'], hideCaption && styles.hidden)}>
+          <caption id={`${id}-caption`} className={hideCaption ? styles.hidden : cx(styles.caption, textStyles['heading-xs'])}>
             {caption}
           </caption>
           <thead role="rowgroup" className={styles.head}>

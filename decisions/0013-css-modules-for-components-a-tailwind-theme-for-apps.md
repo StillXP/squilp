@@ -1,6 +1,6 @@
 # 0013: CSS Modules for components; a Tailwind theme for apps
 
-Status: Accepted · Date: 2026-11-24
+Status: Accepted, Tailwind in VolleyXP superseded by 0161 · Date: 2026-11-24
 
 ## Context
 

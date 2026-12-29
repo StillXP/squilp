@@ -22,7 +22,7 @@ Lock In, the system Squilp replaces, became messy because tools and patterns wer
 - **Tokens only.** No raw colors, sizes or durations in components. Components use semantic tokens, never primitives.
 - **One API for React and React Native.** Same component names, props and values; Squilp props such as `onPress` and `label` hide platform differences. Follow `docs/api-conventions.md`.
 - **Accessibility is part of done:** WCAG 2.2 AA, keyboard and focus behavior, screen reader labels, and the checks listed in the plan.
-- **Styling:** CSS Modules with CSS variables on web, `StyleSheet` with the Squilp theme on React Native. Apps use Tailwind with Squilp's theme only: no default palette, no bracket values.
+- **Styling:** CSS Modules with CSS variables on web, `StyleSheet` with the Squilp theme on React Native. VolleyXP's web app uses CSS Modules with Squilp's CSS variables too (0161). An app that uses Tailwind uses Squilp's theme only: no default palette, no bracket values.
 - **Every component** has a metadata file, stories, tests and a docs page before it reaches Beta.
 - **Commits** use the Conventional Commits format (`feat:`, `fix:`, `docs:` and so on). Changes to published packages carry a changeset.
 

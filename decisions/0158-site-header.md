@@ -1,6 +1,6 @@
 # 0158: Site header joins VolleyXP's product layer
 
-Status: Accepted · Date: 2026-12-24
+Status: Accepted, its account bullet superseded by 0168 · Date: 2026-12-24
 
 ## Context
 

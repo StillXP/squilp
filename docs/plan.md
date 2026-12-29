@@ -8,7 +8,7 @@ One token source drives a design system for web, iOS, Android and Figma. Its fir
 
 The system is built in the open with every major decision written down. The process should be as easy to see as the components. A reviewer should be able to trace any button from a primitive color value through to the shipped code on each platform.
 
-**Name:** Squilp. It is a deliberate v2 of Lock In, my first design system, which grew without a plan and which VolleyXP uses today. Squilp is built from this plan; Lock In is audited and only the parts that meet Squilp's bar move over.
+**Name:** Squilp. It is a deliberate v2 of Lock In, my first design system, which grew without a plan and which VolleyXP used until December 2026. Squilp is built from this plan; Lock In is audited and only the parts that meet Squilp's bar move over.
 
 ## Decisions
 
@@ -27,7 +27,7 @@ Seventeen decisions made on 24 Nov 2026 shape the rest of this plan; one reverse
 | 9 | League and team color theming is left out for now, reversing decision 4 | No brand layer or team colors in v1; semantic accent roles keep room to add them after 1.0 |
 | 10 | Native components are built in React Native, not SwiftUI and Compose | Two component codebases instead of three; Lock In's React Native package is reworked rather than dropped; about six weeks come off the timeline |
 | 11 | The MCP server is read-only | No API keys, roles, database or editing tools; every change goes through a pull request |
-| 12 | Components are styled with CSS Modules and CSS variables; apps get a Tailwind v4 theme generated from the tokens | The library needs no styling tool from consumers; VolleyXP moves off styled-components to Squilp plus Tailwind |
+| 12 | Components are styled with CSS Modules and CSS variables; apps get a Tailwind v4 theme generated from the tokens | The library needs no styling tool from consumers; VolleyXP moves off styled-components to Squilp, with CSS Modules for its pages (decision record 0161) |
 | 13 | Breakpoints use Tailwind's default values, with three semantic size classes (compact, medium, expanded) on top | Replaces the window size classes chosen for SwiftUI and Compose; Lock In's breakpoint values carry over unchanged |
 | 14 | A small Expo scorekeeper app is the first native product built on Squilp | @squilp/react-native has a real consumer; offline scoring proves the live and network states pattern; about two weeks added before 1.0 |
 | 15 | Apps use Expo; the React Native package works in any React Native app | Follows React Native's own recommendation to start with a framework |
@@ -435,7 +435,7 @@ Phases, each closed by a gate:
 
 Gate 3 is the one that matters most. If one token change restyles Button on all three platforms, the architecture works and the remaining waves are repetition. It is also the **portfolio milestone**: the audit, the decision records, the pipeline demo and the rebuilt Bracket make a complete case study within weeks, while the rest of the library continues.
 
-**Moving VolleyXP over.** Only VolleyXP's bracket, match card and match detail designs are final; Squilp rebuilds them to match. VolleyXP's other screens were generated without a plan, so they are redesigned on Squilp during phases 4 and 5 rather than migrated as they are, following a written migration guide. It also moves off styled-components, which has been in maintenance mode since 2025, to Squilp components plus Tailwind for page layout. Lock In is retired once nothing imports it.
+**Moving VolleyXP over.** Only VolleyXP's bracket, match card and match detail designs are final; Squilp rebuilds them to match. VolleyXP's other screens were generated without a plan, so they are redesigned on Squilp during phases 4 and 5 rather than migrated as they are, following a written migration guide. It also moves off styled-components, which has been in maintenance mode since 2025, to Squilp components, with CSS Modules and Squilp's tokens for page layout (decision record 0161). Lock In was retired on 29 Dec 2026, when nothing imported it any more (decision record 0171).
 
 **Rough timeline.** At about 30 hours a week from 30 Nov 2026, with a week off over the holidays, the portfolio milestone lands in early February and 1.0 around the end of May 2027. These are estimates to check against real progress at each gate.
 
