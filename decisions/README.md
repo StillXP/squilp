@@ -16,7 +16,7 @@ Squilp's architecture decision records, numbered and never deleted. A superseded
 | 0010 | [The MCP server is read-only](0010-the-mcp-server-is-read-only.md) | Accepted |
 | 0011 | [Contributions come in through a docs-site form that creates GitHub issues](0011-contributions-come-in-through-a-docs-site-form-that-creates.md) | Accepted |
 | 0012 | [Build tokens with Style Dictionary from DTCG 2025.10 JSON](0012-build-tokens-with-style-dictionary-from-dtcg-202510-json.md) | Accepted, partly superseded by 0026 |
-| 0013 | [CSS Modules for components; a Tailwind theme for apps](0013-css-modules-for-components-a-tailwind-theme-for-apps.md) | Accepted |
+| 0013 | [CSS Modules for components; a Tailwind theme for apps](0013-css-modules-for-components-a-tailwind-theme-for-apps.md) | Accepted, Tailwind in VolleyXP superseded by 0161 |
 | 0014 | [Breakpoints use Tailwind's values with three size classes](0014-breakpoints-use-tailwinds-values-with-three-size-classes.md) | Accepted |
 | 0015 | [An Expo scorekeeper app is the first native product](0015-an-expo-scorekeeper-app-is-the-first-native-product.md) | Accepted |
 | 0016 | [Apps use Expo](0016-apps-use-expo.md) | Accepted |
@@ -137,7 +137,7 @@ Squilp's architecture decision records, numbered and never deleted. A superseded
 | 0131 | [MCP server 0.2: resolve_token and check_usage](0131-mcp-server-0-2.md) | Accepted |
 | 0132 | [The scorekeeper app](0132-scorekeeper-app.md) | Accepted, location superseded by 0137 |
 | 0133 | [The agent eval set](0133-agent-eval-set.md) | Accepted |
-| 0134 | [The VolleyXP migration guide](0134-volleyxp-migration-guide.md) | Accepted |
+| 0134 | [The VolleyXP migration guide](0134-volleyxp-migration-guide.md) | Accepted, Tailwind superseded by 0161 |
 | 0135 | [Publish the React packages](0135-publish-the-react-packages.md) | Accepted |
 | 0136 | [VolleyXP's screens are designed in Figma, then built in VolleyXP's repo](0136-volleyxp-screens-figma-first.md) | Accepted |
 | 0137 | [VolleyXP's product layer and the scorekeeper move to VolleyXP's repo](0137-volleyxp-code-moves-to-its-own-repo.md) | Accepted |
@@ -161,6 +161,17 @@ Squilp's architecture decision records, numbered and never deleted. A superseded
 | 0155 | [Tournament Home changes with the tournament's state, and prizes belong to events](0155-tournament-home.md) | Accepted |
 | 0156 | [A tournament's matches page is ordered by time, with a titled Match card for every match](0156-tournament-matches-page.md) | Accepted |
 | 0157 | [Sheet can open from the side, for a tournament's places on phones](0157-sheet-from-the-side.md) | Accepted |
-| 0158 | [Site header joins VolleyXP's product layer](0158-site-header.md) | Accepted |
+| 0158 | [Site header joins VolleyXP's product layer](0158-site-header.md) | Accepted, account bullet superseded by 0168 |
 | 0159 | [Text field and Checkbox can hide their label in a table](0159-hidden-labels-in-tables.md) | Accepted |
 | 0160 | [Button and Icon button have an outlined destructive variant](0160-danger-secondary-button.md) | Accepted |
+| 0161 | [VolleyXP lays out its pages with CSS Modules and Squilp's tokens](0161-volleyxp-css-modules.md) | Accepted |
+| 0162 | [An event's format is a set of stages, linked on a canvas](0162-event-format-canvas.md) | Accepted |
+| 0163 | [Organizers edit a tournament in sections, and courts belong to the venue](0163-tournament-editor-sections.md) | Accepted |
+| 0164 | [Each stage is run from its own page, and the organizer confirms who moves on](0164-running-stages.md) | Accepted |
+| 0165 | [Publishing an event is separate from opening its registration](0165-publish-before-registration.md) | Accepted |
+| 0166 | [VolleyXP names team sizes, places and brackets the way players do](0166-volleyball-wording.md) | Accepted |
+| 0167 | [An event has an overview and a page for each stage, and a tournament has a Teams page](0167-event-and-teams-pages.md) | Accepted |
+| 0168 | [The dashboard has an Organizing view and a Playing view](0168-dashboard-views.md) | Accepted |
+| 0169 | [A tournament has one image, stored in Supabase, and the home page shows tournaments as cards with it](0169-tournament-images.md) | Accepted |
+| 0170 | [Visitors can start a tournament, register or join a team before they have an account](0170-account-last.md) | Accepted |
+| 0171 | [Lock In is retired, and VolleyXP loads Inter itself](0171-lock-in-retired.md) | Accepted |
