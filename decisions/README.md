@@ -175,4 +175,4 @@ Squilp's architecture decision records, numbered and never deleted. A superseded
 | 0169 | [A tournament has one image, stored in Supabase, and the home page shows tournaments as cards with it](0169-tournament-images.md) | Accepted |
 | 0170 | [Visitors can start a tournament, register or join a team before they have an account](0170-account-last.md) | Accepted |
 | 0171 | [Lock In is retired, and VolleyXP loads Inter itself](0171-lock-in-retired.md) | Accepted |
-| 0172 | [Page content is centered on the window, with widths for forms and the sidebar](0172-page-widths.md) | Accepted |
+| 0172 | [Page content starts beside the sidebar, with widths for forms and the sidebar](0172-page-widths.md) | Accepted |

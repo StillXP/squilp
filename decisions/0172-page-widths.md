@@ -1,6 +1,6 @@
-# 0172: Page content is centered on the window, with widths for forms and the sidebar
+# 0172: Page content starts beside the sidebar, with widths for forms and the sidebar
 
-Status: Accepted · Date: 2026-12-29
+Status: Accepted · Date: 2026-12-30
 
 Adds to 0048.
 
@@ -12,20 +12,21 @@ Adds to 0048.
 
 - **The whole page in one centered block, sidebar included,** at 1280 or 1536 px. At 1280, a page with a sidebar has 1024 px left for its content. At 1536, a page without a sidebar looks empty.
 - **The sidebar at the window's edge, with content centered in the space beside it.** Content moves sideways between pages with a sidebar and pages without one.
-- **The sidebar at the window's edge, with content centered on the window.** Content starts at the same place on every page.
+- **The sidebar at the window's edge, with content centered on the window.** Content starts at the same place on every page. This was built and tried first. Brackets, the format editor and the organizer's top bar still started beside the sidebar, so pages next to each other had two starting lines.
+- **The sidebar at the window's edge, with all content starting beside it.** One starting line on every page with a sidebar. On a wide monitor the empty space is all on one side.
 
 ## Decision
 
-- **Content is at most 1280 px wide and centered on the window.** The sidebar stays at the window's edge and does not move the content.
-- **Where the window is too narrow for both,** below about 1840 px, content sits beside the sidebar and fills what is left.
-- **A bracket's page and the format editor use the full width.** The site header and the organizer's top bar do too.
+- **On a page with a sidebar, content starts beside it** and is at most 1280 px wide. The organizer's top bar, headings, cards, tables and brackets share that starting line at every window size.
+- **On a page without a sidebar,** such as the home page, content is at most 1280 px wide and centered on the window.
+- **A bracket's page and the format editor use all the width beside the sidebar.** The site header uses the whole window.
 - **Two new tokens:** `layout.width.form`, 640 px, for forms and messages, and `layout.width.sidebar`, 256 px.
 - **Forms start where the page's content starts,** rather than being centered on their own, so headings line up from page to page.
 
 ## Consequences
 
 - VolleyXP's page widths of 864 and 1104 px go, and its pages use the three tokens.
-- On a 1920 px screen, content clears the sidebar by 64 px. A wider content limit would run under it, so raising `layout.width.content` means revisiting this.
-- On a laptop, content still starts further right on pages with a sidebar, because there is no room to center it.
+- On a 2560 px screen, about 1000 px to the right of the content stays empty on pages with a sidebar, apart from brackets and the format editor.
+- Content moves sideways between a page with a sidebar and one without, such as from the home page to a tournament.
 - The smallest card sizes in VolleyXP's grids are still loose values, to be settled once its pages hold more tournaments.
 - The Figma library needs a sync before the release that carries the new tokens.

@@ -30,7 +30,7 @@ Medium starts at the small breakpoint and expanded at the large one.
 
 - Apps use breakpoints. Components use size classes, which work the same way on web and React Native.
 - Build page grids from the grid tokens; gutters and margins come from the spacing scale.
-- Keep page content within `layout.width.content` on wide screens, centered on the window. A sidebar stays at the window's edge and doesn't move the content, as long as there is room for both.
+- Keep page content within `layout.width.content` on wide screens. Beside a sidebar, start everything right after it; on a page without one, center the content on the window.
 - Keep forms and messages within `layout.width.form`, starting where the page's content starts.
 - Let content that people pan or scroll sideways, such as a bracket or a canvas, use the full width.
 - Layout components keep content clear of notches, rounded corners and home indicators. The device reports these safe areas at runtime, so they are not tokens.
