@@ -91,6 +91,22 @@
         },
         "$type": "dimension",
         "$description": "The widest page content gets on expanded screens."
+      },
+      "form": {
+        "$value": {
+          "value": 640,
+          "unit": "px"
+        },
+        "$type": "dimension",
+        "$description": "The widest a form or a message gets, so its fields and lines stay easy to read."
+      },
+      "sidebar": {
+        "$value": {
+          "value": 256,
+          "unit": "px"
+        },
+        "$type": "dimension",
+        "$description": "The width of a page's side navigation on expanded screens."
       }
     }
   }
