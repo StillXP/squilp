@@ -81,7 +81,7 @@ I rebuilt it on purpose as Squilp. One token source drives web, iOS, Android and
   - a Tag that is a link (0147), for where a team goes next;
   - a pinned column in Data table (0154), for pool sheets too wide for their space;
   - an outlined destructive button (0160), for Delete stage beside other settings.
-- **One rule for page widths (0172).** The app had grown three widths of its own, and none for most pages. It now has one: content at most 1280px and centered on the window, with brackets using the full width.
+- **One rule for page widths (0172).** The app had grown three widths of its own, and none for most pages. It now has one: everything starts beside the side navigation and is at most 1280px wide, with brackets using the full width. Centering the content was built first, but brackets and the top bar still started beside the navigation, so pages had two starting lines.
 - **[capture]** before and after of one VolleyXP page beside the bracket.
 
 ## What I would do differently
