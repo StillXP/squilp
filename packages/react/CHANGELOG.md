@@ -1,5 +1,20 @@
 # @squilp/react
 
+## 0.6.0
+
+### Minor Changes
+
+- 4604e8b: Button and Icon button take `variant="danger-secondary"`, an outlined red button for a destructive action beside other actions. `danger` stays the filled one.
+
+### Patch Changes
+
+- ad815cb: Data table: a hidden caption no longer leaves an empty strip above a table whose first column stays in place, and on phones that table's checkboxes no longer cover the names.
+- 3dfae1f: Menu and Popover no longer open again when the page renders while a press outside is closing them.
+- Updated dependencies [4604e8b]
+- Updated dependencies [76f37dc]
+  - @squilp/core@0.6.0
+  - @squilp/tokens@0.6.0
+
 ## 0.5.0
 
 ### Minor Changes
