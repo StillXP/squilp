@@ -1,5 +1,11 @@
 # @squilp/tokens
 
+## 0.6.0
+
+### Minor Changes
+
+- 76f37dc: Add `layout.width.form` (640 px) for forms and messages, and `layout.width.sidebar` (256 px) for side navigation. Tailwind gets `max-w-form` and `w-sidebar`.
+
 ## 0.5.0
 
 No changes in this release.

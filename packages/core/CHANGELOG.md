@@ -1,5 +1,11 @@
 # @squilp/core
 
+## 0.6.0
+
+### Minor Changes
+
+- 4604e8b: Button and Icon button take `variant="danger-secondary"`, an outlined red button for a destructive action beside other actions. `danger` stays the filled one.
+
 ## 0.5.0
 
 ### Minor Changes
