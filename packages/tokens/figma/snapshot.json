@@ -648,6 +648,22 @@
         "WIDTH_HEIGHT"
       ]
     },
+    "Dimensions/layout/width/form": {
+      "values": {
+        "Value": 640
+      },
+      "scopes": [
+        "WIDTH_HEIGHT"
+      ]
+    },
+    "Dimensions/layout/width/sidebar": {
+      "values": {
+        "Value": 256
+      },
+      "scopes": [
+        "WIDTH_HEIGHT"
+      ]
+    },
     "Dimensions/radius/container": {
       "values": {
         "Value": "{primitives.radius.lg}"
